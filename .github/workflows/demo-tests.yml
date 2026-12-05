@@ -45,13 +45,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
-      - name: Verify shared catalogue in APK
+      - name: Create unreferenced silent packaging fixture
         run: |
           python3 - <<'PY'
+          import wave
           from pathlib import Path
-          from zipfile import ZipFile
+          file = Path('../content/human-audio/ci-silent-fixture.wav')
+          file.parent.mkdir(exist_ok=True)
+          assert not file.exists()
+          with wave.open(str(file), 'wb') as wav:
+              wav.setnchannels(1)
+              wav.setsampwidth(2)
+              wav.setframerate(8000)
+              wav.writeframes(b'\x00\x00' * 800)
+          PY
+      - run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Verify shared catalogue and narration assets in APK
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZIP_STORED, ZipFile
+          content = Path('../content')
+          manifest = json.loads((content / 'human-audio.json').read_text(encoding='utf8'))
           with ZipFile('app/build/outputs/apk/debug/app-debug.apk') as apk:
-              assert apk.read('assets/exam-bank.json') == Path('../content/exam-bank.json').read_bytes()
-          print('APK contains the current shared catalogue.')
+              for name in ('exam-bank.json', 'human-audio.json'):
+                  assert apk.read(f'assets/{name}') == (content / name).read_bytes()
+              for name in ['human-audio/ci-silent-fixture.wav'] + [item['file'] for item in manifest['recordings']]:
+                  assert apk.read(f'assets/{name}') == (content / name).read_bytes()
+                  assert apk.getinfo(f'assets/{name}').compress_type == ZIP_STORED, f'{name} must support openFd'
+          print(f"APK contains the shared catalogue, manifest, silent test fixture, and {len(manifest['recordings'])} uncompressed narration files.")
           PY

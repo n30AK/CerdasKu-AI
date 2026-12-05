@@ -1,6 +1,6 @@
 # Demo siswa — latihan lokal
 
-Buka `index.html` di browser bersama `progress.js`, `exam-bank.js`, `catalog-ui.js`, `comparison-ui.js`, dan `comparison.css` di folder yang sama. Tidak diperlukan server, akun, atau API key untuk mencoba demo. Soal dan penilaian adalah contoh lokal; ini **bukan** integrasi Supabase atau AI yang berjalan langsung.
+Buka `index.html` di browser bersama `progress.js`, `exam-bank.js`, `human-audio.js`, `catalog-ui.js`, `comparison-ui.js`, dan `comparison.css` di folder yang sama. Tidak diperlukan server, akun, atau API key untuk mencoba demo. Untuk rekaman bawaan yang nantinya ditambahkan, folder `../content/human-audio/` harus ikut tersedia pada lokasi relatif yang sama. Soal dan penilaian adalah contoh lokal; ini **bukan** integrasi Supabase atau AI yang berjalan langsung.
 
 ## Bank kelas X–XII, UMPTN/PTN, dan OSN
 
@@ -12,9 +12,11 @@ Tombol **Trik soal ini** dan permintaan trik yang merujuk ke soal aktif memakai 
 
 ## Membandingkan cara dan mendengarkan rekaman
 
-Buka pembahasan atau periksa jawaban: cara umum dan cepat tampil **berdampingan**, termasuk pada layar sempit. Tombol putar, jeda, kembali, dan lanjut menyorot langkah; panah dan lingkaran menandai hubungan yang ditulis untuk soal tersebut, diikuti keterangan **bagaimana**, **mengapa**, dan batas berlaku. Semua 465 soal contoh mempunyai pemetaan draf; 384 variasi menggunakan alasan sesuai 64 templat konsepnya. Soal singkat juga memiliki pemetaan sendiri. Pemetaan dan kebenarannya **belum ditinjau guru**. Materi OSN dan soal baru tanpa pemetaan tetap tampil dua sisi, tetapi secara jujur menyebut hubungan khusus belum tersedia. Preferensi perangkat untuk mengurangi gerakan menonaktifkan pemutaran otomatis; langkah manual tetap tersedia.
+Buka pembahasan atau periksa jawaban: cara umum dan cepat tampil **berdampingan**, termasuk pada layar sempit. Tombol putar, jeda, kembali, dan lanjut menyorot langkah; panah dan lingkaran menandai hubungan yang ditulis untuk soal tersebut, diikuti keterangan **bagaimana**, **mengapa**, dan batas berlaku. Semua 465 soal contoh **dan 10 materi OSN** mempunyai pemetaan draf; 384 variasi soal menggunakan alasan sesuai 64 templat konsepnya. Soal singkat juga memiliki pemetaan sendiri. Pemetaan dan kebenarannya **belum ditinjau guru**. Soal atau materi baru tanpa pemetaan tetap tampil dua sisi dan menyebut hubungan khusus belum tersedia. Preferensi perangkat untuk mengurangi gerakan menonaktifkan pemutaran otomatis; langkah manual tetap tersedia.
 
-**Belum ada rekaman suara manusia bawaan.** Di bawah perbandingan, pengguna dapat memilih berkas rekaman manusia terpisah untuk cara umum dan cepat, memutar/menjeda, mengganti, atau menghapusnya. Web menerima berkas audio sampai 25 MB dalam format yang didukung browser; berkas tetap dalam memori halaman dan aplikasi tidak mengunggahnya. Di Android gunakan pemilih dokumen; aplikasi tidak mengunggah berkas, tetapi penyedia dokumen bisa memiliki sinkronisasi sendiri. Pilihan hilang setelah halaman/aplikasi ditutup atau konfigurasi Android berubah. Pemutar tidak dapat memastikan bahwa suara benar-benar manusia, intonasinya alami, isi sesuai soal, atau haknya sah. **Tidak ada fallback text-to-speech/suara AI**, dan rekaman belum disinkronkan otomatis dengan animasi. Agar suara bawaan tersedia bagi semua siswa, tim perlu menyediakan rekaman narator manusia dengan jeda/intonasi alami, transkrip, izin/lisensi, serta pemetaan per soal dan cara; mekanisme distribusi dan sinkronisasi rekaman produksi belum dibuat.
+**Belum ada rekaman suara manusia bawaan**: manifest saat ini kosong. Di bawah perbandingan, pengguna dapat memilih berkas rekaman manusia terpisah untuk cara umum dan cepat, memutar/menjeda, mengganti, atau menghapusnya. Web menerima berkas audio sampai 25 MB dalam format yang didukung browser; berkas tetap dalam memori halaman dan aplikasi tidak mengunggahnya. Di Android gunakan pemilih dokumen; aplikasi tidak mengunggah berkas, tetapi penyedia dokumen bisa memiliki sinkronisasi sendiri. Pilihan hilang setelah halaman/aplikasi ditutup atau konfigurasi Android berubah. Pemutar tidak dapat memastikan bahwa suara benar-benar manusia, intonasinya alami, isi sesuai soal, atau haknya sah. **Tidak ada fallback text-to-speech/suara AI.**
+
+Web dan Android telah mendukung rekaman bawaan untuk soal/materi katalog dengan transkrip, kredit, dan penanda waktu yang ditulis manusia. Jika rekaman dan penanda tersedia, menekan putar mengikuti posisi audio; jeda mempertahankan sorotan, dan kontrol pencarian posisi pada web mengubah sorotan sesuai posisi. Menekan kontrol langkah manual menjeda rekaman; lanjutkan audio untuk mengikuti penandanya lagi. Berkas pilihan pengguna tidak memiliki penanda dan tetap manual. Jika durasi aktual berbeda lebih dari 1 detik atau 2% (mana yang lebih besar), sinkronisasi dimatikan dan audio tetap dapat diputar manual. Saat preferensi gerak dikurangi aktif, audio tetap bisa didengar tetapi langkah otomatis dimatikan. Sinkronisasi bersifat perkiraan waktu pemutar, bukan sinkronisasi per-frame, dan memerlukan uji pada rekaman dan perangkat sebenarnya. Agar tersedia untuk semua siswa, tim tetap perlu menyediakan rekaman narator manusia yang alami, transkrip, izin/lisensi, penanda yang cocok, dan review manusia.
 
 ### Menambahkan arsip atau materi
 
@@ -29,9 +31,41 @@ Untuk setiap soal, isi ID unik, koleksi (`sma`, `ptn`, atau `osn`), mata pelajar
 
 Contoh bervariasi dibuat dari `scripts/expand-examples.cjs`; soal yang ditulis satu per satu ada di `scripts/curated-examples.cjs`. Pemetaan alasan contoh tersebut ada di `scripts/comparison-explanations.cjs`. Ubah sumber contoh tersebut, bukan langsung baris hasilnya dalam JSON, lalu jalankan `npm run build:examples` dan `npm run build:catalog`. Regenerasi tidak menghapus soal non-generated atau arsip berizin. Status review manusia dipertahankan hanya jika seluruh isi soal tidak berubah; jika isi berubah, status kembali draf. `npm test` memeriksa kesesuaian hasil generator, validitas katalog, kunci numerik, dan kesesuaian file web.
 
-Pemetaan `comparison` bersifat opsional untuk soal baru; jangan mencocokkan langkah hanya berdasarkan nomor. Setiap hubungan berisi indeks **berbasis nol** pada array `general` dan `quick`, serta teks `how` dan `why`. Tinjau ulang hubungan setiap kali soal, langkah, atau kondisi berubah; pengujian indeks tidak membuktikan hubungan itu benar. Soal tanpa hubungan eksplisit tidak akan diberi pasangan secara otomatis. Materi OSN saat ini belum memiliki pemetaan khusus.
+Pemetaan `comparison` bersifat opsional untuk soal/materi baru; jangan mencocokkan langkah hanya berdasarkan nomor. Setiap hubungan berisi indeks **berbasis nol** pada array `general` (atau `theory` untuk materi) dan `quick`, serta teks `how` dan `why`. Tinjau ulang hubungan setiap kali soal, langkah, atau kondisi berubah; pengujian indeks tidak membuktikan hubungan itu benar. Item tanpa hubungan eksplisit tidak akan diberi pasangan secara otomatis.
 
 Soal/materi arsip hanya boleh ditambahkan setelah izin penggunaan diperiksa. Untuk sumber `licensed`, catat nama ujian (`exam`), tahun bilangan bulat, nama dan URL HTTPS sumber, lisensi (`license`), bukti atau keterangan hak pakai (`rights`), serta status review (`draft` atau `verified`). Status `verified` juga memerlukan nama peninjau (`reviewer`) dan tanggal tinjauan (`reviewedAt`, format YYYY-MM-DD). Validasi otomatis memeriksa kelengkapan metadata, **bukan** keabsahan izin atau kebenaran pembahasan. Minta guru memeriksa soal, kunci, dan kedua metode sebelum publikasi. Jangan menyalin soal berhak cipta tanpa izin. Bangun ulang aplikasi Android setelah katalog berubah.
+
+### Menyiapkan rekaman bawaan yang benar-benar ada
+
+1. Minta narator manusia merekam penjelasan alami untuk ID soal/materi katalog yang tepat dan cara `general` atau `quick`. Periksa isi, kejelasan, transkrip, waktu, persetujuan narator, dan hak distribusi untuk web **dan** Android. Review rekaman tidak otomatis berarti isi akademiknya telah ditinjau guru. Jangan memasukkan suara sintetis atau mencantumkan review/izin yang tidak ada.
+2. Simpan berkas berizin di `../content/human-audio/` (nama sederhana, tanpa subfolder; `mp3`, `wav`, `ogg`, `m4a`, `aac`, atau `flac`; maksimum 25 MB dan 30 menit per berkas). Browser/perangkat tetap harus mendukung codec sebenarnya. Pastikan folder `content/` tersedia di samping `demo/` saat deploy web; Android menyertakannya sebagai aset pada saat build.
+3. Dapatkan sidik isi katalog dan berkas dari folder `demo/`:
+
+   ```bash
+   npm run audio:fingerprint -- ID-SOAL-ATAU-MATERI ../content/human-audio/NAMA-BERKAS.mp3
+   ```
+
+4. Tambahkan satu entri per kombinasi ID dan cara ke array `recordings` dalam `../content/human-audio.json`. Skema di bawah **ilustrasi dengan placeholder, bukan metadata/rekaman nyata**; ganti semua nilai menggunakan data dan persetujuan sebenarnya:
+
+   ```json
+   {
+     "itemId": "ID-KATALOG", "side": "general", "voiceOrigin": "human",
+     "file": "human-audio/NAMA-BERKAS.mp3", "durationMs": 15000,
+     "narrator": "NAMA-NARATOR", "license": "LISENSI", "rights": "KETERANGAN-HAK-DISTRIBUSI",
+     "review": { "status": "verified", "reviewer": "NAMA-PENINJAU", "reviewedAt": "YYYY-MM-DD" },
+     "transcript": "TRANSKRIP-REKAMAN-SEBENARNYA",
+     "contentHash": "HASIL-CONTENT-HASH", "sha256": "HASIL-SHA256-BERKAS",
+     "cues": [
+       { "atMs": 0, "stage": "intro" },
+       { "atMs": 1500, "stage": "general", "index": 0 },
+       { "atMs": 5000, "stage": "link", "index": 0 },
+       { "atMs": 12000, "stage": "condition" }
+     ]
+   }
+   ```
+
+   Penanda `atMs` memakai milidetik dari awal audio, harus dimulai di 0 dan meningkat sebelum durasi berakhir. `general`, `quick`, dan `link` memakai `index` berbasis nol sesuai langkah atau hubungan yang memang ada pada item; `intro` dan `condition` tidak memakai indeks. `cues: []` diizinkan untuk mendengarkan secara manual tanpa sinkronisasi. Durasi dan penanda harus diukur dan dicocokkan manusia dengan rekaman, bukan diambil dari contoh. Paket bawaan saat ini mendukung ID di katalog bersama; soal latihan singkat yang terpisah tetap dapat memakai berkas pilihan pengguna.
+5. Jalankan `npm run build:audio` lalu `npm test`, dan bangun ulang APK. Pemeriksaan memerlukan metadata asal manusia, transkrip, reviewer/tanggal, lisensi/hak, hash berkas, hash isi soal/materi, serta penanda yang valid. Jika isi soal, kunci, langkah, kondisi, atau hubungan berubah, hash tidak lagi cocok: minta manusia meninjau dan menyesuaikan rekaman/penanda sebelum memperbaruinya. Pemeriksaan hash/metadata **tidak membuktikan** izin, kebenaran isi, kealamian suara, ataupun ketepatan penanda; dengarkan dan uji rekaman asli di browser dan perangkat Android sebelum publikasi.
 
 ## Progres dan pengulangan
 
@@ -53,4 +87,4 @@ npm ci
 npm test
 ```
 
-Tes mencakup konteks trik Fisika, validasi hubungan langkah, kontrol animasi, pilihan berkas audio, validasi katalog dan kunci contoh, perhitungan progres, zona waktu dan jadwal, migrasi data lama, penyimpanan yang diblokir, serta interaksi halaman menggunakan jsdom. Tes ini sendiri bukan pengujian browser/perangkat penuh atau pengujian Supabase. CI menjalankan unit test Android dan membangun APK debug, tetapi bukan pengujian pada perangkat. Untuk siswa sungguhan, grading dan progres harus dilakukan di backend tepercaya dengan autentikasi dan RLS yang diuji.
+Tes mencakup konteks trik Fisika, validasi hubungan langkah pada soal dan materi, kontrol animasi, pilihan berkas audio, validasi manifest/hash/penanda dan simulasi posisi pemutar, validasi katalog dan kunci contoh, progres, migrasi, penyimpanan yang diblokir, serta interaksi halaman menggunakan jsdom. Fixture tes adalah data fiktif atau audio diam, **bukan rekaman manusia**. Tes ini sendiri bukan pengujian browser/perangkat penuh atau pengujian Supabase. CI menjalankan unit test Android, membangun APK debug, dan memeriksa aset tidak terkompresi, tetapi bukan pengujian pada perangkat. Untuk siswa sungguhan, grading dan progres harus dilakukan di backend tepercaya dengan autentikasi dan RLS yang diuji.

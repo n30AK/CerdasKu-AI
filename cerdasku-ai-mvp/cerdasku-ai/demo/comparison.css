@@ -51,7 +51,12 @@
 .compare-remove{flex:none;background:transparent;color:#a94c40;font-size:10px;font-weight:750;padding:4px}
 .compare-audio-status{display:block;margin:5px 0;color:#616b82;font-size:10px;line-height:1.4}
 .compare-audio audio{display:block;width:100%;height:36px;margin-top:6px}
-.compare-audio audio[hidden],.compare-remove[hidden]{display:none}
+.compare-audio audio[hidden],.compare-remove[hidden],.compare-transcript[hidden]{display:none}
+.compare-sync-note{display:block;color:#616b82;font-size:10px;line-height:1.5;margin-top:5px}
+.compare-transcript{margin-top:7px;color:#404a61;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.compare-transcript summary{color:#5849c6;font-weight:750;cursor:pointer}
+.compare-transcript p{white-space:pre-wrap;margin:8px 0}
+.compare-transcript small{font-size:10px;color:#616b82}
 .compare-footnote{display:block;margin:12px 0 0;color:#697189;font-size:10px;line-height:1.5}
 @media(max-width:520px){
   .comparison{padding:11px;margin-top:12px}

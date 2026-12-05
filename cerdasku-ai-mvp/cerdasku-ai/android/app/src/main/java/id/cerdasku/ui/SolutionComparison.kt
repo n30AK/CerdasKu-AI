@@ -29,13 +29,15 @@ data class ComparisonStage(
 )
 
 /** Only explicitly authored and in-range links are highlighted together. */
+fun SolutionComparison.validLinks(): List<ComparisonLink> = links.filter { link ->
+    link.general.isNotEmpty() && link.general.distinct().size == link.general.size &&
+        link.general.all { it in general.indices } &&
+        link.quick.isNotEmpty() && link.quick.distinct().size == link.quick.size &&
+        link.quick.all { it in quick.indices } && link.how.isNotBlank() && link.why.isNotBlank()
+}
+
 fun SolutionComparison.stages(): List<ComparisonStage> {
-    val validLinks = links.filter { link ->
-        link.general.isNotEmpty() && link.general.distinct().size == link.general.size &&
-            link.general.all { it in general.indices } &&
-            link.quick.isNotEmpty() && link.quick.distinct().size == link.quick.size &&
-            link.quick.all { it in quick.indices } && link.how.isNotBlank() && link.why.isNotBlank()
-    }
+    val validLinks = validLinks()
     return buildList {
         add(ComparisonStage("Mulai dari ${if (scope == "materi") "materi" else "soal"}", "Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya."))
         general.forEachIndexed { index, step ->

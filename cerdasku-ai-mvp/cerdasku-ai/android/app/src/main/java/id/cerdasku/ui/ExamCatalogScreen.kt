@@ -81,6 +81,7 @@ private data class CatalogMaterial(
     val theory: List<String>,
     val quick: List<String>,
     val quickCondition: String,
+    val links: List<ComparisonLink>,
     val source: CatalogSource,
 )
 
@@ -140,7 +141,7 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
             subject = row.getString("subject"), title = row.getString("title"),
             summary = row.getString("summary"), theory = row.getJSONArray("theory").stringList(),
             quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"),
-            source = row.catalogSource(),
+            links = row.comparisonLinks(), source = row.catalogSource(),
         )
     }
     return ExamCatalog(questions, materials)
@@ -358,7 +359,7 @@ private fun CatalogMaterialCard(item: CatalogMaterial, audio: HumanAudioControll
             }
             if (expanded) {
                 ComparisonView(SolutionComparison(
-                    id = item.id, general = item.theory, quick = item.quick, condition = item.quickCondition,
+                    id = item.id, general = item.theory, quick = item.quick, condition = item.quickCondition, links = item.links,
                     generalTitle = "Landasan teori", quickTitle = "Strategi ringkas", scope = "materi",
                 ), audio)
             }

@@ -26,8 +26,10 @@ android {
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(localProperties.getProperty("SUPABASE_ANON_KEY", ""))}\"")
     }
 
-    // Bundle the same catalogue used to generate the offline web demo.
+    // Bundle the same catalogue and recording manifest used by the offline web demo.
     sourceSets.getByName("main").assets.srcDir(rootProject.file("../content"))
+    // MediaPlayer.openFd needs the bundled recordings stored uncompressed in the APK.
+    androidResources { noCompress += listOf("mp3", "wav", "ogg", "m4a", "aac", "flac") }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

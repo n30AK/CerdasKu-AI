@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'comparison-ui.js', 'comparison.css', 'catalog-ui.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'catalog-ui.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -54,6 +54,8 @@ async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedSt
     assert.deepEqual(errors.map(error => error.message), [], 'no uncaught DOM errors');
   });
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
+  // UI tests use explicit fixtures, independent of any future published recordings.
+  dom.window.CerdasKuHumanAudio.recordings = [];
   return dom;
 }
 
@@ -617,4 +619,116 @@ test('selected audio stays local and scoped to a question and side; replacement 
   assert.deepEqual(revoked, ['blob:recording-1', 'blob:recording-2']);
   assert.equal(restored.querySelector('audio').hidden, true);
   assert.match(restored.querySelector('.compare-audio-status').textContent, /Belum tersedia/);
+});
+
+test('OSN material relationships highlight the authored theory and strategy together', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="osn"]');
+  const comparison = dom.window.document.querySelector('.comparison[data-compare-id="osn-materi-modulo"]');
+  assert.ok(comparison);
+  const next = comparison.querySelector('[data-compare-action="next"]');
+  for (let i = 0; i < 5; i++) next.click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Hubungan kedua cara/);
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /2³.*1.*100/);
+  assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
+  assert.ok(comparison.querySelector('.compare-general .compare-step:nth-child(3)').classList.contains('compare-step-active'));
+  assert.ok(comparison.querySelector('.compare-quick .compare-step:first-child').classList.contains('compare-step-active'));
+});
+
+// Timed playback tests use metadata fixtures only, not recordings presented as human speech.
+function timedFixture() {
+  return {
+    itemId: 'ptn-kuadrat', side: 'general', voiceOrigin: 'human', narrator: 'Narator <uji>',
+    license: 'Izin <uji>', rights: 'Hak uji', transcript: 'Transkrip <img src=x onerror=alert(1)>',
+    review: { status: 'verified', reviewer: 'Peninjau tes', reviewedAt: '2026-12-05' },
+    file: 'human-audio/test.wav', durationMs: 10000,
+    cues: [{ atMs: 0, stage: 'intro' }, { atMs: 1000, stage: 'general', index: 0 },
+      { atMs: 3000, stage: 'quick', index: 1 }, { atMs: 5000, stage: 'link', index: 0 },
+      { atMs: 8000, stage: 'condition' }],
+  };
+}
+
+test('bundled recording cues follow playback and seeks; manual steps pause following and local overrides are separate', async t => {
+  const dom = await openDemo(t);
+  dom.window.CerdasKuHumanAudio.recordings.push(timedFixture());
+  let revoked = [];
+  dom.window.URL.createObjectURL = () => 'blob:local-fixture';
+  dom.window.URL.revokeObjectURL = url => revoked.push(url);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
+  const audio = comparison.querySelector('audio[data-human-player="general"]');
+  const transcript = comparison.querySelector('.compare-transcript');
+  assert.equal(audio.getAttribute('src'), '../content/human-audio/test.wav');
+  assert.equal(comparison.querySelector('audio[data-human-player="quick"]').hidden, true);
+  assert.equal(transcript.querySelector('img'), null);
+  assert.match(transcript.textContent, /<img src=x/);
+  assert.match(transcript.textContent, /Narator <uji>/);
+  assert.equal(dom.window.document.querySelectorAll('.bank-question .comparison')[1].querySelector('audio').hidden, true);
+  let time = 0;
+  Object.defineProperty(audio, 'duration', { configurable: true, get: () => 10 });
+  Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => time });
+  audio.dispatchEvent(new dom.window.Event('play'));
+  time = 1.2; audio.dispatchEvent(new dom.window.Event('timeupdate'));
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
+  time = 3.1; audio.dispatchEvent(new dom.window.Event('timeupdate'));
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara cepat · langkah 2/);
+  time = 5.2; audio.dispatchEvent(new dom.window.Event('seeked'));
+  assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Hubungan kedua cara/);
+  comparison.querySelector('[data-compare-action="next"]').click();
+  const manualStage = comparison.dataset.stage;
+  time = 8.2; audio.dispatchEvent(new dom.window.Event('timeupdate'));
+  assert.equal(comparison.dataset.stage, manualStage, 'manual stepping stops following until playback is resumed');
+  audio.dispatchEvent(new dom.window.Event('play'));
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Periksa batas berlaku/);
+  time = 1.1; audio.dispatchEvent(new dom.window.Event('seeked'));
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
+
+  const input = comparison.querySelector('input[data-human-audio="general"]');
+  Object.defineProperty(input, 'files', { configurable: true, value: [new dom.window.File(['dummy'], 'local.wav', { type: 'audio/wav' })] });
+  input.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.equal(audio.getAttribute('src'), 'blob:local-fixture');
+  assert.equal(transcript.hidden, true);
+  assert.match(comparison.querySelector('.compare-sync-note').textContent, /manual/);
+  audio.dispatchEvent(new dom.window.Event('play'));
+  time = 5.5; audio.dispatchEvent(new dom.window.Event('timeupdate'));
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
+  comparison.querySelector('[data-audio-remove="general"]').click();
+  assert.deepEqual(revoked, ['blob:local-fixture']);
+  assert.equal(audio.getAttribute('src'), '../content/human-audio/test.wav');
+  assert.equal(transcript.hidden, false);
+});
+
+test('bad timing or reduced motion never drives automatically highlighted steps', async t => {
+  for (const mode of ['mismatch', 'invalid-cue', 'reduce-motion']) {
+    const dom = await openDemo(t, { reduceMotion: mode === 'reduce-motion' });
+    const recording = timedFixture();
+    if (mode === 'invalid-cue') recording.cues[1].index = 999;
+    dom.window.CerdasKuHumanAudio.recordings.push(recording);
+    click(dom, '#sideNav [data-view="ptn"]');
+    const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
+    const audio = comparison.querySelector('audio[data-human-player="general"]');
+    Object.defineProperty(audio, 'duration', { configurable: true, get: () => mode === 'mismatch' ? 30 : 10 });
+    Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => 5.1 });
+    audio.dispatchEvent(new dom.window.Event('play'));
+    audio.dispatchEvent(new dom.window.Event('timeupdate'));
+    assert.equal(comparison.dataset.stage, '0', mode);
+    if (mode === 'mismatch') assert.match(comparison.querySelector('.compare-sync-note').textContent, /Durasi.*tidak cocok/);
+    if (mode === 'invalid-cue') assert.match(comparison.querySelector('.compare-sync-note').textContent, /Belum ada penanda/);
+    if (mode === 'reduce-motion') assert.equal(comparison.querySelector('[data-compare-action="play"]').disabled, true);
+    comparison.querySelector('[data-compare-action="next"]').click();
+    assert.equal(comparison.dataset.stage, '1', 'manual controls remain available');
+  }
+});
+
+test('unsafe bundled paths are not rendered as audio sources', async t => {
+  const dom = await openDemo(t);
+  const recording = timedFixture();
+  recording.file = 'https://example.test/track.mp3';
+  dom.window.CerdasKuHumanAudio.recordings.push(recording);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
+  assert.equal(comparison.querySelector('audio').hidden, true);
+  assert.equal(comparison.querySelector('audio').hasAttribute('src'), false);
+  assert.match(comparison.textContent, /Belum ada rekaman bawaan/);
 });

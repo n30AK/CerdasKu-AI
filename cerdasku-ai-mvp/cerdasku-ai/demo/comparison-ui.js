@@ -1,4 +1,4 @@
-/* Step links are authored with the question; no automatic pedagogical pairings or synthetic speech. */
+/* Relationships and timed cues are authored for the exact item; never synthesize speech. */
 (function (root) {
   'use strict';
 
@@ -8,6 +8,7 @@
   const recordings = new Map();
   const timers = new Map();
   const limitBytes = 25 * 1024 * 1024;
+  const audioPath = /^human-audio\/[a-z0-9][a-z0-9._-]{0,100}\.(?:mp3|wav|ogg|m4a|aac|flac)$/i;
   const recordingKey = (id, side) => JSON.stringify([id, side]);
   const reducedMotion = () => !!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,14 +20,65 @@
       typeof link.how === 'string' && link.how.trim() && typeof link.why === 'string' && link.why.trim()) : [];
   }
 
+  // Stage references, unlike display positions, remain meaningful if the methods have different lengths.
+  function stageForCue(cue, generalCount, quickCount, linkCount) {
+    if (!cue || typeof cue !== 'object') return null;
+    if (cue.stage === 'intro' && cue.index === undefined) return 0;
+    if (cue.stage === 'condition' && cue.index === undefined) return 1 + generalCount + quickCount + Math.max(1, linkCount);
+    if (!Number.isInteger(cue.index) || cue.index < 0) return null;
+    if (cue.stage === 'general' && cue.index < generalCount) return 1 + cue.index;
+    if (cue.stage === 'quick' && cue.index < quickCount) return 1 + generalCount + cue.index;
+    if (cue.stage === 'link' && cue.index < linkCount) return 1 + generalCount + quickCount + cue.index;
+    return null;
+  }
+
+  function usableCues(cues, durationMs, item, general, quick, links) {
+    if (!Array.isArray(cues) || !Number.isSafeInteger(durationMs) || durationMs <= 0 ||
+        (Array.isArray(item.comparison) && item.comparison.length !== links.length)) return [];
+    let previous = -1;
+    for (let i = 0; i < cues.length; i++) {
+      const cue = cues[i];
+      if (!cue || !Number.isSafeInteger(cue.atMs) || cue.atMs < 0 || cue.atMs <= previous ||
+          cue.atMs >= durationMs || (i === 0 && cue.atMs !== 0) ||
+          stageForCue(cue, general.length, quick.length, links.length) === null) return [];
+      previous = cue.atMs;
+    }
+    return cues;
+  }
+
+  // The manifest is generated only after file, rights metadata, review and revision checks.
+  // These defensive checks do not prove a voice is human or that a licence is valid.
+  function bundledRecording(item, side, general, quick, links) {
+    const rows = root.CerdasKuHumanAudio?.recordings;
+    const recording = Array.isArray(rows) ? rows.find(row => row?.itemId === item.id && row.side === side) : null;
+    if (!recording || recording.voiceOrigin !== 'human' || recording.review?.status !== 'verified' ||
+        typeof recording.narrator !== 'string' || !recording.narrator.trim() ||
+        typeof recording.transcript !== 'string' || !recording.transcript.trim() ||
+        typeof recording.license !== 'string' || !recording.license.trim() ||
+        typeof recording.rights !== 'string' || !recording.rights.trim() ||
+        typeof recording.review.reviewer !== 'string' || !recording.review.reviewer.trim() ||
+        typeof recording.file !== 'string' || !audioPath.test(recording.file) || recording.file.includes('..') ||
+        !Number.isSafeInteger(recording.durationMs) || recording.durationMs <= 0 || recording.durationMs > 30 * 60 * 1000) return null;
+    return { ...recording, cues: usableCues(recording.cues, recording.durationMs, item, general, quick, links) };
+  }
+
   function stepsHtml(steps) {
     return `<ol class="compare-steps">${steps.map((step, index) => `<li class="compare-step"><span class="compare-number" aria-hidden="true">${index + 1}</span><span class="compare-step-text">${esc(step)}</span></li>`).join('')}</ol>`;
   }
 
-  function audioHtml(id, side) {
-    const entry = recordings.get(recordingKey(id, side));
+  function audioHtml(item, side, general, quick, links) {
+    const local = recordings.get(recordingKey(item.id, side));
+    const bundle = bundledRecording(item, side, general, quick, links);
     const label = side === 'general' ? 'umum' : 'cepat';
-    return `<div class="compare-audio"><div class="compare-audio-top"><label class="compare-upload">Pilih rekaman ${label}<input type="file" accept="audio/*" data-human-audio="${side}" data-question-id="${esc(id)}" aria-label="Pilih rekaman manusia untuk cara ${label}"></label><button type="button" class="compare-remove" data-audio-remove="${side}" data-question-id="${esc(id)}" ${entry ? '' : 'hidden'}>Hapus</button></div><small class="compare-audio-status" aria-live="polite">${entry ? 'Berkas dipilih; tersedia selama halaman ini terbuka.' : 'Belum tersedia.'}</small><audio data-human-player="${side}" aria-label="Rekaman cara ${label}" controls preload="metadata" ${entry ? `src="${esc(entry.url)}"` : 'hidden'}></audio></div>`;
+    const bundleSrc = bundle ? `../content/${bundle.file}` : '';
+    const src = local?.url || bundleSrc;
+    const source = local ? 'local' : bundle ? 'bundled' : '';
+    const status = local ? 'Berkas dipilih; tersedia selama halaman ini terbuka.'
+      : bundle ? `Rekaman bawaan · ${bundle.narrator}.` : 'Belum tersedia.';
+    const syncNote = local ? 'Rekaman pilihan tidak memiliki penanda waktu; ikuti langkah secara manual.'
+      : bundle?.cues.length ? 'Penanda mengikuti rekaman saat diputar; jika gerak dikurangi, gunakan langkah manual.'
+        : bundle ? 'Belum ada penanda waktu; ikuti langkah secara manual.' : '';
+    return `<div class="compare-audio"><div class="compare-audio-top"><label class="compare-upload">Pilih rekaman ${label}<input type="file" accept="audio/*" data-human-audio="${side}" data-question-id="${esc(item.id)}" aria-label="Pilih rekaman manusia untuk cara ${label}"></label><button type="button" class="compare-remove" data-audio-remove="${side}" data-question-id="${esc(item.id)}" ${local ? '' : 'hidden'}>Hapus pilihan</button></div><small class="compare-audio-status" aria-live="polite">${esc(status)}</small><audio data-human-player="${side}" data-source="${source}" data-bundled-src="${esc(bundleSrc)}" data-cues="${esc(JSON.stringify(bundle?.cues || []))}" data-duration-ms="${bundle?.durationMs || ''}" aria-label="Rekaman cara ${label}" controls preload="none" ${src ? `src="${esc(src)}"` : 'hidden'}></audio><small class="compare-sync-note">${esc(syncNote)}</small>${bundle ? `<details class="compare-transcript" ${local ? 'hidden' : ''}><summary>Transkrip dan kredit</summary><p>${esc(bundle.transcript)}</p><small>Narator: ${esc(bundle.narrator)} · Lisensi: ${esc(bundle.license)}</small></details>` : ''}</div>`;
   }
 
   function render(item, { generalTitle = 'Penyelesaian teori umum', quickTitle = 'Trik penyelesaian cepat', scope = 'soal' } = {}) {
@@ -36,7 +88,15 @@
     const answer = item.answerText || '';
     const stageCount = 1 + general.length + quick.length + Math.max(1, links.length) + 1;
     const motionOff = reducedMotion();
-    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara"><div class="compare-heading"><div><span class="compare-kicker">PAHAMI DUA CARA</span><h3>Bandingkan langkahnya</h3><p>Langkah kiri dan kanan berasal dari ${scope === 'materi' ? 'materi' : 'soal'} yang sama.</p></div><span class="compare-count">1 / ${stageCount}</span></div><div class="compare-grid"><section class="compare-panel compare-general"><div class="compare-panel-label">01 · CARA UMUM</div><h4>${esc(generalTitle)}</h4>${stepsHtml(general)}</section><section class="compare-panel compare-quick"><div class="compare-panel-label">02 · CARA CEPAT</div><h4>${esc(quickTitle)}</h4>${stepsHtml(quick)}<p class="compare-condition"><b>Batas berlaku:</b> <span class="compare-condition-text">${esc(item.quickCondition)}</span></p></section></div><div class="compare-link"><svg viewBox="0 0 320 54" aria-hidden="true"><path class="compare-arrow" d="M12 27 H125 M195 27 H308 M116 19 L125 27 L116 35 M204 19 L195 27 L204 35"/><circle class="compare-ring" cx="160" cy="27" r="23"/><path class="compare-symbol" d="M150 27 H170 M150 27 L155 22 M150 27 L155 32 M170 27 L165 22 M170 27 L165 32"/></svg><span>${answer ? `Kunci untuk diperiksa: <b class="compare-answer">${esc(answer)}</b>` : 'Hubungkan konsep dan batas berlaku'}</span></div><div class="compare-caption" role="status" aria-live="polite"><strong class="compare-stage-title">Mulai dari ${scope === 'materi' ? 'materi' : 'soal'}</strong><span class="compare-stage-body">Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya.</span></div><div class="compare-controls"><button type="button" data-compare-action="previous" aria-label="Langkah sebelumnya" disabled>← Kembali</button><button type="button" class="compare-play" data-compare-action="play" ${motionOff ? 'disabled' : ''}>▶ Putar animasi</button><button type="button" data-compare-action="next" aria-label="Langkah berikutnya">Lanjut →</button></div><p class="compare-motion-note">${motionOff ? 'Gerak dikurangi aktif. Gunakan Kembali dan Lanjut untuk mengikuti langkah.' : 'Putar, jeda, atau pindah langkah secara manual.'}</p><div class="compare-recordings"><div class="compare-recordings-heading"><span aria-hidden="true">🎧</span><div><h4>Rekaman suara manusia</h4><p>Belum ada rekaman bawaan. Pilih rekaman manusia untuk setiap cara; tidak ada suara sintetis pengganti.</p></div></div>${audioHtml(item.id, 'general')}${audioHtml(item.id, 'quick')}<small>Berkas tetap di perangkat selama halaman terbuka, tidak diunggah atau disinkronkan dengan animasi.</small></div><small class="compare-footnote">Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.</small></section>`;
+    const hasBundle = ['general', 'quick'].some(side => bundledRecording(item, side, general, quick, links));
+    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
+      <div class="compare-heading"><div><span class="compare-kicker">PAHAMI DUA CARA</span><h3>Bandingkan langkahnya</h3><p>Langkah kiri dan kanan berasal dari ${scope === 'materi' ? 'materi' : 'soal'} yang sama.</p></div><span class="compare-count">1 / ${stageCount}</span></div>
+      <div class="compare-grid"><section class="compare-panel compare-general"><div class="compare-panel-label">01 · CARA UMUM</div><h4>${esc(generalTitle)}</h4>${stepsHtml(general)}</section><section class="compare-panel compare-quick"><div class="compare-panel-label">02 · CARA CEPAT</div><h4>${esc(quickTitle)}</h4>${stepsHtml(quick)}<p class="compare-condition"><b>Batas berlaku:</b> <span class="compare-condition-text">${esc(item.quickCondition)}</span></p></section></div>
+      <div class="compare-link"><svg viewBox="0 0 320 54" aria-hidden="true"><path class="compare-arrow" d="M12 27 H125 M195 27 H308 M116 19 L125 27 L116 35 M204 19 L195 27 L204 35"/><circle class="compare-ring" cx="160" cy="27" r="23"/><path class="compare-symbol" d="M150 27 H170 M150 27 L155 22 M150 27 L155 32 M170 27 L165 22 M170 27 L165 32"/></svg><span>${answer ? `Kunci untuk diperiksa: <b class="compare-answer">${esc(answer)}</b>` : 'Hubungkan konsep dan batas berlaku'}</span></div>
+      <div class="compare-caption" role="status" aria-live="polite"><strong class="compare-stage-title">Mulai dari ${scope === 'materi' ? 'materi' : 'soal'}</strong><span class="compare-stage-body">Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya.</span></div>
+      <div class="compare-controls"><button type="button" data-compare-action="previous" aria-label="Langkah sebelumnya" disabled>← Kembali</button><button type="button" class="compare-play" data-compare-action="play" ${motionOff ? 'disabled' : ''}>▶ Putar animasi</button><button type="button" data-compare-action="next" aria-label="Langkah berikutnya">Lanjut →</button></div><p class="compare-motion-note">${motionOff ? 'Gerak dikurangi aktif. Gunakan Kembali dan Lanjut untuk mengikuti langkah.' : 'Putar, jeda, atau pindah langkah secara manual.'}</p>
+      <div class="compare-recordings"><div class="compare-recordings-heading"><span aria-hidden="true">🎧</span><div><h4>Rekaman suara manusia</h4><p>${hasBundle ? 'Dengarkan rekaman bawaan atau pilih rekaman manusia sendiri untuk tiap cara.' : 'Belum ada rekaman bawaan. Pilih rekaman manusia untuk setiap cara; tidak ada suara sintetis pengganti.'}</p></div></div>${audioHtml(item, 'general', general, quick, links)}${audioHtml(item, 'quick', general, quick, links)}<small>Berkas pilihan tetap di perangkat selama halaman terbuka dan tidak diunggah. Penanda waktu hanya tersedia untuk rekaman bawaan yang memilikinya.</small></div>
+      <small class="compare-footnote">Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.</small></section>`;
   }
 
   function stageInfo(el) {
@@ -55,7 +115,7 @@
     const condition = el.querySelector('.compare-condition-text').textContent.trim();
     const answer = el.querySelector('.compare-answer')?.textContent.trim();
     stages.push({ title: 'Periksa batas berlaku', body: `${condition}${answer ? ` Kunci untuk diperiksa: ${answer}.` : ''}`, general: [], quick: [] });
-    return { stages, general, quick };
+    return { stages, general, quick, links };
   }
 
   function update(el, index) {
@@ -85,6 +145,20 @@
     if (el.isConnected) update(el, Number(el.dataset.stage) || 0);
   }
 
+  function pauseForManual(el) {
+    delete el.dataset.followSide;
+    el.querySelectorAll('audio[data-human-player]').forEach(audio => { if (!audio.paused) audio.pause(); });
+  }
+
+  function syncNote(audio) {
+    if (audio.dataset.source === 'local') return 'Rekaman pilihan tidak memiliki penanda waktu; ikuti langkah secara manual.';
+    if (audio.dataset.source !== 'bundled') return '';
+    if (audio.dataset.syncInvalid === 'true') return 'Durasi rekaman tidak cocok dengan penanda. Gunakan langkah manual.';
+    let cues = [];
+    try { cues = JSON.parse(audio.dataset.cues || '[]'); } catch (_) { /* no usable cues */ }
+    return cues.length ? 'Penanda mengikuti rekaman saat diputar; jika gerak dikurangi, gunakan langkah manual.' : 'Belum ada penanda waktu; ikuti langkah secara manual.';
+  }
+
   function clearRecording(button) {
     const side = button.dataset.audioRemove;
     const key = recordingKey(button.dataset.questionId, side);
@@ -92,12 +166,18 @@
     if (!entry) return;
     const box = button.closest('.compare-audio');
     const audio = box.querySelector('audio');
-    if (!audio.paused) audio.pause();
-    audio.removeAttribute('src');
-    audio.hidden = true;
+    pauseForManual(box.closest('.comparison'));
     root.URL.revokeObjectURL(entry.url);
     recordings.delete(key);
-    box.querySelector('.compare-audio-status').textContent = 'Belum tersedia.';
+    const bundleSrc = audio.dataset.bundledSrc;
+    audio.dataset.source = bundleSrc ? 'bundled' : '';
+    delete audio.dataset.syncInvalid;
+    if (bundleSrc) { audio.src = bundleSrc; audio.hidden = false; }
+    else { audio.removeAttribute('src'); audio.hidden = true; }
+    const transcript = box.querySelector('.compare-transcript');
+    if (transcript) transcript.hidden = false;
+    box.querySelector('.compare-audio-status').textContent = bundleSrc ? 'Rekaman bawaan tersedia.' : 'Belum tersedia.';
+    box.querySelector('.compare-sync-note').textContent = syncNote(audio);
     button.hidden = true;
     box.querySelector('input').value = '';
     box.querySelector('input').focus();
@@ -109,6 +189,7 @@
     const button = event.target.closest('button[data-compare-action]');
     const el = button?.closest('.comparison');
     if (!el || button.disabled) return;
+    pauseForManual(el);
     const index = Number(el.dataset.stage) || 0;
     const last = stageInfo(el).stages.length - 1;
     if (button.dataset.compareAction === 'previous') { stop(el); update(el, index - 1); }
@@ -116,8 +197,9 @@
     if (button.dataset.compareAction === 'play') {
       if (timers.has(el)) { stop(el); return; }
       if (reducedMotion()) { update(el, index); return; }
-      // Only one comparison plays at once, even when several question cards are open.
+      // Only one animation or narration plays at once, even across open question cards.
       for (const other of [...timers.keys()]) stop(other);
+      root.document.querySelectorAll('.comparison').forEach(pauseForManual);
       if (index >= last) update(el, 0);
       const timer = root.setInterval(() => {
         if (!el.isConnected || reducedMotion()) { stop(el); return; }
@@ -154,21 +236,65 @@
     const key = recordingKey(input.dataset.questionId, side);
     const previous = recordings.get(key);
     const audio = box.querySelector('audio');
-    if (!audio.paused) audio.pause();
+    pauseForManual(box.closest('.comparison'));
     if (previous) root.URL.revokeObjectURL(previous.url);
     recordings.set(key, { url });
+    audio.dataset.source = 'local';
+    delete audio.dataset.syncInvalid;
     audio.src = url;
     audio.hidden = false;
+    const transcript = box.querySelector('.compare-transcript');
+    if (transcript) transcript.hidden = true;
     box.querySelector('[data-audio-remove]').hidden = false;
+    box.querySelector('.compare-sync-note').textContent = syncNote(audio);
     status.textContent = 'Berkas dipilih; tersedia selama halaman ini terbuka.';
+  }
+
+  function syncAudio(event) {
+    const audio = event.target;
+    if (!audio.matches?.('audio[data-human-player]') || audio.dataset.source !== 'bundled') return;
+    const el = audio.closest('.comparison');
+    if (!el || el.dataset.followSide !== audio.dataset.humanPlayer || reducedMotion()) return;
+    let cues;
+    try { cues = JSON.parse(audio.dataset.cues || '[]'); } catch (_) { return; }
+    if (!cues.length) return;
+    const actualMs = audio.duration * 1000;
+    const expectedMs = Number(audio.dataset.durationMs);
+    if (!Number.isFinite(actualMs) || actualMs <= 0 || !Number.isFinite(expectedMs) || expectedMs <= 0) return;
+    const mismatch = Math.abs(actualMs - expectedMs) > Math.max(1000, expectedMs * 0.02);
+    if (mismatch) {
+      audio.dataset.syncInvalid = 'true';
+      audio.closest('.compare-audio').querySelector('.compare-sync-note').textContent = syncNote(audio);
+      return;
+    }
+    if (audio.dataset.syncInvalid === 'true') {
+      delete audio.dataset.syncInvalid;
+      audio.closest('.compare-audio').querySelector('.compare-sync-note').textContent = syncNote(audio);
+    }
+    const timeMs = audio.currentTime * 1000;
+    if (!Number.isFinite(timeMs) || timeMs < 0) return;
+    const cue = [...cues].reverse().find(item => item.atMs <= timeMs);
+    if (!cue) return;
+    const { general, quick, links } = stageInfo(el);
+    const index = stageForCue(cue, general.length, quick.length, links.length);
+    if (index !== null && index !== Number(el.dataset.stage)) update(el, index);
   }
 
   function pauseOtherAudio(event) {
     const audio = event.target;
     if (!audio.matches?.('audio[data-human-player]')) return;
     root.document.querySelectorAll('audio[data-human-player]').forEach(other => {
-      if (other !== audio && !other.paused) other.pause();
+      if (other === audio) return;
+      const comparison = other.closest('.comparison');
+      if (comparison?.dataset.followSide === other.dataset.humanPlayer) delete comparison.dataset.followSide;
+      if (!other.paused) other.pause();
     });
+    const el = audio.closest('.comparison');
+    if (!el) return;
+    for (const other of [...timers.keys()]) stop(other);
+    if (audio.dataset.source === 'bundled') el.dataset.followSide = audio.dataset.humanPlayer;
+    else delete el.dataset.followSide;
+    syncAudio(event);
   }
 
   function audioError(event) {
@@ -181,13 +307,12 @@
   function closeDetails(event) {
     const details = event.target;
     if (details.tagName !== 'DETAILS' || details.open) return;
-    details.querySelectorAll('.comparison').forEach(el => stop(el));
-    details.querySelectorAll('audio[data-human-player]').forEach(audio => { if (!audio.paused) audio.pause(); });
+    details.querySelectorAll('.comparison').forEach(el => { stop(el); pauseForManual(el); });
   }
 
   function stopAll() {
     for (const el of [...timers.keys()]) stop(el);
-    root.document.querySelectorAll('audio[data-human-player]').forEach(audio => { if (!audio.paused) audio.pause(); });
+    root.document.querySelectorAll('.comparison').forEach(pauseForManual);
   }
 
   function dispose() {
@@ -197,5 +322,5 @@
   }
 
   root.addEventListener('pagehide', event => { if (event.persisted) stopAll(); else dispose(); });
-  root.CerdasKuComparison = { render, handleClick, handleChange, pauseOtherAudio, audioError, closeDetails, stopAll, dispose };
+  root.CerdasKuComparison = { render, handleClick, handleChange, pauseOtherAudio, syncAudio, audioError, closeDetails, stopAll, dispose };
 })(window);

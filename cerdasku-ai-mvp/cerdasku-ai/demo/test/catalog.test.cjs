@@ -190,3 +190,20 @@ test('student web and Android do not substitute generated speech for human recor
   assert.match(humanAudio, /ActivityResultContracts\.OpenDocument/);
   assert.match(humanAudio, /uri\.scheme != "content"/);
 });
+
+test('OSN materials have explicitly authored comparisons with valid theory and strategy references', () => {
+  assert.equal(catalog.materials.length, 10);
+  for (const material of catalog.materials) {
+    assert.ok(material.comparison?.length, material.id);
+    for (const link of material.comparison) {
+      assert.ok(link.general.every(index => index >= 0 && index < material.theory.length), material.id);
+      assert.ok(link.quick.every(index => index >= 0 && index < material.quick.length), material.id);
+      assert.ok(link.how && link.why, material.id);
+    }
+  }
+  const material = catalog.materials.find(m => m.id === 'osn-materi-kebumian');
+  assert.match(material.comparison[0].why, /5\/42.*8,4Δt/);
+  const invalid = copy(catalog);
+  invalid.materials[0].comparison[0].general = [99];
+  assert.match(validateCatalog(invalid).join('\n'), /materials\[0\]\.comparison\[0\]/);
+});

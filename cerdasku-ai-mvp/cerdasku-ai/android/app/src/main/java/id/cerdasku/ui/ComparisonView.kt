@@ -50,8 +50,8 @@ private val CompareGreen = Color(0xFF16875C)
 @Composable
 fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) {
     val stages = remember(comparison) { comparison.stages() }
-    var index by remember(comparison.id) { mutableIntStateOf(0) }
-    var playing by remember(comparison.id) { mutableStateOf(false) }
+    var index by remember(comparison) { mutableIntStateOf(0) }
+    var playing by remember(comparison) { mutableStateOf(false) }
     val current = stages[index.coerceIn(stages.indices)]
     val motionEnabled = ValueAnimator.areAnimatorsEnabled()
 
@@ -64,6 +64,17 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
                 index += 1
                 if (index == stages.lastIndex) playing = false
             } else playing = false
+        }
+    }
+    LaunchedEffect(comparison, audio.activeKey, audio.playback, motionEnabled) {
+        if (audio.playback == RecordingPlayback.LOADING || audio.playback == RecordingPlayback.PLAYING) {
+            playing = false
+        }
+        if (audio.activeKey?.questionId == comparison.id && audio.playback == RecordingPlayback.PLAYING && motionEnabled) {
+            while (ValueAnimator.areAnimatorsEnabled()) {
+                audio.syncedStage(comparison)?.let { index = it }
+                delay(150)
+            }
         }
     }
 
@@ -98,13 +109,14 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
             Text(current.body, color = CompareInk, fontSize = 11.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 4.dp))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(modifier = Modifier.weight(1f), enabled = index > 0, onClick = { playing = false; index -= 1 }) {
+            TextButton(modifier = Modifier.weight(1f), enabled = index > 0, onClick = { audio.pauseFor(comparison.id); playing = false; index -= 1 }) {
                 Text("← Sebelum", fontSize = 10.sp, textAlign = TextAlign.Center)
             }
             TextButton(modifier = Modifier.weight(1f), enabled = motionEnabled, onClick = {
+                audio.pause()
                 if (playing) playing = false else { if (index == stages.lastIndex) index = 0; playing = true }
             }) { Text(if (playing) "Ⅱ Jeda" else if (index == stages.lastIndex) "↻ Ulang" else "▶ Putar", fontSize = 10.sp, textAlign = TextAlign.Center) }
-            TextButton(modifier = Modifier.weight(1f), enabled = index < stages.lastIndex, onClick = { playing = false; index += 1 }) {
+            TextButton(modifier = Modifier.weight(1f), enabled = index < stages.lastIndex, onClick = { audio.pauseFor(comparison.id); playing = false; index += 1 }) {
                 Text("Lanjut →", fontSize = 10.sp, textAlign = TextAlign.Center)
             }
         }
@@ -112,7 +124,7 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
             if (motionEnabled) "Putar, jeda, atau pindah langkah secara manual." else "Gerak dikurangi aktif. Gunakan Sebelum dan Lanjut untuk mengikuti langkah.",
             color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp,
         )
-        HumanAudioControls(comparison.id, audio)
+        HumanAudioControls(comparison, audio, motionEnabled)
         Text("Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.", color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 10.dp))
     }
 }
