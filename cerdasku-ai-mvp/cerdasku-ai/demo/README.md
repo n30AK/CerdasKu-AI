@@ -6,7 +6,7 @@ Buka `index.html` di browser bersama `progress.js`, `exam-bank.js`, `human-audio
 
 Menu **Kelas X–XII**, **UMPTN**, dan **OSN** menyediakan pilihan jawaban, pemeriksaan, pencarian, filter, serta pembahasan teori dan trik cepat beserta batas berlakunya. Bank saat ini memiliki **465 soal contoh**: masing-masing 90 untuk kelas X, XI, dan XII; 93 untuk PTN; dan 102 untuk OSN, ditambah 10 materi OSN. Dari total tersebut, 384 merupakan variasi angka dari 64 konsep, 60 soal ditulis satu per satu, dan 21 contoh berasal dari katalog awal. Contoh mencakup beberapa mata pelajaran, bukan seluruh kurikulum; penempatan kelas dapat berbeda menurut sekolah. Soal OSN adalah latihan pengantar sampai menengah untuk sembilan bidang, bukan bank olimpiade lengkap.
 
-Semua contoh saat ini **orisinal, masih draf, dan belum ditinjau guru**; bukan soal resmi. Arsip UMPTN/OSN resmi dari tahun-tahun terdahulu hingga terbaru **belum tersedia**. Filter tahun hanya menampilkan tahun arsip berizin yang benar-benar ditambahkan. Jawaban di bank hanya bertahan selama halaman terbuka, belum masuk XP/jadwal pengulangan, dan tidak dikirim ke Supabase.
+Semua contoh saat ini **orisinal, masih draf, dan belum ditinjau guru**; bukan soal resmi. Arsip UMPTN/OSN resmi dari tahun-tahun terdahulu hingga terbaru **belum tersedia**. Filter tahun hanya menampilkan tahun arsip berizin yang benar-benar ditambahkan. Percobaan soal bank masuk statistik, XP, dan jadwal pengulangan lokal di browser. Pilihan pada kartu hanya bertahan selama halaman terbuka; data tidak dikirim ke Supabase. Karena kunci masih draf, statistik dan XP juga perlu dipandang sebagai hasil latihan prototipe, bukan penilaian resmi.
 
 Tombol **Trik soal ini** dan permintaan trik yang merujuk ke soal aktif memakai pembahasan dari soal tersebut. Tutor demo lokal tidak dapat menyelesaikan soal bebas; jika konteksnya tidak jelas, ia meminta pengguna memilih soal, bukan menebak pembahasan topik lain.
 
@@ -69,13 +69,13 @@ Soal/materi arsip hanya boleh ditambahkan setelah izin penggunaan diperiksa. Unt
 
 ## Progres dan pengulangan
 
-- Jawaban benar atau salah di menu **Latihan singkat** dicatat di browser. Akurasi adalah persentase jawaban benar dari seluruh percobaan, bukan ukuran penguasaan materi. Jawaban di tiga bank soal belum masuk statistik ini.
+- Jawaban benar atau salah di **Latihan singkat** dan ketiga bank soal dicatat di browser. Akurasi total adalah persentase jawaban benar dari seluruh percobaan, bukan ukuran penguasaan materi; rincian per soal di grafik khusus empat soal latihan singkat. Pilihan jawaban itu sendiri tidak disimpan dalam riwayat.
 - Setiap soal memberi 10 XP hanya saat pertama kali dijawab benar. Mengulang soal tidak menambah XP untuk soal yang sama.
-- Jawaban yang belum tepat dijadwalkan untuk diulang keesokan hari; jawaban benar tiga hari kemudian. Tanggal mengikuti zona waktu perangkat. Soal yang jatuh tempo (termasuk yang terlewat) dapat dikerjakan dari beranda atau halaman progres.
+- Jawaban yang belum tepat dijadwalkan untuk diulang keesokan hari; jawaban benar tiga hari kemudian. Tanggal mengikuti zona waktu perangkat. Soal yang jatuh tempo (termasuk yang terlewat) dapat dikerjakan dari beranda atau halaman progres; sesi pengulangan dapat mencampurkan soal singkat dan soal bank dengan konteks masing-masing.
 - Grafik menampilkan jumlah jawaban selama tujuh hari terakhir. Hari aktif beruntun dihitung sampai hari ini atau kemarin; jeda belajar tidak menghapus progres.
 - Data tersimpan di `localStorage` untuk browser dan origin yang sama, tidak disinkronkan antarperangkat. Jika penyimpanan diblokir, latihan tetap berfungsi selama halaman terbuka, tetapi progres tidak bertahan setelah halaman ditutup. Gunakan **Hapus progres demo** pada halaman progres untuk menghapus data latihan lokal.
 
-Data demo versi sebelumnya menyimpan penanda jawaban benar, tetapi tidak menyimpan riwayat lengkap atau tanggal. Penanda tersebut diimpor agar XP yang diperoleh tetap ada; 240 XP awal dan statistik contoh lama tidak dihitung, dan tanggal yang tidak pernah disimpan tidak direka ulang.
+Data demo versi sebelumnya menyimpan penanda jawaban benar, tetapi tidak menyimpan riwayat lengkap atau tanggal. Penanda tersebut diimpor hanya untuk soal latihan singkat lama agar XP yang diperoleh tetap ada; indeks lama tidak dipetakan ke soal bank. 240 XP awal dan statistik contoh lama tidak dihitung, dan tanggal yang tidak pernah disimpan tidak direka ulang. Riwayat/XP diidentifikasi berdasarkan ID soal; jika isi sebuah ID berubah secara substantif, peninjau perlu mempertimbangkan dampaknya terhadap progres lama.
 
 ## Tes
 
@@ -87,4 +87,4 @@ npm ci
 npm test
 ```
 
-Tes mencakup konteks trik Fisika, validasi hubungan langkah pada soal dan materi, kontrol animasi, pilihan berkas audio, validasi manifest/hash/penanda dan simulasi posisi pemutar, validasi katalog dan kunci contoh, progres, migrasi, penyimpanan yang diblokir, serta interaksi halaman menggunakan jsdom. Fixture tes adalah data fiktif atau audio diam, **bukan rekaman manusia**. Tes ini sendiri bukan pengujian browser/perangkat penuh atau pengujian Supabase. CI menjalankan unit test Android, membangun APK debug, dan memeriksa aset tidak terkompresi, tetapi bukan pengujian pada perangkat. Untuk siswa sungguhan, grading dan progres harus dilakukan di backend tepercaya dengan autentikasi dan RLS yang diuji.
+Tes mencakup konteks trik Fisika, validasi hubungan langkah pada soal dan materi, kontrol animasi, pilihan berkas audio, validasi manifest/hash/penanda dan simulasi posisi pemutar, validasi katalog dan kunci contoh, progres/pengulangan lintas soal singkat dan bank, migrasi, penyimpanan yang diblokir, serta interaksi halaman menggunakan jsdom. Fixture tes adalah data fiktif atau audio diam, **bukan rekaman manusia**. Tes ini sendiri bukan pengujian browser/perangkat penuh atau pengujian Supabase. CI menjalankan unit test Android, membangun APK debug, dan memeriksa aset tidak terkompresi, tetapi bukan pengujian pada perangkat. Untuk siswa sungguhan, grading dan progres harus dilakukan di backend tepercaya dengan autentikasi dan RLS yang diuji.

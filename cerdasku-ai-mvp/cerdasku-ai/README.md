@@ -57,7 +57,7 @@ cerdasku-ai/
 
 - Buka `demo/index.html` untuk menjelajahi pengalaman siswa.
 - Buka `admin-dashboard/index.html` untuk melihat dashboard admin.
-- Keduanya mandiri tanpa instalasi. Demo siswa mencatat latihan dan jadwal pengulangan di browser lokal, bukan di Supabase. Detail dan keterbatasannya ada di `demo/README.md`.
+- Keduanya mandiri tanpa instalasi. Demo siswa mencatat percobaan latihan dan bank soal beserta jadwal pengulangan di browser lokal, bukan di Supabase. Android mencatat progres sementara selama sesi, tetapi belum memiliki jadwal ulang atau penyimpanan permanen. Detailnya ada di `demo/README.md` dan `android/README.md`.
 
 ### Tes demo siswa
 

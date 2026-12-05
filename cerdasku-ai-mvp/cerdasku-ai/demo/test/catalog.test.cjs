@@ -28,6 +28,16 @@ test('shared catalogue is valid, browser copy is identical, and both solution me
   }
 });
 
+test('catalogue IDs do not collide with short-practice IDs shared by web and Android', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const block = html.match(/const questions=\[([\s\S]*?)\];\nconst navItems=/);
+  assert.ok(block);
+  const shortIds = [...block[1].matchAll(/\bid:'([a-z0-9-]+)'/g)].map(match => match[1]);
+  assert.ok(shortIds.length >= 3);
+  const ids = new Set([...catalog.questions, ...catalog.materials].map(item => item.id));
+  for (const id of shortIds) assert.equal(ids.has(id), false, `ID collision: ${id}`);
+});
+
 test('original examples never pretend to be official exam questions or have fabricated years', () => {
   for (const item of [...catalog.questions, ...catalog.materials].filter(item => item.source.kind === 'original')) {
     assert.equal(item.source.exam, null);
@@ -206,4 +216,14 @@ test('OSN materials have explicitly authored comparisons with valid theory and s
   const invalid = copy(catalog);
   invalid.materials[0].comparison[0].general = [99];
   assert.match(validateCatalog(invalid).join('\n'), /materials\[0\]\.comparison\[0\]/);
+});
+
+test('Android session progress counts checked catalogue and short answers without invented statistics', () => {
+  const project = path.resolve(__dirname, '../..');
+  const activity = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
+  const screen = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ExamCatalogScreen.kt'), 'utf8');
+  assert.match(activity, /recordAttempt\(question.id, picked == question.correct\)/);
+  assert.match(screen, /onAttempt\(item.id, selected == answerIndex\)/);
+  assert.match(activity, /SessionProgressSaver/);
+  assert.doesNotMatch(activity, /mutableIntStateOf\(240\)|72%|32 soal dicoba|🔥 6/);
 });

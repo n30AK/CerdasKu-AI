@@ -56,16 +56,18 @@ const questions=[
 ];
 const navItems=[['home','⌂','Beranda'],['practice','✎','Latihan'],['sma','▦','Kelas'],['ptn','▧','UMPTN'],['osn','◇','OSN'],['tricks','✦','Trik'],['literacy','▤','Baca'],['tutor','✧','Tutor'],['progress','↗','Progres']];
 const progress = window.CerdasKuProgress;
-const questionIds = questions.map(q => q.id);
+const practiceIds = questions.map(q => q.id);
+const catalogQuestions = window.CerdasKuExamBank.questions;
+const questionIds = [...practiceIds, ...catalogQuestions.map(q => q.id)];
 function getStorage() {
   try { return window.localStorage; } catch (_) { return null; }
 }
 const storage = getStorage();
 const state = {
-  view: 'home', index: 0, selected: -1, checked: false, reviewMode: false,
+  view: 'home', index: 0, selected: -1, checked: false, reviewMode: false, reviewBankId: null,
   xpEarned: 0, reviewDate: null, storageAvailable: !!storage,
   activeQuestion: null,
-  progress: progress.load(storage, questionIds),
+  progress: progress.load(storage, questionIds, practiceIds),
   catalogFilters: {sma:{subject:'all',grade:'all',year:'all',query:'',page:1}, ptn:{subject:'all',year:'all',query:'',page:1}, osn:{subject:'all',year:'all',query:'',page:1}},
   catalogAnswers: Object.create(null),
   chat: [{role:'ai',text:'Hai, Raka! Aku Nara 🦉 Mau belajar apa hari ini? Kirim soal atau bilang bagian mana yang bikin bingung. Kita pecahkan bareng, pelan-pelan.'}]
@@ -95,6 +97,9 @@ function questionAccuracy(id) {
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function setView(name){
+  if ((state.reviewMode || state.reviewBankId) && !['practice','tricks','tutor'].includes(name)) {
+    state.reviewBankId = null; state.reviewMode = false; state.selected = -1; state.checked = false;
+  }
   if (['sma','ptn','osn'].includes(name) && state.view !== name) state.activeQuestion = null;
   if (name === 'practice') activatePracticeQuestion();
   state.view=name;render();window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
@@ -127,7 +132,21 @@ return `<div class="page-head"><div><div class="eyebrow">SENANG BERTEMU LAGI ✨
   return `<button class="soft-card subject" onclick="startPractice(${item.index})"><span class="subject-top"><span class="subject-icon" style="background:${item.bg}">${item.icon}</span><span><strong>${item.name}</strong><small>${item.detail}</small></span></span><span class="subject-progress"><span class="mini-bar"><i style="width:${accuracy || 0}%;background:${item.color}"></i></span><b>${accuracy === null ? 'Belum dicoba' : accuracy + '% akurat'}</b></span></button>`;
 }).join('')}</div></div>
 <div class="right-stack"><div class="section-head"><h2>Teman belajarmu</h2></div><div class="soft-card quick-card" onclick="setView('tutor')"><div class="q-icon">🦉</div><h3>Nara, AI Tutor</h3><p>Uraikan soal rumit jadi langkah-langkah kecil yang mudah diikuti.</p><a>Mulai bertanya →</a></div><div class="soft-card quick-card tip-card" onclick="setView('tricks')"><div class="tip-label">⚡ TRIK PILIHAN HARI INI</div><h3>Jangan buru-buru pakai rumus!</h3><p>Hubungkan jumlah dan hasil kali akar untuk cek persamaan kuadrat lebih ringkas.</p><div style="margin-top:11px;color:#26855c;font-size:10px;font-weight:850">Lihat trik lengkap →</div></div><div class="soft-card review-card"><h3>🔁 Waktunya mengulang</h3><p>${due.length ? `${due.length} soal siap diulang.` : 'Belum ada soal yang perlu diulang hari ini.'}</p>${due.length ? `<button class="btn-outline" onclick="startReview()">Mulai pengulangan →</button>` : `<button class="tiny-link" onclick="setView('progress')">Lihat jadwal →</button>`}</div><div class="soft-card streak-card"><div class="section-head" style="margin:0"><h2>7 hari terakhir</h2><span style="font-size:17px">🔥</span></div><div class="streak-days">${totals.days.map(day=>`<div class="streak-day ${day.attempts ? 'done' : ''}" title="${formatDate(day.date)}: ${day.attempts} jawaban"><i>${day.attempts ? '✓' : '·'}</i>${shortDay(day.date)}</div>`).join('')}</div></div></div></div><div class="demo-note">Prototype CerdasKu AI · ${storageMessage()}</div>`}
+function reviewedCatalogQuestion() {
+  return state.reviewBankId ? catalogQuestions.find(q => q.id === state.reviewBankId) : null;
+}
+function currentPracticeQuestion() {
+  const q = reviewedCatalogQuestion();
+  return q ? { ...q, question: q.prompt, answer: q.answer.charCodeAt(0) - 65 } : questions[state.index];
+}
 function activePracticeQuestion() {
+  const bank = reviewedCatalogQuestion();
+  if (bank) {
+    const correctIndex = bank.answer.charCodeAt(0) - 65;
+    return { id:bank.id, subject:bank.subject, topic:bank.topic, prompt:bank.prompt, general:bank.general,
+      quick:bank.quick, quickCondition:bank.quickCondition, comparison:bank.comparison,
+      answerText:`${bank.answer}. ${bank.options[correctIndex]}`, origin:'practice' };
+  }
   const q = questions[state.index];
   const conditions = {
     'math-quadratic':'Cara pasangan faktor ini berlaku untuk persamaan kuadrat berkoefisien utama 1 dan pasangan faktor yang sesuai.',
@@ -172,6 +191,7 @@ function returnToActiveQuestion() {
 }
 function startPractice(index = state.index, reviewMode = false) {
   state.index = index;
+  state.reviewBankId = null;
   activatePracticeQuestion();
   state.selected = -1;
   state.checked = false;
@@ -180,46 +200,62 @@ function startPractice(index = state.index, reviewMode = false) {
   state.reviewDate = null;
   setView('practice');
 }
+function openReviewItem(id) {
+  const shortIndex = practiceIds.indexOf(id);
+  if (shortIndex >= 0) { startPractice(shortIndex, true); return; }
+  const bank = catalogQuestions.find(q => q.id === id);
+  if (!bank) return;
+  state.reviewBankId = bank.id;
+  state.selected = -1;
+  state.checked = false;
+  state.reviewMode = true;
+  state.xpEarned = 0;
+  state.reviewDate = null;
+  activatePracticeQuestion();
+  setView('practice');
+}
 function startReview() {
   const due = queue().filter(item => item.due);
   if (!due.length) { toast('Belum ada soal yang perlu diulang hari ini.'); return; }
-  startPractice(due[0].index, true);
+  openReviewItem(due[0].id);
 }
 function renderPractice() {
-  const q = questions[state.index];
+  const q = currentPracticeQuestion();
+  const bank = reviewedCatalogQuestion();
   const remainingReviews = queue().filter(item => item.due).length;
   const feedback = state.selected === q.answer
     ? (state.xpEarned ? `Tepat sekali! Kamu dapat +${state.xpEarned} XP 🎉` : 'Tepat sekali! Jawaban benar pertama untuk soal ini sudah mendapat XP.')
     : 'Belum tepat — kita pahami bareng, ya.';
   return `<div class="page-head"><div><div class="eyebrow">BELAJAR DENGAN LATIHAN</div><h1>${state.reviewMode ? 'Ulangi latihan' : 'Latihan soal'}</h1><p>Coba dulu sendiri. Pembahasan akan muncul setelah kamu menjawab.</p></div></div>
-  <div class="practice-layout"><section class="soft-card quiz-card"><div class="quiz-meta"><span class="tag">${q.subject} · ${state.reviewMode ? 'PENGULANGAN' : 'LATIHAN LOKAL'}</span><span class="timer">${questions.length} soal contoh</span></div>
-  <div class="quiz-progress"><i style="width:${((state.index+1)/questions.length)*100}%"></i></div><div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">SOAL ${state.index+1} DARI ${questions.length} &nbsp;·&nbsp; ${q.topic}</div>
-  <h2 class="question-text">${q.question}</h2><div>${q.options.map((option,i) => {
+  <div class="practice-layout"><section class="soft-card quiz-card"><div class="quiz-meta"><span class="tag">${esc(q.subject)} · ${state.reviewMode ? 'PENGULANGAN' : 'LATIHAN LOKAL'}</span><span class="timer">${bank ? 'Soal bank' : `${questions.length} soal contoh`}</span></div>
+  ${bank ? `<div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">BANK ${esc(bank.collection.toUpperCase())} &nbsp;·&nbsp; ${esc(q.topic)}</div><p class="bank-source">${esc(window.CerdasKuCatalogUI.sourceInfo(bank.source))}</p>` : `<div class="quiz-progress"><i style="width:${((state.index+1)/questions.length)*100}%"></i></div><div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">SOAL ${state.index+1} DARI ${questions.length} &nbsp;·&nbsp; ${esc(q.topic)}</div>`}
+  <h2 class="question-text">${esc(q.question)}</h2><div>${q.options.map((option,i) => {
     let cls = 'option';
     if (state.selected === i) cls += ' selected';
     if (state.checked && i === q.answer) cls += ' correct';
     if (state.checked && state.selected === i && i !== q.answer) cls += ' wrong';
-    return `<button class="${cls}" ${state.checked?'disabled':''} onclick="selectAnswer(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${option}</span></button>`;
+    return `<button class="${cls}" ${state.checked?'disabled':''} onclick="selectAnswer(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(option)}</span></button>`;
   }).join('')}</div>
   ${state.checked ? `<div class="explanation ${state.selected===q.answer?'good':'try'}" role="status"><strong>${feedback}</strong><b>🔁 Jadwal ulang:</b> ${formatDate(state.reviewDate)}</div>${window.CerdasKuComparison.render(activePracticeQuestion())}` : ''}
   <div class="quiz-actions"><button class="btn-outline" onclick="openPracticeTrick()">Lihat trik terkait</button>${state.checked ? `<button class="btn-primary" onclick="nextQuestion()">${state.reviewMode && !remainingReviews ? 'Selesai pengulangan' : 'Soal berikutnya →'}</button>` : `<button class="btn-primary" ${state.selected<0?'disabled':''} onclick="checkAnswer()">Periksa jawaban</button>`}</div></section>
-  <aside class="quiz-side"><div class="soft-card side-info"><h3>🧭 Progres sesi</h3><p>Satu jawaban jadi satu langkah lebih dekat ke paham. Kamu bisa mengulang sesuka hati.</p><div class="mini-question-map">${questions.map((_,i)=>`<span class="${i===state.index?'current':''}">${i+1}</span>`).join('')}</div></div>
+  <aside class="quiz-side"><div class="soft-card side-info"><h3>🧭 Progres sesi</h3><p>Satu jawaban jadi satu langkah lebih dekat ke paham. Kamu bisa mengulang sesuka hati.</p>${bank ? '<p>Ini soal bank yang waktunya diulang.</p>' : `<div class="mini-question-map">${questions.map((_,i)=>`<span class="${i===state.index?'current':''}">${i+1}</span>`).join('')}</div>`}</div>
   <div class="soft-card side-info" style="background:#f1fff8;border-color:#e0f3e9"><h3>🌱 Ingat</h3><p>Jawaban salah bukan kegagalan—itu petunjuk topik mana yang perlu dilatih. Baca pembahasannya, lalu coba lagi.</p></div><div class="soft-card side-info"><h3>Butuh bantuan?</h3><p>Buka tutor dengan konteks soal ini.</p><button class="btn-outline" style="margin-top:12px" onclick="openPracticeTutor()">Tanya AI Tutor</button></div><div class="soft-card side-info"><h3>Latihan lebih banyak</h3><p>Jelajahi soal kelas X, XI, dan XII, atau menu UMPTN dan OSN.</p><button class="btn-outline" style="margin-top:12px" onclick="setView('sma')">Buka bank kelas X–XII</button></div></aside></div>
   <div class="demo-note">Soal dan penilaian ini merupakan contoh lokal, bukan hasil AI langsung. ${storageMessage()}</div>`;
 }
 function selectAnswer(index) {
-  if (state.checked || !Number.isInteger(index) || index < 0 || index >= questions[state.index].options.length) return;
+  if (state.checked || !Number.isInteger(index) || index < 0 || index >= currentPracticeQuestion().options.length) return;
   state.selected = index;
   render();
 }
 function checkAnswer() {
-  if (state.checked || state.selected < 0 || state.selected >= questions[state.index].options.length) return;
-  const q = questions[state.index];
+  const q = currentPracticeQuestion();
+  if (state.checked || state.selected < 0 || state.selected >= q.options.length) return;
   const result = progress.recordAttempt(state.progress, q.id, state.selected === q.answer, todayKey());
   state.progress = result.progress;
   state.xpEarned = result.xpEarned;
   state.reviewDate = result.nextReview;
   state.checked = true;
+  if (state.reviewBankId) state.catalogAnswers[q.id] = { selected: state.selected, checked: true, xpEarned: result.xpEarned, reviewDate: result.nextReview };
   const saved = saveProgress();
   render();
   if (!saved) toast('Progres tidak dapat disimpan; latihan masih bisa dilanjutkan.');
@@ -230,11 +266,17 @@ function nextQuestion() {
     const due = queue().filter(item => item.due);
     if (!due.length) {
       state.reviewMode = false;
+      state.reviewBankId = null;
+      state.selected = -1;
+      state.checked = false;
+      state.xpEarned = 0;
+      state.reviewDate = null;
       setView('progress');
       toast('Pengulangan hari ini selesai. Kamu bisa beristirahat.');
       return;
     }
-    state.index = due[0].index;
+    openReviewItem(due[0].id);
+    return;
   } else {
     state.index = (state.index + 1) % questions.length;
   }
@@ -277,12 +319,16 @@ function renderProgress() {
   return `<div class="page-head"><div><div class="eyebrow">SETIAP USAHA ADA ARTINYA</div><h1>Progres belajarmu</h1><p>Lihat usahamu dan pilih langkah berikutnya.</p></div><button class="btn-outline" onclick="resetProgress()">Hapus progres demo</button></div>
   <div class="progress-top"><div class="soft-card progress-card"><span class="label">XP terkumpul</span><b>✦ ${totals.xp}</b><small>10 XP untuk jawaban benar pertama per soal</small></div><div class="soft-card progress-card"><span class="label">Hari aktif beruntun</span><b>🔥 ${totals.streak} hari</b><small>Istirahat juga bagian dari belajar</small></div><div class="soft-card progress-card"><span class="label">Akurasi latihan lokal</span><b>${totals.accuracy === null ? '—' : totals.accuracy + '%'}</b><small>${totals.correct} benar dari ${totals.attempts} jawaban</small></div></div>
   <div class="progress-columns"><div class="soft-card chart-card"><h3>Aktivitas latihan</h3><p>Jumlah jawaban dalam 7 hari terakhir</p><div class="bars">${totals.days.map(day => `<div class="bar-wrap" title="${formatDate(day.date)}: ${day.attempts} jawaban" aria-label="${formatDate(day.date)}: ${day.attempts} jawaban"><span class="bar-count">${day.attempts}</span><div class="bar ${day.date===todayKey()?'active':''}" style="height:${day.attempts ? Math.max(5, Math.round(day.attempts/maxDay*80)) : 0}%"></div><span class="bar-day">${shortDay(day.date)}</span></div>`).join('')}</div></div>
-  <div class="soft-card chart-card"><h3>Akurasi per soal contoh</h3><p>Berdasarkan jawaban di browser ini, bukan pengukuran penguasaan.</p>${questions.map((q,i) => {
+  <div class="soft-card chart-card"><h3>Akurasi per soal latihan singkat</h3><p>Berdasarkan jawaban di browser ini, bukan pengukuran penguasaan.</p>${questions.map((q,i) => {
     const accuracy = questionAccuracy(q.id);
     return `<div class="mastery-row"><div class="mastery-head"><b>${q.subject}</b><span>${accuracy === null ? 'Belum dicoba' : accuracy+'%'}</span></div><div class="mastery-progress"><i style="width:${accuracy || 0}%;background:${subjectColors[i]}"></i></div></div>`;
   }).join('')}</div></div>
   <section class="soft-card review-card review-section"><h3>🔁 Jadwal pengulangan</h3><p>Jawaban yang belum tepat diulang mulai besok; jawaban benar dijadwalkan 3 hari kemudian. Jadwal fleksibel dan tidak menghukum jika terlewat.</p>
-  ${scheduled.length ? `<div class="review-list">${scheduled.map(item => `<div class="review-row"><div><b>${questions[item.index].subject}</b><small>${questions[item.index].topic}</small></div><span>${item.due ? 'Siap sejak' : 'Terjadwal'} ${formatDate(item.date)}</span></div>`).join('')}</div>` : '<p class="review-empty">Jawab soal pertama untuk membuat jadwal pengulangan.</p>'}
+  ${scheduled.length ? `<div class="review-list">${scheduled.map(item => {
+    const q = questions.find(row => row.id === item.id) || catalogQuestions.find(row => row.id === item.id);
+    const label = q?.collection ? ` · Bank ${q.collection.toUpperCase()}` : '';
+    return `<div class="review-row"><div><b>${esc(q?.subject || 'Soal')}</b><small>${esc((q?.topic || '') + label)}</small></div><span>${item.due ? 'Siap sejak' : 'Terjadwal'} ${formatDate(item.date)}</span></div>`;
+  }).join('')}</div>` : '<p class="review-empty">Jawab soal pertama untuk membuat jadwal pengulangan.</p>'}
   ${due.length ? `<button class="btn-primary" onclick="startReview()">Ulangi ${due.length} soal →</button>` : ''}</section>
   ${state.progress.importedLegacy ? '<div class="demo-note">Progres lama diimpor: XP dari soal yang benar dipertahankan, tetapi tanggal dan riwayat yang dulu tidak tercatat tidak dapat dipulihkan. Angka contoh awal tidak dihitung.</div>' : ''}
   <div class="demo-note">${storageMessage()} Data ini hanya contoh dan tidak disinkronkan antarperangkat.</div>`;
@@ -296,6 +342,9 @@ function resetProgress() {
   state.selected = -1;
   state.checked = false;
   state.reviewMode = false;
+  state.reviewBankId = null;
+  state.catalogAnswers = Object.create(null);
+  state.activeQuestion = null;
   state.xpEarned = 0;
   state.reviewDate = null;
   render();
@@ -353,13 +402,18 @@ function handleCatalogAction(event) {
       focusCatalogButton(q.id, 'select', option);
       break;
     }
-    case 'check':
+    case 'check': {
       if (current.checked || current.selected < 0 || current.selected >= q.options.length) return;
-      state.catalogAnswers[q.id] = {selected:current.selected,checked:true};
+      const result = progress.recordAttempt(state.progress, q.id, current.selected === q.answer.charCodeAt(0) - 65, todayKey());
+      state.progress = result.progress;
+      state.catalogAnswers[q.id] = {selected:current.selected,checked:true,xpEarned:result.xpEarned,reviewDate:result.nextReview};
+      const saved = saveProgress();
       setActiveCatalogQuestion(q);
       render();
       focusCatalogButton(q.id, 'retry');
+      if (!saved) toast('Progres tidak dapat disimpan; latihan masih bisa dilanjutkan.');
       break;
+    }
     case 'retry':
       state.catalogAnswers[q.id] = {selected:-1,checked:false};
       setActiveCatalogQuestion(q);

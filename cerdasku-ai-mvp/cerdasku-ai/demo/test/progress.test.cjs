@@ -177,3 +177,11 @@ test('rejects invalid attempts without changing state', () => {
   assert.throws(() => P.recordAttempt(state, 'math', true, '2026-02-29'));
   assert.deepEqual(state, P.empty());
 });
+
+test('legacy numeric indices do not accidentally grant catalogue XP', () => {
+  const storage = memoryStorage({ [P.LEGACY_KEY]: JSON.stringify({ answered: { 0: true, 3: true } }) });
+  const state = P.load(storage, ['math', 'physics', 'biology', 'catalog-first'], ['math', 'physics', 'biology']);
+  assert.equal(state.questions.math.firstCorrect, true);
+  assert.equal(state.questions['catalog-first'], undefined);
+  assert.equal(P.summary(state, day).xp, 10);
+});
