@@ -4,9 +4,11 @@
   "version": "0.1.0",
   "description": "Automated tests for the local CerdasKu student demo",
   "scripts": {
+    "build:examples": "node scripts/expand-examples.cjs",
+    "check:examples": "node scripts/expand-examples.cjs --check",
     "build:catalog": "node scripts/generate-bank.cjs",
     "check:catalog": "node scripts/generate-bank.cjs --check",
-    "test": "npm run check:catalog && node --test test/*.test.cjs"
+    "test": "npm run check:examples && npm run check:catalog && node --test test/*.test.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"
