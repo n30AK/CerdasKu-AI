@@ -43,7 +43,6 @@ import org.json.JSONObject
 private val CatalogInk = Color(0xFF17223B)
 private val CatalogMuted = Color(0xFF758099)
 private val CatalogPurple = Color(0xFF6558E8)
-private val CatalogAmber = Color(0xFFFFF2D6)
 
 private data class CatalogSource(
     val kind: String,
@@ -69,6 +68,7 @@ private data class CatalogQuestion(
     val general: List<String>,
     val quick: List<String>,
     val quickCondition: String,
+    val links: List<ComparisonLink>,
     val source: CatalogSource,
 )
 
@@ -87,7 +87,18 @@ private data class CatalogMaterial(
 private data class ExamCatalog(val questions: List<CatalogQuestion>, val materials: List<CatalogMaterial>)
 
 private fun JSONArray.stringList(): List<String> = (0 until length()).map { getString(it) }
+private fun JSONArray.intList(): List<Int> = (0 until length()).map { getInt(it) }
 private fun JSONObject.optionalText(key: String): String? = if (!has(key) || isNull(key)) null else getString(key)
+
+private fun JSONObject.comparisonLinks(): List<ComparisonLink> {
+    val rows = optJSONArray("comparison") ?: return emptyList()
+    return (0 until rows.length()).mapNotNull { index ->
+        runCatching {
+            val link = rows.getJSONObject(index)
+            ComparisonLink(link.getJSONArray("general").intList(), link.getJSONArray("quick").intList(), link.getString("how"), link.getString("why"))
+        }.getOrNull()
+    }
+}
 
 private fun JSONObject.catalogSource(): CatalogSource {
     val obj = getJSONObject("source")
@@ -118,7 +129,7 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
             prompt = row.getString("prompt"), options = row.getJSONArray("options").stringList(),
             answer = row.getString("answer"), general = row.getJSONArray("general").stringList(),
             quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"),
-            source = row.catalogSource(),
+            links = row.comparisonLinks(), source = row.catalogSource(),
         )
     }
     val materialRows = root.getJSONArray("materials")
@@ -138,6 +149,7 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
 @Composable
 fun ExamCatalogScreen(
     collection: String,
+    audio: HumanAudioController,
     onContext: (QuestionTrick) -> Unit,
     onClearContext: () -> Unit,
     onTrick: (QuestionTrick) -> Unit,
@@ -221,11 +233,11 @@ fun ExamCatalogScreen(
         if (osn) {
             item { CatalogSectionTitle("Materi OSN", "${filteredMaterials.size} materi") }
             if (filteredMaterials.isEmpty()) item { CatalogEmpty("Tidak ada materi yang cocok dengan pencarian atau mapel ini.") }
-            items(filteredMaterials, key = { "material-${it.id}" }) { item -> CatalogMaterialCard(item) }
+            items(filteredMaterials, key = { "material-${it.id}" }) { item -> CatalogMaterialCard(item, audio) }
         }
         item { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal") }
         if (filteredQuestions.isEmpty()) item { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
-        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, onContext, onTrick) }
+        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick) }
         item { Text("Jawaban bank hanya selama sesi dan belum masuk XP. Contoh perlu review guru; tidak tersinkron ke Supabase.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
     }
 }
@@ -273,10 +285,11 @@ private fun CatalogSourceInfo(source: CatalogSource) {
 private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
     subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,
     origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; else -> "OSN" },
+    id = id, general = general, answerText = "$answer. ${options.getOrNull(answer.firstOrNull()?.minus('A') ?: -1).orEmpty()}", links = links,
 )
 
 @Composable
-private fun CatalogQuestionCard(item: CatalogQuestion, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit) {
+private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioController, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit) {
     var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var selected by rememberSaveable(item.id) { mutableIntStateOf(-1) }
     var checked by rememberSaveable(item.id) { mutableStateOf(false) }
@@ -323,16 +336,14 @@ private fun CatalogQuestionCard(item: CatalogQuestion, onContext: (QuestionTrick
             }
             if (expanded) {
                 Text("Kunci: ${item.answer}. ${item.options.getOrNull(answerIndex).orEmpty()}", color = Color(0xFF16875C), fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                CatalogSteps("1. Penyelesaian teori umum", item.general)
-                CatalogSteps("2. Trik penyelesaian cepat", item.quick)
-                CatalogCondition(item.quickCondition)
+                ComparisonView(item.asTrick().asComparison(), audio)
             }
         }
     }
 }
 
 @Composable
-private fun CatalogMaterialCard(item: CatalogMaterial) {
+private fun CatalogMaterialCard(item: CatalogMaterial, audio: HumanAudioController) {
     var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -346,25 +357,11 @@ private fun CatalogMaterialCard(item: CatalogMaterial) {
                 Text(if (expanded) "Tutup materi" else "Buka materi dan strategi", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             }
             if (expanded) {
-                CatalogSteps("Landasan teori", item.theory)
-                CatalogSteps("Strategi ringkas", item.quick)
-                CatalogCondition(item.quickCondition)
+                ComparisonView(SolutionComparison(
+                    id = item.id, general = item.theory, quick = item.quick, condition = item.quickCondition,
+                    generalTitle = "Landasan teori", quickTitle = "Strategi ringkas", scope = "materi",
+                ), audio)
             }
         }
     }
-}
-
-@Composable
-private fun CatalogSteps(title: String, steps: List<String>) {
-    Spacer(Modifier.height(10.dp))
-    Text(title, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-    steps.forEachIndexed { index, step ->
-        Text("${index + 1}. $step", color = CatalogInk, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 4.dp))
-    }
-}
-
-@Composable
-private fun CatalogCondition(condition: String) {
-    Text("Batas berlaku: $condition", color = Color(0xFF795600), fontSize = 11.sp, lineHeight = 17.sp,
-        modifier = Modifier.fillMaxWidth().padding(top = 10.dp).background(CatalogAmber, RoundedCornerShape(12.dp)).padding(10.dp))
 }

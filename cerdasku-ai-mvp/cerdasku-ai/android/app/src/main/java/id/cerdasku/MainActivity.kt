@@ -1,7 +1,6 @@
 package id.cerdasku
 
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -38,7 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -49,15 +48,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.cerdasku.data.DemoQuestion
 import id.cerdasku.data.sampleQuestions
+import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
+import id.cerdasku.ui.HumanAudioController
 import id.cerdasku.ui.QuestionTrick
-import java.util.Locale
+import id.cerdasku.ui.rememberHumanAudioController
 
 private val Ink = Color(0xFF17223B)
 private val Muted = Color(0xFF758099)
@@ -84,7 +84,8 @@ private fun CerdasKuApp() {
     // If the process is recreated, a missing context is safer than showing an unrelated trick.
     var activeTrick by remember { mutableStateOf<QuestionTrick?>(null) }
     val tabState = rememberSaveableStateHolder()
-    val speak = rememberIndonesianSpeaker()
+    val audio = rememberHumanAudioController()
+    LaunchedEffect(selectedTab) { audio.stop() }
     val question = sampleQuestions[questionIndex % sampleQuestions.size]
     val selectCatalogQuestion: (QuestionTrick) -> Unit = { activeTrick = it }
     val clearCatalogQuestion: () -> Unit = { activeTrick = null }
@@ -126,7 +127,7 @@ private fun CerdasKuApp() {
                             },
                             onTrick = { selectedTab = "Trik" },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -147,14 +148,14 @@ private fun CerdasKuApp() {
                                 checked = false
                             },
                             onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
-                            onSpeak = { speak(question.prompt + if (checked) " " + question.explanation else "") },
+                            audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
-                            onSpeak = { activeTrick?.let { speak(it.prompt + " " + it.steps.joinToString(" ") + " " + it.condition) } },
+                            audio = audio,
                         )
                         else -> ProgressScreen(correctCount = correctCount, xp = xp)
                     }
@@ -307,7 +308,7 @@ private fun QuizScreen(
     onCheck: () -> Unit,
     onNext: () -> Unit,
     onTrick: () -> Unit,
-    onSpeak: () -> Unit,
+    audio: HumanAudioController,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -315,7 +316,6 @@ private fun QuizScreen(
                 Text("LATIHAN ADAPTIF", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
                 Text("Soal pilihan hari ini", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
             }
-            TextButton(onClick = onSpeak) { Text("🔊 Dengarkan", color = Purple, fontSize = 12.sp) }
         }
         Spacer(Modifier.height(12.dp))
         LinearProgressIndicator(progress = { number.toFloat() / total }, modifier = Modifier.fillMaxWidth().height(7.dp), color = Purple, trackColor = Color(0xFFE4E6F0))
@@ -353,12 +353,9 @@ private fun QuizScreen(
             Card(colors = CardDefaults.cardColors(containerColor = if (selected == question.correct) Mint else Amber), shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.fillMaxWidth().padding(15.dp)) {
                     Text(if (selected == question.correct) "Tepat sekali! 🎉" else "Belum tepat — kita pahami bareng, ya." , color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                    Spacer(Modifier.height(6.dp))
-                    Text(question.explanation, color = Ink, fontSize = 12.sp, lineHeight = 18.sp)
-                    Spacer(Modifier.height(7.dp))
-                    Text("⚡ Trik: ${question.trick}", color = Ink, fontSize = 11.sp, lineHeight = 16.sp)
                 }
             }
+            ComparisonView(question.asTrick().asComparison(), audio)
             Spacer(Modifier.height(10.dp))
             Button(onClick = onNext, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Purple), shape = RoundedCornerShape(14.dp)) {
                 Text("Lanjut soal berikutnya", fontWeight = FontWeight.Bold)
@@ -373,7 +370,7 @@ private fun QuizScreen(
 }
 
 @Composable
-private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, onSpeak: () -> Unit) {
+private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: HumanAudioController) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
@@ -392,14 +389,7 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, onSpeak: ()
                         Text("${context.subject} · ${context.topic}", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(9.dp))
                         Text(context.prompt, color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 21.sp)
-                        Spacer(Modifier.height(12.dp))
-                        Text("Langkah cepat", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                        context.steps.forEachIndexed { index, step ->
-                            Text("${index + 1}. $step", color = Ink, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
-                        }
-                        Text("Batas berlaku: ${context.condition}", color = Color(0xFF795600), fontSize = 11.sp, lineHeight = 17.sp,
-                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).background(Amber, RoundedCornerShape(12.dp)).padding(10.dp))
-                        TextButton(onClick = onSpeak) { Text("🔊 Dengarkan penjelasan", color = Purple) }
+                        ComparisonView(context.asComparison(), audio)
                     }
                     TextButton(onClick = onBack) { Text(if (context == null) "Pilih soal latihan" else "Kembali ke soal", color = Purple) }
                 }
@@ -455,26 +445,4 @@ private fun ProgressScreen(correctCount: Int, xp: Int) {
             }
         }
     }
-}
-
-@Composable
-private fun rememberIndonesianSpeaker(): (String) -> Unit {
-    val context = LocalContext.current
-    val speaker = remember(context) { IndonesianSpeaker(context) }
-    DisposableEffect(speaker) { onDispose { speaker.close() } }
-    return remember(speaker) { { text -> speaker.speak(text) } }
-}
-
-private class IndonesianSpeaker(context: android.content.Context) : TextToSpeech.OnInitListener {
-    private var ready = false
-    private val engine = TextToSpeech(context.applicationContext, this)
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            ready = engine.setLanguage(Locale("id", "ID")) >= TextToSpeech.LANG_AVAILABLE
-        }
-    }
-    fun speak(text: String) {
-        if (ready) engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "cerdasku-${System.currentTimeMillis()}")
-    }
-    fun close() { engine.stop(); engine.shutdown() }
 }

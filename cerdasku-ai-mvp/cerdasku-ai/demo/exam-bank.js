@@ -39,7 +39,29 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara umum mencari kedua akar; cara cepat mengambil jumlah dan hasil kalinya dari koefisien.",
+          "why": "Akar 2 dan 5 memang berjumlah 7 dan berhasil kali 10, sesuai hubungan koefisien untuk persamaan ini."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            1
+          ],
+          "how": "Kiri menguadratkan tiap akar; kanan memakai jumlah dan hasil kali tanpa menghitung akar satu per satu.",
+          "why": "Mengembangkan (x₁ + x₂)² lalu mengurangi 2x₁x₂ menghasilkan x₁² + x₂²."
+        }
+      ]
     },
     {
       "id": "ptn-peluang",
@@ -73,7 +95,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara umum menghitung pasangan berbeda warna; cara cepat menghitung pasangan sewarna lalu mengambil komplemen.",
+          "why": "Setiap pasangan tepat dua bola adalah sewarna atau berbeda warna, sehingga peluang berbeda = 1 − peluang sewarna."
+        }
+      ]
     },
     {
       "id": "ptn-barisan",
@@ -107,7 +143,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Keduanya menggunakan suku terakhir 59; sisi cepat menuliskannya sebagai rata-rata lalu dikali banyak suku.",
+          "why": "Pada barisan aritmetika, pasangan suku awal dan akhir mempunyai jumlah tetap; rata-rata semua suku sama dengan rata-rata suku pertama dan terakhir."
+        }
+      ]
     },
     {
       "id": "ptn-himpunan",
@@ -141,7 +191,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat menulis pengurangan siswa yang terhitung dua kali sebagai rumus gabungan himpunan.",
+          "why": "Anggota irisan sudah masuk dalam kedua kelompok; menguranginya sekali memastikan setiap siswa dihitung sekali."
+        }
+      ]
     },
     {
       "id": "ptn-jatuh",
@@ -175,7 +239,29 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan g = 10 ke persamaan gerak pada sisi umum untuk memperoleh bentuk cepat.",
+          "why": "Setengah dari g adalah 5, sehingga h = ½gt² menjadi h = 5t²."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            1
+          ],
+          "how": "Kedua sisi membagi tinggi dengan 5 dan mengambil akar positif.",
+          "why": "Dari 80 = 5t² didapat t² = 16; waktu yang dicari tidak negatif, jadi t = 4 s."
+        }
+      ]
     },
     {
       "id": "ptn-paralel",
@@ -209,7 +295,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara umum mengganti dua cabang dengan satu hambatan; cara cepat menghitung lalu menjumlahkan arus cabang.",
+          "why": "Pada paralel tiap cabang memiliki tegangan yang sama, dan arus total adalah jumlah arus cabang; hambatan ekuivalen memberikan arus total yang sama."
+        }
+      ]
     },
     {
       "id": "ptn-stoikiometri",
@@ -242,7 +342,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan rasio koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Pada reaksi setara, jumlah mol H₂O yang terbentuk sama dengan mol H₂ yang habis jika pereaksi lain cukup."
+        }
+      ]
     },
     {
       "id": "ptn-genetika",
@@ -276,7 +389,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara umum menghitung empat kombinasi gamet; cara cepat mengalikan peluang menerima a dari masing-masing induk.",
+          "why": "Kedua gamet dipilih secara independen dan masing-masing membawa a dengan peluang 1/2; hanya gabungan a dan a menghasilkan aa."
+        }
+      ]
     },
     {
       "id": "ptn-logika",
@@ -310,7 +437,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat menuliskan kontraposisi dari implikasi lalu menerapkannya pada Rani.",
+          "why": "P → Q setara secara logis dengan bukan Q → bukan P; karena bukan Q diketahui, bukan P mengikuti."
+        }
+      ]
     },
     {
       "id": "osn-modulo",
@@ -344,7 +485,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat memakai pola tiga sisa yang dibuktikan pada sisi umum untuk mengurangi pangkat 100.",
+          "why": "Karena 2³ ≡ 1 (mod 7), menambah pangkat sebanyak tiga tidak mengubah sisa; 100 bersisa 1 saat dibagi 3."
+        }
+      ]
     },
     {
       "id": "osn-inklusi",
@@ -379,7 +534,22 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara umum menghitung kelipatan pada seluruh rentang; cara cepat menghitung per blok 30 dan sisa 10 bilangan.",
+          "why": "KPK 6 dan 10 adalah 30, sehingga pola kelipatan dan irisannya berulang setiap 30 bilangan; irisan tetap dihitung sekali."
+        }
+      ]
     },
     {
       "id": "osn-digit",
@@ -412,7 +582,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat merangkum pemilihan tiga posisi awal sebagai permutasi P(4,3).",
+          "why": "Setelah digit terakhir 5 dipatok, tiga tempat berturut-turut memiliki 4, 3, dan 2 pilihan berbeda."
+        }
+      ]
     },
     {
       "id": "osn-diofantin",
@@ -447,7 +630,22 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat menggabungkan batas positif dan syarat paritas sebelum menghitung pasangan.",
+          "why": "Dari 2x = 17 − 3y, ruas kanan harus genap dan positif; y yang memenuhi adalah 1, 3, dan 5, masing-masing menentukan satu x."
+        }
+      ]
     },
     {
       "id": "osn-gerak",
@@ -482,7 +680,22 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat memakai pola 1 : 3 : 5 yang didapat dari selisih posisi pada detik-detik berturut-turut.",
+          "why": "Selisih kuadrat n² − (n − 1)² = 2n − 1 menghasilkan bilangan ganjil berturut-turut untuk gerak dari diam dengan percepatan tetap."
+        }
+      ]
     },
     {
       "id": "osn-pereaksi",
@@ -516,7 +729,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat mengenali satu paket koefisien Cl₂ dan memeriksa bahwa aluminium cukup.",
+          "why": "Jumlah mol per koefisien untuk Cl₂ lebih kecil; satu paket reaksi menghasilkan 2 mol AlCl₃ sesuai persamaan setara."
+        }
+      ]
     },
     {
       "id": "osn-dihibrid",
@@ -551,7 +778,22 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat merangkum peluang tiap sifat lalu mengalikan keduanya.",
+          "why": "Asortasi bebas membuat peluang aa dan fenotipe dominan B dapat dikalikan: 1/4 × 3/4."
+        }
+      ]
     },
     {
       "id": "osn-binary-search",
@@ -585,7 +827,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara umum menghitung penyusutan interval; cara cepat memakai batas jumlah tingkat pohon pencarian.",
+          "why": "Setiap pemeriksaan memilih satu elemen tengah dan menyisakan paling banyak separuh elemen; pada 64 elemen kasus terburuk memerlukan 7 pemeriksaan."
+        }
+      ]
     },
     {
       "id": "osn-astronomi",
@@ -618,7 +874,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan jarak langsung tanpa menuliskan luminositas dan 4π.",
+          "why": "Saat luminositas sama, faktor bersama saling habis; fluks berbanding terbalik dengan kuadrat jarak."
+        }
+      ]
     },
     {
       "id": "osn-ekonomi",
@@ -652,7 +921,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat mengelompokkan persentase perubahan menjadi rasio perubahan dikali rasio jumlah harga dan kuantitas.",
+          "why": "Pada metode titik tengah, faktor pembagi dua pada kedua rata-rata saling menghapus saat persentase perubahan dibagi."
+        }
+      ]
     },
     {
       "id": "osn-geografi",
@@ -685,7 +968,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengonversi skala menjadi kilometer per sentimeter sebelum mengalikan jarak peta.",
+          "why": "Pada skala 1 : 250.000, 1 cm mewakili 250.000 cm = 2,5 km; perkalian dan konversi dapat ditukar urutannya."
+        }
+      ]
     },
     {
       "id": "osn-kebumian",
@@ -719,7 +1015,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0,
+            1
+          ],
+          "how": "Cara cepat menghitung dahulu koefisien selisih waktu lalu memakai kebalikannya sebagai faktor jarak.",
+          "why": "Selisih laju tempuh memberi Δt = 5d/42; menyusun ulang menghasilkan d = 42Δt/5 = 8,4Δt."
+        }
+      ]
     },
     {
       "id": "latihan-sma-x-x-linear-1",
@@ -743,6 +1053,19 @@
         "Gunakan x = (c − b)/a: (8 − 2)/2 = 3."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -781,6 +1104,19 @@
         "Gunakan x = (c − b)/a: (14 − 2)/3 = 4."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -819,6 +1155,19 @@
         "Gunakan x = (c − b)/a: (22 − 2)/4 = 5."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -857,6 +1206,19 @@
         "Gunakan x = (c − b)/a: (32 − 2)/5 = 6."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -895,6 +1257,19 @@
         "Gunakan x = (c − b)/a: (44 − 2)/6 = 7."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -933,6 +1308,19 @@
         "Gunakan x = (c − b)/a: (58 − 2)/7 = 8."
       ],
       "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
+          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -971,6 +1359,19 @@
         "U₆ = a + (6 − 1)d = 2 + 5 × 3 = 17."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1009,6 +1410,19 @@
         "U₆ = a + (6 − 1)d = 3 + 5 × 3 = 18."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1047,6 +1461,19 @@
         "U₆ = a + (6 − 1)d = 4 + 5 × 3 = 19."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1085,6 +1512,19 @@
         "U₆ = a + (6 − 1)d = 5 + 5 × 3 = 20."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1123,6 +1563,19 @@
         "U₆ = a + (6 − 1)d = 6 + 5 × 3 = 21."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1161,6 +1614,19 @@
         "U₆ = a + (6 − 1)d = 7 + 5 × 3 = 22."
       ],
       "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
+          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1199,6 +1665,19 @@
         "x = (jumlah + selisih)/2 = (5 + 1)/2 = 3."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1237,6 +1716,19 @@
         "x = (jumlah + selisih)/2 = (7 + 1)/2 = 4."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1275,6 +1767,19 @@
         "x = (jumlah + selisih)/2 = (9 + 1)/2 = 5."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1313,6 +1818,19 @@
         "x = (jumlah + selisih)/2 = (11 + 1)/2 = 6."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1351,6 +1869,19 @@
         "x = (jumlah + selisih)/2 = (13 + 1)/2 = 7."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1389,6 +1920,19 @@
         "x = (jumlah + selisih)/2 = (15 + 1)/2 = 8."
       ],
       "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
+          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1427,6 +1971,19 @@
         "Bagi jarak dengan waktu: 30/6 = 5 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1465,6 +2022,19 @@
         "Bagi jarak dengan waktu: 36/6 = 6 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1503,6 +2073,19 @@
         "Bagi jarak dengan waktu: 42/6 = 7 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1541,6 +2124,19 @@
         "Bagi jarak dengan waktu: 48/6 = 8 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1579,6 +2175,19 @@
         "Bagi jarak dengan waktu: 54/6 = 9 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1617,6 +2226,19 @@
         "Bagi jarak dengan waktu: 60/6 = 10 m/s."
       ],
       "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi jarak dengan waktu.",
+          "why": "Menyusun ulang s = vt memberi v = s/t; pada soal kelajuan dianggap tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1655,6 +2277,19 @@
         "Kalikan massa dan percepatan: 2 × 3 = 6 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1693,6 +2328,19 @@
         "Kalikan massa dan percepatan: 3 × 4 = 12 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1731,6 +2379,19 @@
         "Kalikan massa dan percepatan: 4 × 5 = 20 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1769,6 +2430,19 @@
         "Kalikan massa dan percepatan: 5 × 6 = 30 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1807,6 +2481,19 @@
         "Kalikan massa dan percepatan: 6 × 7 = 42 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1845,6 +2532,19 @@
         "Kalikan massa dan percepatan: 7 × 8 = 56 N."
       ],
       "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengalikan massa dan percepatan.",
+          "why": "Perkalian itu adalah substitusi ke hukum II Newton, ΣF = ma, untuk resultan gaya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1883,6 +2583,19 @@
         "Karena ½ × 2 = 1, hitung 1 × 16 = 16 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1921,6 +2634,19 @@
         "Karena ½ × 4 = 2, hitung 2 × 16 = 32 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1959,6 +2685,19 @@
         "Karena ½ × 6 = 3, hitung 3 × 16 = 48 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -1997,6 +2736,19 @@
         "Karena ½ × 8 = 4, hitung 4 × 16 = 64 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2035,6 +2787,19 @@
         "Karena ½ × 10 = 5, hitung 5 × 16 = 80 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2073,6 +2838,19 @@
         "Karena ½ × 12 = 6, hitung 6 × 16 = 96 J."
       ],
       "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung setengah massa dan kuadrat kelajuan lebih dahulu.",
+          "why": "Mengelompokkan faktor tidak mengubah hasil ½mv²; kelajuan harus dikuadratkan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2111,6 +2889,19 @@
         "Bagi massa dengan 40: 40/40 = 1 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2149,6 +2940,19 @@
         "Bagi massa dengan 40: 80/40 = 2 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2187,6 +2991,19 @@
         "Bagi massa dengan 40: 120/40 = 3 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2225,6 +3042,19 @@
         "Bagi massa dengan 40: 160/40 = 4 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2263,6 +3093,19 @@
         "Bagi massa dengan 40: 200/40 = 5 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2301,6 +3144,19 @@
         "Bagi massa dengan 40: 240/40 = 6 mol."
       ],
       "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi massa dengan massa molar yang diberikan.",
+          "why": "Rumus n = m/M mengubah massa menjadi jumlah mol menggunakan massa per mol zat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2339,6 +3195,19 @@
         "Neutron = A − Z = 14 − 7 = 7."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2377,6 +3246,19 @@
         "Neutron = A − Z = 16 − 8 = 8."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2415,6 +3297,19 @@
         "Neutron = A − Z = 18 − 9 = 9."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2453,6 +3348,19 @@
         "Neutron = A − Z = 20 − 10 = 10."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2491,6 +3399,19 @@
         "Neutron = A − Z = 22 − 11 = 11."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2529,6 +3450,19 @@
         "Neutron = A − Z = 24 − 12 = 12."
       ],
       "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai selisih nomor massa dan nomor atom.",
+          "why": "Nomor massa menghitung proton dan neutron, sedangkan nomor atom menghitung proton; selisihnya neutron."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2567,6 +3501,19 @@
         "Bagi mol dengan volume akhir: 2/2 = 1 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2605,6 +3552,19 @@
         "Bagi mol dengan volume akhir: 4/2 = 2 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2643,6 +3603,19 @@
         "Bagi mol dengan volume akhir: 6/2 = 3 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2681,6 +3654,19 @@
         "Bagi mol dengan volume akhir: 8/2 = 4 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2719,6 +3705,19 @@
         "Bagi mol dengan volume akhir: 10/2 = 5 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2757,6 +3756,19 @@
         "Bagi mol dengan volume akhir: 12/2 = 6 mol/L."
       ],
       "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol dengan volume akhir.",
+          "why": "Molaritas didefinisikan sebagai jumlah mol zat terlarut per liter larutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2795,6 +3807,19 @@
         "Tambahkan satu nol pada 10: 10 × 10 = 100 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2833,6 +3858,19 @@
         "Tambahkan satu nol pada 20: 10 × 20 = 200 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2871,6 +3909,19 @@
         "Tambahkan satu nol pada 30: 10 × 30 = 300 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2909,6 +3960,19 @@
         "Tambahkan satu nol pada 40: 10 × 40 = 400 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2947,6 +4011,19 @@
         "Tambahkan satu nol pada 50: 10 × 50 = 500 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -2985,6 +4062,19 @@
         "Tambahkan satu nol pada 60: 10 × 60 = 600 kali."
       ],
       "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti perkalian sepuluh dengan penambahan satu nol.",
+          "why": "Okuler 10 kali dan objektif dikalikan; untuk bilangan bulat pada soal, mengalikan 10 menambah satu nol."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3023,6 +4113,19 @@
         "Perubahan bersih 2 − 1 + 5 − 3 = 3; 110 + 3 = 113 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3061,6 +4164,19 @@
         "Perubahan bersih 4 − 2 + 5 − 3 = 4; 120 + 4 = 124 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3099,6 +4215,19 @@
         "Perubahan bersih 6 − 3 + 5 − 3 = 5; 130 + 5 = 135 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3137,6 +4266,19 @@
         "Perubahan bersih 8 − 4 + 5 − 3 = 6; 140 + 6 = 146 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3175,6 +4317,19 @@
         "Perubahan bersih 10 − 5 + 5 − 3 = 7; 150 + 7 = 157 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3213,6 +4368,19 @@
         "Perubahan bersih 12 − 6 + 5 − 3 = 8; 160 + 8 = 168 individu."
       ],
       "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengelompokkan seluruh perubahan sebelum menambahkannya ke populasi awal.",
+          "why": "Penjumlahan dan pengurangan kejadian yang sama dapat dikelompokkan sebagai perubahan bersih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3251,6 +4419,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 1 + 1 = 2."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3289,6 +4470,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 2 + 1 = 3."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3327,6 +4521,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 3 + 1 = 4."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3365,6 +4572,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 4 + 1 = 5."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3403,6 +4623,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 5 + 1 = 6."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3441,6 +4674,19 @@
         "Untuk 2^k, jumlah digit biner = k + 1, sehingga 6 + 1 = 7."
       ],
       "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pangkat sebagai jumlah nol, lalu menambah satu digit.",
+          "why": "Representasi 2^k adalah digit 1 diikuti k nol, sehingga panjangnya k + 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3479,6 +4725,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 1 cm = 1 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3517,6 +4776,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 2 cm = 2 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3555,6 +4827,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 3 cm = 3 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3593,6 +4878,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 4 cm = 4 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3631,6 +4929,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 5 cm = 5 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3669,6 +4980,19 @@
         "Pada skala ini 1 cm mewakili 1 km, jadi 6 cm = 6 km."
       ],
       "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah skala menjadi jarak per sentimeter terlebih dahulu.",
+          "why": "Pada skala 1 : 100.000, 100.000 cm sama dengan 1 km; karena itu 1 cm pada peta mewakili 1 km."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3707,6 +5031,19 @@
         "f(g(4)) = 2(4 + 1) + 3 = 13."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3745,6 +5082,19 @@
         "f(g(4)) = 2(4 + 2) + 3 = 15."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3783,6 +5133,19 @@
         "f(g(4)) = 2(4 + 3) + 3 = 17."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3821,6 +5184,19 @@
         "f(g(4)) = 2(4 + 4) + 3 = 19."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3859,6 +5235,19 @@
         "f(g(4)) = 2(4 + 5) + 3 = 21."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3897,6 +5286,19 @@
         "f(g(4)) = 2(4 + 6) + 3 = 23."
       ],
       "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan nilai fungsi dalam langsung di dalam fungsi luar.",
+          "why": "Substitusi g(4) ke f menghasilkan ungkapan yang sama dengan menghitung g(4) lebih dahulu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3935,6 +5337,19 @@
         "Kalikan suku pertama dengan 16: 1 × 16 = 16."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -3973,6 +5388,19 @@
         "Kalikan suku pertama dengan 16: 2 × 16 = 32."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4011,6 +5439,19 @@
         "Kalikan suku pertama dengan 16: 3 × 16 = 48."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4049,6 +5490,19 @@
         "Kalikan suku pertama dengan 16: 4 × 16 = 64."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4087,6 +5541,19 @@
         "Kalikan suku pertama dengan 16: 5 × 16 = 80."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4125,6 +5592,19 @@
         "Kalikan suku pertama dengan 16: 6 × 16 = 96."
       ],
       "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti empat perkalian dua dengan satu perkalian 16.",
+          "why": "Dari suku pertama ke kelima ada empat langkah; rasio 2 dikalikan empat kali menghasilkan 2⁴ = 16."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4163,6 +5643,19 @@
         "r/7 = 1, sehingga K = 44 × 1 = 44 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4201,6 +5694,19 @@
         "r/7 = 2, sehingga K = 44 × 2 = 88 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4239,6 +5745,19 @@
         "r/7 = 3, sehingga K = 44 × 3 = 132 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4277,6 +5796,19 @@
         "r/7 = 4, sehingga K = 44 × 4 = 176 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4315,6 +5847,19 @@
         "r/7 = 5, sehingga K = 44 × 5 = 220 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4353,6 +5898,19 @@
         "r/7 = 6, sehingga K = 44 × 6 = 264 cm."
       ],
       "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi jari-jari dengan 7 lalu mengalikan 44.",
+          "why": "Memasukkan π = 22/7 ke K = 2πr memberi K = 44(r/7)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4391,6 +5949,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 5 = 10 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4429,6 +6000,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 10 = 20 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4467,6 +6051,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 15 = 30 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4505,6 +6102,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 20 = 40 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4543,6 +6153,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 25 = 50 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4581,6 +6204,19 @@
         "Karena gaya tegak lurus, τ = rF = 2 × 30 = 60 N m."
       ],
       "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghilangkan faktor sinus setelah memeriksa sudut.",
+          "why": "Gaya tegak lurus memberi sin 90° = 1, sehingga τ = rF sin 90° = rF."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4619,6 +6255,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 1 × 10 = 10 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4657,6 +6306,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 2 × 10 = 20 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4695,6 +6357,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 3 × 10 = 30 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4733,6 +6408,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 4 × 10 = 40 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4771,6 +6459,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 5 × 10 = 50 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4809,6 +6510,19 @@
         "Setiap meter air menambah 10 kPa untuk g = 10; 6 × 10 = 60 kPa."
       ],
       "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rumus menjadi tambahan tekanan per meter.",
+          "why": "Untuk ρ = 1.000 kg/m³ dan g = 10 m/s², ρg = 10.000 Pa/m = 10 kPa/m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4847,6 +6561,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 1 × 1 × 10 = 10 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4885,6 +6612,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 2 × 1 × 10 = 20 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4923,6 +6663,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 3 × 1 × 10 = 30 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4961,6 +6714,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 4 × 1 × 10 = 40 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -4999,6 +6765,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 5 × 1 × 10 = 50 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5037,6 +6816,19 @@
         "Karena kalor jenisnya 1 kJ/(kg °C), Q = 6 × 1 × 10 = 60 kJ."
       ],
       "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah kalor jenis ke kJ sebelum mengalikan.",
+          "why": "1.000 J setara 1 kJ, sehingga mengubah satuan sebelum atau setelah perhitungan memberi hasil yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5075,6 +6867,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -10 − 20 = -30 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5113,6 +6918,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -20 − 20 = -40 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5151,6 +6969,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -30 − 20 = -50 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5189,6 +7020,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -40 − 20 = -60 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5227,6 +7071,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -50 − 20 = -70 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5265,6 +7122,19 @@
         "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -60 − 20 = -80 kJ."
       ],
       "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menjumlahkan dua perubahan entalpi bertanda negatif.",
+          "why": "Hukum Hess menjumlahkan ΔH tahapan yang sudah sesuai arah dan koefisien reaksi target."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5303,6 +7173,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 1 = 2 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5341,6 +7224,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 2 = 4 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5379,6 +7275,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 3 = 6 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5417,6 +7326,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 4 = 8 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5455,6 +7377,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 5 = 10 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5493,6 +7428,19 @@
         "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 6 = 12 L."
       ],
       "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai perbandingan suhu mutlak dua kali.",
+          "why": "Pada tekanan dan jumlah mol tetap, V/T tetap sehingga faktor perubahan volume sama dengan faktor perubahan suhu Kelvin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5531,6 +7479,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 10 = 20 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5569,6 +7530,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 20 = 40 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5607,6 +7581,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 30 = 60 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5645,6 +7632,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 40 = 80 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5683,6 +7683,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 50 = 100 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5721,6 +7734,19 @@
         "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 60 = 120 mL."
       ],
       "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
+          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5759,6 +7785,19 @@
         "Bagi jumlah diploid dengan 2: 12/2 = 6."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5797,6 +7836,19 @@
         "Bagi jumlah diploid dengan 2: 24/2 = 12."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5835,6 +7887,19 @@
         "Bagi jumlah diploid dengan 2: 36/2 = 18."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5873,6 +7938,19 @@
         "Bagi jumlah diploid dengan 2: 48/2 = 24."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5911,6 +7989,19 @@
         "Bagi jumlah diploid dengan 2: 60/2 = 30."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5949,6 +8040,19 @@
         "Bagi jumlah diploid dengan 2: 72/2 = 36."
       ],
       "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengambil setengah jumlah diploid.",
+          "why": "Meiosis normal menghasilkan gamet haploid dengan satu dari dua set kromosom."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -5987,6 +8091,19 @@
         "Bagi mol CO₂ dengan 6: 6/6 = 1 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6025,6 +8142,19 @@
         "Bagi mol CO₂ dengan 6: 12/6 = 2 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6063,6 +8193,19 @@
         "Bagi mol CO₂ dengan 6: 18/6 = 3 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6101,6 +8244,19 @@
         "Bagi mol CO₂ dengan 6: 24/6 = 4 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6139,6 +8295,19 @@
         "Bagi mol CO₂ dengan 6: 30/6 = 5 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6177,6 +8346,19 @@
         "Bagi mol CO₂ dengan 6: 36/6 = 6 mol."
       ],
       "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung membagi mol CO₂ dengan enam.",
+          "why": "Persamaan setara memberi rasio 6 mol CO₂ untuk setiap 1 mol glukosa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6215,6 +8397,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 100/10 = 10 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6253,6 +8448,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 200/10 = 20 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6291,6 +8499,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 300/10 = 30 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6329,6 +8550,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 400/10 = 40 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6367,6 +8601,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 500/10 = 50 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6405,6 +8652,19 @@
         "Setiap unit menutup 10 ribu biaya tetap: 600/10 = 60 unit."
       ],
       "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai margin per unit sebagai penutup biaya tetap.",
+          "why": "Di titik impas total margin kontribusi sama dengan biaya tetap, sehingga unit = biaya tetap/margin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6443,6 +8703,19 @@
         "pH dari 10^−1 mol/L adalah 1."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6481,6 +8754,19 @@
         "pH dari 10^−2 mol/L adalah 2."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6519,6 +8805,19 @@
         "pH dari 10^−3 mol/L adalah 3."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6557,6 +8856,19 @@
         "pH dari 10^−4 mol/L adalah 4."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6595,6 +8907,19 @@
         "pH dari 10^−5 mol/L adalah 5."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6633,6 +8958,19 @@
         "pH dari 10^−6 mol/L adalah 6."
       ],
       "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca pangkat negatif sebagai pH.",
+          "why": "Untuk konsentrasi H⁺ = 10^−k, definisi −log₁₀[H⁺] menghasilkan k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6671,6 +9009,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 1 + 3 = 7."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6709,6 +9060,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 2 + 3 = 11."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6747,6 +9111,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 3 + 3 = 15."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6785,6 +9162,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 4 + 3 = 19."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6823,6 +9213,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 5 + 3 = 23."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6861,6 +9264,19 @@
         "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 6 + 3 = 27."
       ],
       "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan x = 2 ke turunan bentuk umum.",
+          "why": "Turunan ax² + bx adalah 2ax + b; pada x = 2 hasilnya 4a + b."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6899,6 +9315,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 4)/2) × 2 = 6."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6937,6 +9366,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 6)/2) × 2 = 8."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -6975,6 +9417,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 8)/2) × 2 = 10."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7013,6 +9468,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 10)/2) × 2 = 12."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7051,6 +9519,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 12)/2) × 2 = 14."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7089,6 +9570,19 @@
         "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 14)/2) × 2 = 16."
       ],
       "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung luas trapesium, bukan antiturunan secara eksplisit.",
+          "why": "Integral fungsi linear yang tidak negatif pada interval ini sama dengan luas trapesium di bawah grafiknya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7127,6 +9621,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 4! = 24."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7165,6 +9672,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 5! = 120."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7203,6 +9723,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 6! = 720."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7241,6 +9774,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 7! = 5040."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7279,6 +9825,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 8! = 40320."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7317,6 +9876,19 @@
         "Semua objek berbeda dan disusun seluruhnya: 9! = 362880."
       ],
       "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis hasil pilihan berurutan sebagai faktorial.",
+          "why": "Perkalian banyak pilihan n × (n − 1) × … × 1 adalah definisi n!."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7355,6 +9927,19 @@
         "Penyebutnya 2^1 = 2."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7393,6 +9978,19 @@
         "Penyebutnya 2^2 = 4."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7431,6 +10029,19 @@
         "Penyebutnya 2^3 = 8."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7469,6 +10080,19 @@
         "Penyebutnya 2^4 = 16."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7507,6 +10131,19 @@
         "Penyebutnya 2^5 = 32."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7545,6 +10182,19 @@
         "Penyebutnya 2^6 = 64."
       ],
       "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung penyebut tanpa menuliskan seluruh perkalian pecahan.",
+          "why": "Perkalian n peluang 1/2 yang independen memberi (1/2)^n = 1/2^n."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7583,6 +10233,19 @@
         "Dua ampere melalui 3 ohm menghasilkan 2 × 3 = 6 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7621,6 +10284,19 @@
         "Dua ampere melalui 4 ohm menghasilkan 2 × 4 = 8 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7659,6 +10335,19 @@
         "Dua ampere melalui 5 ohm menghasilkan 2 × 5 = 10 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7697,6 +10386,19 @@
         "Dua ampere melalui 6 ohm menghasilkan 2 × 6 = 12 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7735,6 +10437,19 @@
         "Dua ampere melalui 7 ohm menghasilkan 2 × 7 = 14 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7773,6 +10488,19 @@
         "Dua ampere melalui 8 ohm menghasilkan 2 × 8 = 16 V."
       ],
       "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan arus dan hambatan ke V = IR.",
+          "why": "Untuk hambatan ohmik, tegangan adalah hasil kali arus dan hambatan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7811,6 +10539,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 2/2 = 1 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7849,6 +10590,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 4/2 = 2 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7887,6 +10641,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 6/2 = 3 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7925,6 +10692,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 8/2 = 4 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -7963,6 +10743,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 10/2 = 5 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8001,6 +10794,19 @@
         "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 12/2 = 6 Ω."
       ],
       "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti dua hambatan identik dengan setengah salah satunya.",
+          "why": "Pada dua cabang identik, 1/Rₑ = 1/R + 1/R = 2/R, sehingga Rₑ = R/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8039,6 +10845,19 @@
         "Tiga waktu paruh berarti bagi delapan: 64/8 = 8 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8077,6 +10896,19 @@
         "Tiga waktu paruh berarti bagi delapan: 128/8 = 16 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8115,6 +10947,19 @@
         "Tiga waktu paruh berarti bagi delapan: 192/8 = 24 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8153,6 +10998,19 @@
         "Tiga waktu paruh berarti bagi delapan: 256/8 = 32 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8191,6 +11049,19 @@
         "Tiga waktu paruh berarti bagi delapan: 320/8 = 40 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8229,6 +11100,19 @@
         "Tiga waktu paruh berarti bagi delapan: 384/8 = 48 g."
       ],
       "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti tiga pembagian dua dengan satu pembagian delapan.",
+          "why": "Tiga kali dikali 1/2 menghasilkan (1/2)³ = 1/8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8267,6 +11151,19 @@
         "Kalikan mol ion dengan 2: 1 × 2 = 2 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8305,6 +11202,19 @@
         "Kalikan mol ion dengan 2: 2 × 2 = 4 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8343,6 +11253,19 @@
         "Kalikan mol ion dengan 2: 3 × 2 = 6 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8381,6 +11304,19 @@
         "Kalikan mol ion dengan 2: 4 × 2 = 8 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8419,6 +11355,19 @@
         "Kalikan mol ion dengan 2: 5 × 2 = 10 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8457,6 +11406,19 @@
         "Kalikan mol ion dengan 2: 6 × 2 = 12 mol elektron."
       ],
       "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan mol ion dengan koefisien elektron.",
+          "why": "Persamaan reaksi yang diberikan membutuhkan dua mol elektron untuk setiap mol Zn²⁺."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8495,6 +11457,19 @@
         "80% = 4/5, jadi (4/5) × 5 = 4 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8533,6 +11508,19 @@
         "80% = 4/5, jadi (4/5) × 10 = 8 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8571,6 +11559,19 @@
         "80% = 4/5, jadi (4/5) × 15 = 12 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8609,6 +11610,19 @@
         "80% = 4/5, jadi (4/5) × 20 = 16 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8647,6 +11661,19 @@
         "80% = 4/5, jadi (4/5) × 25 = 20 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8685,6 +11712,19 @@
         "80% = 4/5, jadi (4/5) × 30 = 24 g."
       ],
       "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah 80% menjadi pecahan 4/5.",
+          "why": "Massa aktual adalah 80% massa teoretis, dan 80/100 sama dengan 4/5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8723,6 +11763,19 @@
         "Setengah dari 2 adalah 1 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8761,6 +11814,19 @@
         "Setengah dari 4 adalah 2 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8799,6 +11865,19 @@
         "Setengah dari 6 adalah 3 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8837,6 +11916,19 @@
         "Setengah dari 8 adalah 4 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8875,6 +11967,19 @@
         "Setengah dari 10 adalah 5 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8913,6 +12018,19 @@
         "Setengah dari 12 adalah 6 °C."
       ],
       "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil setengah molalitas.",
+          "why": "Pada rumus ΔTᵦ = Kᵦm, nilai Kᵦ yang diberikan adalah 0,5 sehingga hasilnya setengah dari m."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8951,6 +12069,19 @@
         "Ambil seperempat dari 4: 4/4 = 1."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -8989,6 +12120,19 @@
         "Ambil seperempat dari 8: 8/4 = 2."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9027,6 +12171,19 @@
         "Ambil seperempat dari 12: 12/4 = 3."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9065,6 +12222,19 @@
         "Ambil seperempat dari 16: 16/4 = 4."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9103,6 +12273,19 @@
         "Ambil seperempat dari 20: 20/4 = 5."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9141,6 +12324,19 @@
         "Ambil seperempat dari 24: 24/4 = 6."
       ],
       "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengambil seperempat dari jumlah keturunan.",
+          "why": "Nilai harapan jumlah aa adalah jumlah keturunan dikalikan peluang aa, yaitu 1/4 pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9179,6 +12375,19 @@
         "Bagi jumlah nukleotida dengan 3: 3/3 = 1."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9217,6 +12426,19 @@
         "Bagi jumlah nukleotida dengan 3: 6/3 = 2."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9255,6 +12477,19 @@
         "Bagi jumlah nukleotida dengan 3: 9/3 = 3."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9293,6 +12528,19 @@
         "Bagi jumlah nukleotida dengan 3: 12/3 = 4."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9331,6 +12579,19 @@
         "Bagi jumlah nukleotida dengan 3: 15/3 = 5."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9369,6 +12630,19 @@
         "Bagi jumlah nukleotida dengan 3: 18/3 = 6."
       ],
       "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi banyak nukleotida dengan tiga.",
+          "why": "Setiap kodon pengode terdiri dari tiga nukleotida dan pada soal menyandi satu asam amino."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9407,6 +12681,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 100 = 110 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9445,6 +12732,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 200 = 220 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9483,6 +12783,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 300 = 330 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9521,6 +12834,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 400 = 440 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9559,6 +12885,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 500 = 550 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9597,6 +12936,19 @@
         "Kalikan modal dengan 1,1: 1,1 × 600 = 660 ribu rupiah."
       ],
       "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan modal awal dan bunga 10% dalam satu faktor.",
+          "why": "Modal ditambah 10% modal sama dengan (1 + 0,1) kali modal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9634,6 +12986,19 @@
         "Sₙ = n(n + 1)/2 = 6 × 7/2 = 21."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9671,6 +13036,19 @@
         "Sₙ = n(n + 1)/2 = 7 × 8/2 = 28."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9708,6 +13086,19 @@
         "Sₙ = n(n + 1)/2 = 8 × 9/2 = 36."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9745,6 +13136,19 @@
         "Sₙ = n(n + 1)/2 = 9 × 10/2 = 45."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9782,6 +13186,19 @@
         "Sₙ = n(n + 1)/2 = 10 × 11/2 = 55."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9819,6 +13236,19 @@
         "Sₙ = n(n + 1)/2 = 11 × 12/2 = 66."
       ],
       "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus yang diperoleh dari pasangan deret maju dan terbalik.",
+          "why": "Dua salinan jumlah memberi n pasangan bernilai n + 1, jadi S = n(n + 1)/2."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9856,6 +13286,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^3) = 3."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9893,6 +13336,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^4) = 4."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9930,6 +13386,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^5) = 5."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -9967,6 +13436,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^6) = 6."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10004,6 +13486,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^7) = 7."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10041,6 +13536,19 @@
         "Gunakan logₐ(aᵏ) = k: log₂(2^8) = 8."
       ],
       "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai identitas logaritma pangkat dengan basis sama.",
+          "why": "Logaritma menanyakan pangkat pada basis; pangkat yang menghasilkan a^k adalah k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10078,6 +13586,19 @@
         "Jumlah akar 3 dan hasil kali 2; x₁² + x₂² = 3² − 2 × 2 = 5."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10115,6 +13636,19 @@
         "Jumlah akar 5 dan hasil kali 6; x₁² + x₂² = 5² − 2 × 6 = 13."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10152,6 +13686,19 @@
         "Jumlah akar 7 dan hasil kali 12; x₁² + x₂² = 7² − 2 × 12 = 25."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10189,6 +13736,19 @@
         "Jumlah akar 9 dan hasil kali 20; x₁² + x₂² = 9² − 2 × 20 = 41."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10226,6 +13786,19 @@
         "Jumlah akar 11 dan hasil kali 30; x₁² + x₂² = 11² − 2 × 30 = 61."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10263,6 +13836,19 @@
         "Jumlah akar 13 dan hasil kali 42; x₁² + x₂² = 13² − 2 × 42 = 85."
       ],
       "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
+          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10300,6 +13886,19 @@
         "C(5, 2) = 5 × 4/2 = 10."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10337,6 +13936,19 @@
         "C(6, 2) = 6 × 5/2 = 15."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10374,6 +13986,19 @@
         "C(7, 2) = 7 × 6/2 = 21."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10411,6 +14036,19 @@
         "C(8, 2) = 8 × 7/2 = 28."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10448,6 +14086,19 @@
         "C(9, 2) = 9 × 8/2 = 36."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10485,6 +14136,19 @@
         "C(10, 2) = 10 × 9/2 = 45."
       ],
       "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menulis pencacahan berurutan yang dibagi dua sebagai kombinasi.",
+          "why": "Setiap tim dua orang muncul dua kali jika urutannya dibedakan; membagi dua menghapus duplikasi itu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10522,6 +14186,19 @@
         "Dengan g = 10, h = 5t²; t = √(5/5) = 1 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10559,6 +14236,19 @@
         "Dengan g = 10, h = 5t²; t = √(20/5) = 2 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10596,6 +14286,19 @@
         "Dengan g = 10, h = 5t²; t = √(45/5) = 3 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10633,6 +14336,19 @@
         "Dengan g = 10, h = 5t²; t = √(80/5) = 4 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10670,6 +14386,19 @@
         "Dengan g = 10, h = 5t²; t = √(125/5) = 5 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10707,6 +14436,19 @@
         "Dengan g = 10, h = 5t²; t = √(180/5) = 6 s."
       ],
       "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
+          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10744,6 +14486,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 12/2 = 6 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10781,6 +14536,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 24/2 = 12 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10818,6 +14586,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 36/2 = 18 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10855,6 +14636,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 48/2 = 24 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10892,6 +14686,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 60/2 = 30 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10929,6 +14736,19 @@
         "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 72/2 = 36 A."
       ],
       "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung arus sumber melalui hambatan pengganti, bukan menjumlahkan arus cabang.",
+          "why": "Hambatan ekuivalen mempertahankan hubungan tegangan dan arus total pada rangkaian paralel yang sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -10966,6 +14786,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 2 = 4 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11003,6 +14836,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 4 = 8 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11040,6 +14886,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 6 = 12 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11077,6 +14936,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 8 = 16 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11114,6 +14986,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 10 = 20 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11151,6 +15036,19 @@
         "Untuk x = 2 m, E = 2k = 2 × 12 = 24 J."
       ],
       "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan ½kx² untuk regangan dua meter.",
+          "why": "Dengan x = 2, faktor ½ × x² sama dengan 2, sehingga E = 2k."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11188,6 +15086,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 2 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11225,6 +15136,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 4 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11262,6 +15186,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 6 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11299,6 +15236,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 8 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11336,6 +15286,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 10 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11373,6 +15336,19 @@
         "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 12 mol."
       ],
       "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyederhanakan koefisien 2 : 2 menjadi 1 : 1.",
+          "why": "Perbandingan mol H₂ yang habis dan H₂O yang terbentuk mengikuti koefisien reaksi setara."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11410,6 +15386,19 @@
         "Kurangi mol asam dengan mol basa: 2 − 1 = 1 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11447,6 +15436,19 @@
         "Kurangi mol asam dengan mol basa: 4 − 2 = 2 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11484,6 +15486,19 @@
         "Kurangi mol asam dengan mol basa: 6 − 3 = 3 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11521,6 +15536,19 @@
         "Kurangi mol asam dengan mol basa: 8 − 4 = 4 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11558,6 +15586,19 @@
         "Kurangi mol asam dengan mol basa: 10 − 5 = 5 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11595,6 +15636,19 @@
         "Kurangi mol asam dengan mol basa: 12 − 6 = 6 mmol."
       ],
       "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengurangi mol asam dengan mol basa.",
+          "why": "Reaksi setara 1 : 1 menghabiskan satu mol HCl untuk setiap mol NaOH; basa membatasi pada soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11632,6 +15686,19 @@
         "Seperempat dari 4 = 1 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11669,6 +15736,19 @@
         "Seperempat dari 8 = 2 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11706,6 +15786,19 @@
         "Seperempat dari 12 = 3 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11743,6 +15836,19 @@
         "Seperempat dari 16 = 4 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11780,6 +15886,19 @@
         "Seperempat dari 20 = 5 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11817,6 +15936,19 @@
         "Seperempat dari 24 = 6 individu."
       ],
       "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai peluang seperempat yang sudah diperoleh dari gamet.",
+          "why": "Nilai harapan jumlah keturunan adalah jumlah keturunan dikali peluang genotipe yang diminta."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11854,6 +15986,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 11 − 40 = 48 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11891,6 +16036,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 12 − 40 = 56 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11928,6 +16086,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 13 − 40 = 64 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -11965,6 +16136,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 14 − 40 = 72 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12002,6 +16186,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 15 − 40 = 80 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12039,6 +16236,19 @@
         "Margin per unit 8 ribu, sehingga 8 × 16 − 40 = 88 ribu rupiah."
       ],
       "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan harga dan biaya variabel sebagai margin per unit.",
+          "why": "Pendapatan dikurangi biaya variabel adalah (harga − biaya variabel) × jumlah, lalu dikurangi biaya tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12076,6 +16286,19 @@
         "Permutasi melingkar = (4 − 1)! = 6."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12113,6 +16336,19 @@
         "Permutasi melingkar = (5 − 1)! = 24."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12150,6 +16386,19 @@
         "Permutasi melingkar = (6 − 1)! = 120."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12187,6 +16436,19 @@
         "Permutasi melingkar = (7 − 1)! = 720."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12224,6 +16486,19 @@
         "Permutasi melingkar = (8 − 1)! = 5040."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12261,6 +16536,19 @@
         "Permutasi melingkar = (9 − 1)! = 40320."
       ],
       "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktorial setelah satu posisi dipatok.",
+          "why": "Mematok satu orang menghilangkan penghitungan ulang susunan yang hanya berbeda karena rotasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12298,6 +16586,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 4."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12335,6 +16636,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 1."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12372,6 +16686,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 2."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12409,6 +16736,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 4."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12446,6 +16786,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 1."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12483,6 +16836,19 @@
         "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 2."
       ],
       "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
+          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12520,6 +16886,19 @@
         "C(1+2,2) = 3 × 2/2 = 3."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12557,6 +16936,19 @@
         "C(2+2,2) = 4 × 3/2 = 6."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12594,6 +16986,19 @@
         "C(3+2,2) = 5 × 4/2 = 10."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12631,6 +17036,19 @@
         "C(4+2,2) = 6 × 5/2 = 15."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12668,6 +17086,19 @@
         "C(5+2,2) = 7 × 6/2 = 21."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12705,6 +17136,19 @@
         "C(6+2,2) = 8 × 7/2 = 28."
       ],
       "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai kombinasi untuk memilih posisi langkah atas.",
+          "why": "Setiap pilihan posisi langkah atas menentukan satu urutan lintasan; posisi lain otomatis langkah kanan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12742,6 +17186,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 1 = 96 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12779,6 +17236,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 2 = 92 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12816,6 +17286,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 3 = 88 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12853,6 +17336,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 4 = 84 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12890,6 +17386,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 5 = 80 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12927,6 +17436,19 @@
         "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 6 = 76 J."
       ],
       "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangi energi awal sebesar usaha gesek per meter.",
+          "why": "Usaha gesek konstan adalah −f × jarak, sehingga energi kinetik berkurang sebesar f × jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -12964,6 +17486,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 4 + 1 = 5."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13001,6 +17536,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 5 + 1 = 6."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13038,6 +17586,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 6 + 1 = 7."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13075,6 +17636,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 7 + 1 = 8."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13112,6 +17686,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 8 + 1 = 9."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13149,6 +17736,19 @@
         "Rasio basa/asam 10 menambah 1 dari pKₐ: 9 + 1 = 10."
       ],
       "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengganti logaritma rasio 10 dengan 1.",
+          "why": "Pada persamaan yang diberikan, log₁₀(10) = 1 sehingga pH satu satuan di atas pKₐ."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13186,6 +17786,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 16/16 × 3 = 3."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13223,6 +17836,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 32/16 × 3 = 6."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13260,6 +17886,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 48/16 × 3 = 9."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13297,6 +17936,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 64/16 × 3 = 12."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13334,6 +17986,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 80/16 × 3 = 15."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13371,6 +18036,19 @@
         "Setiap 16 nilai harapan memberi 3 individu; 96/16 × 3 = 18."
       ],
       "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan tiga per enam belas sebagai faktor nilai harapan.",
+          "why": "Peluang bersama 3/16 dikalikan jumlah individu; mengelompokkan per 16 tidak mengubah perkalian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13408,6 +18086,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 2."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13445,6 +18136,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 3."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13482,6 +18186,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 4."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13519,6 +18236,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 5."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13556,6 +18286,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 6."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13593,6 +18336,19 @@
         "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 7."
       ],
       "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai tinggi pohon pencarian untuk 2^k − 1 elemen.",
+          "why": "Pencarian biner pada susunan tersebut memiliki k tingkat ketika setiap langkah memilih elemen tengah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13630,6 +18386,19 @@
         "Kuadratkan faktor jarak: k = 2² = 4."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13667,6 +18436,19 @@
         "Kuadratkan faktor jarak: k = 3² = 9."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13704,6 +18486,19 @@
         "Kuadratkan faktor jarak: k = 4² = 16."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13741,6 +18536,19 @@
         "Kuadratkan faktor jarak: k = 5² = 25."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13778,6 +18586,19 @@
         "Kuadratkan faktor jarak: k = 6² = 36."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13815,6 +18636,19 @@
         "Kuadratkan faktor jarak: k = 7² = 49."
       ],
       "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengkuadratkan faktor perubahan jarak untuk penyebut fluks.",
+          "why": "Hukum kuadrat terbalik memberi F jauh/F dekat = 1/faktor jarak² untuk luminositas sama."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13852,6 +18686,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 12/4 = 3."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13889,6 +18736,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 16/4 = 4."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13926,6 +18786,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 20/4 = 5."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -13963,6 +18836,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 24/4 = 6."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14000,6 +18886,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 28/4 = 7."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14037,6 +18936,19 @@
         "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 32/4 = 8."
       ],
       "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus titik puncak parabola pendapatan.",
+          "why": "Dari R = aQ − bQ², titik puncaknya terjadi saat Q = a/(2b) untuk b positif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14074,6 +18986,19 @@
         "Setiap 1 cm mewakili 2 km, maka 2 × 2 = 4 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14111,6 +19036,19 @@
         "Setiap 1 cm mewakili 3 km, maka 2 × 3 = 6 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14148,6 +19086,19 @@
         "Setiap 1 cm mewakili 4 km, maka 2 × 4 = 8 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14185,6 +19136,19 @@
         "Setiap 1 cm mewakili 5 km, maka 2 × 5 = 10 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14222,6 +19186,19 @@
         "Setiap 1 cm mewakili 6 km, maka 2 × 6 = 12 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14259,6 +19236,19 @@
         "Setiap 1 cm mewakili 7 km, maka 2 × 7 = 14 km."
       ],
       "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah satu sentimeter peta menjadi kilometer, lalu mengalikannya.",
+          "why": "Konversi cm ke km dapat dilakukan pada skala per sentimeter sebelum menghitung seluruh jarak."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14296,6 +19286,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 2 = 12 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14333,6 +19336,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 3 = 18 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14370,6 +19386,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 4 = 24 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14407,6 +19436,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 5 = 30 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14444,6 +19486,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 6 = 36 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14481,6 +19536,19 @@
         "Untuk pasangan laju ini, d = 6Δt = 6 × 7 = 42 km."
       ],
       "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai faktor enam yang diperoleh dari selisih waktu tempuh.",
+          "why": "Dengan laju 3 dan 6 km/s, Δt = d/3 − d/6 = d/6, maka d = 6Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14518,6 +19586,19 @@
         "10.000 × (1/10)² = 100 × 1 = 100."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14555,6 +19636,19 @@
         "10.000 × (2/10)² = 100 × 4 = 400."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14592,6 +19686,19 @@
         "10.000 × (3/10)² = 100 × 9 = 900."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14629,6 +19736,19 @@
         "10.000 × (4/10)² = 100 × 16 = 1600."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14666,6 +19786,19 @@
         "10.000 × (5/10)² = 100 × 25 = 2500."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14703,6 +19836,19 @@
         "10.000 × (6/10)² = 100 × 36 = 3600."
       ],
       "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan kuadrat frekuensi dan jumlah individu dalam satu operasi.",
+          "why": "Frekuensi aa adalah q² dan nilai harapan adalah jumlah individu dikali frekuensi tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14740,6 +19886,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 5 − 1 = 4."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14777,6 +19936,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 6 − 1 = 5."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14814,6 +19986,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 7 − 1 = 6."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14851,6 +20036,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 8 − 1 = 7."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14888,6 +20086,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 9 − 1 = 8."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14925,6 +20136,19 @@
         "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 10 − 1 = 9."
       ],
       "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah pilihan x yang sudah dihitung sebagai S − 1.",
+          "why": "Untuk x positif dan y = S − x positif, x dapat bernilai 1 sampai S − 1; tiap x menentukan satu y."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14962,6 +20186,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 1 = 2 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -14999,6 +20236,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 2 = 4 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15036,6 +20286,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 3 = 6 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15073,6 +20336,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 4 = 8 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15110,6 +20386,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 5 = 10 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15147,6 +20436,19 @@
         "O₂ pembatas, jadi H₂O = 2 × 6 = 12 mol."
       ],
       "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan O₂ yang telah diperiksa sebagai pembatas.",
+          "why": "Setiap mol O₂ menghasilkan dua mol H₂O menurut koefisien setara, setelah jumlah H₂ dipastikan cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15184,6 +20486,18 @@
         "Cari gagasan yang mencakup kedua kalimat: pemanfaatan sisa sayur menjadi kompos beserta manfaatnya."
       ],
       "quickCondition": "Ide pokok harus sesuai dengan seluruh informasi paragraf, bukan sekadar satu kata yang muncul.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mencari gagasan yang mencakup kedua kalimat.",
+          "why": "Keduanya membicarakan kompos dari sisa sayur dan manfaatnya, sehingga ringkasan harus mencakup keduanya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15219,6 +20533,18 @@
         "Cari pernyataan yang dapat diukur dan memiliki kondisi yang jelas: pilihan B."
       ],
       "quickCondition": "Pernyataan faktual tetap perlu diuji; titik didih air berubah jika tekanannya berubah.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih pernyataan yang dapat diuji dalam kondisi tertentu.",
+          "why": "Titik didih air pada tekanan yang disebutkan dapat diukur; penilaian keindahan atau kesenangan bersifat subjektif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15254,6 +20580,18 @@
         "Gunakan satu penanda jamak: “para siswa”."
       ],
       "quickCondition": "Kata ulang dapat memiliki fungsi lain dalam konteks berbeda; masalah pada pilihan ini adalah pengulangan jamak.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mempertahankan satu penanda jamak.",
+          "why": "Kata “para” sudah menandai jamak, sehingga pengulangan bentuk siswa-siswa dalam pilihan tersebut berlebihan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15289,6 +20627,18 @@
         "Kebiasaan + subjek she/Dini: gunakan goes."
       ],
       "quickCondition": "Pilihan ini berlaku untuk kalimat positif simple present dengan subjek tunggal orang ketiga.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengenali kebiasaan dan subjek orang ketiga tunggal.",
+          "why": "Pada kalimat positif simple present, subjek Dini memakai bentuk kata kerja orang ketiga tunggal “goes”."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15324,6 +20674,18 @@
         "Books jamak → are."
       ],
       "quickCondition": "Bentuk ini sesuai present tense; keterangan waktu lampau dapat mengubah pilihan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca “books” sebagai subjek jamak.",
+          "why": "Dalam present tense, bentuk be untuk subjek jamak adalah “are”."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15359,6 +20721,18 @@
         "Predicted rain berarti hujan diperkirakan, bukan pasti terjadi."
       ],
       "quickCondition": "Kesimpulan dibatasi pada informasi dalam kalimat; prediksi bukan bukti kejadian aktual.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membedakan perkiraan dari kejadian yang pasti.",
+          "why": "Predicted menyatakan ramalan, sehingga kalimat mendukung adanya prediksi hujan, bukan kepastian hujan terjadi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15394,6 +20768,18 @@
         "Pilih sumber yang dibuat pelaku atau saksi pada masa kejadian: surat saksi."
       ],
       "quickCondition": "Sumber primer tetap dapat bias atau keliru dan perlu dibandingkan dengan sumber lain.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih dokumen yang dibuat saksi pada masa kejadian.",
+          "why": "Surat saksi adalah sumber langsung untuk kesaksian penulisnya, meskipun isinya masih perlu diperiksa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15429,6 +20815,18 @@
         "Kronologi berkaitan dengan urutan waktu, bukan pembuktian sebab secara otomatis."
       ],
       "quickCondition": "Dua peristiwa yang berurutan belum tentu memiliki hubungan sebab-akibat.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengaitkan kronologi dengan urutan waktu.",
+          "why": "Menata waktu membantu menganalisis rangkaian kejadian, tetapi urutan saja tidak membuktikan sebab-akibat."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15464,6 +20862,18 @@
         "Kata kuncinya musyawarah untuk keputusan bersama → sila keempat."
       ],
       "quickCondition": "Penerapan nilai Pancasila saling berkaitan; soal meminta hubungan yang paling langsung.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghubungkan musyawarah dengan sila keempat.",
+          "why": "Keputusan bersama melalui permusyawaratan mencerminkan nilai kerakyatan dan permusyawaratan pada sila tersebut."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15499,6 +20909,18 @@
         "Cari penerapan aturan untuk semua tanpa keistimewaan sewenang-wenang: B."
       ],
       "quickCondition": "Kesetaraan hukum tidak menghapus perlindungan prosedural yang memang ditetapkan hukum.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih perlakuan berdasarkan aturan untuk semua.",
+          "why": "Kesetaraan di depan hukum menolak keistimewaan sewenang-wenang berdasarkan kedudukan seseorang."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15534,6 +20956,18 @@
         "Cari hubungan timbal balik antarmanusia: dua siswa berdiskusi."
       ],
       "quickCondition": "Interaksi dapat berlangsung langsung atau melalui media; yang penting ada hubungan sosial timbal balik.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mencari tindakan dan tanggapan timbal balik.",
+          "why": "Dua siswa yang saling menanggapi dalam diskusi menunjukkan hubungan sosial dua arah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15569,6 +21003,18 @@
         "Beda tinggi sama dalam jarak lebih pendek → lereng lebih curam."
       ],
       "quickCondition": "Perbandingan ini mengandaikan skala peta dan interval kontur yang sama.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membandingkan jarak garis kontur dengan kecuraman.",
+          "why": "Dengan interval dan skala sama, beda tinggi yang sama dalam jarak horizontal lebih pendek berarti kemiringan lebih besar."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15604,6 +21050,18 @@
         "P → Q, P, maka Q."
       ],
       "quickCondition": "Kesimpulan mengikuti premis yang diasumsikan benar; ini bukan pemeriksaan keadaan alarm nyata.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menuliskan pola modus ponens dengan simbol.",
+          "why": "Jika P mengharuskan Q dan P benar, Q mengikuti; di soal Q adalah lampu berkedip."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15639,6 +21097,18 @@
         "Cari data suhu dan pembanding, bukan kesan visual."
       ],
       "quickCondition": "Data tersebut belum otomatis membuktikan sebab; faktor cuaca dan desain pengukuran tetap perlu diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mencari data suhu dan lokasi pembanding.",
+          "why": "Pengukuran yang relevan dan pembanding membantu menilai perubahan, meski faktor lain masih perlu dikendalikan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15674,6 +21144,18 @@
         "Telusuri rujukan “karena itu” ke kalimat sebelumnya: genangan."
       ],
       "quickCondition": "Jawaban hanya menyimpulkan hubungan yang dinyatakan, bukan penyebab lain yang tidak disebut.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menelusuri rujukan “karena itu”.",
+          "why": "Frasa tersebut mengacu pada jalan tergenang sebagai alasan penggunaan jalur alternatif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15709,6 +21191,18 @@
         "Samples jamak + kegiatan rutin yang dikenai tindakan → are stored."
       ],
       "quickCondition": "Gunakan bentuk ini untuk present passive; waktu lampau memerlukan bentuk yang berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan subjek jamak, waktu rutin, dan bentuk pasif.",
+          "why": "Samples menerima tindakan; present passive untuk subjek jamak memakai are + past participle."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15744,6 +21238,18 @@
         "If it rains → we will postpone."
       ],
       "quickCondition": "First conditional digunakan untuk kemungkinan masa depan; tidak semua kalimat if memakai pola ini.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengenali pola first conditional pada kedua klausa.",
+          "why": "Klausa if memakai present simple, sedangkan klausa utama memakai will dan kata kerja dasar."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15779,6 +21285,18 @@
         "Titik awal 2020 → since."
       ],
       "quickCondition": "Present perfect sesuai jika pekerjaan berlanjut hingga saat berbicara, sesuai konteks kalimat.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengenali 2020 sebagai titik awal.",
+          "why": "Since menandai kapan suatu keadaan dimulai; for dipakai untuk lama durasinya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15814,6 +21332,18 @@
         "Perubahan ke kedudukan lebih tinggi → mobilitas vertikal naik."
       ],
       "quickCondition": "Klasifikasi ini bergantung pada perubahan kedudukan sosial, bukan sekadar lokasi kerja.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat melihat perubahan kedudukan ke tingkat lebih tinggi.",
+          "why": "Promosi mengubah posisi sosial ke atas sehingga termasuk mobilitas vertikal naik."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15849,6 +21379,18 @@
         "Belajar norma melalui teman sebaya → kelompok sebaya sebagai agen sosialisasi."
       ],
       "quickCondition": "Agen sosialisasi lain seperti keluarga dan sekolah juga dapat berperan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghubungkan teman sebaya dengan pembelajaran norma.",
+          "why": "Kelompok sebaya berperan sebagai agen sosialisasi ketika norma dipelajari melalui interaksi dengannya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15884,6 +21426,18 @@
         "Periksa provenance dan silang informasi, bukan memilih secara acak."
       ],
       "quickCondition": "Perbedaan tanggal juga dapat berasal dari perbedaan kalender atau definisi peristiwa; jangan langsung menuduh palsu.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat merangkum kritik sumber sebagai pemeriksaan asal dan silang informasi.",
+          "why": "Asal, konteks, dan sumber pembanding membantu menilai keandalan dokumen sebelum menarik kesimpulan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15919,6 +21473,18 @@
         "Tentukan alternatif terbaik yang tidak dipilih: menonton pertunjukan."
       ],
       "quickCondition": "Nilai biaya peluang bergantung pada alternatif terbaik yang benar-benar tersedia.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mencari alternatif terbaik yang dilepas.",
+          "why": "Biaya peluang adalah manfaat dari alternatif terbaik yang tidak dipilih, bukan seluruh alternatif yang mungkin."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15954,6 +21520,18 @@
         "Kalikan koefisien dengan indeks H: 2 × 3 = 6."
       ],
       "quickCondition": "Koefisien mengalikan seluruh rumus, sedangkan indeks hanya unsur yang mengikutinya.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan koefisien dengan indeks atom H.",
+          "why": "Setiap molekul NH₃ mengandung tiga H; dua molekul berarti 2 × 3 atom H."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -15989,6 +21567,18 @@
         "Katup menjaga darah mengalir satu arah dan mencegah aliran balik."
       ],
       "quickCondition": "Gangguan katup dapat menyebabkan aliran balik; jawaban menjelaskan fungsi katup normal.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyebut dampak katup pada arah aliran.",
+          "why": "Perbedaan tekanan membuka atau menutup katup sehingga aliran balik dibatasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16024,6 +21614,18 @@
         "Korelasi pada survei tidak otomatis membuktikan sebab."
       ],
       "quickCondition": "Kesimpulan yang lebih kuat memerlukan desain dan bukti tambahan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menolak kesimpulan sebab dari korelasi saja.",
+          "why": "Hubungan pada survei bisa dipengaruhi faktor lain atau arah hubungan yang berbeda, sehingga memerlukan pengujian lanjutan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16059,6 +21661,18 @@
         "Pilih data yang dapat ditelusuri dan menyebut waktu serta metode."
       ],
       "quickCondition": "Sumber resmi tetap harus diperiksa kesesuaian wilayah, tahun, definisi, dan metodenya.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih data dengan waktu dan metode yang dapat ditelusuri.",
+          "why": "Informasi sumber dan metode memungkinkan orang lain memeriksa dasar klaim kuantitatif."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16094,6 +21708,18 @@
         "Batasi kesimpulan pada dua orang yang benar-benar diamati."
       ],
       "quickCondition": "Data dua orang tidak cukup untuk menyimpulkan preferensi seluruh populasi.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membatasi kesimpulan pada pengamatan yang tersedia.",
+          "why": "Dua pengamatan saja tidak cukup untuk memastikan sifat seluruh siswa di sekolah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16129,6 +21755,18 @@
         "Subjek tunggal + past passive → was completed."
       ],
       "quickCondition": "Gunakan bentuk ini untuk tindakan lampau yang sudah selesai pada subjek tunggal.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggabungkan subjek tunggal dan petunjuk waktu lampau.",
+          "why": "Experiment menerima tindakan pada waktu lampau, sehingga bentuk pasifnya was + past participle."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16164,6 +21802,18 @@
         "20 − 12 = 8."
       ],
       "quickCondition": "Diasumsikan setiap siswa termasuk tepat salah satu kelompok: menyerahkan atau tidak.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengurangkan yang menyerahkan dari jumlah keseluruhan.",
+          "why": "Setiap siswa termasuk sudah atau belum menyerahkan; jumlah yang belum adalah pelengkap dari jumlah yang sudah."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16199,6 +21849,18 @@
         "If I had … → I would read …"
       ],
       "quickCondition": "Pola ini sesuai konteks hipotetis masa kini; bentuk conditional lain memiliki fungsi berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai pola if + past dan would + kata kerja dasar.",
+          "why": "Pola second conditional menyatakan situasi hipotetis dan akibatnya, bukan laporan kejadian lampau biasa."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16234,6 +21896,18 @@
         "Pilih kritik yang menghormati hak orang lain, bukan ancaman atau pelanggaran privasi."
       ],
       "quickCondition": "Penilaian hukum pada kasus konkret memerlukan konteks dan ketentuan yang berlaku.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih kritik yang menghormati hak orang lain.",
+          "why": "Kebebasan berpendapat tetap perlu dijalankan dengan menghormati hak orang lain dan ketentuan hukum."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16269,6 +21943,18 @@
         "Checks and balances = pembatasan dan pengawasan antar-kewenangan."
       ],
       "quickCondition": "Bentuk dan kewenangan lembaga harus mengikuti konstitusi dan hukum negara yang dibahas.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat merangkum checks and balances sebagai pengawasan antar-kewenangan.",
+          "why": "Pembagian kewenangan dan mekanisme saling mengawasi membantu membatasi penyalahgunaan kekuasaan."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16304,6 +21990,18 @@
         "Ingat dua unsur: tingkat harga umum dan berlangsung terus-menerus."
       ],
       "quickCondition": "Pengukuran inflasi memakai indeks dan periode tertentu; perubahan satu harga tidak cukup.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memeriksa dua unsur definisi inflasi.",
+          "why": "Inflasi adalah kenaikan tingkat harga umum secara berkelanjutan; kenaikan satu barang saja belum cukup."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16339,6 +22037,18 @@
         "Variasi ketahanan + seleksi → varian tahan lebih banyak diwariskan."
       ],
       "quickCondition": "Resistansi juga dapat menyebar melalui transfer gen; soal hanya menanyakan seleksi atas variasi yang sudah ada.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghubungkan variasi ketahanan dengan keberhasilan reproduksi.",
+          "why": "Varian tahan dapat bertahan dan bereproduksi lebih banyak sehingga proporsinya meningkat pada generasi berikutnya."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16374,6 +22084,18 @@
         "Baca koefisien 1 dan 1 → perbandingan 1 : 1."
       ],
       "quickCondition": "Perbandingan ini mengacu pada jumlah yang bereaksi, bukan selalu jumlah mula-mula.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membaca rasio langsung dari koefisien.",
+          "why": "Dalam persamaan setara, koefisien HCl dan NaOH sama-sama 1 sehingga mol yang bereaksi berbanding 1 : 1."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16409,6 +22131,18 @@
         "Mitigasi dilakukan sebelum kejadian: kenali risiko dan siapkan evakuasi."
       ],
       "quickCondition": "Tindakan rinci harus disesuaikan dengan jenis bahaya dan arahan otoritas setempat.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengenali persiapan sebelum bencana sebagai mitigasi.",
+          "why": "Pemetaan bahaya, jalur, dan latihan evakuasi mengurangi risiko sebelum kejadian."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16443,6 +22177,18 @@
         "Sebagian XII ⊂ klub, dan klub ⊂ pembaca jurnal; maka sebagian XII membaca jurnal."
       ],
       "quickCondition": "“Sebagian” menyatakan setidaknya satu; kebalikan dari semua anggota membaca jurnal tidak otomatis benar.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengikuti hubungan sebagian anggota kelas ke klub lalu ke pembaca jurnal.",
+          "why": "Siswa yang termasuk klub juga termasuk pembaca jurnal karena semua anggota klub membaca jurnal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16477,6 +22223,18 @@
         "Jangan membalik implikasi: Q dapat terjadi tanpa P."
       ],
       "quickCondition": "Kesimpulan hujan dapat diperkuat oleh bukti lain, tetapi tidak mengikuti premis itu saja.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memeriksa apakah implikasi dibalik.",
+          "why": "P → Q tidak berarti Q → P; Q bisa terjadi karena kondisi selain P."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16511,6 +22269,18 @@
         "Kalikan faktor: 1,2 × 0,8 = 0,96 = 96% dari awal."
       ],
       "quickCondition": "Persentase kedua dihitung dari harga setelah kenaikan, bukan dari harga awal.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengalikan faktor kenaikan dan penurunan.",
+          "why": "Naik 20% mengalikan 1,2; turun 20% dari harga baru mengalikan 0,8, sehingga hasilnya 0,96 harga awal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16545,6 +22315,18 @@
         "Ada 2 hasil yang cocok dari 4 hasil sama peluang: 1/2."
       ],
       "quickCondition": "Koin seimbang dan lemparan independen; tepat satu berbeda dari paling sedikit satu.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menghitung hasil yang cocok dibanding semua hasil sama peluang.",
+          "why": "Tepat satu gambar muncul pada GA dan AG dari empat hasil koin seimbang yang sama peluang."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16579,6 +22361,18 @@
         "20/4 = 5."
       ],
       "quickCondition": "Rata-rata aritmetika menggunakan jumlah semua nilai dibagi banyak data.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai jumlah data lalu membagi banyak data.",
+          "why": "Rata-rata aritmetika didefinisikan sebagai jumlah seluruh nilai dibagi jumlah nilai."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16613,6 +22407,18 @@
         "Δv/Δt = 12/3 = 4 m/s²."
       ],
       "quickCondition": "Nilai ini percepatan rata-rata; tidak memerlukan asumsi percepatan konstan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung memasukkan perubahan kecepatan dan waktu.",
+          "why": "Percepatan rata-rata adalah Δv/Δt; kecepatan awal nol membuat perubahan kecepatan sama dengan kecepatan akhir."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16647,6 +22453,18 @@
         "Saat hanya pelarut ditambah, mol zat terlarut tetap."
       ],
       "quickCondition": "Tidak berlaku jika zat terlarut hilang, menguap, mengendap, atau bereaksi.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menyoroti besaran yang tetap selama pengenceran.",
+          "why": "Menambah pelarut mengubah volume, tetapi tidak menambah atau menghilangkan zat terlarut pada asumsi soal."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16681,6 +22499,18 @@
         "Pada respirasi aerob, O₂ menjadi akseptor elektron terakhir."
       ],
       "quickCondition": "Ini untuk rantai transpor elektron aerob; organisme anaerob dapat memakai akseptor lain.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menamai peran O₂ pada akhir rantai transpor elektron.",
+          "why": "O₂ menerima elektron di akhir rantai dan bersama proton membentuk air."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16715,6 +22545,18 @@
         "Moved indoors = tempat berubah; still began at 4 = waktu tetap."
       ],
       "quickCondition": "Jangan menyimpulkan hujan berhenti atau latihan dibatalkan karena tidak disebutkan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memisahkan informasi tempat dan waktu.",
+          "why": "Moved indoors mengubah tempat; still began at 4 menyatakan waktu mulai tetap."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16749,6 +22591,18 @@
         "Cari alternatif terbaik yang dilepas: pekerjaan B."
       ],
       "quickCondition": "Nilai peluang dapat mencakup manfaat nonuang dan bergantung pada alternatif yang tersedia.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mencari manfaat alternatif terbaik yang dilepas.",
+          "why": "Memilih satu pekerjaan mengorbankan manfaat pekerjaan alternatif terbaik yang tidak dipilih."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16783,6 +22637,18 @@
         "Cari ukuran pemahaman dan pembanding, bukan ciri yang tidak terkait."
       ],
       "quickCondition": "Validitas tes, pemilihan kelompok, dan faktor lain masih perlu diperiksa.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memilih ukuran pemahaman dan kelompok pembanding.",
+          "why": "Keduanya menyediakan data yang relevan untuk membandingkan perubahan serta mempertimbangkan pengaruh lain."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16817,6 +22683,18 @@
         "Jangan menambahkan jadwal Sabtu yang tidak disebutkan."
       ],
       "quickCondition": "Pernyataan ini berhati-hati: tidak menyatakan jadwal Sabtu bukan bukti mutlak tentang semua keadaan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menolak tambahan informasi yang tidak dinyatakan.",
+          "why": "Jadwal Senin–Jumat dan fakta bahwa hari ini Sabtu tidak menjelaskan apakah ada jadwal khusus Sabtu."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16851,6 +22729,18 @@
         "3⁶ ≡ 1 (mod 7) dan 100 ≡ 4 (mod 6), maka 3^100 ≡ 3⁴ ≡ 4."
       ],
       "quickCondition": "Periode pangkat harus diperiksa untuk basis dan modulus yang digunakan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mereduksi pangkat 100 menggunakan periode enam.",
+          "why": "Karena 3⁶ ≡ 1 modulo 7 dan 100 bersisa 4 modulo 6, sisanya sama dengan 3⁴ modulo 7."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16885,6 +22775,18 @@
         "Jumlah solusi tak negatif tiga variabel = C(5 + 3 − 1, 3 − 1) = C(7,2) = 21."
       ],
       "quickCondition": "Variabel boleh bernilai nol dan urutan (a,b,c) dibedakan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai rumus kombinasi yang merangkum susunan bintang dan sekat.",
+          "why": "Lima bintang dan dua sekat dapat disusun dengan memilih dua posisi sekat dari tujuh posisi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16919,6 +22821,18 @@
         "R total = 6/2 + 2 = 5 Ω; I = 10/5 = 2 A."
       ],
       "quickCondition": "Kedua 6 Ω benar-benar paralel dan sumber dianggap ideal.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat langsung mengganti dua hambatan identik paralel dengan setengahnya.",
+          "why": "Dua 6 Ω paralel setara 3 Ω; hambatan itu seri dengan 2 Ω dan hukum Ohm memberi arus total."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16953,6 +22867,18 @@
         "H maksimum ∝ v² pada sudut dan g sama, sehingga (2v/v)² = 4 : 1."
       ],
       "quickCondition": "Sudut sama dan tidak nol, gravitasi sama, hambatan udara diabaikan, dan tinggi diukur dari titik luncur.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membandingkan kuadrat faktor perubahan kecepatan.",
+          "why": "Pada sudut dan gravitasi sama, tinggi maksimum berbanding v² sehingga kecepatan dua kali memberi tinggi empat kali."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -16987,6 +22913,18 @@
         "Rasio yang tersedia sama dengan 4 : 3, sehingga produk sesuai koefisiennya yaitu 2 mol."
       ],
       "quickCondition": "Persamaan setara dan reaksi dianggap sempurna tanpa reaksi samping.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengenali jumlah pereaksi sebagai satu paket koefisien.",
+          "why": "Empat mol Al dan tiga mol O₂ sesuai koefisien reaksi setara dan menghasilkan dua mol Al₂O₃ jika reaksi sempurna."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17021,6 +22959,18 @@
         "Dua kelas sama besar → 10%/2 = 5% masing-masing."
       ],
       "quickCondition": "Pembagian sama rata adalah asumsi yang diberikan; frekuensi observasi dapat bervariasi.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membagi total rekombinan ke dua kelas yang sama besar.",
+          "why": "Dengan asumsi kedua kelas sama peluang, masing-masing memperoleh setengah dari total frekuensi rekombinasi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17055,6 +23005,18 @@
         "Pohon: sisi = simpul − 1 = 19."
       ],
       "quickCondition": "Rumus n − 1 memerlukan graf terhubung tanpa siklus; graf umum bisa memiliki jumlah sisi berbeda.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memakai sifat jumlah sisi pada pohon.",
+          "why": "Graf terhubung tanpa siklus adalah pohon, dan setiap pohon dengan n simpul memiliki n − 1 sisi."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17089,6 +23051,18 @@
         "T ∝ a^(3/2); 4^(3/2) = 8."
       ],
       "quickCondition": "Bintang pusat sama dan massa planet diabaikan dibanding massa bintang.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah T² ∝ a³ menjadi T ∝ a^(3/2).",
+          "why": "Untuk bintang pusat yang sama, mengambil akar positif memberi rasio periode √(4³) = 8."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17123,6 +23097,18 @@
         "Ambil nilai mutlak perbandingan persentase: 3/2 = 1,5."
       ],
       "quickCondition": "Ini perkiraan lokal dan kedua persentase harus dihitung dengan dasar yang konsisten.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat membandingkan nilai mutlak dua persentase perubahan.",
+          "why": "Elastisitas adalah rasio persentase perubahan kuantitas terhadap harga; nilai mutlak −3%/2% adalah 1,5."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17157,6 +23143,18 @@
         "100/500 = 0,2, jadi kemiringan 20%."
       ],
       "quickCondition": "Penyebut adalah jarak horizontal, bukan panjang miring permukaan lereng.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat mengubah rasio beda tinggi terhadap jarak menjadi persen.",
+          "why": "Kemiringan persen adalah beda tinggi dibagi jarak horizontal lalu dikali 100%."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17191,6 +23189,18 @@
         "Untuk laju 8 dan 4 km/s, d = 8Δt = 8 × 15 = 120 km."
       ],
       "quickCondition": "Kedua gelombang berangkat bersamaan dan menempuh jarak sama dengan laju yang dianggap konstan.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat menggunakan faktor delapan dari selisih waktu tempuh.",
+          "why": "Dengan laju 4 dan 8 km/s, Δt = d/4 − d/8 = d/8, sehingga d = 8Δt."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,
@@ -17225,6 +23235,18 @@
         "2q(1 − q) = 2 × 0,2 × 0,8 = 32%."
       ],
       "quickCondition": "Rumus 2pq mengasumsikan kesetimbangan Hardy–Weinberg untuk dua alel.",
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cara cepat memasukkan p = 1 − q langsung ke rumus heterozigot.",
+          "why": "Frekuensi heterozigot adalah 2pq dan p + q = 1, sehingga dapat ditulis 2q(1 − q)."
+        }
+      ],
       "source": {
         "kind": "original",
         "exam": null,

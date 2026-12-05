@@ -188,4 +188,7 @@ test('regenerating retains teacher review only for unchanged content', () => {
   const changedTrick = structuredClone(original);
   changedTrick.quick[0] += ' Berubah.';
   assert.equal(preserveReview(changedTrick, reviewed).source.review, 'draft');
+  const changedRelationship = structuredClone(original);
+  changedRelationship.comparison[0].why += ' Berubah.';
+  assert.equal(preserveReview(changedRelationship, reviewed).source.review, 'draft');
 });

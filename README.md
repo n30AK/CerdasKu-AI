@@ -12,8 +12,9 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Misi 10 menit** dengan target kecil, XP, streak, lencana, dan refleksi tanpa menghukum siswa yang terlewat.
 - **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
+- **Dua cara berdampingan**: langkah umum dan cepat disorot, lalu hubungan, alasan, dan batas berlaku ditampilkan; semua pemetaan contoh masih memerlukan review guru.
 - **Nara, AI Tutor**: rancangan tutor bahasa Indonesia yang menjelaskan bertahap, memakai analogi, dan menerima pertanyaan tanpa menghakimi.
-- **Literasi**: bacaan singkat dengan sumber, lisensi, audio/TTS, dan kuis pemahaman.
+- **Literasi dan suara**: bacaan ringkas dan pemutar rekaman manusia pilihan pengguna. Belum ada rekaman manusia bawaan; tidak ada suara sintetis pengganti.
 - **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
 - **Bank kelas X–XII**: masing-masing 90 contoh dengan pilihan jawaban, pembahasan, dan filter kelas/mapel.
 - **Bank UMPTN & PTN**: 93 contoh latihan dengan teori dan trik cepat; arsip soal resmi per tahun belum tersedia.
@@ -30,6 +31,7 @@ cerdasku-ai/
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
 │   ├── index.html
 │   ├── progress.js
+│   ├── comparison-ui.js / comparison.css # dua cara dan pemutar rekaman manusia lokal
 │   ├── catalog-ui.js / exam-bank.js # katalog kelas, UMPTN/PTN dan OSN offline
 │   └── test/                       # tes logika dan interaksi demo
 ├── content/exam-bank.json          # sumber bersama web dan Android

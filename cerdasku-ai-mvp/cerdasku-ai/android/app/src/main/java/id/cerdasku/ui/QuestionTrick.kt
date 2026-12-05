@@ -1,6 +1,6 @@
 package id.cerdasku.ui
 
-/** A trick is carried with its exact source question, never chosen only by subject. */
+/** A solution is carried with its exact source question, never chosen only by subject. */
 data class QuestionTrick(
     val subject: String,
     val topic: String,
@@ -8,4 +8,10 @@ data class QuestionTrick(
     val steps: List<String>,
     val condition: String,
     val origin: String,
-)
+    val id: String,
+    val general: List<String>,
+    val answerText: String?,
+    val links: List<ComparisonLink>,
+) {
+    fun asComparison() = SolutionComparison(id, general, steps, condition, answerText, links)
+}
