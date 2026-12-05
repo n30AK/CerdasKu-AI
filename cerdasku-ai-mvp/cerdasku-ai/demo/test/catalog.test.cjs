@@ -134,12 +134,59 @@ test('Android bundles the shared catalogue, grade collection and context-aware t
   const screen = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ExamCatalogScreen.kt'), 'utf8');
   assert.match(gradle, /assets\.srcDir\(rootProject\.file\("\.\.\/content"\)\)/);
   assert.match(screen, /assets\.open\("exam-bank\.json"\)/);
-  assert.match(activity, /"Latihan" -> ExamCatalogScreen\(collection = "sma", onContext = selectCatalogQuestion/);
-  assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn", onContext = selectCatalogQuestion/);
-  assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn", onContext = selectCatalogQuestion/);
+  assert.match(activity, /"Latihan" -> ExamCatalogScreen\(collection = "sma", audio = audio, onContext = selectCatalogQuestion/);
+  assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn", audio = audio, onContext = selectCatalogQuestion/);
+  assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn", audio = audio, onContext = selectCatalogQuestion/);
   assert.match(activity, /SubjectCard\("⚛️", "Fisika"[^\n]+\{ onStart\(1\) \}/);
   assert.match(activity, /context = activeTrick/);
   assert.doesNotMatch(activity, /TrickScreen\(onSpeak = \{ speak\("Untuk persamaan kuadrat/);
   assert.match(screen, /grade == "Semua kelas" \|\| item.grade == grade/);
   assert.match(screen, /onContext\(item.asTrick\(\)\)/);
+});
+
+test('all current examples have explicit, valid how/why links and future records may omit them', () => {
+  assert.equal(catalog.questions.length, 465);
+  for (const q of catalog.questions) {
+    assert.ok(q.comparison?.length, `missing authored link for ${q.id}`);
+    for (const link of q.comparison) {
+      assert.ok(link.general.every(i => Number.isInteger(i) && i >= 0 && i < q.general.length), q.id);
+      assert.ok(link.quick.every(i => Number.isInteger(i) && i >= 0 && i < q.quick.length), q.id);
+      assert.ok(link.how.trim() && link.why.trim(), q.id);
+    }
+  }
+  const fall = question('ptn-jatuh');
+  assert.match(fall.comparison[0].why, /½gt².*5t²/);
+  assert.deepEqual(fall.comparison[1].general, [1]);
+  assert.deepEqual(fall.comparison[1].quick, [1]);
+  assert.match(question('latihan-sma-xii-xii-ohm-1').comparison[0].why, /hasil kali arus dan hambatan/);
+  assert.match(question('kurasi-osn-kepler').comparison[0].why, /√\(4³\) = 8/);
+  const withoutLinks = copy(catalog);
+  delete withoutLinks.questions[0].comparison;
+  assert.deepEqual(validateCatalog(withoutLinks), [], 'an unreviewed new record may omit mappings');
+});
+
+test('validator rejects missing explanations, duplicate and out-of-range step links', () => {
+  const sample = copy(catalog);
+  sample.questions[0].comparison = [
+    { general: [0, 0], quick: [0], how: 'Bagaimana', why: 'Mengapa' },
+    { general: [99], quick: [-1], how: 'Bagaimana', why: '' },
+  ];
+  const errors = validateCatalog(sample).join('\n');
+  assert.match(errors, /comparison\[0\]/);
+  assert.match(errors, /comparison\[1\]/);
+  sample.questions[0].comparison = [];
+  assert.match(validateCatalog(sample).join('\n'), /at least one relationship/);
+});
+
+test('student web and Android do not substitute generated speech for human recordings', () => {
+  const project = path.resolve(__dirname, '../..');
+  const web = fs.readFileSync(path.join(project, 'demo/index.html'), 'utf8');
+  const comparison = fs.readFileSync(path.join(project, 'demo/comparison-ui.js'), 'utf8');
+  const android = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
+  const humanAudio = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/HumanAudio.kt'), 'utf8');
+  assert.doesNotMatch(web + comparison, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.doesNotMatch(android + humanAudio, /TextToSpeech/);
+  assert.match(comparison, /Belum ada rekaman bawaan/);
+  assert.match(humanAudio, /ActivityResultContracts\.OpenDocument/);
+  assert.match(humanAudio, /uri\.scheme != "content"/);
 });

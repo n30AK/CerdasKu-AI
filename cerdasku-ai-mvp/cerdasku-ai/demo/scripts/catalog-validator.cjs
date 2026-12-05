@@ -66,6 +66,19 @@ function validateCatalog(catalog) {
     if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
     if (!text(item.topic) || !text(item.prompt)) fail(where, 'topic and prompt are required');
     if (!strings(item.general)) fail(where, 'general solution steps are required');
+    // Optional, deliberately authored cross-links. Never infer relationships from
+    // matching indices: two methods may have different numbers of steps.
+    if (item.comparison !== undefined) {
+      if (!Array.isArray(item.comparison) || item.comparison.length === 0) fail(where, 'comparison must contain at least one relationship');
+      else item.comparison.forEach((link, i) => {
+        const validIndices = (indices, steps) => Array.isArray(indices) && indices.length > 0
+          && Array.isArray(steps) && new Set(indices).size === indices.length
+          && indices.every(n => Number.isInteger(n) && n >= 0 && n < steps.length);
+        if (!link || typeof link !== 'object' || Array.isArray(link)
+          || !validIndices(link.general, item.general) || !validIndices(link.quick, item.quick)
+          || !text(link.how) || !text(link.why)) fail(`${where}.comparison[${i}]`, 'valid step references, how and why are required');
+      });
+    }
     if (!strings(item.options) || item.options.length < 2 || item.options.length > 5) fail(where, '2–5 answer options are required');
     else if (new Set(item.options.map(option => option.trim().toLocaleLowerCase('id-ID'))).size !== item.options.length) fail(where, 'answer options must be distinct');
     if (typeof item.answer !== 'string' || !/^[A-E]$/.test(item.answer) || !Array.isArray(item.options) || item.answer.charCodeAt(0) - 65 >= item.options.length) {

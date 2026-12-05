@@ -5,6 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { preserveReview } = require('./review-preservation.cjs');
+const { templateComparison, curatedComparison } = require('./comparison-explanations.cjs');
 const file = path.resolve(__dirname, '../../content/exam-bank.json');
 const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
 const generated = [];
@@ -13,6 +14,7 @@ const source = { kind: 'original', exam: null, year: null, name: 'Contoh orisina
 function add(collection, grade, template, subject, topic, build) {
   for (let n = 1; n <= 6; n++) {
     const { prompt, value, general, quick, quickCondition } = build(n);
+    const comparison = templateComparison(template, general, quick);
     if (!Number.isSafeInteger(value)) throw new Error(`${template}: expected an integer answer`);
     // Rotate plausible neighbouring numeric distractors so the key is not fixed.
     const candidates = [value, value - 1, value + 1, value + 2];
@@ -22,7 +24,7 @@ function add(collection, grade, template, subject, topic, build) {
       id: `latihan-${collection}-${grade ? grade.toLowerCase() + '-' : ''}${template}-${n}`,
       collection, ...(grade ? { grade } : {}), subject, topic, prompt,
       options: choices.map(String), answer: String.fromCharCode(65 + choices.indexOf(value)),
-      general, quick, quickCondition, source: { ...source },
+      general, quick, quickCondition, ...(comparison ? { comparison } : {}), source: { ...source },
       generation: { set: 'original-variants-v1', template, variant: n },
     });
   }
@@ -422,7 +424,8 @@ add('osn', null, 'osn-limiting', 'Kimia', 'Pereaksi pembatas', n => {
 
 const curated = require('./curated-examples.cjs');
 for (const item of curated) {
-  generated.push({ ...item, source: { ...source }, generation: { set: 'original-curated-v1' } });
+  const comparison = curatedComparison(item);
+  generated.push({ ...item, ...(comparison ? { comparison } : {}), source: { ...source }, generation: { set: 'original-curated-v1' } });
 }
 const previousById = new Map(catalog.questions.map(q => [q.id, q]));
 const existing = catalog.questions.filter(q => !['original-variants-v1', 'original-curated-v1'].includes(q.generation?.set));

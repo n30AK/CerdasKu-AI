@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'catalog-ui.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'comparison-ui.js', 'comparison.css', 'catalog-ui.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -21,7 +21,7 @@ class DemoResources extends ResourceLoader {
   }
 }
 
-async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false } = {}) {
+async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false } = {}) {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error));
@@ -38,6 +38,7 @@ async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedSt
       };
       window.scrollTo = () => {};
       window.confirm = () => true;
+      window.matchMedia = query => ({ matches: reduceMotion && query.includes('prefers-reduced-motion'), media: query });
       if (blockedStorage) {
         Object.defineProperty(window, 'localStorage', {
           configurable: true,
@@ -365,10 +366,10 @@ test('class X, XI, XII catalogue supports grade/subject filters, pagination, and
   assert.match(view().textContent, /90 soal/);
   assert.match(view().querySelector('.bank-question').textContent, /Kelas X/);
   const firstId = view().querySelector('[data-bank-action="select"]').dataset.questionId;
-  clickButton(dom, 'Berikutnya');
+  click(dom, '.bank-pagination button:last-child');
   assert.match(view().textContent, /Halaman 2 dari 8/);
   assert.notEqual(view().querySelector('[data-bank-action="select"]').dataset.questionId, firstId);
-  clickButton(dom, 'Sebelumnya');
+  click(dom, '.bank-pagination button:first-child');
   assert.equal(view().querySelector('[data-bank-action="select"]').dataset.questionId, firstId);
   change('select[aria-label="Kelas"]', 'XI');
   assert.match(view().textContent, /90 soal/);
@@ -459,4 +460,161 @@ test('individually written language and OSN astronomy questions are discoverable
   assert.match(view().textContent, /Astronomi.*Hukum Kepler/s);
   assert.match(view().textContent, /4\^\(3\/2\) = 8/);
   assert.doesNotMatch(view().textContent, /persamaan kuadrat/i);
+});
+
+test('physics comparison animates actual steps, then highlights authored links on both sides', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const select = dom.window.document.querySelector('select[aria-label="Mata pelajaran"]');
+  select.value = 'Fisika';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  const card = dom.window.document.querySelector('[data-question-id="ptn-jatuh"]').closest('.bank-question');
+  card.querySelector('summary').click();
+  const comparison = card.querySelector('.comparison');
+  assert.equal(comparison.querySelectorAll('.compare-panel').length, 2);
+  assert.match(comparison.querySelector('.compare-general').textContent, /h = ½gt²/);
+  assert.match(comparison.querySelector('.compare-quick').textContent, /h = 5t²/);
+  assert.equal(comparison.querySelectorAll('.compare-step-active').length, 0);
+  const next = comparison.querySelector('[data-compare-action="next"]');
+  next.click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
+  assert.equal(comparison.querySelectorAll('.compare-general .compare-step-active').length, 1);
+  assert.equal(comparison.querySelectorAll('.compare-quick .compare-step-active').length, 0);
+  for (let i = 0; i < 4; i++) next.click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Hubungan kedua cara · 1\/2/);
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /Bagaimana:.*Mengapa:.*½gt².*5t²/);
+  assert.ok(comparison.querySelector('.compare-general .compare-step:first-child').classList.contains('compare-step-active'));
+  assert.ok(comparison.querySelector('.compare-quick .compare-step:first-child').classList.contains('compare-step-active'));
+  assert.ok(comparison.querySelector('.compare-link').classList.contains('compare-link-active'));
+  next.click();
+  assert.ok(comparison.querySelector('.compare-general .compare-step:nth-child(2)').classList.contains('compare-step-active'));
+  assert.ok(comparison.querySelector('.compare-quick .compare-step:nth-child(2)').classList.contains('compare-step-active'));
+  next.click();
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /Kunci untuk diperiksa: C\. 4 s/);
+  assert.equal(next.disabled, true);
+  comparison.querySelector('[data-compare-action="previous"]').click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /2\/2/);
+});
+
+test('practice and trick comparisons stay tied to the active question and explain the derivation', async t => {
+  const dom = await openDemo(t);
+  dom.window.startPractice(1);
+  click(dom, '.option:nth-child(2)');
+  click(dom, '.quiz-actions .btn-primary');
+  let comparison = dom.window.document.querySelector('.comparison');
+  assert.match(comparison.textContent, /45 = 5t²/);
+  for (let i = 0; i < 4; i++) comparison.querySelector('[data-compare-action="next"]').click();
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /Menyusun ulang h = ½gt²/);
+  assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
+  clickButton(dom, 'Lihat trik terkait');
+  comparison = dom.window.document.querySelector('.comparison');
+  assert.equal(comparison.dataset.compareId, 'physics-fall');
+  assert.match(comparison.textContent, /= 3 s/);
+  assert.doesNotMatch(comparison.textContent, /faktorisasi|persamaan kuadrat/i);
+  dom.window.startPractice(0);
+  clickButton(dom, 'Lihat trik terkait');
+  assert.equal(dom.window.document.querySelector('.comparison').dataset.compareId, 'math-quadratic');
+  assert.doesNotMatch(dom.window.document.querySelector('.comparison').textContent, /45 = 5t²/);
+});
+
+test('missing or malformed relationship metadata never invents a correspondence', async t => {
+  const dom = await openDemo(t);
+  dom.window.CerdasKuExamBank.questions[0].comparison = [{ general: [999], quick: [0], how: 'salah', why: 'salah' }];
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.bank-question .comparison');
+  const next = comparison.querySelector('[data-compare-action="next"]');
+  for (let i = 0; i < 5; i++) next.click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /belum tersedia/i);
+  assert.equal(comparison.querySelectorAll('.compare-step-active').length, 0);
+  assert.equal(comparison.querySelector('.compare-link-active'), null);
+  assert.doesNotMatch(comparison.querySelector('.compare-stage-body').textContent, /salah/);
+});
+
+test('authored explanation text is escaped even inside step-link metadata', async t => {
+  const dom = await openDemo(t);
+  const q = dom.window.CerdasKuExamBank.questions[0];
+  q.comparison[0].how = '<img src=x onerror=alert(1)>';
+  q.comparison[0].why = '"><svg onload=alert(2)>';
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.bank-question .comparison');
+  const next = comparison.querySelector('[data-compare-action="next"]');
+  for (let i = 0; i < 5; i++) next.click();
+  assert.equal(comparison.querySelector('img'), null);
+  assert.equal(comparison.querySelector('svg[onload]'), null);
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /<img src=x/);
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /<svg onload/);
+});
+
+test('reduced motion uses manual steps and does not automatically start animation', async t => {
+  const dom = await openDemo(t, { reduceMotion: true });
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.bank-question .comparison');
+  assert.equal(comparison.querySelector('[data-compare-action="play"]').disabled, true);
+  assert.match(comparison.querySelector('.compare-motion-note').textContent, /Gerak dikurangi/);
+  comparison.querySelector('[data-compare-action="next"]').click();
+  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
+});
+
+test('animation is opt-in, can be paused, and stops on navigation', async t => {
+  const dom = await openDemo(t);
+  let callback;
+  let clears = 0;
+  dom.window.setInterval = fn => { callback = fn; return 123; };
+  dom.window.clearInterval = () => { clears++; };
+  click(dom, '#sideNav [data-view="ptn"]');
+  const comparison = dom.window.document.querySelector('.bank-question .comparison');
+  const play = comparison.querySelector('[data-compare-action="play"]');
+  assert.equal(callback, undefined);
+  play.click();
+  assert.match(play.textContent, /Jeda/);
+  callback();
+  assert.equal(comparison.dataset.stage, '1');
+  play.click();
+  assert.equal(clears, 1);
+  assert.match(play.textContent, /Putar/);
+  play.click();
+  click(dom, '#sideNav [data-view="home"]');
+  assert.equal(clears, 2);
+});
+
+test('selected audio stays local and scoped to a question and side; replacement and removal revoke URLs', async t => {
+  const dom = await openDemo(t);
+  const revoked = [];
+  let counter = 0;
+  dom.window.URL.createObjectURL = () => `blob:recording-${++counter}`;
+  dom.window.URL.revokeObjectURL = url => revoked.push(url);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const first = dom.window.document.querySelector('.bank-question .comparison');
+  assert.match(first.textContent, /Belum ada rekaman bawaan/);
+  assert.equal(first.querySelectorAll('audio:not([hidden])').length, 0);
+  const general = first.querySelector('input[data-human-audio="general"]');
+  const audioFile = new dom.window.File(['audio'], 'narator.mp3', { type: 'audio/mpeg' });
+  Object.defineProperty(general, 'files', { configurable: true, value: [audioFile] });
+  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.equal(first.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-1');
+  assert.equal(first.querySelector('audio[data-human-player="quick"]').hidden, true);
+  const other = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
+  assert.equal(other.querySelector('audio[data-human-player="general"]').hidden, true);
+
+  const invalid = new dom.window.File(['not audio'], 'not-audio.txt', { type: 'text/plain' });
+  Object.defineProperty(general, 'files', { configurable: true, value: [invalid] });
+  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.match(first.querySelector('.compare-audio-status').textContent, /valid/);
+  assert.equal(first.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-1');
+  assert.deepEqual(revoked, []);
+  Object.defineProperty(general, 'files', { configurable: true, value: [audioFile] });
+  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.deepEqual(revoked, ['blob:recording-1']);
+
+  // Re-rendering restores the same local URL only for this exact question and side.
+  click(dom, '[data-bank-action="select"][data-question-id="ptn-kuadrat"][data-option="0"]');
+  const restored = dom.window.document.querySelector('.bank-question .comparison');
+  assert.equal(restored.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-2');
+  assert.equal(restored.querySelector('audio[data-human-player="quick"]').hidden, true);
+  restored.querySelector('audio').dispatchEvent(new dom.window.Event('error'));
+  assert.match(restored.querySelector('.compare-audio-status').textContent, /tidak dapat diputar/);
+  restored.querySelector('[data-audio-remove="general"]').click();
+  assert.deepEqual(revoked, ['blob:recording-1', 'blob:recording-2']);
+  assert.equal(restored.querySelector('audio').hidden, true);
+  assert.match(restored.querySelector('.compare-audio-status').textContent, /Belum tersedia/);
 });
