@@ -46,3 +46,12 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle :app:assembleDebug --no-daemon
+      - name: Verify shared catalogue in APK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('app/build/outputs/apk/debug/app-debug.apk') as apk:
+              assert apk.read('assets/exam-bank.json') == Path('../content/exam-bank.json').read_bytes()
+          print('APK contains the current shared catalogue.')
+          PY
