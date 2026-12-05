@@ -1,0 +1,27 @@
+name: Student demo tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    defaults:
+      run:
+        working-directory: cerdasku-ai-mvp/cerdasku-ai/demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: cerdasku-ai-mvp/cerdasku-ai/demo/package-lock.json
+      - run: npm ci
+      - run: npm test

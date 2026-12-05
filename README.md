@@ -24,7 +24,10 @@ Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank so
 ```text
 cerdasku-ai/
 ├── README.md
-├── demo/index.html                 # prototype siswa: interaktif, mandiri, data lokal
+├── demo/                           # prototype siswa: latihan dan pengulangan lokal
+│   ├── index.html
+│   ├── progress.js
+│   └── test/                       # tes logika dan interaksi demo
 ├── admin-dashboard/index.html      # prototype admin: analitik dan CRUD demo lokal
 ├── android/                        # project Kotlin + Jetpack Compose
 │   ├── README.md
@@ -43,9 +46,19 @@ cerdasku-ai/
 
 ## Coba sekarang
 
-- Buka `demo/index.html` untuk menjelajahi pengalaman siswa.
-- Buka `admin-dashboard/index.html` untuk melihat dashboard admin.
-- Keduanya mandiri tanpa instalasi dan menyimpan beberapa progres di browser lokal.
+- Buka `cerdasku-ai-mvp/cerdasku-ai/demo/index.html` untuk menjelajahi pengalaman siswa.
+- Buka `cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/index.html` untuk melihat dashboard admin.
+- Keduanya mandiri tanpa instalasi. Demo siswa mencatat latihan dan jadwal pengulangan di browser lokal, bukan di Supabase. Detail dan keterbatasannya ada di `cerdasku-ai-mvp/cerdasku-ai/demo/README.md`.
+
+### Tes demo siswa
+
+```bash
+cd cerdasku-ai-mvp/cerdasku-ai/demo
+npm ci
+npm test
+```
+
+Tes memerlukan Node.js 18+; membuka demo tidak memerlukan Node.js. Tes mencakup logika progres dan interaksi halaman menggunakan jsdom, bukan pengujian Android atau Supabase.
 
 ## Setup dasar
 
