@@ -16,11 +16,13 @@ data class DemoQuestion(
     val general: List<String>,
     val comparisonHow: String,
     val comparisonWhy: String,
+    val detailedLinks: List<ComparisonLink>? = null,
 ) {
     fun asTrick() = QuestionTrick(
         subject = subject, topic = topic, prompt = prompt, steps = listOf(trick), condition = trickCondition,
         origin = "Demo", id = id, general = general, answerText = options.getOrNull(correct),
-        links = listOf(ComparisonLink(general.indices.toList(), listOf(0), comparisonHow, comparisonWhy)),
+        links = detailedLinks ?: listOf(ComparisonLink(general.indices.toList(), listOf(0), comparisonHow, comparisonWhy)),
+        comparisonDepth = if (detailedLinks == null) "summary" else "detailed",
     )
 }
 
@@ -35,7 +37,21 @@ val sampleQuestions = listOf(
         "math-quadratic",
         listOf("Faktorkan x² − 5x + 6 menjadi (x − 2)(x − 3) = 0.", "Setiap faktor sama dengan nol; akar-akarnya 2 dan 3."),
         "Cara cepat mencari pasangan faktor yang diperlukan untuk faktorisasi di sisi umum.",
-        "Mengalikan (x − 2)(x − 3) menghasilkan x² − (2 + 3)x + 2 × 3; jumlah dan hasil kali pasangan menentukan koefisiennya."
+        "Mengalikan (x − 2)(x − 3) menghasilkan x² − (2 + 3)x + 2 × 3; jumlah dan hasil kali pasangan menentukan koefisiennya.",
+        detailedLinks = listOf(
+            ComparisonLink(listOf(0), listOf(0),
+                "Kembangkan faktor yang sama seperti pada cara umum.",
+                "(x − 2)(x − 3) = x² − 3x − 2x + 6 = x² − (2 + 3)x + 2 × 3 = x² − 5x + 6.",
+                "Mulai dari faktor x dikurangi dua, dikali x dikurangi tiga. Kalikan setiap suku. Hasilnya x kuadrat dikurangi tiga x dikurangi dua x ditambah enam, atau x kuadrat dikurangi lima x ditambah enam. Angka lima berasal dari jumlah dua dan tiga, sedangkan enam berasal dari hasil kalinya."),
+            ComparisonLink(listOf(0), listOf(0),
+                "Generalisasi pengembangan untuk ax² + bx + c dengan a ≠ 0 dan akar x₁, x₂.",
+                "a(x − x₁)(x − x₂) = ax² − a(x₁ + x₂)x + ax₁x₂. Pencocokan koefisien memberi −a(x₁ + x₂) = b dan ax₁x₂ = c, jadi jumlah akar −b/a dan hasil kalinya c/a.",
+                "Untuk koefisien utama a tidak nol, bentuk faktor umumnya adalah a kali x dikurangi x satu, kali x dikurangi x dua. Jika dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar. Samakan dengan a x kuadrat ditambah b x ditambah c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a dan hasil kali akar adalah c dibagi a."),
+            ComparisonLink(listOf(1), listOf(0),
+                "Gunakan jumlah dan hasil kali itu untuk memilih pasangan dan kembali ke faktor.",
+                "Di soal ini a = 1, b = −5, c = 6, maka jumlah = 5 dan hasil kali = 6. Pasangan 2 dan 3 memenuhi keduanya; faktor bernilai nol memberi akar 2 dan 3.",
+                "Di soal ini a sama dengan satu, b negatif lima, dan c enam. Jadi jumlah akar lima dan hasil kali akar enam. Pasangan dua dan tiga memenuhi keduanya. Karena x dikurangi dua atau x dikurangi tiga sama dengan nol, akar-akarnya adalah dua dan tiga."),
+        ),
     ),
     DemoQuestion(
         "Fisika", "Gerak jatuh bebas",

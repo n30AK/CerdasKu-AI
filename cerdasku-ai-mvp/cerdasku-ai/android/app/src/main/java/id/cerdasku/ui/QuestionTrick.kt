@@ -12,6 +12,8 @@ data class QuestionTrick(
     val general: List<String>,
     val answerText: String?,
     val links: List<ComparisonLink>,
+    val comparisonDepth: String = "summary",
+    val conditionSpeech: String? = null,
 ) {
-    fun asComparison() = SolutionComparison(id, general, steps, condition, answerText, links)
+    fun asComparison() = SolutionComparison(id, general, steps, condition, answerText, links, comparisonDepth = comparisonDepth, conditionSpeech = conditionSpeech)
 }

@@ -172,6 +172,7 @@ test('all current examples have explicit, valid how/why links and future records
   assert.match(question('kurasi-osn-kepler').comparison[0].why, /√\(4³\) = 8/);
   const withoutLinks = copy(catalog);
   delete withoutLinks.questions[0].comparison;
+  delete withoutLinks.questions[0].comparisonDepth;
   assert.deepEqual(validateCatalog(withoutLinks), [], 'an unreviewed new record may omit mappings');
 });
 
@@ -188,17 +189,55 @@ test('validator rejects missing explanations, duplicate and out-of-range step li
   assert.match(validateCatalog(sample).join('\n'), /at least one relationship/);
 });
 
-test('student web and Android do not substitute generated speech for human recordings', () => {
+test('web and Android expose clearly labelled platform TTS separately from optional recordings', () => {
   const project = path.resolve(__dirname, '../..');
-  const web = fs.readFileSync(path.join(project, 'demo/index.html'), 'utf8');
   const comparison = fs.readFileSync(path.join(project, 'demo/comparison-ui.js'), 'utf8');
-  const android = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
+  const speech = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/SpeechNarration.kt'), 'utf8');
   const humanAudio = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/HumanAudio.kt'), 'utf8');
-  assert.doesNotMatch(web + comparison, /speechSynthesis|SpeechSynthesisUtterance/);
-  assert.doesNotMatch(android + humanAudio, /TextToSpeech/);
-  assert.match(comparison, /Belum ada rekaman bawaan/);
+  const manifest = fs.readFileSync(path.join(project, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+  assert.match(comparison, /SpeechSynthesisUtterance/);
+  assert.match(comparison, /suara sintetis Bahasa Indonesia/);
+  assert.match(speech, /TextToSpeech/);
+  assert.match(speech, /Locale\("id", "ID"\)/);
+  assert.match(manifest, /android\.intent\.action\.TTS_SERVICE/);
+  assert.match(comparison, /Rekaman tambahan \(opsional\)/);
   assert.match(humanAudio, /ActivityResultContracts\.OpenDocument/);
   assert.match(humanAudio, /uri\.scheme != "content"/);
+});
+
+test('detailed quadratic derivations explain factor expansion, coefficients, identity and answer for every variant', () => {
+  const { rootSquaresComparison } = require('../scripts/comparison-explanations.cjs');
+  const rows = [question('ptn-kuadrat'), ...catalog.questions.filter(q => q.generation?.template === 'ptn-root-squares')];
+  assert.equal(rows.length, 7);
+  for (const row of rows) {
+    const first = row.id === 'ptn-kuadrat' ? 2 : row.generation.variant;
+    const second = row.id === 'ptn-kuadrat' ? 5 : first + 1;
+    const sum = first + second, product = first * second;
+    assert.equal(row.comparisonDepth, 'detailed');
+    assert.deepEqual(row.comparison, rootSquaresComparison(first, second, row.id === 'ptn-kuadrat' ? 1 : 0));
+    assert.equal(Number(row.options[row.answer.charCodeAt(0) - 65]), first * first + second * second);
+    assert.match(row.comparison[0].why, new RegExp(`x² − ${sum}x \\+ ${product}`));
+    assert.match(row.comparison[1].why, /a\(x − x₁\)\(x − x₂\).*ax₁x₂/);
+    assert.match(row.comparison[2].why, /−b\/a.*c\/a/);
+    assert.match(row.comparison[3].why, /\(x₁ \+ x₂\)².*2x₁x₂/);
+    assert.match(row.comparison[4].why, new RegExp(`= ${first * first + second * second}`));
+    assert.ok(row.comparison.every(link => link.speech?.length > 40));
+  }
+});
+
+test('detailed labels require complete authored speech, while summary and absent links remain supported', () => {
+  const sample = copy(catalog);
+  sample.questions[0].comparison[0].speech = '';
+  assert.match(validateCatalog(sample).join('\n'), /speech.*required/);
+  sample.questions[0].comparison[0].speech = 'x'.repeat(2001);
+  assert.match(validateCatalog(sample).join('\n'), /speech.*2000/);
+  sample.questions[0].comparisonDepth = 'automatic';
+  assert.match(validateCatalog(sample).join('\n'), /comparisonDepth/);
+  delete sample.questions[0].comparison;
+  sample.questions[0].comparisonDepth = 'detailed';
+  assert.match(validateCatalog(sample).join('\n'), /requires authored relationships/);
+  delete sample.questions[0].comparisonDepth;
+  assert.deepEqual(validateCatalog(sample), []);
 });
 
 test('OSN materials have explicitly authored comparisons with valid theory and strategy references', () => {

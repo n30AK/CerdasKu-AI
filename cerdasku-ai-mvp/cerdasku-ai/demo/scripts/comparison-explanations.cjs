@@ -135,6 +135,49 @@ const curatedExplanations = {
 };
 const curatedIds = new Set(Object.keys(curatedExplanations));
 
+// A worked derivation for these exact monic, positive-integer root examples.
+// `speech` is authored separately so the TTS engine need not guess how to read
+// subscripts, superscripts and mathematical operators. Both representations
+// must be reviewed together with the question and its two solution methods.
+function rootSquaresComparison(first, second, squareQuickIndex = 0) {
+  if (![first, second].every(n => Number.isSafeInteger(n) && n > 0) || ![0, 1].includes(squareQuickIndex)) {
+    throw new Error('root-squares derivation requires two positive integer roots and a valid quick step');
+  }
+  const sum = first + second, product = first * second, answer = first ** 2 + second ** 2;
+  return [
+    {
+      general: [0], quick: [0],
+      how: `Kembangkan faktor pada cara umum: (x − ${first})(x − ${second}) = x² − ${second}x − ${first}x + ${product}.`,
+      why: `Gabungkan suku x: x² − (${first} + ${second})x + ${first} × ${second} = x² − ${sum}x + ${product}. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.`,
+      speech: `Mulai dari faktor pada cara umum, x dikurangi ${first}, dikali x dikurangi ${second}. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi ${second} x, dikurangi ${first} x, ditambah ${product}. Gabungkan suku x menjadi x kuadrat dikurangi ${sum} x ditambah ${product}. Angka ${sum} berasal dari jumlah ${first} dan ${second}; angka ${product} berasal dari hasil kali keduanya.`,
+    },
+    {
+      general: [0], quick: [0],
+      how: 'Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.',
+      why: 'a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.',
+      speech: 'Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar.',
+    },
+    {
+      general: [0], quick: [0],
+      how: 'Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.',
+      why: `Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −${sum}, c = ${product}; jumlah = ${sum}, hasil kali = ${product}.`,
+      speech: `Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif ${sum}, dan c adalah ${product}. Maka jumlah akar ${sum} dan hasil kali akar ${product}.`,
+    },
+    {
+      general: [1], quick: [squareQuickIndex],
+      how: 'Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.',
+      why: '(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.',
+      speech: 'Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan.',
+    },
+    {
+      general: [1], quick: [squareQuickIndex],
+      how: `Masukkan jumlah ${sum} dan hasil kali ${product} ke identitas tersebut.`,
+      why: `x₁² + x₂² = ${sum}² − 2 × ${product} = ${sum ** 2} − ${2 * product} = ${answer}; sama dengan ${first}² + ${second}² pada cara umum.`,
+      speech: `Masukkan jumlah akar ${sum} dan hasil kali akar ${product}. Jumlah kuadrat akar sama dengan ${sum} kuadrat dikurangi dua kali ${product}, yaitu ${sum ** 2} dikurangi ${2 * product}, hasilnya ${answer}. Ini sama dengan ${first} kuadrat ditambah ${second} kuadrat pada cara umum.`,
+    },
+  ];
+}
+
 function templateComparison(template, general, quick) {
   const explanation = templateExplanations[template];
   if (!explanation) return undefined;
@@ -149,4 +192,4 @@ function curatedComparison(item) {
   return [{ general: [0], quick: [0], how, why }];
 }
 
-module.exports = { templateComparison, curatedComparison, templateExplanations, curatedIds };
+module.exports = { templateComparison, curatedComparison, rootSquaresComparison, templateExplanations, curatedIds };

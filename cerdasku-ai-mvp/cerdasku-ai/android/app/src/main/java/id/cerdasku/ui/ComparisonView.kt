@@ -54,6 +54,7 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
     var playing by remember(comparison) { mutableStateOf(false) }
     val current = stages[index.coerceIn(stages.indices)]
     val motionEnabled = ValueAnimator.areAnimatorsEnabled()
+    val speech = audio.speech
 
     DisposableEffect(comparison.id, audio) { onDispose { audio.stopFor(comparison.id) } }
     LaunchedEffect(playing, index, stages.size) {
@@ -75,6 +76,12 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
                 audio.syncedStage(comparison)?.let { index = it }
                 delay(150)
             }
+        }
+    }
+    LaunchedEffect(comparison, speech.activeId, speech.playback, speech.stageIndex, motionEnabled) {
+        if (speech.playback == SpeechPlayback.LOADING || speech.playback == SpeechPlayback.PLAYING) playing = false
+        if (speech.activeId == comparison.id && motionEnabled && speech.stageIndex in stages.indices) {
+            index = speech.stageIndex
         }
     }
 
@@ -101,8 +108,10 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
             color = if (current.linked) ComparePurple else CompareMuted, fontSize = 10.sp, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         )
+        SpeechNarrationControls(comparison, audio)
+        DerivationExplanation(comparison, index)
         Column(
-            Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp)).padding(10.dp)
+            Modifier.fillMaxWidth().padding(top = 10.dp).background(Color.White, RoundedCornerShape(12.dp)).padding(10.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
         ) {
             Text(current.title, color = ComparePurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
@@ -114,6 +123,7 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
             }
             TextButton(modifier = Modifier.weight(1f), enabled = motionEnabled, onClick = {
                 audio.pause()
+                speech.stop()
                 if (playing) playing = false else { if (index == stages.lastIndex) index = 0; playing = true }
             }) { Text(if (playing) "Ⅱ Jeda" else if (index == stages.lastIndex) "↻ Ulang" else "▶ Putar", fontSize = 10.sp, textAlign = TextAlign.Center) }
             TextButton(modifier = Modifier.weight(1f), enabled = index < stages.lastIndex, onClick = { audio.pauseFor(comparison.id); playing = false; index += 1 }) {
@@ -126,6 +136,31 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
         )
         HumanAudioControls(comparison, audio, motionEnabled)
         Text("Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.", color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 10.dp))
+    }
+}
+
+@Composable
+private fun DerivationExplanation(comparison: SolutionComparison, stageIndex: Int) {
+    val links = comparison.validLinks()
+    val selectedLink = stageIndex - (1 + comparison.general.size + comparison.quick.size)
+    Column(Modifier.fillMaxWidth().padding(top = 12.dp).background(Color.White, RoundedCornerShape(14.dp)).padding(12.dp)) {
+        Text(
+            if (links.isEmpty()) "Asal trik belum tersedia" else if (comparison.hasDetailedExplanation()) "Asal trik, langkah demi langkah" else "Ringkasan hubungan kedua cara",
+            color = Color(0xFF29215F), fontWeight = FontWeight.Bold, fontSize = 12.sp,
+        )
+        Text(
+            if (links.isEmpty()) "Belum ada hubungan khusus yang ditulis. Bandingkan kedua cara dan tanyakan kepada guru."
+            else if (comparison.hasDetailedExplanation()) "Ikuti alasan dari langkah umum hingga cara cepat."
+            else "Uraian mendalam untuk soal ini belum ditulis; berikut hubungan singkat yang tersedia.",
+            color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 4.dp),
+        )
+        links.forEachIndexed { i, link ->
+            Column(Modifier.fillMaxWidth().padding(top = 7.dp)
+                .background(if (selectedLink == i) Color(0xFFF0EEFF) else Color.Transparent, RoundedCornerShape(9.dp)).padding(6.dp)) {
+                Text("${i + 1}. Bagaimana: ${link.how}", color = CompareInk, fontSize = 11.sp, lineHeight = 17.sp)
+                Text("Mengapa: ${link.why}", color = CompareInk, fontSize = 11.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 3.dp))
+            }
+        }
     }
 }
 

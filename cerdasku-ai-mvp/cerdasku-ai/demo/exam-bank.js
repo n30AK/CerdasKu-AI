@@ -48,8 +48,31 @@
           "quick": [
             0
           ],
-          "how": "Cara umum mencari kedua akar; cara cepat mengambil jumlah dan hasil kalinya dari koefisien.",
-          "why": "Akar 2 dan 5 memang berjumlah 7 dan berhasil kali 10, sesuai hubungan koefisien untuk persamaan ini."
+          "how": "Kembangkan faktor pada cara umum: (x − 2)(x − 5) = x² − 5x − 2x + 10.",
+          "why": "Gabungkan suku x: x² − (2 + 5)x + 2 × 5 = x² − 7x + 10. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 2, dikali x dikurangi 5. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 5 x, dikurangi 2 x, ditambah 10. Gabungkan suku x menjadi x kuadrat dikurangi 7 x ditambah 10. Angka 7 berasal dari jumlah 2 dan 5; angka 10 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −7, c = 10; jumlah = 7, hasil kali = 10.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 7, dan c adalah 10. Maka jumlah akar 7 dan hasil kali akar 10."
         },
         {
           "general": [
@@ -58,10 +81,24 @@
           "quick": [
             1
           ],
-          "how": "Kiri menguadratkan tiap akar; kanan memakai jumlah dan hasil kali tanpa menghitung akar satu per satu.",
-          "why": "Mengembangkan (x₁ + x₂)² lalu mengurangi 2x₁x₂ menghasilkan x₁² + x₂²."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            1
+          ],
+          "how": "Masukkan jumlah 7 dan hasil kali 10 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 7² − 2 × 10 = 49 − 20 = 29; sama dengan 2² + 5² pada cara umum.",
+          "speech": "Masukkan jumlah akar 7 dan hasil kali akar 10. Jumlah kuadrat akar sama dengan 7 kuadrat dikurangi dua kali 10, yaitu 49 dikurangi 20, hasilnya 29. Ini sama dengan 2 kuadrat ditambah 5 kuadrat pada cara umum."
         }
-      ]
+      ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali."
     },
     {
       "id": "ptn-peluang",
@@ -13585,20 +13622,66 @@
       "quick": [
         "Jumlah akar 3 dan hasil kali 2; x₁² + x₂² = 3² − 2 × 2 = 5."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 1)(x − 2) = x² − 2x − 1x + 2.",
+          "why": "Gabungkan suku x: x² − (1 + 2)x + 1 × 2 = x² − 3x + 2. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 1, dikali x dikurangi 2. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 2 x, dikurangi 1 x, ditambah 2. Gabungkan suku x menjadi x kuadrat dikurangi 3 x ditambah 2. Angka 3 berasal dari jumlah 1 dan 2; angka 2 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −3, c = 2; jumlah = 3, hasil kali = 2.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 3, dan c adalah 2. Maka jumlah akar 3 dan hasil kali akar 2."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 3 dan hasil kali 2 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 3² − 2 × 2 = 9 − 4 = 5; sama dengan 1² + 2² pada cara umum.",
+          "speech": "Masukkan jumlah akar 3 dan hasil kali akar 2. Jumlah kuadrat akar sama dengan 3 kuadrat dikurangi dua kali 2, yaitu 9 dikurangi 4, hasilnya 5. Ini sama dengan 1 kuadrat ditambah 2 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -13635,20 +13718,66 @@
       "quick": [
         "Jumlah akar 5 dan hasil kali 6; x₁² + x₂² = 5² − 2 × 6 = 13."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 2)(x − 3) = x² − 3x − 2x + 6.",
+          "why": "Gabungkan suku x: x² − (2 + 3)x + 2 × 3 = x² − 5x + 6. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 2, dikali x dikurangi 3. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 3 x, dikurangi 2 x, ditambah 6. Gabungkan suku x menjadi x kuadrat dikurangi 5 x ditambah 6. Angka 5 berasal dari jumlah 2 dan 3; angka 6 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −5, c = 6; jumlah = 5, hasil kali = 6.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 5, dan c adalah 6. Maka jumlah akar 5 dan hasil kali akar 6."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 5 dan hasil kali 6 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 5² − 2 × 6 = 25 − 12 = 13; sama dengan 2² + 3² pada cara umum.",
+          "speech": "Masukkan jumlah akar 5 dan hasil kali akar 6. Jumlah kuadrat akar sama dengan 5 kuadrat dikurangi dua kali 6, yaitu 25 dikurangi 12, hasilnya 13. Ini sama dengan 2 kuadrat ditambah 3 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -13685,20 +13814,66 @@
       "quick": [
         "Jumlah akar 7 dan hasil kali 12; x₁² + x₂² = 7² − 2 × 12 = 25."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 3)(x − 4) = x² − 4x − 3x + 12.",
+          "why": "Gabungkan suku x: x² − (3 + 4)x + 3 × 4 = x² − 7x + 12. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 3, dikali x dikurangi 4. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 4 x, dikurangi 3 x, ditambah 12. Gabungkan suku x menjadi x kuadrat dikurangi 7 x ditambah 12. Angka 7 berasal dari jumlah 3 dan 4; angka 12 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −7, c = 12; jumlah = 7, hasil kali = 12.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 7, dan c adalah 12. Maka jumlah akar 7 dan hasil kali akar 12."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 7 dan hasil kali 12 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 7² − 2 × 12 = 49 − 24 = 25; sama dengan 3² + 4² pada cara umum.",
+          "speech": "Masukkan jumlah akar 7 dan hasil kali akar 12. Jumlah kuadrat akar sama dengan 7 kuadrat dikurangi dua kali 12, yaitu 49 dikurangi 24, hasilnya 25. Ini sama dengan 3 kuadrat ditambah 4 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -13735,20 +13910,66 @@
       "quick": [
         "Jumlah akar 9 dan hasil kali 20; x₁² + x₂² = 9² − 2 × 20 = 41."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 4)(x − 5) = x² − 5x − 4x + 20.",
+          "why": "Gabungkan suku x: x² − (4 + 5)x + 4 × 5 = x² − 9x + 20. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 4, dikali x dikurangi 5. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 5 x, dikurangi 4 x, ditambah 20. Gabungkan suku x menjadi x kuadrat dikurangi 9 x ditambah 20. Angka 9 berasal dari jumlah 4 dan 5; angka 20 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −9, c = 20; jumlah = 9, hasil kali = 20.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 9, dan c adalah 20. Maka jumlah akar 9 dan hasil kali akar 20."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 9 dan hasil kali 20 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 9² − 2 × 20 = 81 − 40 = 41; sama dengan 4² + 5² pada cara umum.",
+          "speech": "Masukkan jumlah akar 9 dan hasil kali akar 20. Jumlah kuadrat akar sama dengan 9 kuadrat dikurangi dua kali 20, yaitu 81 dikurangi 40, hasilnya 41. Ini sama dengan 4 kuadrat ditambah 5 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -13785,20 +14006,66 @@
       "quick": [
         "Jumlah akar 11 dan hasil kali 30; x₁² + x₂² = 11² − 2 × 30 = 61."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 5)(x − 6) = x² − 6x − 5x + 30.",
+          "why": "Gabungkan suku x: x² − (5 + 6)x + 5 × 6 = x² − 11x + 30. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 5, dikali x dikurangi 6. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 6 x, dikurangi 5 x, ditambah 30. Gabungkan suku x menjadi x kuadrat dikurangi 11 x ditambah 30. Angka 11 berasal dari jumlah 5 dan 6; angka 30 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −11, c = 30; jumlah = 11, hasil kali = 30.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 11, dan c adalah 30. Maka jumlah akar 11 dan hasil kali akar 30."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 11 dan hasil kali 30 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 11² − 2 × 30 = 121 − 60 = 61; sama dengan 5² + 6² pada cara umum.",
+          "speech": "Masukkan jumlah akar 11 dan hasil kali akar 30. Jumlah kuadrat akar sama dengan 11 kuadrat dikurangi dua kali 30, yaitu 121 dikurangi 60, hasilnya 61. Ini sama dengan 5 kuadrat ditambah 6 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -13835,20 +14102,66 @@
       "quick": [
         "Jumlah akar 13 dan hasil kali 42; x₁² + x₂² = 13² − 2 × 42 = 85."
       ],
-      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "quickCondition": "Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.",
       "comparison": [
         {
           "general": [
-            0,
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan faktor pada cara umum: (x − 6)(x − 7) = x² − 7x − 6x + 42.",
+          "why": "Gabungkan suku x: x² − (6 + 7)x + 6 × 7 = x² − 13x + 42. Koefisien x memuat jumlah akar; konstanta memuat hasil kalinya.",
+          "speech": "Mulai dari faktor pada cara umum, x dikurangi 6, dikali x dikurangi 7. Kalikan suku demi suku. Hasilnya x kuadrat, dikurangi 7 x, dikurangi 6 x, ditambah 42. Gabungkan suku x menjadi x kuadrat dikurangi 13 x ditambah 42. Angka 13 berasal dari jumlah 6 dan 7; angka 42 berasal dari hasil kali keduanya."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lakukan pengembangan yang sama untuk kedua akar x₁, x₂ dan koefisien utama a ≠ 0.",
+          "why": "a(x − x₁)(x − x₂) = a[x² − (x₁ + x₂)x + x₁x₂] = ax² − a(x₁ + x₂)x + ax₁x₂.",
+          "speech": "Sekarang lakukan hal yang sama untuk persamaan umum dengan koefisien utama a tidak nol dan akar x satu serta x dua. Bentuk faktornya adalah a dikali x dikurangi x satu, dikali x dikurangi x dua. Setelah dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar."
+        },
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan koefisien hasil pengembangan dengan ax² + bx + c.",
+          "why": "Dari −a(x₁ + x₂) = b dan ax₁x₂ = c, bagi dengan a ≠ 0: x₁ + x₂ = −b/a dan x₁x₂ = c/a. Di soal ini a = 1, b = −13, c = 42; jumlah = 13, hasil kali = 42.",
+          "speech": "Bandingkan dengan a x kuadrat ditambah b x ditambah c. Koefisien x memberi negatif a kali jumlah akar sama dengan b. Konstanta memberi a kali hasil kali akar sama dengan c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a, sedangkan hasil kali akar adalah c dibagi a. Di soal ini a adalah satu, b adalah negatif 13, dan c adalah 42. Maka jumlah akar 13 dan hasil kali akar 42."
+        },
+        {
+          "general": [
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai jumlah dan hasil kali akar tanpa mencari setiap akar.",
-          "why": "Identitas (x₁ + x₂)² − 2x₁x₂ sama dengan x₁² + x₂²; jumlah dan hasil kali dapat dibaca dari koefisien."
+          "how": "Ubah penjumlahan kuadrat pada cara umum menjadi operasi atas jumlah dan hasil kali akar.",
+          "why": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², sehingga x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+          "speech": "Mengapa jumlah dan hasil kali akar cukup? Kuadrat dari jumlah kedua akar sama dengan kuadrat akar pertama, ditambah dua kali hasil kali kedua akar, ditambah kuadrat akar kedua. Kurangi dua kali hasil kali akar di kedua ruas. Tersisa jumlah kuadrat akar yang ditanyakan."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Masukkan jumlah 13 dan hasil kali 42 ke identitas tersebut.",
+          "why": "x₁² + x₂² = 13² − 2 × 42 = 169 − 84 = 85; sama dengan 6² + 7² pada cara umum.",
+          "speech": "Masukkan jumlah akar 13 dan hasil kali akar 42. Jumlah kuadrat akar sama dengan 13 kuadrat dikurangi dua kali 42, yaitu 169 dikurangi 84, hasilnya 85. Ini sama dengan 6 kuadrat ditambah 7 kuadrat pada cara umum."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.",
       "source": {
         "kind": "original",
         "exam": null,

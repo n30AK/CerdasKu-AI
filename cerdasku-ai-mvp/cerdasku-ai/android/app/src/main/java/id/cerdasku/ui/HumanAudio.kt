@@ -42,9 +42,10 @@ enum class AudioSide { GENERAL, QUICK }
 data class RecordingKey(val questionId: String, val side: AudioSide)
 enum class RecordingPlayback { IDLE, LOADING, PLAYING, PAUSED }
 
-/** Only bundled assets or user-selected content URIs are used; no upload or synthetic voice. */
+/** Optional recordings and the separate platform TTS controller share one audio session. */
 class HumanAudioController(context: Context) {
     private val appContext = context.applicationContext
+    val speech = SpeechNarrationController(appContext)
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val attributes = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
@@ -152,9 +153,13 @@ class HumanAudioController(context: Context) {
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
 
-    fun pauseFor(questionId: String) { if (activeKey?.questionId == questionId) pause() }
+    fun pauseFor(questionId: String) {
+        if (activeKey?.questionId == questionId) pause()
+        speech.stopFor(questionId)
+    }
 
     fun stop() {
+        speech.stop()
         val old = player
         player = null
         activeKey = null
@@ -165,9 +170,11 @@ class HumanAudioController(context: Context) {
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
 
-    fun stopFor(questionId: String) { if (activeKey?.questionId == questionId) stop() }
+    fun stopFor(questionId: String) {
+        if (activeKey?.questionId == questionId) stop() else speech.stopFor(questionId)
+    }
     private fun fail(key: RecordingKey, message: String) { stop(); errorKey = key; errorMessage = message }
-    fun close() { stop(); recordings.clear() }
+    fun close() { stop(); speech.close(); recordings.clear() }
 }
 
 @Composable
@@ -176,7 +183,9 @@ fun rememberHumanAudioController(): HumanAudioController {
     val owner = LocalLifecycleOwner.current
     val controller = remember(context.applicationContext) { HumanAudioController(context) }
     DisposableEffect(controller, owner) {
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) controller.pause() }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) { controller.pause(); controller.speech.stop() }
+        }
         owner.lifecycle.addObserver(observer)
         onDispose { owner.lifecycle.removeObserver(observer); controller.close() }
     }
@@ -193,9 +202,15 @@ fun HumanAudioControls(comparison: SolutionComparison, controller: HumanAudioCon
         requestedSide = ""
     }
     val hasBundled = AudioSide.entries.any { controller.hasBundled(RecordingKey(questionId, it)) }
+    var showRecordings by rememberSaveable(questionId) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(top = 14.dp).background(Color.White, RoundedCornerShape(14.dp)).padding(12.dp)) {
-        Text("🎧 Rekaman suara manusia", color = Color(0xFF17223B), fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        Text(if (hasBundled) "Dengarkan rekaman bawaan atau pilih rekaman manusia sendiri untuk tiap cara." else "Belum ada rekaman bawaan. Pilih rekaman manusia untuk tiap cara; tidak ada suara sintetis pengganti.", color = AudioMuted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
+        TextButton(onClick = {
+            showRecordings = !showRecordings
+            if (!showRecordings && controller.activeKey?.questionId == questionId) controller.pause()
+        }) { Text(if (showRecordings) "Tutup rekaman tambahan" else "Rekaman tambahan (opsional)", color = AudioPurple, fontSize = 11.sp) }
+        if (!showRecordings) return@Column
+        Text("🎧 Rekaman yang disediakan sendiri", color = Color(0xFF17223B), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        Text(if (hasBundled) "Dengarkan rekaman bawaan atau pilih berkas sendiri untuk tiap cara." else "Belum ada rekaman bawaan. TTS di atas tidak memerlukan rekaman.", color = AudioMuted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
         AudioSide.entries.forEach { side ->
             val key = RecordingKey(questionId, side)
             val label = if (side == AudioSide.GENERAL) "umum" else "cepat"

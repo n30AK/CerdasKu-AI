@@ -49,13 +49,22 @@ function validateCatalog(catalog) {
     if (!text(item.subject)) fail(where, 'subject is required');
     if (!strings(item.quick)) fail(where, 'quick steps are required');
     if (!text(item.quickCondition)) fail(where, 'quick-method conditions are required');
+    if (item.conditionSpeech !== undefined && (!text(item.conditionSpeech) || item.conditionSpeech.length > 2000)) {
+      fail(where, 'conditionSpeech must be nonempty and at most 2000 characters');
+    }
     sourceCheck(item.source, `${where}.source`);
     return true;
   }
 
   // Authored links refer to the actual steps of this question or material.
   function comparisonCheck(item, general, where) {
-    if (item.comparison === undefined) return;
+    if (item.comparisonDepth !== undefined && !['summary', 'detailed'].includes(item.comparisonDepth)) {
+      fail(where, 'comparisonDepth must be summary or detailed');
+    }
+    if (item.comparison === undefined) {
+      if (item.comparisonDepth === 'detailed') fail(where, 'detailed comparison requires authored relationships');
+      return;
+    }
     if (!Array.isArray(item.comparison) || item.comparison.length === 0) {
       fail(where, 'comparison must contain at least one relationship');
       return;
@@ -63,10 +72,20 @@ function validateCatalog(catalog) {
     const validIndices = (indices, steps) => Array.isArray(indices) && indices.length > 0
       && Array.isArray(steps) && new Set(indices).size === indices.length
       && indices.every(n => Number.isInteger(n) && n >= 0 && n < steps.length);
+    if (item.comparisonDepth === 'detailed' && item.comparison.length < 2) {
+      fail(where, 'detailed comparison requires multiple authored relationships');
+    }
     item.comparison.forEach((link, i) => {
       if (!link || typeof link !== 'object' || Array.isArray(link)
         || !validIndices(link.general, general) || !validIndices(link.quick, item.quick)
-        || !text(link.how) || !text(link.why)) fail(`${where}.comparison[${i}]`, 'valid step references, how and why are required');
+        || !text(link.how) || !text(link.why)) {
+        fail(`${where}.comparison[${i}]`, 'valid step references, how and why are required');
+        return;
+      }
+      if ((link.speech !== undefined && (!text(link.speech) || link.speech.length > 2000)) ||
+          (item.comparisonDepth === 'detailed' && !text(link.speech))) {
+        fail(`${where}.comparison[${i}]`, 'speech must be nonempty, at most 2000 characters, and is required for detailed comparisons');
+      }
     });
   }
 

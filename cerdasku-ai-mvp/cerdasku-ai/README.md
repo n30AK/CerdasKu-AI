@@ -14,7 +14,7 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
 - **Dua cara berdampingan**: langkah umum dan cepat disorot, lalu hubungan, alasan, dan batas berlaku ditampilkan; semua pemetaan contoh masih memerlukan review guru.
 - **Nara, AI Tutor**: rancangan tutor bahasa Indonesia yang menjelaskan bertahap, memakai analogi, dan menerima pertanyaan tanpa menghakimi.
-- **Literasi dan suara**: pemutar rekaman manusia pilihan pengguna serta dukungan paket rekaman dan penanda waktu. Belum ada rekaman manusia bawaan; tidak ada suara sintetis pengganti.
+- **Literasi dan suara**: penjelasan asal trik dapat dibacakan dengan text-to-speech (TTS) bahasa Indonesia dari browser/perangkat; tidak perlu menyiapkan rekaman. Ketersediaan suara bergantung pada perangkat.
 - **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
 - **Bank kelas X–XII**: masing-masing 90 contoh dengan pilihan jawaban, pembahasan, dan filter kelas/mapel.
 - **Bank UMPTN & PTN**: 93 contoh latihan dengan teori dan trik cepat; arsip soal resmi per tahun belum tersedia.
@@ -31,7 +31,7 @@ cerdasku-ai/
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
 │   ├── index.html
 │   ├── progress.js
-│   ├── comparison-ui.js / comparison.css # dua cara dan pemutar rekaman
+│   ├── comparison-ui.js / comparison.css # dua cara, asal trik dan TTS
 │   ├── catalog-ui.js / exam-bank.js # katalog kelas, UMPTN/PTN dan OSN offline
 │   ├── human-audio.js              # manifest rekaman untuk web (saat ini kosong)
 │   └── test/                       # tes logika dan interaksi demo
@@ -67,7 +67,7 @@ npm ci
 npm test
 ```
 
-Tes memerlukan Node.js 18+; membuka demo tidak memerlukan Node.js. Tes mencakup logika progres dan interaksi halaman menggunakan jsdom, bukan pengujian Android atau Supabase.
+Tes memerlukan Node.js 18+; membuka demo tidak memerlukan Node.js. Tes web mencakup progres, perbandingan dan simulasi callback TTS. CI juga membangun Android dan menjalankan unit test, tetapi bukan uji suara pada perangkat atau uji Supabase.
 
 ## Setup dasar
 
