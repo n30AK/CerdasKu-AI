@@ -13,6 +13,8 @@ Android Studio project using Kotlin + Jetpack Compose. The initial screens are a
    ```
 3. Sync Gradle and run the `app` configuration on an emulator/device.
 
+The **UMPTN** and **OSN** tabs read the offline shared catalogue at `../content/exam-bank.json` (bundled as an Android asset at build time). It currently contains original draft examples, not official historical questions. Both general and quick solutions are shown, including the limits of the shortcut; a teacher should review the content. See `../demo/README.md` for sourcing and updating the catalogue.
+
 The anon key is a public project key, not a secret; security must come from RLS and server-side functions. Never put the Supabase `service_role` key or an LLM API key in Android. The current Compose demo uses local sample questions; wire a signed-in user's access token into `SupabaseRest.fetchSubjects`, `getQuestion`, and `submitAnswer` when implementing the login/session flow. Store refresh tokens with Android Keystore-backed encrypted storage in production.
 
 ## Supabase data flow

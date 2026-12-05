@@ -7,12 +7,16 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const progressCode = fs.readFileSync(path.join(__dirname, '../progress.js'));
+const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'catalog-ui.js'].map(name => [
+  name, fs.readFileSync(path.join(__dirname, '..', name)),
+]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
 
 class DemoResources extends ResourceLoader {
   fetch(url) {
-    if (url === 'https://cerdasku.test/demo/progress.js') return Promise.resolve(progressCode);
+    for (const [name, code] of Object.entries(scripts)) {
+      if (url === `https://cerdasku.test/demo/${name}`) return Promise.resolve(code);
+    }
     throw new Error(`Unexpected network request in local demo: ${url}`);
   }
 }
@@ -192,10 +196,11 @@ test('other demo views still work and tutor messages are escaped', async t => {
 
 test('opening the HTML as a local file still loads the progress script and allows practice', async t => {
   const indexUrl = pathToFileURL(path.join(__dirname, '../index.html')).href;
-  const scriptUrl = new URL('progress.js', indexUrl).href;
   class FileResources extends ResourceLoader {
     fetch(url) {
-      if (url === scriptUrl) return Promise.resolve(progressCode);
+      for (const [name, code] of Object.entries(scripts)) {
+        if (url === new URL(name, indexUrl).href) return Promise.resolve(code);
+      }
       throw new Error(`Unexpected resource: ${url}`);
     }
   }
@@ -215,4 +220,89 @@ test('opening the HTML as a local file still loads the progress script and allow
   click(dom, '.option:nth-child(2)');
   click(dom, '.quiz-actions .btn-primary');
   assert.match(dom.window.document.querySelector('.explanation').textContent, /Tepat sekali/);
+});
+
+test('UMPTN catalogue shows original samples, two solutions, subject and search filters', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="ptn"]');
+  let view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /Arsip soal resmi per tahun belum tersedia/);
+  assert.match(view.textContent, /9 soal/);
+  assert.match(view.textContent, /Contoh orisinal · bukan soal resmi/);
+  assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 8);
+  click(dom, '.bank-card summary');
+  assert.match(view.querySelector('.bank-card').textContent, /Kunci: C\. 29/);
+  assert.match(view.querySelector('.bank-card').textContent, /Penyelesaian teori umum/);
+  assert.match(view.querySelector('.bank-card').textContent, /Trik penyelesaian cepat/);
+  assert.match(view.querySelector('.bank-card').textContent, /Batas berlaku/);
+  const subject = dom.window.document.querySelector('select[aria-label="Mata pelajaran"]');
+  subject.value = 'Matematika';
+  subject.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /3 soal/);
+  const form = view.querySelector('.bank-search');
+  form.querySelector('input').value = 'kantong';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /1 soal/);
+  assert.match(view.textContent, /bola merah/);
+  assert.doesNotMatch(view.textContent, /akar-akar/);
+});
+
+test('OSN provides materials and questions with theory and quick methods, filtered by subject', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="osn"]');
+  let view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /10 materi/);
+  assert.match(view.textContent, /12 soal/);
+  const subject = view.querySelector('select[aria-label="Mata pelajaran"]');
+  subject.value = 'Biologi';
+  subject.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /1 materi/);
+  assert.match(view.textContent, /1 soal/);
+  assert.match(view.textContent, /Peluang pada persilangan genetika/);
+  assert.match(view.textContent, /3\/16/);
+  assert.match(view.textContent, /Landasan teori/);
+  assert.match(view.textContent, /Strategi ringkas/);
+  assert.match(view.textContent, /Penyelesaian teori umum/);
+  assert.match(view.textContent, /Trik penyelesaian cepat/);
+});
+
+test('year filter handles permitted archive records without presenting examples as official', async t => {
+  const dom = await openDemo(t);
+  const bank = dom.window.CerdasKuExamBank;
+  const sample = JSON.parse(JSON.stringify(bank.questions[0]));
+  sample.id = 'fixture-licensed';
+  sample.source = { kind: 'licensed', exam: 'UMPTN', year: 1997, name: 'Sumber tes', url: 'https://example.test/archive', license: 'Izin tes', rights: 'Tes saja', review: 'verified', reviewer: 'Guru Tes', reviewedAt: '2026-12-05' };
+  bank.questions.push(sample);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const year = dom.window.document.querySelector('select[aria-label="Tahun soal"]');
+  assert.ok([...year.options].some(option => option.value === '1997'));
+  year.value = '1997';
+  year.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  const view = dom.window.document.querySelector('#view');
+  assert.match(view.textContent, /1 soal/);
+  assert.match(view.textContent, /UMPTN 1997/);
+  assert.match(view.textContent, /Ditinjau Guru Tes · 2026-12-05/);
+  assert.doesNotMatch(view.textContent, /Contoh orisinal · bukan soal resmi/);
+  assert.equal(view.querySelector('.bank-source a').getAttribute('href'), 'https://example.test/archive');
+});
+
+test('catalogue escapes content and search input instead of treating them as HTML', async t => {
+  const dom = await openDemo(t);
+  const bank = dom.window.CerdasKuExamBank;
+  bank.questions[0].prompt = '<img src=x onerror=alert(1)>';
+  bank.questions[0].source = { kind: 'licensed', exam: 'Tes', year: 1997, name: 'Tes', url: 'javascript:alert(1)', license: 'Tes', rights: 'Tes', review: 'draft' };
+  click(dom, '#sideNav [data-view="ptn"]');
+  let view = dom.window.document.querySelector('#view');
+  assert.equal(view.querySelector('.bank-card img'), null);
+  assert.equal(view.querySelector('.bank-card .bank-source a'), null, 'non-HTTPS source links are not rendered');
+  assert.match(view.querySelector('.bank-card').textContent, /<img src=x onerror=alert\(1\)>/);
+  const form = view.querySelector('.bank-search');
+  form.querySelector('input').value = '"><img src=x onerror=alert(2)>';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  view = dom.window.document.querySelector('#view');
+  assert.equal(view.querySelector('.bank-filters img'), null);
+  assert.match(view.textContent, /Belum ada soal/);
 });
