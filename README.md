@@ -1,0 +1,109 @@
+# CerdasKu AI
+
+**Dari Siswa Biasa Jadi Siswa Berprestasi** — ruang belajar SMA/sederajat yang menggabungkan latihan terarah, trik yang menjelaskan alasan, literasi ringkas, dan AI tutor yang suportif.
+
+> **Status: MVP prototype.** Demo web dan layar Android memakai data contoh lokal. Dashboard belum terhubung ke Supabase; API AI adalah development scaffold dan belum memiliki autentikasi. Ini adalah fondasi produk, bukan klaim bahwa AI otomatis menjamin prestasi.
+
+## Kejutan produk: belajar seperti naik level
+
+CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat: **coba soal → temukan miskonsepsi → lihat penjelasan visual/teks/suara → ulangi dengan soal serupa → rayakan progres**. Arah produk: sekitar **70% latihan dan 30% penjelasan**, dengan tingkat kesulitan yang menyesuaikan penguasaan siswa.
+
+### Pengalaman siswa
+- **Misi 10 menit** dengan target kecil, XP, streak, lencana, dan refleksi tanpa menghukum siswa yang terlewat.
+- **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
+- **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
+- **Nara, AI Tutor**: rancangan tutor bahasa Indonesia yang menjelaskan bertahap, memakai analogi, dan menerima pertanyaan tanpa menghakimi.
+- **Literasi**: bacaan singkat dengan sumber, lisensi, audio/TTS, dan kuis pemahaman.
+- **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
+
+### Pengalaman guru/admin
+Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.
+
+## Struktur workspace
+
+```text
+cerdasku-ai/
+├── README.md
+├── demo/index.html                 # prototype siswa: interaktif, mandiri, data lokal
+├── admin-dashboard/index.html      # prototype admin: analitik dan CRUD demo lokal
+├── android/                        # project Kotlin + Jetpack Compose
+│   ├── README.md
+│   └── app/src/main/java/id/cerdasku/
+│       ├── MainActivity.kt
+│       └── data/SupabaseRest.kt
+├── supabase/
+│   ├── schema.sql                  # tabel, RLS, auth trigger, RPC grading aman
+│   └── seed.sql                    # topik, trik, soal, lencana contoh
+├── ai-agents/
+│   ├── agents.py                   # FastAPI + spesialis AI + RAG lokal sederhana
+│   ├── requirements.txt
+│   └── .env.example
+└── knowledge-base/knowledge-base.md # konten demo dan kebijakan kurasi
+```
+
+## Coba sekarang
+
+- Buka `demo/index.html` untuk menjelajahi pengalaman siswa.
+- Buka `admin-dashboard/index.html` untuk melihat dashboard admin.
+- Keduanya mandiri tanpa instalasi dan menyimpan beberapa progres di browser lokal.
+
+## Setup dasar
+
+### 1) Supabase
+1. Buat project baru di Supabase.
+2. Jalankan `supabase/schema.sql` lewat SQL Editor, kemudian `supabase/seed.sql`.
+3. Daftarkan akun admin, lalu naikkan rolenya hanya melalui SQL Editor/backend tepercaya, misalnya `update public.profiles set role = 'admin' where email = 'admin@domainanda.id';`. Untuk guru, gunakan role `guru`. **Jangan menerima role admin dari form publik.**
+4. Lihat `android/README.md` untuk mengisi `local.properties`.
+
+Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
+
+### 2) Android
+Buka folder `android/` di Android Studio (JDK 17, Android SDK 35), isi `android/local.properties`, lalu jalankan aplikasi. Tampilan saat ini memakai soal lokal; koneksi data tersedia sebagai wrapper REST awal, sedangkan alur sesi/login dan token refresh masih perlu dibangun.
+
+### 3) Multi-Agent API
+```bash
+cd ai-agents
+python -m venv .venv
+# aktifkan virtual environment, lalu:
+pip install -r requirements.txt
+cp .env.example .env             # Windows: salin file secara manual
+# masukkan OPENAI_API_KEY di .env; jangan commit .env
+uvicorn agents:app --reload --host 0.0.0.0 --port 8000
+```
+
+Cek `/health` dan dokumentasi API lokal di `/docs`. Endpoint meliputi `/api/ask`, `/api/quiz`, `/api/evaluate`, dan `/api/literacy`. Tanpa API key, endpoint menggunakan fallback teks lokal, bukan AI.
+
+### 4) GitHub
+```bash
+git init
+git add .
+git commit -m "CerdasKu AI MVP prototype"
+git branch -M main
+git remote add origin https://github.com/USERNAME/cerdasku-ai.git
+git push -u origin main
+```
+
+## Rancangan multi-agent
+
+1. **Orchestrator** memilih spesialis berdasarkan kebutuhan.
+2. **Tutor** mengajar konsep; **Trick** menjelaskan strategi dan batas berlakunya.
+3. **Quiz Generator** menyusun draf soal; **Evaluator** memberi umpan balik dan jadwal review.
+4. **Motivator** mendukung kebiasaan belajar; **Literacy Curator** merangkum bacaan; **Reporter** direncanakan untuk laporan guru/orang tua.
+5. Agen mengambil referensi dari knowledge base. Prototype Python menggunakan pencarian kata kunci; produksi sebaiknya memakai retrieval teruji/pgvector, metadata kurikulum, kutipan sumber, moderasi, dan evaluasi manusia.
+
+**Penting:** API prototype belum memverifikasi JWT dan belum diberi rate limit. Jangan dibuka untuk pengguna sungguhan sebelum autentikasi Supabase, pembatasan biaya, moderasi, HTTPS, kebijakan privasi, perlindungan data siswa, dan review guru diterapkan. Kunci LLM hanya disimpan di backend; jangan taruh di APK atau web.
+
+## Tentang pengetahuan dan hak cipta
+
+Tidak aman maupun realistis untuk “menanamkan seluruh internet” tanpa seleksi: konten dapat berhak cipta, tidak akurat, usang, atau tidak sesuai usia/kurikulum. Knowledge base saat ini berisi contoh ringkas. Untuk produksi, gunakan kurikulum resmi yang relevan, materi berlisensi terbuka, atau konten buatan tim; catat URL, lisensi, jenjang, tanggal tinjau, dan reviewer. Tampilkan sumber dan tandai jawaban AI yang belum tervalidasi.
+
+## Tahapan produk
+
+| Tahap | Fokus |
+|---|---|
+| MVP | Autentikasi, onboarding siswa, materi, latihan dasar, dashboard admin terhubung |
+| Adaptif | Analisis kesalahan, jalur latihan personal, spaced repetition, aksesibilitas |
+| AI terkontrol | Tutor dan generator soal dengan RAG, review manusia, moderasi dan metrik kualitas |
+| Skala | Mode persiapan SNBT/ujian, panel guru/orang tua, offline-first, evaluasi hasil belajar |
+
+**Prinsip desain:** 1 layar = 1 tujuan; sesi pendek; akses audio dan teks; jawaban salah memicu bantuan yang baik; istirahat dan progres personal dihargai. Prestasi tumbuh dari latihan yang tepat, umpan balik yang jelas, dan dukungan manusia.
