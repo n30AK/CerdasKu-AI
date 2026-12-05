@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.cerdasku.data.DemoQuestion
+import id.cerdasku.data.SessionProgress
 import id.cerdasku.data.sampleQuestions
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
@@ -65,6 +67,9 @@ private val Purple = Color(0xFF6558E8)
 private val Pale = Color(0xFFF5F6FC)
 private val Mint = Color(0xFFE7F7F1)
 private val Amber = Color(0xFFFFF2D6)
+private val SessionProgressSaver = listSaver<SessionProgress, String>(
+    save = { it.saveRows() }, restore = { SessionProgress.restoreRows(it) },
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,8 +84,8 @@ private fun CerdasKuApp() {
     var questionIndex by rememberSaveable { mutableIntStateOf(0) }
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     var checked by rememberSaveable { mutableStateOf(false) }
-    var xp by rememberSaveable { mutableIntStateOf(240) }
-    var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    var session by rememberSaveable(stateSaver = SessionProgressSaver) { mutableStateOf(SessionProgress()) }
+    val recordAttempt: (String, Boolean) -> Unit = { id, correct -> session = session.record(id, correct) }
     // If the process is recreated, a missing context is safer than showing an unrelated trick.
     var activeTrick by remember { mutableStateOf<QuestionTrick?>(null) }
     val tabState = rememberSaveableStateHolder()
@@ -113,11 +118,11 @@ private fun CerdasKuApp() {
             }
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding).background(Pale)) {
-                TopBar(xp = xp)
+                TopBar(xp = session.xp, attempts = session.attempts)
                 tabState.SaveableStateProvider(selectedTab) {
                     when (selectedTab) {
                         "Beranda" -> HomeScreen(
-                            xp = xp,
+                            progress = session,
                             onStart = { index ->
                                 questionIndex = index
                                 picked = -1
@@ -127,7 +132,7 @@ private fun CerdasKuApp() {
                             },
                             onTrick = { selectedTab = "Trik" },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -138,7 +143,7 @@ private fun CerdasKuApp() {
                             onCheck = {
                                 if (picked >= 0 && !checked) {
                                     checked = true
-                                    if (picked == question.correct) { correctCount += 1; xp += 10 }
+                                    recordAttempt(question.id, picked == question.correct)
                                 }
                             },
                             onNext = {
@@ -150,14 +155,14 @@ private fun CerdasKuApp() {
                             onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
                             audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
                             audio = audio,
                         )
-                        else -> ProgressScreen(correctCount = correctCount, xp = xp)
+                        else -> ProgressScreen(progress = session)
                     }
                 }
             }
@@ -166,7 +171,7 @@ private fun CerdasKuApp() {
 }
 
 @Composable
-private fun TopBar(xp: Int) {
+private fun TopBar(xp: Int, attempts: Long) {
     Row(
         Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -183,7 +188,7 @@ private fun TopBar(xp: Int) {
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("🔥 6", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text("✎ $attempts", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
             Spacer(Modifier.width(12.dp))
             Surface(color = Amber, shape = RoundedCornerShape(14.dp)) {
                 Text("✦ $xp XP", color = Color(0xFF9B6900), fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
@@ -193,7 +198,7 @@ private fun TopBar(xp: Int) {
 }
 
 @Composable
-private fun HomeScreen(xp: Int, onStart: (Int) -> Unit, onTrick: () -> Unit) {
+private fun HomeScreen(progress: SessionProgress, onStart: (Int) -> Unit, onTrick: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -222,9 +227,9 @@ private fun HomeScreen(xp: Int, onStart: (Int) -> Unit, onTrick: () -> Unit) {
                         Text("⚡ 10 menit", color = Color.White.copy(alpha = .9f), fontSize = 12.sp)
                     }
                     Spacer(Modifier.height(14.dp))
-                    Text("Tuntaskan 5 soal\nuntuk naik level!", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp)
+                    Text("Mulai dengan\nsatu soal!", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp)
                     Spacer(Modifier.height(7.dp))
-                    Text("Latihan disesuaikan dengan topik yang ingin kamu kuasai.", color = Color.White.copy(alpha = .83f), fontSize = 12.sp)
+                    Text("Pilih soal contoh dan pelajari dua cara penyelesaiannya.", color = Color.White.copy(alpha = .83f), fontSize = 12.sp)
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = { onStart(0) }, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Purple), shape = RoundedCornerShape(14.dp)) {
                         Text("Mulai misi", fontWeight = FontWeight.Bold)
@@ -234,9 +239,9 @@ private fun HomeScreen(xp: Int, onStart: (Int) -> Unit, onTrick: () -> Unit) {
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("72%", "Penguasaan", "🎯", Modifier.weight(1f))
-                StatCard("6 hari", "Streak", "🔥", Modifier.weight(1f))
-                StatCard("$xp", "Total XP", "⭐", Modifier.weight(1f))
+                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi sesi", "🎯", Modifier.weight(1f))
+                StatCard("${progress.attempts}", "Jawaban sesi", "✎", Modifier.weight(1f))
+                StatCard("${progress.xp}", "XP sesi", "⭐", Modifier.weight(1f))
             }
         }
         item {
@@ -247,9 +252,9 @@ private fun HomeScreen(xp: Int, onStart: (Int) -> Unit, onTrick: () -> Unit) {
             }
         }
         item {
-            SubjectCard("🔢", "Matematika", "Aljabar & persamaan", 0.74f, Color(0xFFEDEBFF)) { onStart(0) }
+            SubjectCard("🔢", "Matematika", "Aljabar & persamaan", progress.accuracy("math-quadratic"), Color(0xFFEDEBFF)) { onStart(0) }
         }
-        item { SubjectCard("⚛️", "Fisika", "Gerak dan gaya", 0.52f, Color(0xFFE2F6FA)) { onStart(1) } }
+        item { SubjectCard("⚛️", "Fisika", "Gerak dan gaya", progress.accuracy("physics-fall"), Color(0xFFE2F6FA)) { onStart(1) } }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Mint), shape = RoundedCornerShape(20.dp), modifier = Modifier.clickable { onTrick() }) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -280,7 +285,7 @@ private fun StatCard(value: String, label: String, icon: String, modifier: Modif
 }
 
 @Composable
-private fun SubjectCard(icon: String, title: String, subtitle: String, progress: Float, tint: Color, onClick: () -> Unit) {
+private fun SubjectCard(icon: String, title: String, subtitle: String, accuracy: Int?, tint: Color, onClick: () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(20.dp), modifier = Modifier.clickable { onClick() }) {
         Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(45.dp).background(tint, RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) { Text(icon, fontSize = 23.sp) }
@@ -288,11 +293,12 @@ private fun SubjectCard(icon: String, title: String, subtitle: String, progress:
             Column(Modifier.weight(1f)) {
                 Text(title, color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Text(subtitle, color = Muted, fontSize = 11.sp)
+                Text("Akurasi soal contoh sesi ini", color = Muted, fontSize = 9.sp)
                 Spacer(Modifier.height(7.dp))
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(5.dp), color = Purple, trackColor = Pale)
+                LinearProgressIndicator(progress = { (accuracy ?: 0) / 100f }, modifier = Modifier.fillMaxWidth().height(5.dp), color = Purple, trackColor = Pale)
             }
             Spacer(Modifier.width(10.dp))
-            Text("${(progress * 100).toInt()}%", color = Purple, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            Text(accuracy?.let { "$it%" } ?: "—", color = Purple, fontWeight = FontWeight.Bold, fontSize = 12.sp)
         }
     }
 }
@@ -313,7 +319,7 @@ private fun QuizScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("LATIHAN ADAPTIF", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
+                Text("LATIHAN SINGKAT", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
                 Text("Soal pilihan hari ini", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
             }
         }
@@ -400,7 +406,7 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: Huma
 }
 
 @Composable
-private fun ProgressScreen(correctCount: Int, xp: Int) {
+private fun ProgressScreen(progress: SessionProgress) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
@@ -413,26 +419,17 @@ private fun ProgressScreen(correctCount: Int, xp: Int) {
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    Text("Minggu ini", color = Ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Spacer(Modifier.height(14.dp))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-                        listOf("S" to .35f, "S" to .62f, "R" to .47f, "K" to .82f, "J" to .56f, "S" to .72f, "M" to .25f).forEachIndexed { i, (day, value) ->
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(Modifier.width(22.dp).height((78 * value).dp).background(if (i == 3) Purple else Color(0xFFDCD9FF), RoundedCornerShape(8.dp)))
-                                Spacer(Modifier.height(6.dp))
-                                Text(day, color = Muted, fontSize = 10.sp)
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text("4 hari aktif · 32 soal dicoba · $correctCount benar di sesi ini", color = Muted, fontSize = 11.sp)
+                    Text("Hasil sesi demo", color = Ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Spacer(Modifier.height(10.dp))
+                    Text("${progress.correct} benar dari ${progress.attempts} jawaban", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("Termasuk latihan singkat dan bank soal. Akurasi bukan ukuran penguasaan.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("$xp", "XP terkumpul", "⭐", Modifier.weight(1f))
-                StatCard("${if (correctCount == 0) 72 else 78}%", "Penguasaan", "🎯", Modifier.weight(1f))
+                StatCard("${progress.xp}", "XP sesi", "⭐", Modifier.weight(1f))
+                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi sesi", "🎯", Modifier.weight(1f))
             }
         }
         item {
@@ -440,9 +437,10 @@ private fun ProgressScreen(correctCount: Int, xp: Int) {
                 Column(Modifier.padding(17.dp)) {
                     Text("✨ Catatan untukmu", color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Spacer(Modifier.height(6.dp))
-                    Text("Kesalahan adalah petunjuk topik mana yang perlu dilatih lagi. Coba ulangi satu soal besok — progresmu sudah tercatat di demo ini.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                    Text("XP diberikan sekali untuk jawaban benar pertama per soal. Hasil hanya untuk sesi demo dan dapat hilang saat aplikasi ditutup; belum tersinkron ke Supabase. Riwayat harian dan jadwal ulang Android belum tersedia. Soal masih draf dan perlu ditinjau guru.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
                 }
             }
         }
+        item { Spacer(Modifier.height(8.dp)) }
     }
 }

@@ -154,6 +154,7 @@ fun ExamCatalogScreen(
     onContext: (QuestionTrick) -> Unit,
     onClearContext: () -> Unit,
     onTrick: (QuestionTrick) -> Unit,
+    onAttempt: (String, Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val catalog = remember(context) { runCatching { loadExamCatalog(context) }.getOrNull() }
@@ -238,8 +239,8 @@ fun ExamCatalogScreen(
         }
         item { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal") }
         if (filteredQuestions.isEmpty()) item { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
-        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick) }
-        item { Text("Jawaban bank hanya selama sesi dan belum masuk XP. Contoh perlu review guru; tidak tersinkron ke Supabase.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
+        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick, onAttempt) }
+        item { Text("Percobaan bank masuk progres dan XP sesi demo; belum ada jadwal ulang atau sinkronisasi ke Supabase. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
     }
 }
 
@@ -290,7 +291,7 @@ private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
 )
 
 @Composable
-private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioController, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit) {
+private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioController, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit, onAttempt: (String, Boolean) -> Unit) {
     var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var selected by rememberSaveable(item.id) { mutableIntStateOf(-1) }
     var checked by rememberSaveable(item.id) { mutableStateOf(false) }
@@ -324,7 +325,7 @@ private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioControll
                 enabled = selected >= 0,
                 onClick = {
                     if (checked) { selected = -1; checked = false; expanded = false }
-                    else { checked = true; expanded = true }
+                    else { checked = true; expanded = true; onAttempt(item.id, selected == answerIndex) }
                     onContext(item.asTrick())
                 },
             ) { Text(if (checked) "Coba lagi" else "Periksa jawaban", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp) }

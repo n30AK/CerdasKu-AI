@@ -398,7 +398,10 @@ test('class X, XI, XII catalogue supports grade/subject filters, pagination, and
   click(dom, `[data-bank-action="check"][data-question-id="${question.id}"]`);
   card = view().querySelector(`[data-question-id="${question.id}"]`).closest('.bank-question');
   assert.match(card.querySelector('[role="status"]').textContent, /Tepat!/);
-  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '0', 'bank attempts do not claim XP');
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '10', 'first correct bank answer earns XP');
+  assert.equal(savedProgress(dom).questions[question.id].attempts, 2);
+  assert.equal(savedProgress(dom).questions[question.id].correct, 1);
+  assert.equal(savedProgress(dom).questions[question.id].nextReview, '2026-12-08');
   click(dom, `[data-bank-action="trick"][data-question-id="${question.id}"]`);
   assert.match(view().textContent, /Fisika/i);
   assert.ok(view().textContent.includes(question.quick[0]));
@@ -731,4 +734,135 @@ test('unsafe bundled paths are not rendered as audio sources', async t => {
   assert.equal(comparison.querySelector('audio').hidden, true);
   assert.equal(comparison.querySelector('audio').hasAttribute('src'), false);
   assert.match(comparison.textContent, /Belum ada rekaman bawaan/);
+});
+
+test('catalogue attempts persist, enter the review queue and reschedule the exact question', async t => {
+  const first = await openDemo(t);
+  click(first, '#sideNav [data-view="ptn"]');
+  const id = 'ptn-kuadrat';
+  const q = first.window.CerdasKuExamBank.questions.find(row => row.id === id);
+  const correct = q.answer.charCodeAt(0) - 65;
+  const wrong = (correct + 1) % q.options.length;
+  click(first, `[data-question-id="${id}"][data-bank-action="select"][data-option="${wrong}"]`);
+  const check = first.window.document.querySelector(`[data-question-id="${id}"][data-bank-action="check"]`);
+  check.click();
+  check.click(); // detached stale submit cannot count twice
+  assert.equal(savedProgress(first).questions[id].attempts, 1);
+  assert.equal(savedProgress(first).questions[id].nextReview, '2026-12-06');
+  assert.equal(first.window.document.querySelector('#xpCount').textContent, '0');
+  assert.match(first.window.document.querySelector(`[data-question-id="${id}"]`).closest('.bank-question').textContent, /Jadwal ulang: 6 Des 2026/);
+
+  const nextDay = await openDemo(t, { saved: { [P.STORAGE_KEY]: first.window.localStorage.getItem(P.STORAGE_KEY) }, now: timestamp(2026, 12, 6) });
+  assert.match(nextDay.window.document.querySelector('#view').textContent, /1 soal siap diulang/);
+  clickButton(nextDay, 'Mulai pengulangan');
+  assert.equal(nextDay.window.document.querySelector('.question-text').textContent, q.prompt);
+  assert.match(nextDay.window.document.querySelector('.bank-source').textContent, /Draf|belum ditinjau guru/);
+  click(nextDay, `.option:nth-child(${correct + 1})`);
+  click(nextDay, '.quiz-actions .btn-primary');
+  assert.match(nextDay.window.document.querySelector('.explanation').textContent, /\+10 XP/);
+  assert.equal(savedProgress(nextDay).questions[id].attempts, 2);
+  assert.equal(savedProgress(nextDay).questions[id].nextReview, '2026-12-09');
+  clickButton(nextDay, 'Selesai pengulangan');
+  assert.match(nextDay.window.document.querySelector('#view').textContent, /Bank PTN/);
+  assert.equal(nextDay.window.document.querySelector('#xpCount').textContent, '10');
+});
+
+test('mixed short and catalogue reviews advance through both sources without changing context', async t => {
+  let state = P.empty();
+  state = P.recordAttempt(state, 'math-quadratic', false, '2026-12-05').progress;
+  state = P.recordAttempt(state, 'ptn-jatuh', false, '2026-12-05').progress;
+  const dom = await openDemo(t, { saved: { [P.STORAGE_KEY]: JSON.stringify(state) }, now: timestamp(2026, 12, 6) });
+  assert.match(dom.window.document.querySelector('#view').textContent, /2 soal siap diulang/);
+  clickButton(dom, 'Mulai pengulangan');
+  assert.match(dom.window.document.querySelector('.question-text').textContent, /persamaan/);
+  click(dom, '.option:nth-child(2)');
+  click(dom, '.quiz-actions .btn-primary');
+  clickButton(dom, 'Soal berikutnya');
+  assert.match(dom.window.document.querySelector('.question-text').textContent, /80 m/);
+  clickButton(dom, 'Lihat trik terkait');
+  assert.equal(dom.window.document.querySelector('.comparison').dataset.compareId, 'ptn-jatuh');
+  clickButton(dom, 'Kembali ke soal');
+  assert.match(dom.window.document.querySelector('.question-text').textContent, /80 m/);
+  const bank = dom.window.CerdasKuExamBank.questions.find(q => q.id === 'ptn-jatuh');
+  click(dom, `.option:nth-child(${bank.answer.charCodeAt(0) - 64})`);
+  click(dom, '.quiz-actions .btn-primary');
+  clickButton(dom, 'Selesai pengulangan');
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '20');
+  assert.equal(savedProgress(dom).questions['ptn-jatuh'].nextReview, '2026-12-09');
+  click(dom, '#sideNav [data-view="practice"]');
+  assert.doesNotMatch(dom.window.document.querySelector('.question-text').textContent, /80 m/, 'finished review does not leave a stale bank item active');
+});
+
+test('repeated correct bank answers do not award XP twice and reset clears card state', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const id = 'ptn-kuadrat';
+  const q = dom.window.CerdasKuExamBank.questions.find(row => row.id === id);
+  const correct = q.answer.charCodeAt(0) - 65;
+  const submit = () => {
+    click(dom, `[data-question-id="${id}"][data-bank-action="select"][data-option="${correct}"]`);
+    click(dom, `[data-question-id="${id}"][data-bank-action="check"]`);
+  };
+  submit();
+  assert.match(dom.window.document.querySelector(`[data-question-id="${id}"]`).closest('.bank-question').textContent, /\+10 XP/);
+  click(dom, `[data-question-id="${id}"][data-bank-action="retry"]`);
+  submit();
+  assert.match(dom.window.document.querySelector(`[data-question-id="${id}"]`).closest('.bank-question').textContent, /XP.*sudah diperoleh/);
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '10');
+  assert.equal(savedProgress(dom).questions[id].attempts, 2);
+  click(dom, '#sideNav [data-view="progress"]');
+  clickButton(dom, 'Hapus progres demo');
+  click(dom, '#sideNav [data-view="ptn"]');
+  assert.equal(dom.window.document.querySelector(`[data-question-id="${id}"][data-bank-action="check"]`).disabled, true);
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '0');
+  assert.deepEqual(savedProgress(dom), P.empty());
+});
+
+test('reviewing bank content escapes text; bank progress also works when storage is blocked', async t => {
+  let state = P.recordAttempt(P.empty(), 'ptn-kuadrat', false, '2026-12-05').progress;
+  const review = await openDemo(t, { saved: { [P.STORAGE_KEY]: JSON.stringify(state) }, now: timestamp(2026, 12, 6) });
+  const q = review.window.CerdasKuExamBank.questions.find(row => row.id === 'ptn-kuadrat');
+  q.prompt = '<img src=x onerror=alert(1)>';
+  q.options[0] = '<img src=x onerror=alert(2)>';
+  clickButton(review, 'Mulai pengulangan');
+  assert.equal(review.window.document.querySelector('.quiz-card img'), null);
+  assert.match(review.window.document.querySelector('.question-text').textContent, /<img src=x/);
+  assert.match(review.window.document.querySelector('.option').textContent, /<img src=x/);
+
+  const blocked = await openDemo(t, { blockedStorage: true });
+  click(blocked, '#sideNav [data-view="ptn"]');
+  const correct = blocked.window.CerdasKuExamBank.questions.find(row => row.id === 'ptn-kuadrat').answer.charCodeAt(0) - 65;
+  click(blocked, `[data-question-id="ptn-kuadrat"][data-bank-action="select"][data-option="${correct}"]`);
+  click(blocked, '[data-question-id="ptn-kuadrat"][data-bank-action="check"]');
+  assert.equal(blocked.window.document.querySelector('#xpCount').textContent, '10');
+  assert.match(blocked.window.document.querySelector('#toast').textContent, /tidak dapat disimpan/);
+});
+
+test('earlier bank reviews can lead into later short reviews, and first-correct XP survives reload', async t => {
+  let progress = P.empty();
+  progress = P.recordAttempt(progress, 'osn-modulo', false, '2026-12-04').progress;
+  progress = P.recordAttempt(progress, 'physics-fall', false, '2026-12-05').progress;
+  const dom = await openDemo(t, { saved: { [P.STORAGE_KEY]: JSON.stringify(progress) }, now: timestamp(2026, 12, 6) });
+  clickButton(dom, 'Mulai pengulangan');
+  const bank = dom.window.CerdasKuExamBank.questions.find(row => row.id === 'osn-modulo');
+  assert.equal(dom.window.document.querySelector('.question-text').textContent, bank.prompt);
+  click(dom, `.option:nth-child(${bank.answer.charCodeAt(0) - 64})`);
+  click(dom, '.quiz-actions .btn-primary');
+  clickButton(dom, 'Soal berikutnya');
+  assert.match(dom.window.document.querySelector('.question-text').textContent, /ketinggian 45 m/);
+  click(dom, '.option:nth-child(2)');
+  click(dom, '.quiz-actions .btn-primary');
+  clickButton(dom, 'Selesai pengulangan');
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '20');
+  click(dom, '#sideNav [data-view="practice"]');
+  assert.equal(dom.window.document.querySelector('.explanation'), null, 'finished short review leaves a fresh practice state');
+  assert.equal(dom.window.document.querySelector('.quiz-actions .btn-primary').disabled, true);
+
+  const again = await openDemo(t, { saved: { [P.STORAGE_KEY]: dom.window.localStorage.getItem(P.STORAGE_KEY) }, now: timestamp(2026, 12, 6) });
+  click(again, '#sideNav [data-view="osn"]');
+  const option = bank.answer.charCodeAt(0) - 65;
+  click(again, `[data-question-id="osn-modulo"][data-bank-action="select"][data-option="${option}"]`);
+  click(again, '[data-question-id="osn-modulo"][data-bank-action="check"]');
+  assert.equal(again.window.document.querySelector('#xpCount').textContent, '20');
+  assert.match(again.window.document.querySelector('[data-question-id="osn-modulo"]').closest('.bank-question').textContent, /XP.*sudah diperoleh/);
 });

@@ -104,7 +104,9 @@
     }
   }
 
-  function load(storage, questionIds) {
+  // Legacy numeric indices referred only to the original short practice list.
+  // New catalogue IDs may be whitelisted for v2 without interpreting old indices as catalogue answers.
+  function load(storage, questionIds, legacyQuestionIds = questionIds) {
     try {
       if (!storage) return empty();
       const saved = storage.getItem(STORAGE_KEY);
@@ -115,7 +117,7 @@
       const legacy = storage.getItem(LEGACY_KEY);
       if (legacy === null) return empty();
       let migrated;
-      try { migrated = migrateLegacy(JSON.parse(legacy), questionIds); }
+      try { migrated = migrateLegacy(JSON.parse(legacy), legacyQuestionIds); }
       catch (_) { return empty(); }
       save(storage, migrated);
       return migrated;

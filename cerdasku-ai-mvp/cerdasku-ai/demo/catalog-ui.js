@@ -72,8 +72,13 @@
       if (current.checked && current.selected === index && index !== correctIndex) cls += ' wrong';
       return `<button type="button" class="${cls}" data-bank-action="select" data-question-id="${escape(q.id)}" data-option="${index}" aria-pressed="${current.selected === index}" ${current.checked ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + index)}</span><span>${escape(option)}</span></button>`;
     }).join('');
+    const reviewDate = root.CerdasKuProgress?.parseDate(current.reviewDate);
+    const reviewLabel = reviewDate ? reviewDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const result = current.selected === correctIndex
+      ? (current.xpEarned ? `Tepat! +${escape(current.xpEarned)} XP.` : 'Tepat! XP untuk jawaban benar pertama sudah diperoleh.')
+      : 'Belum tepat.';
     const feedback = current.checked
-      ? `<p class="bank-answer" role="status">${current.selected === correctIndex ? 'Tepat!' : 'Belum tepat.'} Kunci: ${escape(q.answer)}. ${escape(q.options[correctIndex])}</p>`
+      ? `<p class="bank-answer" role="status">${result} Kunci: ${escape(q.answer)}. ${escape(q.options[correctIndex])}${reviewLabel ? ` · Jadwal ulang: ${escape(reviewLabel)}` : ''}</p>`
       : '';
     const comparison = root.CerdasKuComparison.render({ ...q, answerText: `${q.answer}. ${q.options[correctIndex]}` });
     return `<article class="soft-card bank-card bank-question"><div class="bank-meta"><span class="tag">${escape(q.subject)}</span>${q.grade ? `<span>Kelas ${escape(q.grade)}</span>` : ''}<span>${escape(q.topic)}</span></div><p class="bank-source">${escape(sourceInfo(q.source))}${sourceLink(q.source)}</p><h3>${escape(q.prompt)}</h3><div class="bank-options" role="group" aria-label="Pilihan jawaban">${options}</div><div class="bank-actions"><button type="button" class="btn-primary" data-bank-action="${current.checked ? 'retry' : 'check'}" data-question-id="${escape(q.id)}" ${!current.checked && current.selected < 0 ? 'disabled' : ''}>${current.checked ? 'Coba lagi' : 'Periksa jawaban'}</button><button type="button" class="btn-outline" data-bank-action="trick" data-question-id="${escape(q.id)}">Trik soal ini</button><button type="button" class="btn-outline" data-bank-action="tutor" data-question-id="${escape(q.id)}">Tanya tutor tentang soal ini</button></div>${feedback}<details class="bank-detail" ${current.checked ? 'open' : ''}><summary>Lihat kunci dan dua cara penyelesaian</summary><p class="bank-answer">Kunci: ${escape(q.answer)}. ${escape(q.options[correctIndex])}</p>${comparison}</details></article>`;
@@ -106,8 +111,8 @@
     ${filtersHtml(collection, filters)}
     ${osn ? `<div class="section-head bank-heading"><h2>Materi OSN</h2><span>${materials.length} materi</span></div><div class="bank-list">${materials.length ? materials.map(materialHtml).join('') : '<p class="bank-empty">Tidak ada materi yang cocok dengan pencarian atau mapel ini.</p>'}</div>` : ''}
     <div class="section-head bank-heading"><h2>${osn ? 'Soal latihan OSN' : 'Kumpulan soal'}</h2><span aria-live="polite">${questions.length} soal</span></div><div class="bank-list">${visible.length ? visible.map(q => questionHtml(q, answers)).join('') : '<p class="bank-empty">Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.</p>'}</div>${pagination}
-    <div class="demo-note">Jawaban bank tersimpan selama halaman terbuka dan belum masuk XP atau jadwal pengulangan. Contoh memerlukan review guru; data tidak terhubung ke Supabase.</div>`;
+    <div class="demo-note">Percobaan bank masuk XP dan jadwal pengulangan lokal; pilihan pada kartu bertahan selama halaman terbuka. Contoh perlu review guru dan data tidak terhubung ke Supabase.</div>`;
   }
 
-  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials, pageSize };
+  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials, sourceInfo, pageSize };
 })(window);

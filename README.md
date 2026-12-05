@@ -57,7 +57,7 @@ cerdasku-ai/
 
 - Buka `cerdasku-ai-mvp/cerdasku-ai/demo/index.html` untuk menjelajahi pengalaman siswa.
 - Buka `cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/index.html` untuk melihat dashboard admin.
-- Keduanya mandiri tanpa instalasi. Demo siswa mencatat latihan dan jadwal pengulangan di browser lokal, bukan di Supabase. Detail dan keterbatasannya ada di `cerdasku-ai-mvp/cerdasku-ai/demo/README.md`.
+- Keduanya mandiri tanpa instalasi. Demo siswa mencatat percobaan latihan dan bank soal beserta jadwal pengulangan di browser lokal, bukan di Supabase. Android mencatat progres sementara selama sesi, tetapi belum memiliki jadwal ulang atau penyimpanan permanen. Detailnya ada di `cerdasku-ai-mvp/cerdasku-ai/demo/README.md` dan `cerdasku-ai-mvp/cerdasku-ai/android/README.md`.
 
 ### Tes demo siswa
 
