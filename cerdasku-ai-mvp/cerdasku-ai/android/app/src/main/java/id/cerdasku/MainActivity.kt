@@ -6,6 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,16 +44,19 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.cerdasku.data.DemoQuestion
+import id.cerdasku.data.sampleQuestions
 import id.cerdasku.ui.ExamCatalogScreen
+import id.cerdasku.ui.QuestionTrick
 import java.util.Locale
 
 private val Ink = Color(0xFF17223B)
@@ -68,40 +73,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class DemoQuestion(
-    val subject: String,
-    val topic: String,
-    val prompt: String,
-    val options: List<String>,
-    val correct: Int,
-    val explanation: String,
-    val trick: String,
-)
-
-private val sampleQuestions = listOf(
-    DemoQuestion(
-        "Matematika", "Persamaan kuadrat",
-        "Akar-akar persamaan x² − 5x + 6 = 0 adalah …",
-        listOf("1 dan 6", "2 dan 3", "−2 dan −3", "5 dan 1"), 1,
-        "Jumlah akar = 5 dan hasil kali akar = 6. Pasangan yang cocok adalah 2 dan 3.",
-        "Cari dua faktor 6 yang jumlahnya 5. Jadi, (x − 2)(x − 3) = 0."
-    ),
-    DemoQuestion(
-        "Fisika", "Gerak jatuh bebas",
-        "Benda jatuh dari ketinggian 45 m. Jika g = 10 m/s², waktu jatuhnya …",
-        listOf("2 s", "3 s", "4 s", "4,5 s"), 1,
-        "Gunakan t = √(2h/g) = √(90/10) = √9 = 3 sekon.",
-        "Untuk jatuh dari diam: t = √(2h/g). Pastikan satuan tinggi meter."
-    ),
-    DemoQuestion(
-        "Biologi", "Genetika",
-        "Pada persilangan Aa × Aa dengan dominansi penuh, rasio fenotip dominan : resesif adalah …",
-        listOf("1 : 1", "2 : 1", "3 : 1", "9 : 3 : 3 : 1"), 2,
-        "Kemungkinan genotipe AA, Aa, Aa, aa menghasilkan tiga fenotip dominan dan satu resesif.",
-        "Buat kotak Punnett 2 × 2, lalu hitung fenotipnya. Rasio 3 : 1 berlaku untuk asumsi dominansi penuh."
-    )
-)
-
 @Composable
 private fun CerdasKuApp() {
     var selectedTab by rememberSaveable { mutableStateOf("Beranda") }
@@ -110,8 +81,17 @@ private fun CerdasKuApp() {
     var checked by rememberSaveable { mutableStateOf(false) }
     var xp by rememberSaveable { mutableIntStateOf(240) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    // If the process is recreated, a missing context is safer than showing an unrelated trick.
+    var activeTrick by remember { mutableStateOf<QuestionTrick?>(null) }
+    val tabState = rememberSaveableStateHolder()
     val speak = rememberIndonesianSpeaker()
     val question = sampleQuestions[questionIndex % sampleQuestions.size]
+    val selectCatalogQuestion: (QuestionTrick) -> Unit = { activeTrick = it }
+    val clearCatalogQuestion: () -> Unit = { activeTrick = null }
+    val openCatalogTrick: (QuestionTrick) -> Unit = { context ->
+        activeTrick = context
+        selectedTab = "Trik"
+    }
 
     MaterialTheme {
         Scaffold(
@@ -121,8 +101,8 @@ private fun CerdasKuApp() {
                 NavigationBar(containerColor = Color.White) {
                     listOf("Beranda" to "⌂", "Latihan" to "✎", "UMPTN" to "▧", "OSN" to "◇", "Trik" to "✦", "Progres" to "↗").forEach { (label, icon) ->
                         NavigationBarItem(
-                            selected = selectedTab == label,
-                            onClick = { selectedTab = label },
+                            selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan"),
+                            onClick = { if (label != "Trik") activeTrick = null; selectedTab = label },
                             icon = { Text(icon, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
                             label = { Text(label, fontSize = 10.sp) },
                             alwaysShowLabel = true,
@@ -133,34 +113,51 @@ private fun CerdasKuApp() {
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding).background(Pale)) {
                 TopBar(xp = xp)
-                when (selectedTab) {
-                    "Beranda" -> HomeScreen(
-                        xp = xp,
-                        onStart = { selectedTab = "Latihan"; picked = -1; checked = false },
-                        onTrick = { selectedTab = "Trik" },
-                    )
-                    "Latihan" -> QuizScreen(
-                        question = question,
-                        selected = picked,
-                        checked = checked,
-                        onSelect = { picked = it },
-                        onCheck = {
-                            if (picked >= 0 && !checked) {
-                                checked = true
-                                if (picked == question.correct) { correctCount += 1; xp += 10 }
-                            }
-                        },
-                        onNext = {
-                            questionIndex = (questionIndex + 1) % sampleQuestions.size
-                            picked = -1
-                            checked = false
-                        },
-                        onSpeak = { speak(question.prompt + " " + question.explanation) },
-                    )
-                    "UMPTN" -> ExamCatalogScreen(collection = "ptn")
-                    "OSN" -> ExamCatalogScreen(collection = "osn")
-                    "Trik" -> TrickScreen(onSpeak = { speak("Untuk persamaan kuadrat, jumlah akar adalah minus b per a dan hasil kali akar adalah c per a.") })
-                    else -> ProgressScreen(correctCount = correctCount, xp = xp)
+                tabState.SaveableStateProvider(selectedTab) {
+                    when (selectedTab) {
+                        "Beranda" -> HomeScreen(
+                            xp = xp,
+                            onStart = { index ->
+                                questionIndex = index
+                                picked = -1
+                                checked = false
+                                activeTrick = sampleQuestions[index].asTrick()
+                                selectedTab = "Demo"
+                            },
+                            onTrick = { selectedTab = "Trik" },
+                        )
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "Demo" -> QuizScreen(
+                            question = question,
+                            number = questionIndex + 1,
+                            total = sampleQuestions.size,
+                            selected = picked,
+                            checked = checked,
+                            onSelect = { picked = it },
+                            onCheck = {
+                                if (picked >= 0 && !checked) {
+                                    checked = true
+                                    if (picked == question.correct) { correctCount += 1; xp += 10 }
+                                }
+                            },
+                            onNext = {
+                                questionIndex = (questionIndex + 1) % sampleQuestions.size
+                                activeTrick = sampleQuestions[questionIndex].asTrick()
+                                picked = -1
+                                checked = false
+                            },
+                            onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
+                            onSpeak = { speak(question.prompt + if (checked) " " + question.explanation else "") },
+                        )
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick)
+                        "Trik" -> TrickScreen(
+                            context = activeTrick,
+                            onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
+                            onSpeak = { activeTrick?.let { speak(it.prompt + " " + it.steps.joinToString(" ") + " " + it.condition) } },
+                        )
+                        else -> ProgressScreen(correctCount = correctCount, xp = xp)
+                    }
                 }
             }
         }
@@ -195,7 +192,7 @@ private fun TopBar(xp: Int) {
 }
 
 @Composable
-private fun HomeScreen(xp: Int, onStart: () -> Unit, onTrick: () -> Unit) {
+private fun HomeScreen(xp: Int, onStart: (Int) -> Unit, onTrick: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -228,7 +225,7 @@ private fun HomeScreen(xp: Int, onStart: () -> Unit, onTrick: () -> Unit) {
                     Spacer(Modifier.height(7.dp))
                     Text("Latihan disesuaikan dengan topik yang ingin kamu kuasai.", color = Color.White.copy(alpha = .83f), fontSize = 12.sp)
                     Spacer(Modifier.height(16.dp))
-                    Button(onClick = onStart, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Purple), shape = RoundedCornerShape(14.dp)) {
+                    Button(onClick = { onStart(0) }, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Purple), shape = RoundedCornerShape(14.dp)) {
                         Text("Mulai misi", fontWeight = FontWeight.Bold)
                     }
                 }
@@ -249,9 +246,9 @@ private fun HomeScreen(xp: Int, onStart: () -> Unit, onTrick: () -> Unit) {
             }
         }
         item {
-            SubjectCard("🔢", "Matematika", "Aljabar & persamaan", 0.74f, Color(0xFFEDEBFF), onStart)
+            SubjectCard("🔢", "Matematika", "Aljabar & persamaan", 0.74f, Color(0xFFEDEBFF)) { onStart(0) }
         }
-        item { SubjectCard("⚛️", "Fisika", "Gerak dan gaya", 0.52f, Color(0xFFE2F6FA), onStart) }
+        item { SubjectCard("⚛️", "Fisika", "Gerak dan gaya", 0.52f, Color(0xFFE2F6FA)) { onStart(1) } }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Mint), shape = RoundedCornerShape(20.dp), modifier = Modifier.clickable { onTrick() }) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -302,14 +299,17 @@ private fun SubjectCard(icon: String, title: String, subtitle: String, progress:
 @Composable
 private fun QuizScreen(
     question: DemoQuestion,
+    number: Int,
+    total: Int,
     selected: Int,
     checked: Boolean,
     onSelect: (Int) -> Unit,
     onCheck: () -> Unit,
     onNext: () -> Unit,
+    onTrick: () -> Unit,
     onSpeak: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().padding(18.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("LATIHAN ADAPTIF", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
@@ -318,8 +318,8 @@ private fun QuizScreen(
             TextButton(onClick = onSpeak) { Text("🔊 Dengarkan", color = Purple, fontSize = 12.sp) }
         }
         Spacer(Modifier.height(12.dp))
-        LinearProgressIndicator(progress = { .4f }, modifier = Modifier.fillMaxWidth().height(7.dp), color = Purple, trackColor = Color(0xFFE4E6F0))
-        Text("2 dari 5 soal · ${question.subject} / ${question.topic}", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
+        LinearProgressIndicator(progress = { number.toFloat() / total }, modifier = Modifier.fillMaxWidth().height(7.dp), color = Purple, trackColor = Color(0xFFE4E6F0))
+        Text("$number dari $total soal singkat · ${question.subject} / ${question.topic}", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
             Column(Modifier.fillMaxWidth().padding(18.dp)) {
                 Text(question.subject.uppercase(), color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp)
@@ -347,6 +347,7 @@ private fun QuizScreen(
                 }
             }
         }
+        TextButton(onClick = onTrick) { Text("Lihat trik untuk soal ini", color = Purple) }
         if (checked) {
             Spacer(Modifier.height(12.dp))
             Card(colors = CardDefaults.cardColors(containerColor = if (selected == question.correct) Mint else Amber), shape = RoundedCornerShape(18.dp)) {
@@ -363,7 +364,7 @@ private fun QuizScreen(
                 Text("Lanjut soal berikutnya", fontWeight = FontWeight.Bold)
             }
         } else {
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(12.dp))
             Button(onClick = onCheck, enabled = selected >= 0, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Purple), shape = RoundedCornerShape(14.dp)) {
                 Text("Periksa jawaban", fontWeight = FontWeight.Bold)
             }
@@ -372,45 +373,35 @@ private fun QuizScreen(
 }
 
 @Composable
-private fun TrickScreen(onSpeak: () -> Unit) {
+private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, onSpeak: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
                 Spacer(Modifier.height(4.dp))
-                Text("TRIK CEPAT", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
-                Text("Paham konsepnya,\nlebih cepat caranya.", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 28.sp)
+                Text("TRIK UNTUK SOAL AKTIF", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.3.sp)
+                Text("Trik cepat terkait", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Pembahasan mengikuti soal yang dipilih, bukan contoh dari topik lain.", color = Muted, fontSize = 12.sp)
             }
         }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    Text("🔢  MATEMATIKA · ALJABAR", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = .6.sp)
-                    Spacer(Modifier.height(11.dp))
-                    Text("Jumlah & hasil kali akar", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("Persamaan kuadrat · 30 detik", color = Muted, fontSize = 12.sp)
-                    Spacer(Modifier.height(15.dp))
-                    Surface(color = Color(0xFFF2F0FF), shape = RoundedCornerShape(16.dp)) {
-                        Column(Modifier.fillMaxWidth().padding(15.dp)) {
-                            Text("ax² + bx + c = 0", color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                            Spacer(Modifier.height(8.dp))
-                            Text("Jumlah akar  =  −b/a\nHasil kali       =   c/a", color = Purple, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 23.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    if (context == null) {
+                        Text("Belum ada soal aktif. Pilih soal dari latihan untuk melihat trik yang sesuai.", color = Ink, fontSize = 13.sp, lineHeight = 20.sp)
+                    } else {
+                        Text("${context.subject} · ${context.topic}", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(9.dp))
+                        Text(context.prompt, color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 21.sp)
+                        Spacer(Modifier.height(12.dp))
+                        Text("Langkah cepat", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        context.steps.forEachIndexed { index, step ->
+                            Text("${index + 1}. $step", color = Ink, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
                         }
+                        Text("Batas berlaku: ${context.condition}", color = Color(0xFF795600), fontSize = 11.sp, lineHeight = 17.sp,
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).background(Amber, RoundedCornerShape(12.dp)).padding(10.dp))
+                        TextButton(onClick = onSpeak) { Text("🔊 Dengarkan penjelasan", color = Purple) }
                     }
-                    Spacer(Modifier.height(14.dp))
-                    Text("Contoh: x² − 5x + 6 = 0", color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                    Text("Jumlah akar 5, hasil kali 6. Cari pasangan faktor 6 yang jumlahnya 5 → 2 dan 3.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
-                    Spacer(Modifier.height(11.dp))
-                    Text("⚠️ Cek tanda: jumlah akar memakai −b/a. Trik ini membantu memeriksa akar, bukan menggantikan semua metode.", color = Color(0xFF795600), fontSize = 11.sp, lineHeight = 16.sp)
-                    TextButton(onClick = onSpeak) { Text("🔊 Dengarkan penjelasan", color = Purple) }
-                }
-            }
-        }
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = Mint), shape = RoundedCornerShape(18.dp)) {
-                Column(Modifier.padding(16.dp)) {
-                    Text("🧠 Kenapa trik ini bekerja?", color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                    Spacer(Modifier.height(6.dp))
-                    Text("Karena koefisien persamaan kuadrat menyimpan hubungan langsung dengan kedua akar. Pahami polanya, lalu gunakan untuk cek jawaban.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                    TextButton(onClick = onBack) { Text(if (context == null) "Pilih soal latihan" else "Kembali ke soal", color = Purple) }
                 }
             }
         }

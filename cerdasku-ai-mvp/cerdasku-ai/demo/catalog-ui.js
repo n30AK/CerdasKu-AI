@@ -1,8 +1,9 @@
-/* Browse the shared offline catalogue. Exam text is never treated as HTML. */
+/* Browse and practise the shared offline catalogue. Content is never treated as HTML. */
 (function (root) {
   'use strict';
 
   const data = root.CerdasKuExamBank || { questions: [], materials: [] };
+  const pageSize = 12;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);
@@ -28,8 +29,9 @@
     const query = (filters.query || '').trim();
     return data.questions.filter(q => q.collection === collection
       && (filters.subject === 'all' || q.subject === filters.subject)
+      && (!filters.grade || filters.grade === 'all' || q.grade === filters.grade)
       && (filters.year === 'all' || (filters.year === 'example' ? q.source.year === null : String(q.source.year) === filters.year))
-      && (!query || matches([q.subject, q.topic, q.prompt, q.source.exam || '', q.source.year || ''], query)));
+      && (!query || matches([q.grade || '', q.subject, q.topic, q.prompt, q.source.exam || '', q.source.year || ''], query)));
   }
 
   function filterMaterials(collection, filters) {
@@ -55,32 +57,56 @@
   function filtersHtml(collection, filters) {
     const subjectOptions = subjects(collection).map(subject => `<option value="${escape(subject)}" ${filters.subject === subject ? 'selected' : ''}>${escape(subject)}</option>`).join('');
     const yearOptions = years(collection).map(year => `<option value="${year}" ${filters.year === String(year) ? 'selected' : ''}>${year}</option>`).join('');
-    return `<div class="soft-card bank-filters"><label>Mata pelajaran<select aria-label="Mata pelajaran" onchange="setCatalogFilter('${collection}','subject',this.value)"><option value="all">Semua mapel</option>${subjectOptions}</select></label><label>Tahun soal<select aria-label="Tahun soal" onchange="setCatalogFilter('${collection}','year',this.value)"><option value="all">Semua tahun</option><option value="example" ${filters.year === 'example' ? 'selected' : ''}>Contoh tanpa tahun</option>${yearOptions}</select></label><form class="bank-search" onsubmit="event.preventDefault();setCatalogQuery('${collection}',this.elements.query.value)"><input name="query" value="${escape(filters.query || '')}" maxlength="120" aria-label="Cari topik atau soal" placeholder="Cari topik atau soal…"><button class="btn-outline" type="submit">Cari</button></form></div>`;
+    const gradeOrYear = collection === 'sma'
+      ? `<label>Kelas<select aria-label="Kelas" onchange="setCatalogFilter('sma','grade',this.value)"><option value="all">Semua kelas</option>${['X','XI','XII'].map(grade => `<option value="${grade}" ${filters.grade === grade ? 'selected' : ''}>Kelas ${grade}</option>`).join('')}</select></label>`
+      : `<label>Tahun soal<select aria-label="Tahun soal" onchange="setCatalogFilter('${collection}','year',this.value)"><option value="all">Semua tahun</option><option value="example" ${filters.year === 'example' ? 'selected' : ''}>Contoh tanpa tahun</option>${yearOptions}</select></label>`;
+    return `<div class="soft-card bank-filters">${gradeOrYear}<label>Mata pelajaran<select aria-label="Mata pelajaran" onchange="setCatalogFilter('${collection}','subject',this.value)"><option value="all">Semua mapel</option>${subjectOptions}</select></label><form class="bank-search" onsubmit="event.preventDefault();setCatalogQuery('${collection}',this.elements.query.value)"><input name="query" value="${escape(filters.query || '')}" maxlength="120" aria-label="Cari topik atau soal" placeholder="Cari topik atau soal…"><button class="btn-outline" type="submit">Cari</button></form></div>`;
   }
 
-  function questionHtml(q) {
-    return `<article class="soft-card bank-card"><div class="bank-meta"><span class="tag">${escape(q.subject)}</span><span>${escape(q.topic)}</span></div><p class="bank-source">${escape(sourceInfo(q.source))}${sourceLink(q.source)}</p><h3>${escape(q.prompt)}</h3><ol class="bank-options" type="A">${q.options.map(option => `<li>${escape(option)}</li>`).join('')}</ol><details class="bank-detail"><summary>Lihat kunci dan dua cara penyelesaian</summary><div class="bank-solutions"><p class="bank-answer">Kunci: ${escape(q.answer)}. ${escape(q.options[q.answer.charCodeAt(0) - 65])}</p><section><h4>1. Penyelesaian teori umum</h4>${list(q.general)}</section><section><h4>2. Trik penyelesaian cepat</h4>${list(q.quick)}<p class="bank-condition"><strong>Batas berlaku:</strong> ${escape(q.quickCondition)}</p></section></div></details></article>`;
+  function questionHtml(q, answers) {
+    const current = answers[q.id] || { selected: -1, checked: false };
+    const correctIndex = q.answer.charCodeAt(0) - 65;
+    const options = q.options.map((option, index) => {
+      let cls = 'option bank-option';
+      if (current.selected === index) cls += ' selected';
+      if (current.checked && index === correctIndex) cls += ' correct';
+      if (current.checked && current.selected === index && index !== correctIndex) cls += ' wrong';
+      return `<button type="button" class="${cls}" data-bank-action="select" data-question-id="${escape(q.id)}" data-option="${index}" aria-pressed="${current.selected === index}" ${current.checked ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + index)}</span><span>${escape(option)}</span></button>`;
+    }).join('');
+    const feedback = current.checked
+      ? `<p class="bank-answer" role="status">${current.selected === correctIndex ? 'Tepat!' : 'Belum tepat.'} Kunci: ${escape(q.answer)}. ${escape(q.options[correctIndex])}</p>`
+      : '';
+    return `<article class="soft-card bank-card bank-question"><div class="bank-meta"><span class="tag">${escape(q.subject)}</span>${q.grade ? `<span>Kelas ${escape(q.grade)}</span>` : ''}<span>${escape(q.topic)}</span></div><p class="bank-source">${escape(sourceInfo(q.source))}${sourceLink(q.source)}</p><h3>${escape(q.prompt)}</h3><div class="bank-options" role="group" aria-label="Pilihan jawaban">${options}</div><div class="bank-actions"><button type="button" class="btn-primary" data-bank-action="${current.checked ? 'retry' : 'check'}" data-question-id="${escape(q.id)}" ${!current.checked && current.selected < 0 ? 'disabled' : ''}>${current.checked ? 'Coba lagi' : 'Periksa jawaban'}</button><button type="button" class="btn-outline" data-bank-action="trick" data-question-id="${escape(q.id)}">Trik soal ini</button><button type="button" class="btn-outline" data-bank-action="tutor" data-question-id="${escape(q.id)}">Tanya tutor tentang soal ini</button></div>${feedback}<details class="bank-detail" ${current.checked ? 'open' : ''}><summary>Lihat kunci dan dua cara penyelesaian</summary><div class="bank-solutions"><p class="bank-answer">Kunci: ${escape(q.answer)}. ${escape(q.options[correctIndex])}</p><section><h4>1. Penyelesaian teori umum</h4>${list(q.general)}</section><section><h4>2. Trik penyelesaian cepat</h4>${list(q.quick)}<p class="bank-condition"><strong>Batas berlaku:</strong> ${escape(q.quickCondition)}</p></section></div></details></article>`;
   }
 
   function materialHtml(m) {
     return `<article class="soft-card bank-card"><div class="bank-meta"><span class="tag">${escape(m.subject)}</span><span>Materi OSN</span></div><p class="bank-source">${escape(sourceInfo(m.source))}${sourceLink(m.source)}</p><h3>${escape(m.title)}</h3><p class="bank-summary">${escape(m.summary)}</p><details class="bank-detail"><summary>Buka materi dan strategi</summary><div class="bank-solutions"><section><h4>Landasan teori</h4>${list(m.theory)}</section><section><h4>Strategi ringkas</h4>${list(m.quick)}<p class="bank-condition"><strong>Batas berlaku:</strong> ${escape(m.quickCondition)}</p></section></div></details></article>`;
   }
 
-  function render(collection, filters) {
+  function render(collection, filters, answers = {}) {
     const osn = collection === 'osn';
+    const school = collection === 'sma';
     const questions = filterQuestions(collection, filters);
     const materials = osn ? filterMaterials(collection, filters) : [];
     const licensedCount = data.questions.filter(q => q.collection === collection && q.source.kind === 'licensed').length;
-    const notice = licensedCount
-      ? 'Setiap soal berlabel sumber dan tahun. Contoh orisinal tetap dibedakan dari arsip berizin.'
-      : 'Arsip soal resmi per tahun belum tersedia. Isi awal adalah contoh orisinal, bukan soal UMPTN/OSN asli; semuanya masih draf dan perlu ditinjau guru.';
-    return `<div class="page-head"><div><div class="eyebrow">${osn ? 'OLIMPIADE SAINS NASIONAL' : 'PERSIAPAN SELEKSI MASUK PTN'}</div><h1>${osn ? 'Materi & soal OSN' : 'Bank soal UMPTN & PTN'}</h1><p>Pelajari teori, bandingkan strategi cepat, dan pahami batas berlakunya.</p></div></div>
+    const notice = school
+      ? 'Latihan kelas ini berisi contoh orisinal dan variasi angka, masih draf dan perlu ditinjau guru. Penempatan kelas dapat berbeda menurut kurikulum sekolah.'
+      : licensedCount
+        ? 'Setiap soal berlabel sumber dan tahun. Contoh orisinal tetap dibedakan dari arsip berizin.'
+        : 'Arsip soal resmi per tahun belum tersedia. Ini contoh orisinal, bukan soal UMPTN/OSN asli; semuanya masih draf dan perlu ditinjau guru.';
+    const pages = Math.max(1, Math.ceil(questions.length / pageSize));
+    const page = Math.max(1, Math.min(pages, Number.isInteger(filters.page) ? filters.page : 1));
+    const visible = questions.slice((page - 1) * pageSize, page * pageSize);
+    const pagination = pages > 1 ? `<div class="bank-pagination"><button class="btn-outline" onclick="setCatalogPage('${collection}',${page - 1})" ${page === 1 ? 'disabled' : ''}>← Sebelumnya</button><span>Halaman ${page} dari ${pages}</span><button class="btn-outline" onclick="setCatalogPage('${collection}',${page + 1})" ${page === pages ? 'disabled' : ''}>Berikutnya →</button></div>` : '';
+    const title = school ? 'Latihan kelas X, XI & XII' : osn ? 'Materi & soal OSN' : 'Bank soal UMPTN & PTN';
+    const eyebrow = school ? 'LATIHAN BERDASARKAN KELAS' : osn ? 'OLIMPIADE SAINS NASIONAL' : 'PERSIAPAN SELEKSI MASUK PTN';
+    return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>Pilih jawaban, periksa, dan pelajari dua cara penyelesaian beserta batas berlakunya.</p></div></div>
     <div class="bank-notice"><strong>📚 Sumber dan status materi</strong><p>${escape(notice)}</p></div>
     ${filtersHtml(collection, filters)}
     ${osn ? `<div class="section-head bank-heading"><h2>Materi OSN</h2><span>${materials.length} materi</span></div><div class="bank-list">${materials.length ? materials.map(materialHtml).join('') : '<p class="bank-empty">Tidak ada materi yang cocok dengan pencarian atau mapel ini.</p>'}</div>` : ''}
-    <div class="section-head bank-heading"><h2>${osn ? 'Soal latihan OSN' : 'Kumpulan soal'}</h2><span>${questions.length} soal</span></div><div class="bank-list" aria-live="polite">${questions.length ? questions.map(questionHtml).join('') : '<p class="bank-empty">Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.</p>'}</div>
-    <div class="demo-note">Kunci dan pembahasan contoh memerlukan review guru. Konten tersedia lokal dan tidak terhubung ke Supabase.</div>`;
+    <div class="section-head bank-heading"><h2>${osn ? 'Soal latihan OSN' : 'Kumpulan soal'}</h2><span aria-live="polite">${questions.length} soal</span></div><div class="bank-list">${visible.length ? visible.map(q => questionHtml(q, answers)).join('') : '<p class="bank-empty">Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.</p>'}</div>${pagination}
+    <div class="demo-note">Jawaban bank tersimpan selama halaman terbuka dan belum masuk XP atau jadwal pengulangan. Contoh memerlukan review guru; data tidak terhubung ke Supabase.</div>`;
   }
 
-  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials };
+  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials, pageSize };
 })(window);

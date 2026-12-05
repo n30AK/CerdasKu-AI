@@ -720,6 +720,16524 @@
         "rights": null,
         "review": "draft"
       }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 2x + 2 = 8, nilai x adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 2x = 6.",
+        "Bagi kedua ruas dengan 2: x = 3."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (8 − 2)/2 = 3."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 3x + 2 = 14, nilai x adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 3x = 12.",
+        "Bagi kedua ruas dengan 3: x = 4."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (14 − 2)/3 = 4."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 4x + 2 = 22, nilai x adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 4x = 20.",
+        "Bagi kedua ruas dengan 4: x = 5."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (22 − 2)/4 = 5."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 5x + 2 = 32, nilai x adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 5x = 30.",
+        "Bagi kedua ruas dengan 5: x = 6."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (32 − 2)/5 = 6."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 6x + 2 = 44, nilai x adalah …",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "7"
+      ],
+      "answer": "D",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 6x = 42.",
+        "Bagi kedua ruas dengan 6: x = 7."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (44 − 2)/6 = 7."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-linear-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 7x + 2 = 58, nilai x adalah …",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "Kurangi kedua ruas dengan 2: 7x = 56.",
+        "Bagi kedua ruas dengan 7: x = 8."
+      ],
+      "quick": [
+        "Gunakan x = (c − b)/a: (58 − 2)/7 = 8."
+      ],
+      "quickCondition": "Koefisien x tidak boleh nol; operasi yang sama harus dilakukan pada kedua ruas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-linear",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 2 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "17",
+        "16",
+        "18",
+        "19"
+      ],
+      "answer": "A",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 2 + 5 × 3.",
+        "Suku keenam = 17."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 2 + 5 × 3 = 17."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 3 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "17",
+        "19",
+        "20",
+        "18"
+      ],
+      "answer": "D",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 3 + 5 × 3.",
+        "Suku keenam = 18."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 3 + 5 × 3 = 18."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 4 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "20",
+        "21",
+        "19",
+        "18"
+      ],
+      "answer": "C",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 4 + 5 × 3.",
+        "Suku keenam = 19."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 4 + 5 × 3 = 19."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 5 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "22",
+        "20",
+        "19",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 5 + 5 × 3.",
+        "Suku keenam = 20."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 5 + 5 × 3 = 20."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 6 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "21",
+        "20",
+        "22",
+        "23"
+      ],
+      "answer": "A",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 6 + 5 × 3.",
+        "Suku keenam = 21."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 6 + 5 × 3 = 21."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-arithmetic-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Barisan aritmetika",
+      "prompt": "Suku pertama barisan aritmetika adalah 7 dan bedanya 3. Berapa suku keenam?",
+      "options": [
+        "21",
+        "23",
+        "24",
+        "22"
+      ],
+      "answer": "D",
+      "general": [
+        "Tambahkan beda lima kali setelah suku pertama: 7 + 5 × 3.",
+        "Suku keenam = 22."
+      ],
+      "quick": [
+        "U₆ = a + (6 − 1)d = 7 + 5 × 3 = 22."
+      ],
+      "quickCondition": "Rumus ini berlaku untuk barisan dengan beda tetap; suku pertama memiliki indeks 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-arithmetic",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 5 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 6.",
+        "Bagi dua: x = 3."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (5 + 1)/2 = 3."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 7 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 8.",
+        "Bagi dua: x = 4."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (7 + 1)/2 = 4."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 9 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "4",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": "D",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 10.",
+        "Bagi dua: x = 5."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (9 + 1)/2 = 5."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 11 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 12.",
+        "Bagi dua: x = 6."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (11 + 1)/2 = 6."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 13 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "9",
+        "7",
+        "6",
+        "8"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 14.",
+        "Bagi dua: x = 7."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (13 + 1)/2 = 7."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-system-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Matematika",
+      "topic": "Sistem persamaan linear",
+      "prompt": "Diketahui x + y = 15 dan x − y = 1. Nilai x adalah …",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": "A",
+      "general": [
+        "Jumlahkan kedua persamaan sehingga 2x = 16.",
+        "Bagi dua: x = 8."
+      ],
+      "quick": [
+        "x = (jumlah + selisih)/2 = (15 + 1)/2 = 8."
+      ],
+      "quickCondition": "Bentuk singkat ini hanya langsung berlaku pada pasangan x + y dan x − y.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-system",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 30 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 30/6 = 5 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 30/6 = 5 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 36 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 36/6 = 6 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 36/6 = 6 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 42 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "7"
+      ],
+      "answer": "D",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 42/6 = 7 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 42/6 = 7 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 48 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 48/6 = 8 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 48/6 = 8 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 54 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "11",
+        "9",
+        "8",
+        "10"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 54/6 = 9 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 54/6 = 9 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-speed-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Gerak lurus beraturan",
+      "prompt": "Mobil bergerak lurus dengan kelajuan tetap dan menempuh 60 m dalam 6 s. Kelajuannya dalam m/s adalah …",
+      "options": [
+        "10",
+        "9",
+        "11",
+        "12"
+      ],
+      "answer": "A",
+      "general": [
+        "Pada kelajuan tetap, jarak s = v × t.",
+        "v = s/t = 60/6 = 10 m/s."
+      ],
+      "quick": [
+        "Bagi jarak dengan waktu: 60/6 = 10 m/s."
+      ],
+      "quickCondition": "Rumus jarak/waktu menghasilkan kelajuan rata-rata; pada soal kelajuan diasumsikan tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-speed",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 2 kg mengalami percepatan 3 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 2 × 3 = 6 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 2 × 3 = 6 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 3 kg mengalami percepatan 4 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "13",
+        "14",
+        "12",
+        "11"
+      ],
+      "answer": "C",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 3 × 4 = 12 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 3 × 4 = 12 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 4 kg mengalami percepatan 5 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "22",
+        "20",
+        "19",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 4 × 5 = 20 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 4 × 5 = 20 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 5 kg mengalami percepatan 6 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "30",
+        "29",
+        "31",
+        "32"
+      ],
+      "answer": "A",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 5 × 6 = 30 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 5 × 6 = 30 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 6 kg mengalami percepatan 7 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "41",
+        "43",
+        "44",
+        "42"
+      ],
+      "answer": "D",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 6 × 7 = 42 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 6 × 7 = 42 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-newton-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Hukum II Newton",
+      "prompt": "Benda bermassa 7 kg mengalami percepatan 8 m/s². Besar resultan gaya dalam N adalah …",
+      "options": [
+        "57",
+        "58",
+        "56",
+        "55"
+      ],
+      "answer": "C",
+      "general": [
+        "Hukum II Newton menyatakan resultan gaya ΣF = ma.",
+        "ΣF = 7 × 8 = 56 N."
+      ],
+      "quick": [
+        "Kalikan massa dan percepatan: 7 × 8 = 56 N."
+      ],
+      "quickCondition": "Yang dihitung adalah resultan semua gaya, bukan otomatis salah satu gaya penyusunnya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-newton",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 2 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "15",
+        "17",
+        "18",
+        "16"
+      ],
+      "answer": "D",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 2 × 4² = 16 J."
+      ],
+      "quick": [
+        "Karena ½ × 2 = 1, hitung 1 × 16 = 16 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 4 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "33",
+        "34",
+        "32",
+        "31"
+      ],
+      "answer": "C",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 4 × 4² = 32 J."
+      ],
+      "quick": [
+        "Karena ½ × 4 = 2, hitung 2 × 16 = 32 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 6 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "50",
+        "48",
+        "47",
+        "49"
+      ],
+      "answer": "B",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 6 × 4² = 48 J."
+      ],
+      "quick": [
+        "Karena ½ × 6 = 3, hitung 3 × 16 = 48 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 8 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "64",
+        "63",
+        "65",
+        "66"
+      ],
+      "answer": "A",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 8 × 4² = 64 J."
+      ],
+      "quick": [
+        "Karena ½ × 8 = 4, hitung 4 × 16 = 64 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 10 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "79",
+        "81",
+        "82",
+        "80"
+      ],
+      "answer": "D",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 10 × 4² = 80 J."
+      ],
+      "quick": [
+        "Karena ½ × 10 = 5, hitung 5 × 16 = 80 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-kinetic-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Fisika",
+      "topic": "Energi kinetik",
+      "prompt": "Benda bermassa 12 kg bergerak 4 m/s. Energi kinetiknya dalam J adalah …",
+      "options": [
+        "97",
+        "98",
+        "96",
+        "95"
+      ],
+      "answer": "C",
+      "general": [
+        "Gunakan Eₖ = ½mv².",
+        "Eₖ = ½ × 12 × 4² = 96 J."
+      ],
+      "quick": [
+        "Karena ½ × 12 = 6, hitung 6 × 16 = 96 J."
+      ],
+      "quickCondition": "Massa dalam kg, kelajuan dalam m/s, dan energi yang diminta adalah energi kinetik translasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-kinetic",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 40 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": "C",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 40/40 = 1 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 40/40 = 1 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 80 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 80/40 = 2 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 80/40 = 2 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 120 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": "A",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 120/40 = 3 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 120/40 = 3 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 160 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 160/40 = 4 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 160/40 = 4 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 200 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "C",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 200/40 = 5 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 200/40 = 5 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-moles-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsep mol",
+      "prompt": "Sampel zat murni bermassa 240 g memiliki massa molar 40 g/mol. Jumlah zatnya dalam mol adalah …",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Hubungan massa dengan jumlah zat adalah n = m/M.",
+        "n = 240/40 = 6 mol."
+      ],
+      "quick": [
+        "Bagi massa dengan 40: 240/40 = 6 mol."
+      ],
+      "quickCondition": "Massa molar yang dipakai harus sesuai dengan zat murni yang dimaksud.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-moles",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 7 dan nomor massa 14. Jumlah neutronnya adalah …",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": "A",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 14 − 7 = 7."
+      ],
+      "quick": [
+        "Neutron = A − Z = 14 − 7 = 7."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 8 dan nomor massa 16. Jumlah neutronnya adalah …",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": "D",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 16 − 8 = 8."
+      ],
+      "quick": [
+        "Neutron = A − Z = 16 − 8 = 8."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 9 dan nomor massa 18. Jumlah neutronnya adalah …",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ],
+      "answer": "C",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 18 − 9 = 9."
+      ],
+      "quick": [
+        "Neutron = A − Z = 18 − 9 = 9."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 10 dan nomor massa 20. Jumlah neutronnya adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 20 − 10 = 10."
+      ],
+      "quick": [
+        "Neutron = A − Z = 20 − 10 = 10."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 11 dan nomor massa 22. Jumlah neutronnya adalah …",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "13"
+      ],
+      "answer": "A",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 22 − 11 = 11."
+      ],
+      "quick": [
+        "Neutron = A − Z = 22 − 11 = 11."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-neutrons-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Struktur atom",
+      "prompt": "Suatu atom netral memiliki nomor atom 12 dan nomor massa 24. Jumlah neutronnya adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Nomor massa = jumlah proton + jumlah neutron; nomor atom adalah jumlah proton.",
+        "Jumlah neutron = 24 − 12 = 12."
+      ],
+      "quick": [
+        "Neutron = A − Z = 24 − 12 = 12."
+      ],
+      "quickCondition": "Nomor massa merupakan jumlah proton dan neutron; muatan atom tidak mengubah jumlah neutron.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-neutrons",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 2 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 2/2 = 1 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 2/2 = 1 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 4 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 4/2 = 2 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 4/2 = 2 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 6 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 6/2 = 3 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 6/2 = 3 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 8 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 8/2 = 4 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 8/2 = 4 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 10 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 10/2 = 5 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 10/2 = 5 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-molarity-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Kimia",
+      "topic": "Konsentrasi larutan",
+      "prompt": "Larutan mengandung 12 mol zat terlarut dalam volume akhir 2 L. Molaritasnya dalam mol/L adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Molaritas M = jumlah mol zat terlarut/volume larutan dalam liter.",
+        "M = 12/2 = 6 mol/L."
+      ],
+      "quick": [
+        "Bagi mol dengan volume akhir: 12/2 = 6 mol/L."
+      ],
+      "quickCondition": "Gunakan volume akhir larutan, bukan volume pelarut yang ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-molarity",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 10×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "101",
+        "102",
+        "100",
+        "99"
+      ],
+      "answer": "C",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 10 = 100 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 10: 10 × 10 = 100 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 20×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "202",
+        "200",
+        "199",
+        "201"
+      ],
+      "answer": "B",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 20 = 200 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 20: 10 × 20 = 200 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 30×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "300",
+        "299",
+        "301",
+        "302"
+      ],
+      "answer": "A",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 30 = 300 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 30: 10 × 30 = 300 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 40×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "399",
+        "401",
+        "402",
+        "400"
+      ],
+      "answer": "D",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 40 = 400 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 40: 10 × 40 = 400 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 50×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "501",
+        "502",
+        "500",
+        "499"
+      ],
+      "answer": "C",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 50 = 500 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 50: 10 × 50 = 500 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-microscope-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Mikroskop",
+      "prompt": "Mikroskop menggunakan lensa okuler 10× dan objektif 60×. Perbesaran totalnya adalah … kali.",
+      "options": [
+        "602",
+        "600",
+        "599",
+        "601"
+      ],
+      "answer": "B",
+      "general": [
+        "Perbesaran total adalah hasil kali perbesaran okuler dan objektif.",
+        "10 × 60 = 600 kali."
+      ],
+      "quick": [
+        "Tambahkan satu nol pada 60: 10 × 60 = 600 kali."
+      ],
+      "quickCondition": "Ini perbesaran optik total, bukan ukuran objek sebenarnya atau daya pisah mikroskop.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-microscope",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 110 individu. Terjadi 2 kelahiran, 1 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "112",
+        "114",
+        "115",
+        "113"
+      ],
+      "answer": "D",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "110 + 2 + 5 − 1 − 3 = 113 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 2 − 1 + 5 − 3 = 3; 110 + 3 = 113 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 120 individu. Terjadi 4 kelahiran, 2 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "125",
+        "126",
+        "124",
+        "123"
+      ],
+      "answer": "C",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "120 + 4 + 5 − 2 − 3 = 124 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 4 − 2 + 5 − 3 = 4; 120 + 4 = 124 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 130 individu. Terjadi 6 kelahiran, 3 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "137",
+        "135",
+        "134",
+        "136"
+      ],
+      "answer": "B",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "130 + 6 + 5 − 3 − 3 = 135 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 6 − 3 + 5 − 3 = 5; 130 + 5 = 135 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 140 individu. Terjadi 8 kelahiran, 4 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "146",
+        "145",
+        "147",
+        "148"
+      ],
+      "answer": "A",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "140 + 8 + 5 − 4 − 3 = 146 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 8 − 4 + 5 − 3 = 6; 140 + 6 = 146 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 150 individu. Terjadi 10 kelahiran, 5 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "156",
+        "158",
+        "159",
+        "157"
+      ],
+      "answer": "D",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "150 + 10 + 5 − 5 − 3 = 157 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 10 − 5 + 5 − 3 = 7; 150 + 7 = 157 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-population-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Biologi",
+      "topic": "Dinamika populasi",
+      "prompt": "Populasi awal 160 individu. Terjadi 12 kelahiran, 6 kematian, 5 imigrasi, dan 3 emigrasi. Populasi akhir adalah … individu.",
+      "options": [
+        "169",
+        "170",
+        "168",
+        "167"
+      ],
+      "answer": "C",
+      "general": [
+        "Tambahkan kelahiran dan imigrasi, kurangi kematian dan emigrasi.",
+        "160 + 12 + 5 − 6 − 3 = 168 individu."
+      ],
+      "quick": [
+        "Perubahan bersih 12 − 6 + 5 − 3 = 8; 160 + 8 = 168 individu."
+      ],
+      "quickCondition": "Keempat kejadian dihitung sekali dalam periode yang sama; tidak ada perubahan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-population",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 2?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "2 = 2^1; representasinya adalah 1 diikuti 1 nol.",
+        "Jumlah digit = 2."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 1 + 1 = 2."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 4?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": "A",
+      "general": [
+        "4 = 2^2; representasinya adalah 1 diikuti 2 nol.",
+        "Jumlah digit = 3."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 2 + 1 = 3."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 8?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "8 = 2^3; representasinya adalah 1 diikuti 3 nol.",
+        "Jumlah digit = 4."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 3 + 1 = 4."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 16?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "C",
+      "general": [
+        "16 = 2^4; representasinya adalah 1 diikuti 4 nol.",
+        "Jumlah digit = 5."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 4 + 1 = 5."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 32?",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "32 = 2^5; representasinya adalah 1 diikuti 5 nol.",
+        "Jumlah digit = 6."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 5 + 1 = 6."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-binary-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Berapa banyak digit dalam representasi biner tanpa nol di depan untuk bilangan desimal 64?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": "A",
+      "general": [
+        "64 = 2^6; representasinya adalah 1 diikuti 6 nol.",
+        "Jumlah digit = 7."
+      ],
+      "quick": [
+        "Untuk 2^k, jumlah digit biner = k + 1, sehingga 6 + 1 = 7."
+      ],
+      "quickCondition": "Aturan k + 1 ini khusus untuk bilangan berbentuk 2^k dengan k bilangan bulat tak negatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-binary",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-1",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 1 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": "A",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 1 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 1 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 1 cm = 1 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-2",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 2 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": "D",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 2 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 2 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 2 cm = 2 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-3",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 3 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": "C",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 3 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 3 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 3 cm = 3 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-4",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 4 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 4 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 4 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 4 cm = 4 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-5",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 5 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": "A",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 5 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 5 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 5 cm = 5 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-x-x-map-6",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Skala peta",
+      "prompt": "Jarak dua tempat pada peta berskala 1 : 100.000 adalah 6 cm. Jarak sebenarnya dalam km adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Kalikan jarak pada peta dengan penyebut skala: 6 × 100.000 cm.",
+        "Karena 100.000 cm = 1 km, jarak = 6 km."
+      ],
+      "quick": [
+        "Pada skala ini 1 cm mewakili 1 km, jadi 6 cm = 6 km."
+      ],
+      "quickCondition": "Hanya langsung berlaku untuk skala 1 : 100.000 dan jarak peta dalam sentimeter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "x-map",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 1. Nilai f(g(4)) adalah …",
+      "options": [
+        "15",
+        "13",
+        "12",
+        "14"
+      ],
+      "answer": "B",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 1 = 5.",
+        "Masukkan ke f: f(5) = 2 × 5 + 3 = 13."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 1) + 3 = 13."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 2. Nilai f(g(4)) adalah …",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ],
+      "answer": "A",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 2 = 6.",
+        "Masukkan ke f: f(6) = 2 × 6 + 3 = 15."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 2) + 3 = 15."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 3. Nilai f(g(4)) adalah …",
+      "options": [
+        "16",
+        "18",
+        "19",
+        "17"
+      ],
+      "answer": "D",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 3 = 7.",
+        "Masukkan ke f: f(7) = 2 × 7 + 3 = 17."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 3) + 3 = 17."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 4. Nilai f(g(4)) adalah …",
+      "options": [
+        "20",
+        "21",
+        "19",
+        "18"
+      ],
+      "answer": "C",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 4 = 8.",
+        "Masukkan ke f: f(8) = 2 × 8 + 3 = 19."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 4) + 3 = 19."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 5. Nilai f(g(4)) adalah …",
+      "options": [
+        "23",
+        "21",
+        "20",
+        "22"
+      ],
+      "answer": "B",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 5 = 9.",
+        "Masukkan ke f: f(9) = 2 × 9 + 3 = 21."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 5) + 3 = 21."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-composition-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Komposisi fungsi",
+      "prompt": "Diketahui f(x) = 2x + 3 dan g(x) = x + 6. Nilai f(g(4)) adalah …",
+      "options": [
+        "23",
+        "22",
+        "24",
+        "25"
+      ],
+      "answer": "A",
+      "general": [
+        "Hitung fungsi dalam: g(4) = 4 + 6 = 10.",
+        "Masukkan ke f: f(10) = 2 × 10 + 3 = 23."
+      ],
+      "quick": [
+        "f(g(4)) = 2(4 + 6) + 3 = 23."
+      ],
+      "quickCondition": "Urutan komposisi penting: kerjakan g terlebih dahulu, lalu f.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-composition",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 1 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "17",
+        "18",
+        "16",
+        "15"
+      ],
+      "answer": "C",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 1 × 2⁴ = 16."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 1 × 16 = 16."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 2 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "34",
+        "32",
+        "31",
+        "33"
+      ],
+      "answer": "B",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 2 × 2⁴ = 32."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 2 × 16 = 32."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 3 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "48",
+        "47",
+        "49",
+        "50"
+      ],
+      "answer": "A",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 3 × 2⁴ = 48."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 3 × 16 = 48."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 4 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "63",
+        "65",
+        "66",
+        "64"
+      ],
+      "answer": "D",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 4 × 2⁴ = 64."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 4 × 16 = 64."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 5 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "81",
+        "82",
+        "80",
+        "79"
+      ],
+      "answer": "C",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 5 × 2⁴ = 80."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 5 × 16 = 80."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-geometric-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Barisan geometri",
+      "prompt": "Barisan geometri memiliki suku pertama 6 dan rasio 2. Suku kelimanya adalah …",
+      "options": [
+        "98",
+        "96",
+        "95",
+        "97"
+      ],
+      "answer": "B",
+      "general": [
+        "Dari suku pertama ke kelima terdapat empat perkalian dengan rasio.",
+        "U₅ = 6 × 2⁴ = 96."
+      ],
+      "quick": [
+        "Kalikan suku pertama dengan 16: 6 × 16 = 96."
+      ],
+      "quickCondition": "Rasio harus tetap dan indeks suku pertama adalah 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-geometric",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 7 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "43",
+        "45",
+        "46",
+        "44"
+      ],
+      "answer": "D",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 7 = 44 cm."
+      ],
+      "quick": [
+        "r/7 = 1, sehingga K = 44 × 1 = 44 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 14 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "89",
+        "90",
+        "88",
+        "87"
+      ],
+      "answer": "C",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 14 = 88 cm."
+      ],
+      "quick": [
+        "r/7 = 2, sehingga K = 44 × 2 = 88 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 21 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "134",
+        "132",
+        "131",
+        "133"
+      ],
+      "answer": "B",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 21 = 132 cm."
+      ],
+      "quick": [
+        "r/7 = 3, sehingga K = 44 × 3 = 132 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 28 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "176",
+        "175",
+        "177",
+        "178"
+      ],
+      "answer": "A",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 28 = 176 cm."
+      ],
+      "quick": [
+        "r/7 = 4, sehingga K = 44 × 4 = 176 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 35 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "219",
+        "221",
+        "222",
+        "220"
+      ],
+      "answer": "D",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 35 = 220 cm."
+      ],
+      "quick": [
+        "r/7 = 5, sehingga K = 44 × 5 = 220 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-circle-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Matematika",
+      "topic": "Lingkaran",
+      "prompt": "Jari-jari sebuah lingkaran 42 cm. Gunakan π = 22/7. Keliling lingkaran dalam cm adalah …",
+      "options": [
+        "265",
+        "266",
+        "264",
+        "263"
+      ],
+      "answer": "C",
+      "general": [
+        "Keliling lingkaran K = 2πr.",
+        "K = 2 × 22/7 × 42 = 264 cm."
+      ],
+      "quick": [
+        "r/7 = 6, sehingga K = 44 × 6 = 264 cm."
+      ],
+      "quickCondition": "Hasil ini memakai pendekatan π = 22/7 yang ditetapkan pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-circle",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 5 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 5 = 10 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 5 = 10 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 10 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "20",
+        "19",
+        "21",
+        "22"
+      ],
+      "answer": "A",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 10 = 20 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 10 = 20 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 15 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "29",
+        "31",
+        "32",
+        "30"
+      ],
+      "answer": "D",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 15 = 30 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 15 = 30 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 20 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "41",
+        "42",
+        "40",
+        "39"
+      ],
+      "answer": "C",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 20 = 40 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 20 = 40 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 25 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "52",
+        "50",
+        "49",
+        "51"
+      ],
+      "answer": "B",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 25 = 50 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 25 = 50 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-torque-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Momen gaya",
+      "prompt": "Gaya 30 N bekerja tegak lurus pada lengan gaya sepanjang 2 m. Besar momen gaya dalam N m adalah …",
+      "options": [
+        "60",
+        "59",
+        "61",
+        "62"
+      ],
+      "answer": "A",
+      "general": [
+        "Momen gaya τ = rF sin θ, dengan θ = 90° sehingga sin θ = 1.",
+        "τ = 2 × 30 = 60 N m."
+      ],
+      "quick": [
+        "Karena gaya tegak lurus, τ = rF = 2 × 30 = 60 N m."
+      ],
+      "quickCondition": "Perkalian rF tanpa faktor sinus hanya berlaku jika gaya tegak lurus lengan gaya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-torque",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 1 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "9",
+        "11",
+        "12",
+        "10"
+      ],
+      "answer": "D",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 1 Pa.",
+        "Ubah Pa ke kPa: p = 10 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 1 × 10 = 10 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 2 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "21",
+        "22",
+        "20",
+        "19"
+      ],
+      "answer": "C",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 2 Pa.",
+        "Ubah Pa ke kPa: p = 20 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 2 × 10 = 20 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 3 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "32",
+        "30",
+        "29",
+        "31"
+      ],
+      "answer": "B",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 3 Pa.",
+        "Ubah Pa ke kPa: p = 30 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 3 × 10 = 30 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 4 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "40",
+        "39",
+        "41",
+        "42"
+      ],
+      "answer": "A",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 4 Pa.",
+        "Ubah Pa ke kPa: p = 40 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 4 × 10 = 40 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 5 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "49",
+        "51",
+        "52",
+        "50"
+      ],
+      "answer": "D",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 5 Pa.",
+        "Ubah Pa ke kPa: p = 50 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 5 × 10 = 50 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hydrostatic-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Tekanan hidrostatis",
+      "prompt": "Air bermassa jenis 1.000 kg/m³ dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 6 m, tidak termasuk tekanan atmosfer, dalam kPa adalah …",
+      "options": [
+        "61",
+        "62",
+        "60",
+        "59"
+      ],
+      "answer": "C",
+      "general": [
+        "Tekanan hidrostatis p = ρgh = 1.000 × 10 × 6 Pa.",
+        "Ubah Pa ke kPa: p = 60 kPa."
+      ],
+      "quick": [
+        "Setiap meter air menambah 10 kPa untuk g = 10; 6 × 10 = 60 kPa."
+      ],
+      "quickCondition": "Ini tekanan akibat kolom air saja; tekanan atmosfer belum ditambahkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hydrostatic",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 1 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "9",
+        "11",
+        "12",
+        "10"
+      ],
+      "answer": "D",
+      "general": [
+        "Gunakan Q = mcΔT = 1 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 10 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 1 × 1 × 10 = 10 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 2 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "21",
+        "22",
+        "20",
+        "19"
+      ],
+      "answer": "C",
+      "general": [
+        "Gunakan Q = mcΔT = 2 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 20 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 2 × 1 × 10 = 20 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 3 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "32",
+        "30",
+        "29",
+        "31"
+      ],
+      "answer": "B",
+      "general": [
+        "Gunakan Q = mcΔT = 3 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 30 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 3 × 1 × 10 = 30 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 4 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "40",
+        "39",
+        "41",
+        "42"
+      ],
+      "answer": "A",
+      "general": [
+        "Gunakan Q = mcΔT = 4 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 40 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 4 × 1 × 10 = 40 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 5 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "49",
+        "51",
+        "52",
+        "50"
+      ],
+      "answer": "D",
+      "general": [
+        "Gunakan Q = mcΔT = 5 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 50 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 5 × 1 × 10 = 50 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-heat-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Fisika",
+      "topic": "Kalor",
+      "prompt": "Benda bermassa 6 kg dengan kalor jenis konstan 1.000 J/(kg °C) naik suhu 10 °C tanpa perubahan wujud atau kehilangan kalor. Kalor yang diserap dalam kJ adalah …",
+      "options": [
+        "61",
+        "62",
+        "60",
+        "59"
+      ],
+      "answer": "C",
+      "general": [
+        "Gunakan Q = mcΔT = 6 × 1.000 × 10 J.",
+        "Bagi dengan 1.000 untuk mengubah ke kJ: Q = 60 kJ."
+      ],
+      "quick": [
+        "Karena kalor jenisnya 1 kJ/(kg °C), Q = 6 × 1 × 10 = 60 kJ."
+      ],
+      "quickCondition": "Tidak terjadi perubahan wujud atau kehilangan kalor dan kalor jenis dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-heat",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -10 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-29",
+        "-28",
+        "-30",
+        "-31"
+      ],
+      "answer": "C",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-10) + (-20) = -30 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -10 − 20 = -30 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -20 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-38",
+        "-40",
+        "-41",
+        "-39"
+      ],
+      "answer": "B",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-20) + (-20) = -40 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -20 − 20 = -40 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -30 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-50",
+        "-51",
+        "-49",
+        "-48"
+      ],
+      "answer": "A",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-30) + (-20) = -50 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -30 − 20 = -50 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -40 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-61",
+        "-59",
+        "-58",
+        "-60"
+      ],
+      "answer": "D",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-40) + (-20) = -60 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -40 − 20 = -60 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -50 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-69",
+        "-68",
+        "-70",
+        "-71"
+      ],
+      "answer": "C",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-50) + (-20) = -70 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -50 − 20 = -70 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-hess-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum Hess",
+      "prompt": "Dua tahap reaksi jika dijumlahkan menghasilkan reaksi target. ΔH tahap pertama -60 kJ dan tahap kedua -20 kJ. ΔH reaksi target dalam kJ adalah …",
+      "options": [
+        "-78",
+        "-80",
+        "-81",
+        "-79"
+      ],
+      "answer": "B",
+      "general": [
+        "Menurut Hukum Hess, jumlahkan ΔH untuk tahap-tahap yang ditulis searah dan dengan koefisien sesuai.",
+        "ΔH = (-60) + (-20) = -80 kJ."
+      ],
+      "quick": [
+        "Kedua tahap melepas kalor, jadi jumlahkan nilainya: -60 − 20 = -80 kJ."
+      ],
+      "quickCondition": "Tahap reaksi sudah searah dan koefisiennya sesuai; membalik reaksi membalik tanda ΔH.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-hess",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 1 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": "C",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 1 × 600/300 = 2 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 1 = 2 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 2 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 2 × 600/300 = 4 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 2 = 4 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 3 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 3 × 600/300 = 6 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 3 = 6 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 4 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": "D",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 4 × 600/300 = 8 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 4 = 8 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 5 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "9"
+      ],
+      "answer": "C",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 5 × 600/300 = 10 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 5 = 10 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-gas-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Hukum gas ideal",
+      "prompt": "Gas ideal mula-mula bervolume 6 L pada 300 K. Pada tekanan dan jumlah mol tetap, suhu dinaikkan menjadi 600 K. Volume akhir dalam L adalah …",
+      "options": [
+        "14",
+        "12",
+        "11",
+        "13"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada tekanan tetap, V₁/T₁ = V₂/T₂.",
+        "V₂ = 6 × 600/300 = 12 L."
+      ],
+      "quick": [
+        "Suhu mutlak menjadi dua kali lipat, maka volume juga dua kali: 2 × 6 = 12 L."
+      ],
+      "quickCondition": "Gunakan suhu Kelvin dan anggap tekanan serta jumlah mol tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-gas",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 10 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "22",
+        "20",
+        "19",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 10/1 = 20 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 10 = 20 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 20 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "40",
+        "39",
+        "41",
+        "42"
+      ],
+      "answer": "A",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 20/1 = 40 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 20 = 40 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 30 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "59",
+        "61",
+        "62",
+        "60"
+      ],
+      "answer": "D",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 30/1 = 60 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 30 = 60 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 40 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "81",
+        "82",
+        "80",
+        "79"
+      ],
+      "answer": "C",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 40/1 = 80 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 40 = 80 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 50 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "102",
+        "100",
+        "99",
+        "101"
+      ],
+      "answer": "B",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 50/1 = 100 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 50 = 100 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-dilution-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Pengenceran larutan",
+      "prompt": "Sebanyak 60 mL larutan 2 mol/L diencerkan menjadi 1 mol/L. Volume akhir larutan dalam mL adalah …",
+      "options": [
+        "120",
+        "119",
+        "121",
+        "122"
+      ],
+      "answer": "A",
+      "general": [
+        "Mol zat terlarut tetap, sehingga M₁V₁ = M₂V₂.",
+        "V₂ = 2 × 60/1 = 120 mL."
+      ],
+      "quick": [
+        "Konsentrasi menjadi setengah, maka volume akhir menjadi dua kali: 2 × 60 = 120 mL."
+      ],
+      "quickCondition": "Tidak ada zat terlarut yang hilang; yang ditanya volume akhir, bukan volume air tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-dilution",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 12 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 12/2 = 6 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 12/2 = 6."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 24 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 24/2 = 12 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 24/2 = 12."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 36 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "19",
+        "20",
+        "18",
+        "17"
+      ],
+      "answer": "C",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 36/2 = 18 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 36/2 = 18."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 48 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "26",
+        "24",
+        "23",
+        "25"
+      ],
+      "answer": "B",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 48/2 = 24 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 48/2 = 24."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 60 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "30",
+        "29",
+        "31",
+        "32"
+      ],
+      "answer": "A",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 60/2 = 30 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 60/2 = 30."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-meiosis-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Pembelahan meiosis",
+      "prompt": "Suatu spesies memiliki 2n = 72 kromosom. Berapa jumlah kromosom dalam gamet haploid normalnya?",
+      "options": [
+        "35",
+        "37",
+        "38",
+        "36"
+      ],
+      "answer": "D",
+      "general": [
+        "Gamet haploid memiliki setengah jumlah kromosom sel diploid.",
+        "n = 72/2 = 36 kromosom."
+      ],
+      "quick": [
+        "Bagi jumlah diploid dengan 2: 72/2 = 36."
+      ],
+      "quickCondition": "Diasumsikan meiosis berlangsung normal tanpa gagal berpisah kromosom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-meiosis",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 6 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "6 mol CO₂ menghasilkan 6/6 = 1 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 6/6 = 1 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 12 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "12 mol CO₂ menghasilkan 12/6 = 2 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 12/6 = 2 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 18 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "18 mol CO₂ menghasilkan 18/6 = 3 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 18/6 = 3 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 24 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "24 mol CO₂ menghasilkan 24/6 = 4 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 24/6 = 4 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 30 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "30 mol CO₂ menghasilkan 30/6 = 5 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 30/6 = 5 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-photosynthesis-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Fotosintesis",
+      "prompt": "Menurut persamaan fotosintesis 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, 36 mol CO₂ habis bereaksi. Glukosa terbentuk dalam mol adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Perbandingan koefisien CO₂ : glukosa adalah 6 : 1.",
+        "36 mol CO₂ menghasilkan 36/6 = 6 mol glukosa."
+      ],
+      "quick": [
+        "Bagi mol CO₂ dengan 6: 36/6 = 6 mol."
+      ],
+      "quickCondition": "Air dan energi cahaya cukup, dan konversi sesuai persamaan ideal yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-photosynthesis",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 100 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 100/10 = 10 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 100/10 = 10 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 200 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "20",
+        "19",
+        "21",
+        "22"
+      ],
+      "answer": "A",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 200/10 = 20 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 200/10 = 20 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 300 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "29",
+        "31",
+        "32",
+        "30"
+      ],
+      "answer": "D",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 300/10 = 30 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 300/10 = 30 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 400 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "41",
+        "42",
+        "40",
+        "39"
+      ],
+      "answer": "C",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 400/10 = 40 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 400/10 = 40 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 500 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "52",
+        "50",
+        "49",
+        "51"
+      ],
+      "answer": "B",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 500/10 = 50 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 500/10 = 50 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-break-even-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Titik impas",
+      "prompt": "Biaya tetap 600 ribu rupiah, harga jual 30 ribu dan biaya variabel 20 ribu rupiah per unit. Titik impas dalam unit adalah …",
+      "options": [
+        "60",
+        "59",
+        "61",
+        "62"
+      ],
+      "answer": "A",
+      "general": [
+        "Margin kontribusi per unit = 30 − 20 = 10 ribu rupiah.",
+        "Titik impas = biaya tetap/margin = 600/10 = 60 unit."
+      ],
+      "quick": [
+        "Setiap unit menutup 10 ribu biaya tetap: 600/10 = 60 unit."
+      ],
+      "quickCondition": "Harga dan biaya per unit tetap, semua unit terjual, serta margin kontribusi positif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-break-even",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-1",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−1 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−1 mol/L.",
+        "pH = −log₁₀[H⁺] = 1."
+      ],
+      "quick": [
+        "pH dari 10^−1 mol/L adalah 1."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-2",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−2 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−2 mol/L.",
+        "pH = −log₁₀[H⁺] = 2."
+      ],
+      "quick": [
+        "pH dari 10^−2 mol/L adalah 2."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-3",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−3 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−3 mol/L.",
+        "pH = −log₁₀[H⁺] = 3."
+      ],
+      "quick": [
+        "pH dari 10^−3 mol/L adalah 3."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-4",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−4 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−4 mol/L.",
+        "pH = −log₁₀[H⁺] = 4."
+      ],
+      "quick": [
+        "pH dari 10^−4 mol/L adalah 4."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-5",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−5 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−5 mol/L.",
+        "pH = −log₁₀[H⁺] = 5."
+      ],
+      "quick": [
+        "pH dari 10^−5 mol/L adalah 5."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xi-xi-ph-6",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Asam kuat dan pH",
+      "prompt": "Larutan asam kuat monoprotik terionisasi sempurna dengan konsentrasi 10^−6 mol/L. Abaikan ionisasi air. pH-nya adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk asam kuat monoprotik ini, [H⁺] = 10^−6 mol/L.",
+        "pH = −log₁₀[H⁺] = 6."
+      ],
+      "quick": [
+        "pH dari 10^−6 mol/L adalah 6."
+      ],
+      "quickCondition": "Asam terionisasi sempurna dan kontribusi ionisasi air diabaikan sesuai asumsi soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xi-ph",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 1x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "9",
+        "7",
+        "6",
+        "8"
+      ],
+      "answer": "B",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 2x + 3.",
+        "Substitusi x = 2: f′(2) = 2 × 2 + 3 = 7."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 1 + 3 = 7."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 2x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "13"
+      ],
+      "answer": "A",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 4x + 3.",
+        "Substitusi x = 2: f′(2) = 4 × 2 + 3 = 11."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 2 + 3 = 11."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 3x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "14",
+        "16",
+        "17",
+        "15"
+      ],
+      "answer": "D",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 6x + 3.",
+        "Substitusi x = 2: f′(2) = 6 × 2 + 3 = 15."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 3 + 3 = 15."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 4x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "20",
+        "21",
+        "19",
+        "18"
+      ],
+      "answer": "C",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 8x + 3.",
+        "Substitusi x = 2: f′(2) = 8 × 2 + 3 = 19."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 4 + 3 = 19."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 5x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "25",
+        "23",
+        "22",
+        "24"
+      ],
+      "answer": "B",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 10x + 3.",
+        "Substitusi x = 2: f′(2) = 10 × 2 + 3 = 23."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 5 + 3 = 23."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-derivative-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Turunan fungsi",
+      "prompt": "Jika f(x) = 6x² + 3x, nilai f′(2) adalah …",
+      "options": [
+        "27",
+        "26",
+        "28",
+        "29"
+      ],
+      "answer": "A",
+      "general": [
+        "Turunkan setiap suku: f′(x) = 12x + 3.",
+        "Substitusi x = 2: f′(2) = 12 × 2 + 3 = 27."
+      ],
+      "quick": [
+        "Turunan ax² + bx pada x = 2 adalah 4a + b; 4 × 6 + 3 = 27."
+      ],
+      "quickCondition": "Turunkan fungsi sebelum memasukkan nilai x; aturan ini untuk polinom yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-derivative",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (1x + 2) dx adalah …",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Antiturunannya adalah (1/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 1 + 4 = 6."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 4)/2) × 2 = 6."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (2x + 2) dx adalah …",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "B",
+      "general": [
+        "Antiturunannya adalah (2/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 2 + 4 = 8."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 6)/2) × 2 = 8."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (3x + 2) dx adalah …",
+      "options": [
+        "10",
+        "9",
+        "11",
+        "12"
+      ],
+      "answer": "A",
+      "general": [
+        "Antiturunannya adalah (3/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 3 + 4 = 10."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 8)/2) × 2 = 10."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (4x + 2) dx adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Antiturunannya adalah (4/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 4 + 4 = 12."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 10)/2) × 2 = 12."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (5x + 2) dx adalah …",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "13"
+      ],
+      "answer": "C",
+      "general": [
+        "Antiturunannya adalah (5/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 5 + 4 = 14."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 12)/2) × 2 = 14."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-integral-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Integral tentu",
+      "prompt": "Nilai integral tentu ∫₀² (6x + 2) dx adalah …",
+      "options": [
+        "18",
+        "16",
+        "15",
+        "17"
+      ],
+      "answer": "B",
+      "general": [
+        "Antiturunannya adalah (6/2)x² + 2x.",
+        "Nilai pada batas atas dikurangi batas bawah: 2 × 6 + 4 = 16."
+      ],
+      "quick": [
+        "Luas trapesium di bawah garis pada 0 ≤ x ≤ 2 adalah ((2 + 14)/2) × 2 = 16."
+      ],
+      "quickCondition": "Cara luas trapesium langsung dipakai karena fungsi positif pada interval ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-integral",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 4 siswa berbeda duduk berderet pada 4 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "24",
+        "23",
+        "25",
+        "26"
+      ],
+      "answer": "A",
+      "general": [
+        "Ada 4 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 4! = 24."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 4! = 24."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 5 siswa berbeda duduk berderet pada 5 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "119",
+        "121",
+        "122",
+        "120"
+      ],
+      "answer": "D",
+      "general": [
+        "Ada 5 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 5! = 120."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 5! = 120."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 6 siswa berbeda duduk berderet pada 6 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "721",
+        "722",
+        "720",
+        "719"
+      ],
+      "answer": "C",
+      "general": [
+        "Ada 6 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 6! = 720."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 6! = 720."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 7 siswa berbeda duduk berderet pada 7 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "5042",
+        "5040",
+        "5039",
+        "5041"
+      ],
+      "answer": "B",
+      "general": [
+        "Ada 7 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 7! = 5040."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 7! = 5040."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 8 siswa berbeda duduk berderet pada 8 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "40320",
+        "40319",
+        "40321",
+        "40322"
+      ],
+      "answer": "A",
+      "general": [
+        "Ada 8 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 8! = 40320."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 8! = 40320."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-permutation-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Permutasi",
+      "prompt": "Sebanyak 9 siswa berbeda duduk berderet pada 9 kursi berbeda. Banyak susunan yang mungkin adalah …",
+      "options": [
+        "362879",
+        "362881",
+        "362882",
+        "362880"
+      ],
+      "answer": "D",
+      "general": [
+        "Ada 9 pilihan untuk kursi pertama, lalu satu pilihan lebih sedikit pada setiap kursi berikutnya.",
+        "Banyak susunan = 9! = 362880."
+      ],
+      "quick": [
+        "Semua objek berbeda dan disusun seluruhnya: 9! = 362880."
+      ],
+      "quickCondition": "Semua siswa dan kursi dibedakan; posisi memengaruhi susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-permutation",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 1 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": "D",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 1 peluang independen: (1/2)^1 = 1/2, jadi k = 2."
+      ],
+      "quick": [
+        "Penyebutnya 2^1 = 2."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 2 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 2 peluang independen: (1/2)^2 = 1/4, jadi k = 4."
+      ],
+      "quick": [
+        "Penyebutnya 2^2 = 4."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 3 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "B",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 3 peluang independen: (1/2)^3 = 1/8, jadi k = 8."
+      ],
+      "quick": [
+        "Penyebutnya 2^3 = 8."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 4 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "16",
+        "15",
+        "17",
+        "18"
+      ],
+      "answer": "A",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 4 peluang independen: (1/2)^4 = 1/16, jadi k = 16."
+      ],
+      "quick": [
+        "Penyebutnya 2^4 = 16."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 5 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "31",
+        "33",
+        "34",
+        "32"
+      ],
+      "answer": "D",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 5 peluang independen: (1/2)^5 = 1/32, jadi k = 32."
+      ],
+      "quick": [
+        "Penyebutnya 2^5 = 32."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-coin-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Matematika",
+      "topic": "Peluang kejadian independen",
+      "prompt": "Koin seimbang dilempar 6 kali secara independen. Peluang semuanya gambar adalah 1/k. Nilai k adalah …",
+      "options": [
+        "65",
+        "66",
+        "64",
+        "63"
+      ],
+      "answer": "C",
+      "general": [
+        "Peluang gambar pada setiap lemparan adalah 1/2.",
+        "Kalikan 6 peluang independen: (1/2)^6 = 1/64, jadi k = 64."
+      ],
+      "quick": [
+        "Penyebutnya 2^6 = 64."
+      ],
+      "quickCondition": "Lemparan independen dan koin seimbang; yang diminta penyebut k, bukan peluang dalam persen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-coin",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 3 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 3 = 6 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 3 ohm menghasilkan 2 × 3 = 6 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 4 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": "D",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 4 = 8 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 4 ohm menghasilkan 2 × 4 = 8 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 5 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "9"
+      ],
+      "answer": "C",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 5 = 10 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 5 ohm menghasilkan 2 × 5 = 10 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 6 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "14",
+        "12",
+        "11",
+        "13"
+      ],
+      "answer": "B",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 6 = 12 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 6 ohm menghasilkan 2 × 6 = 12 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 7 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "14",
+        "13",
+        "15",
+        "16"
+      ],
+      "answer": "A",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 7 = 14 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 7 ohm menghasilkan 2 × 7 = 14 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-ohm-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Hukum Ohm",
+      "prompt": "Hambatan 8 Ω dialiri arus 2 A. Tegangan di ujung hambatan dalam V adalah …",
+      "options": [
+        "15",
+        "17",
+        "18",
+        "16"
+      ],
+      "answer": "D",
+      "general": [
+        "Hukum Ohm untuk hambatan ohmik adalah V = IR.",
+        "V = 2 × 8 = 16 V."
+      ],
+      "quick": [
+        "Dua ampere melalui 8 ohm menghasilkan 2 × 8 = 16 V."
+      ],
+      "quickCondition": "Hambatan dianggap ohmik pada kondisi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-ohm",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 2 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/2, sehingga Rₑ = 1 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 2/2 = 1 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 4 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/4, sehingga Rₑ = 2 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 4/2 = 2 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 6 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "B",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/6, sehingga Rₑ = 3 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 6/2 = 3 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 8 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/8, sehingga Rₑ = 4 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 8/2 = 4 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 10 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "4",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/10, sehingga Rₑ = 5 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 10/2 = 5 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-parallel-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Rangkaian paralel",
+      "prompt": "Dua hambatan identik masing-masing 12 Ω dipasang paralel. Hambatan penggantinya dalam Ω adalah …",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk dua hambatan paralel, 1/Rₑ = 1/R₁ + 1/R₂.",
+        "1/Rₑ = 2/12, sehingga Rₑ = 6 Ω."
+      ],
+      "quick": [
+        "Dua hambatan sama yang paralel memiliki hambatan setengahnya: 12/2 = 6 Ω."
+      ],
+      "quickCondition": "R/2 hanya untuk dua hambatan yang nilainya sama dan terhubung paralel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-parallel",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 64 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": "A",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 64 × (1/2)³ = 8 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 64/8 = 8 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 128 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "15",
+        "17",
+        "18",
+        "16"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 128 × (1/2)³ = 16 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 128/8 = 16 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 192 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "25",
+        "26",
+        "24",
+        "23"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 192 × (1/2)³ = 24 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 192/8 = 24 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 256 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "34",
+        "32",
+        "31",
+        "33"
+      ],
+      "answer": "B",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 256 × (1/2)³ = 32 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 256/8 = 32 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 320 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "40",
+        "39",
+        "41",
+        "42"
+      ],
+      "answer": "A",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 320 × (1/2)³ = 40 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 320/8 = 40 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-half-life-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Fisika",
+      "topic": "Peluruhan radioaktif",
+      "prompt": "Massa isotop radioaktif awal adalah 384 g. Setelah tepat tiga waktu paruh, massa isotop awal yang belum meluruh dalam g adalah …",
+      "options": [
+        "47",
+        "49",
+        "50",
+        "48"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap waktu paruh mengurangi massa isotop yang belum meluruh menjadi setengahnya.",
+        "Massa akhir = 384 × (1/2)³ = 48 g."
+      ],
+      "quick": [
+        "Tiga waktu paruh berarti bagi delapan: 384/8 = 48 g."
+      ],
+      "quickCondition": "Massa yang ditanyakan adalah isotop awal yang tersisa dan waktu paruh dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-half-life",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 1 mol Zn²⁺?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 1 × 2 = 2 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 1 × 2 = 2 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 2 mol Zn²⁺?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 2 × 2 = 4 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 2 × 2 = 4 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 3 mol Zn²⁺?",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 3 × 2 = 6 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 3 × 2 = 6 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 4 mol Zn²⁺?",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 4 × 2 = 8 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 4 × 2 = 8 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 5 mol Zn²⁺?",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 5 × 2 = 10 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 5 × 2 = 10 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-electrons-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Reaksi redoks",
+      "prompt": "Pada reduksi Zn²⁺ + 2e⁻ → Zn, berapa mol elektron yang diperlukan untuk mereduksi 6 mol Zn²⁺?",
+      "options": [
+        "12",
+        "11",
+        "13",
+        "14"
+      ],
+      "answer": "A",
+      "general": [
+        "Satu mol Zn²⁺ membutuhkan dua mol elektron sesuai koefisien reaksi.",
+        "Elektron yang diperlukan = 6 × 2 = 12 mol."
+      ],
+      "quick": [
+        "Kalikan mol ion dengan 2: 6 × 2 = 12 mol elektron."
+      ],
+      "quickCondition": "Semua Zn²⁺ yang disebut mengalami reaksi tersebut tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-electrons",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 5 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 5 = 4 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 5 = 4 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 10 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": "A",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 10 = 8 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 10 = 8 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 15 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 15 = 12 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 15 = 12 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 20 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "17",
+        "18",
+        "16",
+        "15"
+      ],
+      "answer": "C",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 20 = 16 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 20 = 16 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 25 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "22",
+        "20",
+        "19",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 25 = 20 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 25 = 20 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-yield-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Rendemen reaksi",
+      "prompt": "Massa produk teoritis 30 g dan rendemen reaksi 80%. Massa produk aktual dalam g adalah …",
+      "options": [
+        "24",
+        "23",
+        "25",
+        "26"
+      ],
+      "answer": "A",
+      "general": [
+        "Rendemen = massa aktual/massa teoritis × 100%.",
+        "Massa aktual = 0,8 × 30 = 24 g."
+      ],
+      "quick": [
+        "80% = 4/5, jadi (4/5) × 30 = 24 g."
+      ],
+      "quickCondition": "Rendemen 80% dihitung terhadap massa produk teoritis yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-yield",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 2 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 2 = 1 °C."
+      ],
+      "quick": [
+        "Setengah dari 2 adalah 1 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 4 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 4 = 2 °C."
+      ],
+      "quick": [
+        "Setengah dari 4 adalah 2 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 6 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 6 = 3 °C."
+      ],
+      "quick": [
+        "Setengah dari 6 adalah 3 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 8 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 8 = 4 °C."
+      ],
+      "quick": [
+        "Setengah dari 8 adalah 4 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 10 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 10 = 5 °C."
+      ],
+      "quick": [
+        "Setengah dari 10 adalah 5 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-boiling-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Sifat koligatif larutan",
+      "prompt": "Larutan nonelektrolit ideal bermolalitas 12 mol/kg memiliki Kb pelarut 0,5 °C kg/mol. Kenaikan titik didihnya dalam °C adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk nonelektrolit ideal, ΔTᵦ = Kᵦm.",
+        "ΔTᵦ = 0,5 × 12 = 6 °C."
+      ],
+      "quick": [
+        "Setengah dari 12 adalah 6 °C."
+      ],
+      "quickCondition": "Larutan ideal dan zat terlarut nonelektrolit; nilai yang diminta adalah kenaikan, bukan titik didih akhir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-boiling",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 4 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": "C",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "4 × 1/4 = 1 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 4: 4/4 = 1."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 8 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "8 × 1/4 = 2 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 8: 8/4 = 2."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 12 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": "A",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "12 × 1/4 = 3 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 12: 12/4 = 3."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 16 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "16 × 1/4 = 4 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 16: 16/4 = 4."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 20 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "C",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "20 × 1/4 = 5 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 20: 20/4 = 5."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-genetics-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Peluang genetika Mendel",
+      "prompt": "Pada persilangan Aa × Aa, peluang genotipe aa adalah 1/4. Dari 24 keturunan, nilai harapan jumlah aa adalah …",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Nilai harapan banyak individu = jumlah keturunan × peluang setiap individu aa.",
+        "24 × 1/4 = 6 individu."
+      ],
+      "quick": [
+        "Ambil seperempat dari 24: 24/4 = 6."
+      ],
+      "quickCondition": "Ini nilai harapan, bukan jaminan jumlah tepat pada setiap kelompok keturunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-genetics",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 3 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 3/3 = 1, sehingga ada 1 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 3/3 = 1."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 6 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 6/3 = 2, sehingga ada 2 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 6/3 = 2."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 9 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 9/3 = 3, sehingga ada 3 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 9/3 = 3."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 12 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 12/3 = 4, sehingga ada 4 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 12/3 = 4."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 15 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 15/3 = 5, sehingga ada 5 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 15/3 = 5."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-codon-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Kode genetik",
+      "prompt": "Suatu bagian mRNA memiliki 18 nukleotida dalam kodon lengkap tanpa kodon stop. Jika setiap kodon menyandi satu asam amino, jumlah asam aminonya adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Satu kodon terdiri dari tiga nukleotida.",
+        "Jumlah kodon pengode = 18/3 = 6, sehingga ada 6 asam amino."
+      ],
+      "quick": [
+        "Bagi jumlah nukleotida dengan 3: 18/3 = 6."
+      ],
+      "quickCondition": "Bagian dimulai pada kerangka baca yang benar dan tidak mengandung kodon stop, sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-codon",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-1",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 100 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "111",
+        "112",
+        "110",
+        "109"
+      ],
+      "answer": "C",
+      "general": [
+        "Bunga satu tahun = 10% × 100 = 10 ribu rupiah.",
+        "Jumlah akhir = 100 + 10 = 110 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 100 = 110 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-2",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 200 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "222",
+        "220",
+        "219",
+        "221"
+      ],
+      "answer": "B",
+      "general": [
+        "Bunga satu tahun = 10% × 200 = 20 ribu rupiah.",
+        "Jumlah akhir = 200 + 20 = 220 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 200 = 220 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-3",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 300 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "330",
+        "329",
+        "331",
+        "332"
+      ],
+      "answer": "A",
+      "general": [
+        "Bunga satu tahun = 10% × 300 = 30 ribu rupiah.",
+        "Jumlah akhir = 300 + 30 = 330 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 300 = 330 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-4",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 400 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "439",
+        "441",
+        "442",
+        "440"
+      ],
+      "answer": "D",
+      "general": [
+        "Bunga satu tahun = 10% × 400 = 40 ribu rupiah.",
+        "Jumlah akhir = 400 + 40 = 440 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 400 = 440 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-5",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 500 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "551",
+        "552",
+        "550",
+        "549"
+      ],
+      "answer": "C",
+      "general": [
+        "Bunga satu tahun = 10% × 500 = 50 ribu rupiah.",
+        "Jumlah akhir = 500 + 50 = 550 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 500 = 550 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-sma-xii-xii-interest-6",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Bunga tunggal",
+      "prompt": "Modal 600 ribu rupiah memperoleh bunga tunggal 10% selama satu tahun tanpa biaya. Jumlah akhir dalam ribu rupiah adalah …",
+      "options": [
+        "662",
+        "660",
+        "659",
+        "661"
+      ],
+      "answer": "B",
+      "general": [
+        "Bunga satu tahun = 10% × 600 = 60 ribu rupiah.",
+        "Jumlah akhir = 600 + 60 = 660 ribu rupiah."
+      ],
+      "quick": [
+        "Kalikan modal dengan 1,1: 1,1 × 600 = 660 ribu rupiah."
+      ],
+      "quickCondition": "Suku bunga berlaku setahun, tidak ada biaya, dan bunga tidak dimajemukkan dalam periode itu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "xii-interest",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-1",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 6 adalah …",
+      "options": [
+        "20",
+        "22",
+        "23",
+        "21"
+      ],
+      "answer": "D",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 6 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 7.",
+        "Maka 2S = 6 × 7, sehingga S = 21."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 6 × 7/2 = 21."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-2",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 7 adalah …",
+      "options": [
+        "29",
+        "30",
+        "28",
+        "27"
+      ],
+      "answer": "C",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 7 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 8.",
+        "Maka 2S = 7 × 8, sehingga S = 28."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 7 × 8/2 = 28."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-3",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 8 adalah …",
+      "options": [
+        "38",
+        "36",
+        "35",
+        "37"
+      ],
+      "answer": "B",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 8 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 9.",
+        "Maka 2S = 8 × 9, sehingga S = 36."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 8 × 9/2 = 36."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-4",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 9 adalah …",
+      "options": [
+        "45",
+        "44",
+        "46",
+        "47"
+      ],
+      "answer": "A",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 9 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 10.",
+        "Maka 2S = 9 × 10, sehingga S = 45."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 9 × 10/2 = 45."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-5",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 10 adalah …",
+      "options": [
+        "54",
+        "56",
+        "57",
+        "55"
+      ],
+      "answer": "D",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 10 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 11.",
+        "Maka 2S = 10 × 11, sehingga S = 55."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 10 × 11/2 = 55."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-sum-6",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Jumlah deret bilangan",
+      "prompt": "Jumlah bilangan bulat dari 1 sampai 11 adalah …",
+      "options": [
+        "67",
+        "68",
+        "66",
+        "65"
+      ],
+      "answer": "C",
+      "general": [
+        "Tulis jumlah dua kali, sekali dari 1 ke 11 dan sekali dalam urutan terbalik. Setiap pasangan berjumlah 12.",
+        "Maka 2S = 11 × 12, sehingga S = 66."
+      ],
+      "quick": [
+        "Sₙ = n(n + 1)/2 = 11 × 12/2 = 66."
+      ],
+      "quickCondition": "Deret mencakup setiap bilangan bulat dari 1 sampai batas yang disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-sum",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-1",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^3) adalah …",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": "C",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^3.",
+        "Pangkat tersebut adalah 3."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^3) = 3."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-2",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^4) adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^4.",
+        "Pangkat tersebut adalah 4."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^4) = 4."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-3",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^5) adalah …",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": "A",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^5.",
+        "Pangkat tersebut adalah 5."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^5) = 5."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-4",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^6) adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^6.",
+        "Pangkat tersebut adalah 6."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^6) = 6."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-5",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^7) adalah …",
+      "options": [
+        "8",
+        "9",
+        "7",
+        "6"
+      ],
+      "answer": "C",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^7.",
+        "Pangkat tersebut adalah 7."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^7) = 7."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-log-6",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Logaritma",
+      "prompt": "Nilai log₂(2^8) adalah …",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "B",
+      "general": [
+        "Logaritma basis 2 menanyakan pangkat 2 yang menghasilkan 2^8.",
+        "Pangkat tersebut adalah 8."
+      ],
+      "quick": [
+        "Gunakan logₐ(aᵏ) = k: log₂(2^8) = 8."
+      ],
+      "quickCondition": "Basis logaritma positif dan tidak sama dengan 1.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-log",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-1",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 3x + 2 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "4",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": "D",
+      "general": [
+        "Faktorkan sebagai (x − 1)(x − 2) = 0, sehingga akarnya 1 dan 2.",
+        "x₁² + x₂² = 1² + 2² = 5."
+      ],
+      "quick": [
+        "Jumlah akar 3 dan hasil kali 2; x₁² + x₂² = 3² − 2 × 2 = 5."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-2",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 5x + 6 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "14",
+        "15",
+        "13",
+        "12"
+      ],
+      "answer": "C",
+      "general": [
+        "Faktorkan sebagai (x − 2)(x − 3) = 0, sehingga akarnya 2 dan 3.",
+        "x₁² + x₂² = 2² + 3² = 13."
+      ],
+      "quick": [
+        "Jumlah akar 5 dan hasil kali 6; x₁² + x₂² = 5² − 2 × 6 = 13."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-3",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 7x + 12 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "27",
+        "25",
+        "24",
+        "26"
+      ],
+      "answer": "B",
+      "general": [
+        "Faktorkan sebagai (x − 3)(x − 4) = 0, sehingga akarnya 3 dan 4.",
+        "x₁² + x₂² = 3² + 4² = 25."
+      ],
+      "quick": [
+        "Jumlah akar 7 dan hasil kali 12; x₁² + x₂² = 7² − 2 × 12 = 25."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-4",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 9x + 20 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "41",
+        "40",
+        "42",
+        "43"
+      ],
+      "answer": "A",
+      "general": [
+        "Faktorkan sebagai (x − 4)(x − 5) = 0, sehingga akarnya 4 dan 5.",
+        "x₁² + x₂² = 4² + 5² = 41."
+      ],
+      "quick": [
+        "Jumlah akar 9 dan hasil kali 20; x₁² + x₂² = 9² − 2 × 20 = 41."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-5",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 11x + 30 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "60",
+        "62",
+        "63",
+        "61"
+      ],
+      "answer": "D",
+      "general": [
+        "Faktorkan sebagai (x − 5)(x − 6) = 0, sehingga akarnya 5 dan 6.",
+        "x₁² + x₂² = 5² + 6² = 61."
+      ],
+      "quick": [
+        "Jumlah akar 11 dan hasil kali 30; x₁² + x₂² = 11² − 2 × 30 = 61."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-root-squares-6",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Akar persamaan kuadrat",
+      "prompt": "Akar x² − 13x + 42 = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …",
+      "options": [
+        "86",
+        "87",
+        "85",
+        "84"
+      ],
+      "answer": "C",
+      "general": [
+        "Faktorkan sebagai (x − 6)(x − 7) = 0, sehingga akarnya 6 dan 7.",
+        "x₁² + x₂² = 6² + 7² = 85."
+      ],
+      "quick": [
+        "Jumlah akar 13 dan hasil kali 42; x₁² + x₂² = 13² − 2 × 42 = 85."
+      ],
+      "quickCondition": "Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-root-squares",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-1",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 5 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Jika urutan diperhitungkan ada 5 × 4 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 5 × 4/2 = 10."
+      ],
+      "quick": [
+        "C(5, 2) = 5 × 4/2 = 10."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-2",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 6 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ],
+      "answer": "A",
+      "general": [
+        "Jika urutan diperhitungkan ada 6 × 5 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 6 × 5/2 = 15."
+      ],
+      "quick": [
+        "C(6, 2) = 6 × 5/2 = 15."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-3",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 7 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "20",
+        "22",
+        "23",
+        "21"
+      ],
+      "answer": "D",
+      "general": [
+        "Jika urutan diperhitungkan ada 7 × 6 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 7 × 6/2 = 21."
+      ],
+      "quick": [
+        "C(7, 2) = 7 × 6/2 = 21."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-4",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 8 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "29",
+        "30",
+        "28",
+        "27"
+      ],
+      "answer": "C",
+      "general": [
+        "Jika urutan diperhitungkan ada 8 × 7 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 8 × 7/2 = 28."
+      ],
+      "quick": [
+        "C(8, 2) = 8 × 7/2 = 28."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-5",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 9 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "38",
+        "36",
+        "35",
+        "37"
+      ],
+      "answer": "B",
+      "general": [
+        "Jika urutan diperhitungkan ada 9 × 8 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 9 × 8/2 = 36."
+      ],
+      "quick": [
+        "C(9, 2) = 9 × 8/2 = 36."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-combination-6",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Kombinasi",
+      "prompt": "Dari 10 siswa berbeda dipilih dua orang sebagai tim tanpa jabatan. Banyak tim berbeda adalah …",
+      "options": [
+        "45",
+        "44",
+        "46",
+        "47"
+      ],
+      "answer": "A",
+      "general": [
+        "Jika urutan diperhitungkan ada 10 × 9 pilihan; setiap tim terhitung dua kali.",
+        "Banyak tim = 10 × 9/2 = 45."
+      ],
+      "quick": [
+        "C(10, 2) = 10 × 9/2 = 45."
+      ],
+      "quickCondition": "Kedua posisi tidak dibedakan dan satu orang tidak bisa dipilih dua kali.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-combination",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-1",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 5 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 5/10 = 1.",
+        "Waktu bernilai positif, jadi t = 1 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(5/5) = 1 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-2",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 20 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 20/10 = 4.",
+        "Waktu bernilai positif, jadi t = 2 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(20/5) = 2 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-3",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 45 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 45/10 = 9.",
+        "Waktu bernilai positif, jadi t = 3 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(45/5) = 3 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-4",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 80 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 80/10 = 16.",
+        "Waktu bernilai positif, jadi t = 4 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(80/5) = 4 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-5",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 125 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 125/10 = 25.",
+        "Waktu bernilai positif, jadi t = 5 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(125/5) = 5 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-fall-6",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Gerak jatuh bebas",
+      "prompt": "Benda dijatuhkan dari keadaan diam dari ketinggian 180 m. Abaikan hambatan udara, g = 10 m/s². Waktu jatuh dalam s adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Dari h = ½gt², diperoleh t² = 2h/g = 2 × 180/10 = 36.",
+        "Waktu bernilai positif, jadi t = 6 s."
+      ],
+      "quick": [
+        "Dengan g = 10, h = 5t²; t = √(180/5) = 6 s."
+      ],
+      "quickCondition": "Benda mulai dari diam, g konstan, dan hambatan udara diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-fall",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-1",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 12 V. Arus total dalam A adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 12/6 = 2 A dan I₂ = 12/3 = 4 A.",
+        "Arus total = 2 + 4 = 6 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 12/2 = 6 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-2",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 24 V. Arus total dalam A adalah …",
+      "options": [
+        "13",
+        "14",
+        "12",
+        "11"
+      ],
+      "answer": "C",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 24/6 = 4 A dan I₂ = 24/3 = 8 A.",
+        "Arus total = 4 + 8 = 12 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 24/2 = 12 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-3",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 36 V. Arus total dalam A adalah …",
+      "options": [
+        "20",
+        "18",
+        "17",
+        "19"
+      ],
+      "answer": "B",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 36/6 = 6 A dan I₂ = 36/3 = 12 A.",
+        "Arus total = 6 + 12 = 18 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 36/2 = 18 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-4",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 48 V. Arus total dalam A adalah …",
+      "options": [
+        "24",
+        "23",
+        "25",
+        "26"
+      ],
+      "answer": "A",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 48/6 = 8 A dan I₂ = 48/3 = 16 A.",
+        "Arus total = 8 + 16 = 24 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 48/2 = 24 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-5",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 60 V. Arus total dalam A adalah …",
+      "options": [
+        "29",
+        "31",
+        "32",
+        "30"
+      ],
+      "answer": "D",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 60/6 = 10 A dan I₂ = 60/3 = 20 A.",
+        "Arus total = 10 + 20 = 30 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 60/2 = 30 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-parallel-current-6",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Arus rangkaian paralel",
+      "prompt": "Hambatan 6 Ω dan 3 Ω dipasang paralel pada sumber ideal 72 V. Arus total dalam A adalah …",
+      "options": [
+        "37",
+        "38",
+        "36",
+        "35"
+      ],
+      "answer": "C",
+      "general": [
+        "Tegangan setiap cabang sama: I₁ = 72/6 = 12 A dan I₂ = 72/3 = 24 A.",
+        "Arus total = 12 + 24 = 36 A."
+      ],
+      "quick": [
+        "Hambatan pengganti 6 Ω paralel 3 Ω adalah 2 Ω; I = 72/2 = 36 A."
+      ],
+      "quickCondition": "Kedua hambatan benar-benar paralel pada sumber tegangan ideal yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-parallel-current",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-1",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 2 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 2 × 2² = 4 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 2 = 4 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-2",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 4 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": "A",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 4 × 2² = 8 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 4 = 8 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-3",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 6 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 6 × 2² = 12 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 6 = 12 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-4",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 8 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "17",
+        "18",
+        "16",
+        "15"
+      ],
+      "answer": "C",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 8 × 2² = 16 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 8 = 16 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-5",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 10 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "22",
+        "20",
+        "19",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 10 × 2² = 20 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 10 = 20 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-spring-6",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Energi potensial pegas",
+      "prompt": "Pegas ideal dengan konstanta 12 N/m diregangkan 2 m dari panjang alami. Energi potensial elastis dalam J adalah …",
+      "options": [
+        "24",
+        "23",
+        "25",
+        "26"
+      ],
+      "answer": "A",
+      "general": [
+        "Energi pegas E = ½kx².",
+        "E = ½ × 12 × 2² = 24 J."
+      ],
+      "quick": [
+        "Untuk x = 2 m, E = 2k = 2 × 12 = 24 J."
+      ],
+      "quickCondition": "Pegas dianggap ideal dan panjang regangan diukur dari panjang alami.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-spring",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-1",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 2 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 2 mol H₂ menghasilkan 2 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 2 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-2",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 4 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 4 mol H₂ menghasilkan 4 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 4 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-3",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 6 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 6 mol H₂ menghasilkan 6 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 6 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-4",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 8 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "B",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 8 mol H₂ menghasilkan 8 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 8 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-5",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 10 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "10",
+        "9",
+        "11",
+        "12"
+      ],
+      "answer": "A",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 10 mol H₂ menghasilkan 10 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 10 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-hydrogen-6",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri reaksi",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O berlangsung sempurna dengan O₂ berlebih. Jika 12 mol H₂ habis, H₂O yang terbentuk dalam mol adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Koefisien H₂ : H₂O pada reaksi setara adalah 2 : 2.",
+        "Maka 12 mol H₂ menghasilkan 12 mol H₂O."
+      ],
+      "quick": [
+        "Perbandingan mol H₂ : H₂O = 1 : 1, jadi hasil = 12 mol."
+      ],
+      "quickCondition": "O₂ berlebih dan reaksi sempurna; jumlah dinyatakan dalam mol, bukan massa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-hydrogen",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-1",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 2 mmol HCl dicampur dengan 1 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 2 − 1 = 1 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 2 − 1 = 1 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-2",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 4 mmol HCl dicampur dengan 2 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 4 − 2 = 2 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 4 − 2 = 2 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-3",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 6 mmol HCl dicampur dengan 3 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 6 − 3 = 3 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 6 − 3 = 3 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-4",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 8 mmol HCl dicampur dengan 4 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 8 − 4 = 4 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 8 − 4 = 4 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-5",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 10 mmol HCl dicampur dengan 5 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 10 − 5 = 5 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 10 − 5 = 5 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-neutral-6",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas netralisasi",
+      "prompt": "Sebanyak 12 mmol HCl dicampur dengan 6 mmol NaOH. Reaksi 1 : 1 berlangsung sempurna. Sisa HCl dalam mmol adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "HCl + NaOH bereaksi dengan perbandingan mol 1 : 1; NaOH membatasi reaksi.",
+        "Sisa HCl = 12 − 6 = 6 mmol."
+      ],
+      "quick": [
+        "Kurangi mol asam dengan mol basa: 12 − 6 = 6 mmol."
+      ],
+      "quickCondition": "Hanya menghitung jumlah zat tersisa setelah reaksi sempurna, bukan pH larutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-neutral",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-1",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 4 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": "C",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 4 × 1/4 = 1 individu."
+      ],
+      "quick": [
+        "Seperempat dari 4 = 1 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-2",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 8 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 8 × 1/4 = 2 individu."
+      ],
+      "quick": [
+        "Seperempat dari 8 = 2 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-3",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 12 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": "A",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 12 × 1/4 = 3 individu."
+      ],
+      "quick": [
+        "Seperempat dari 12 = 3 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-4",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 16 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 16 × 1/4 = 4 individu."
+      ],
+      "quick": [
+        "Seperempat dari 16 = 4 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-5",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 20 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "C",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 20 × 1/4 = 5 individu."
+      ],
+      "quick": [
+        "Seperempat dari 20 = 5 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-testcross-6",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Persilangan dua gen",
+      "prompt": "Persilangan AaBb × aabb memiliki peluang genotipe Aabb sebesar 1/4. Dari 24 keturunan, nilai harapan jumlah Aabb adalah …",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Aabb terjadi bila gamet Ab dari individu AaBb bertemu gamet ab, dengan peluang 1/4.",
+        "Nilai harapan = 24 × 1/4 = 6 individu."
+      ],
+      "quick": [
+        "Seperempat dari 24 = 6 individu."
+      ],
+      "quickCondition": "Gen bersegregasi bebas dan individu AaBb menghasilkan empat jenis gamet sama peluang; ini nilai harapan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-testcross",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-1",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 11 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "48",
+        "47",
+        "49",
+        "50"
+      ],
+      "answer": "A",
+      "general": [
+        "Pendapatan = 20 × 11; biaya total = 12 × 11 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 11 − 40 = 48 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 11 − 40 = 48 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-2",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 12 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "55",
+        "57",
+        "58",
+        "56"
+      ],
+      "answer": "D",
+      "general": [
+        "Pendapatan = 20 × 12; biaya total = 12 × 12 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 12 − 40 = 56 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 12 − 40 = 56 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-3",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 13 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "65",
+        "66",
+        "64",
+        "63"
+      ],
+      "answer": "C",
+      "general": [
+        "Pendapatan = 20 × 13; biaya total = 12 × 13 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 13 − 40 = 64 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 13 − 40 = 64 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-4",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 14 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "74",
+        "72",
+        "71",
+        "73"
+      ],
+      "answer": "B",
+      "general": [
+        "Pendapatan = 20 × 14; biaya total = 12 × 14 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 14 − 40 = 72 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 14 − 40 = 72 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-5",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 15 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "80",
+        "79",
+        "81",
+        "82"
+      ],
+      "answer": "A",
+      "general": [
+        "Pendapatan = 20 × 15; biaya total = 12 × 15 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 15 − 40 = 80 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 15 − 40 = 80 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-profit-6",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Keuntungan usaha",
+      "prompt": "Penjualan 16 unit: harga per unit 20 ribu rupiah, biaya variabel 12 ribu per unit, biaya tetap 40 ribu. Keuntungan dalam ribu rupiah adalah …",
+      "options": [
+        "87",
+        "89",
+        "90",
+        "88"
+      ],
+      "answer": "D",
+      "general": [
+        "Pendapatan = 20 × 16; biaya total = 12 × 16 + 40 (ribu rupiah).",
+        "Keuntungan = (20 − 12) × 16 − 40 = 88 ribu rupiah."
+      ],
+      "quick": [
+        "Margin per unit 8 ribu, sehingga 8 × 16 − 40 = 88 ribu rupiah."
+      ],
+      "quickCondition": "Semua unit terjual; harga dan biaya per unit konstan dan tidak ada biaya lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-profit",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-1",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "4 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 3 orang lainnya: (4 − 1)! = 6."
+      ],
+      "quick": [
+        "Permutasi melingkar = (4 − 1)! = 6."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-2",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "5 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "24",
+        "23",
+        "25",
+        "26"
+      ],
+      "answer": "A",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 4 orang lainnya: (5 − 1)! = 24."
+      ],
+      "quick": [
+        "Permutasi melingkar = (5 − 1)! = 24."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-3",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "6 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "119",
+        "121",
+        "122",
+        "120"
+      ],
+      "answer": "D",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 5 orang lainnya: (6 − 1)! = 120."
+      ],
+      "quick": [
+        "Permutasi melingkar = (6 − 1)! = 120."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-4",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "7 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "721",
+        "722",
+        "720",
+        "719"
+      ],
+      "answer": "C",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 6 orang lainnya: (7 − 1)! = 720."
+      ],
+      "quick": [
+        "Permutasi melingkar = (7 − 1)! = 720."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-5",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "8 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "5042",
+        "5040",
+        "5039",
+        "5041"
+      ],
+      "answer": "B",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 7 orang lainnya: (8 − 1)! = 5040."
+      ],
+      "quick": [
+        "Permutasi melingkar = (8 − 1)! = 5040."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-ptn-ptn-circle-permutation-6",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Permutasi melingkar",
+      "prompt": "9 orang berbeda duduk mengelilingi meja bundar. Susunan yang hanya berbeda karena rotasi dianggap sama. Banyak susunannya adalah …",
+      "options": [
+        "40320",
+        "40319",
+        "40321",
+        "40322"
+      ],
+      "answer": "A",
+      "general": [
+        "Tetapkan satu orang untuk menghilangkan kesamaan akibat rotasi.",
+        "Susun 8 orang lainnya: (9 − 1)! = 40320."
+      ],
+      "quick": [
+        "Permutasi melingkar = (9 − 1)! = 40320."
+      ],
+      "quickCondition": "Rotasi dianggap sama, tetapi susunan cermin tidak dianggap sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "ptn-circle-permutation",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-1",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^5 oleh 7 adalah …",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "5 bersisa 2 saat dibagi 3; sisa 2^5 modulo 7 = 4."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 4."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-2",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^6 oleh 7 adalah …",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": "A",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "6 bersisa 0 saat dibagi 3; sisa 2^6 modulo 7 = 1."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 1."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-3",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^7 oleh 7 adalah …",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": "D",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "7 bersisa 1 saat dibagi 3; sisa 2^7 modulo 7 = 2."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 2."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-4",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^8 oleh 7 adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "8 bersisa 2 saat dibagi 3; sisa 2^8 modulo 7 = 4."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 4."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-5",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^9 oleh 7 adalah …",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "B",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "9 bersisa 0 saat dibagi 3; sisa 2^9 modulo 7 = 1."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 1."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-modular-cycle-6",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Siklus modulo",
+      "prompt": "Sisa pembagian 2^10 oleh 7 adalah …",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": "A",
+      "general": [
+        "Hitung berulang modulo 7: 2, 4, 1, lalu pola berulang karena 2³ ≡ 1 (mod 7).",
+        "10 bersisa 1 saat dibagi 3; sisa 2^10 modulo 7 = 2."
+      ],
+      "quick": [
+        "Reduksi pangkat modulo 3 karena 2³ ≡ 1 (mod 7); sisanya = 2."
+      ],
+      "quickCondition": "Siklus ini khusus basis 2 modulo 7; periode harus dibuktikan untuk pasangan lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-modular-cycle",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-1",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (1,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap lintasan terdiri dari 1 langkah kanan dan 2 langkah atas, total 3.",
+        "Pilih 2 posisi untuk langkah atas: C(3,2) = 3."
+      ],
+      "quick": [
+        "C(1+2,2) = 3 × 2/2 = 3."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-2",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (2,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap lintasan terdiri dari 2 langkah kanan dan 2 langkah atas, total 4.",
+        "Pilih 2 posisi untuk langkah atas: C(4,2) = 6."
+      ],
+      "quick": [
+        "C(2+2,2) = 4 × 3/2 = 6."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-3",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (3,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Setiap lintasan terdiri dari 3 langkah kanan dan 2 langkah atas, total 5.",
+        "Pilih 2 posisi untuk langkah atas: C(5,2) = 10."
+      ],
+      "quick": [
+        "C(3+2,2) = 5 × 4/2 = 10."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-4",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (4,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ],
+      "answer": "A",
+      "general": [
+        "Setiap lintasan terdiri dari 4 langkah kanan dan 2 langkah atas, total 6.",
+        "Pilih 2 posisi untuk langkah atas: C(6,2) = 15."
+      ],
+      "quick": [
+        "C(4+2,2) = 6 × 5/2 = 15."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-5",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (5,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "20",
+        "22",
+        "23",
+        "21"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap lintasan terdiri dari 5 langkah kanan dan 2 langkah atas, total 7.",
+        "Pilih 2 posisi untuk langkah atas: C(7,2) = 21."
+      ],
+      "quick": [
+        "C(5+2,2) = 7 × 6/2 = 21."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-grid-paths-6",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika lintasan",
+      "prompt": "Dari titik (0,0) ke (6,2), setiap langkah hanya boleh satu satuan ke kanan atau ke atas. Banyak lintasan terpendek adalah …",
+      "options": [
+        "29",
+        "30",
+        "28",
+        "27"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap lintasan terdiri dari 6 langkah kanan dan 2 langkah atas, total 8.",
+        "Pilih 2 posisi untuk langkah atas: C(8,2) = 28."
+      ],
+      "quick": [
+        "C(6+2,2) = 8 × 7/2 = 28."
+      ],
+      "quickCondition": "Langkah hanya ke kanan atau atas dan tidak ada titik atau sisi yang dilarang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-grid-paths",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-1",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 1 m dalam J adalah …",
+      "options": [
+        "96",
+        "95",
+        "97",
+        "98"
+      ],
+      "answer": "A",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 1 = −4 J, maka Eₖ akhir = 100 − 4 = 96 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 1 = 96 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-2",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 2 m dalam J adalah …",
+      "options": [
+        "91",
+        "93",
+        "94",
+        "92"
+      ],
+      "answer": "D",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 2 = −8 J, maka Eₖ akhir = 100 − 8 = 92 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 2 = 92 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-3",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 3 m dalam J adalah …",
+      "options": [
+        "89",
+        "90",
+        "88",
+        "87"
+      ],
+      "answer": "C",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 3 = −12 J, maka Eₖ akhir = 100 − 12 = 88 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 3 = 88 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-4",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 4 m dalam J adalah …",
+      "options": [
+        "86",
+        "84",
+        "83",
+        "85"
+      ],
+      "answer": "B",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 4 = −16 J, maka Eₖ akhir = 100 − 16 = 84 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 4 = 84 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-5",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 5 m dalam J adalah …",
+      "options": [
+        "80",
+        "79",
+        "81",
+        "82"
+      ],
+      "answer": "A",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 5 = −20 J, maka Eₖ akhir = 100 − 20 = 80 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 5 = 80 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-friction-6",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Usaha dan energi dengan gesekan",
+      "prompt": "Balok 2 kg bergerak 10 m/s di bidang datar kasar. Jika μₖ = 0,2 dan g = 10 m/s², energi kinetiknya setelah menempuh 6 m dalam J adalah …",
+      "options": [
+        "75",
+        "77",
+        "78",
+        "76"
+      ],
+      "answer": "D",
+      "general": [
+        "Energi awal ½mv² = 100 J; gaya gesek μₖmg = 4 N.",
+        "Gesekan melakukan usaha −4 × 6 = −24 J, maka Eₖ akhir = 100 − 24 = 76 J."
+      ],
+      "quick": [
+        "Kurangi energi awal dengan 4 J per meter: 100 − 4 × 6 = 76 J."
+      ],
+      "quickCondition": "Bidang datar, gesekan konstan, tidak ada gaya lain yang melakukan usaha, dan balok belum berhenti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-friction",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-1",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 4 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": "A",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 4 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 5."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 4 + 1 = 5."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-2",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 5 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 5 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 6."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 5 + 1 = 6."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-3",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 6 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "8",
+        "9",
+        "7",
+        "6"
+      ],
+      "answer": "C",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 6 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 7."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 6 + 1 = 7."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-4",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 7 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "B",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 7 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 8."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 7 + 1 = 8."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-5",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 8 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "9",
+        "8",
+        "10",
+        "11"
+      ],
+      "answer": "A",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 8 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 9."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 8 + 1 = 9."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-buffer-6",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Larutan penyangga",
+      "prompt": "Larutan penyangga ideal memiliki pKₐ = 9 dan rasio [A⁻]/[HA] = 10. Gunakan pH = pKₐ + log₁₀([A⁻]/[HA]). pH larutan adalah …",
+      "options": [
+        "9",
+        "11",
+        "12",
+        "10"
+      ],
+      "answer": "D",
+      "general": [
+        "Substitusi rasio ke persamaan yang diberikan: pH = 9 + log₁₀(10).",
+        "Karena log₁₀(10) = 1, pH = 10."
+      ],
+      "quick": [
+        "Rasio basa/asam 10 menambah 1 dari pKₐ: 9 + 1 = 10."
+      ],
+      "quickCondition": "Pakai asumsi larutan penyangga ideal dan persamaan Henderson–Hasselbalch yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-buffer",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-1",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 16 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": "C",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 16 × 3/16 = 3 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 16/16 × 3 = 3."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-2",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 32 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 32 × 3/16 = 6 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 32/16 × 3 = 6."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-3",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 48 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "9",
+        "8",
+        "10",
+        "11"
+      ],
+      "answer": "A",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 48 × 3/16 = 9 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 48/16 × 3 = 9."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-4",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 64 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "11",
+        "13",
+        "14",
+        "12"
+      ],
+      "answer": "D",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 64 × 3/16 = 12 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 64/16 × 3 = 12."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-5",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 80 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "16",
+        "17",
+        "15",
+        "14"
+      ],
+      "answer": "C",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 80 × 3/16 = 15 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 80/16 × 3 = 15."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-genetic-expectation-6",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Peluang dihibrid",
+      "prompt": "Pada persilangan AaBb × AaBb dengan gen bebas dan dominansi penuh, peluang fenotipe A_ bb adalah 3/16. Dari 96 keturunan, nilai harapan jumlah A_ bb adalah …",
+      "options": [
+        "20",
+        "18",
+        "17",
+        "19"
+      ],
+      "answer": "B",
+      "general": [
+        "Peluang A_ = 3/4 dan bb = 1/4, sehingga peluang bersama = 3/16.",
+        "Nilai harapan = 96 × 3/16 = 18 individu."
+      ],
+      "quick": [
+        "Setiap 16 nilai harapan memberi 3 individu; 96/16 × 3 = 18."
+      ],
+      "quickCondition": "Gen bersegregasi bebas; nilai harapan tidak menjamin jumlah tepat dalam sampel nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-genetic-expectation",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-1",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 3 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 3 = 2^2 − 1, tinggi pohon pencarian adalah 2 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 2."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-2",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 7 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": "B",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 7 = 2^3 − 1, tinggi pohon pencarian adalah 3 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 3."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-3",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 15 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 15 = 2^4 − 1, tinggi pohon pencarian adalah 4 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 4."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-4",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 31 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "4",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 31 = 2^5 − 1, tinggi pohon pencarian adalah 5 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 5."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-5",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 63 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 63 = 2^6 − 1, tinggi pohon pencarian adalah 6 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 6."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-binary-comparisons-6",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Pencarian biner",
+      "prompt": "Pencarian biner standar pada 127 elemen berbeda yang terurut memeriksa satu elemen tengah pada setiap iterasi. Berapa jumlah maksimum pemeriksaan elemen untuk mencari elemen yang ada?",
+      "options": [
+        "9",
+        "7",
+        "6",
+        "8"
+      ],
+      "answer": "B",
+      "general": [
+        "Setiap pemeriksaan membagi ruang pencarian menjadi dua bagian.",
+        "Karena 127 = 2^7 − 1, tinggi pohon pencarian adalah 7 pemeriksaan."
+      ],
+      "quick": [
+        "Untuk 2^k − 1 elemen, maksimum pemeriksaan elemen yang ada adalah k = 7."
+      ],
+      "quickCondition": "Array terurut, pemilihan tengah standar, dan yang dihitung jumlah elemen yang diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-binary-comparisons",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-1",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 2d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/2d)² = 1/4; jadi k = 4."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 2² = 4."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-2",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 3d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/3d)² = 1/9; jadi k = 9."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 3² = 9."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-3",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 4d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "18",
+        "16",
+        "15",
+        "17"
+      ],
+      "answer": "B",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/4d)² = 1/16; jadi k = 16."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 4² = 16."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-4",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 5d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "25",
+        "24",
+        "26",
+        "27"
+      ],
+      "answer": "A",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/5d)² = 1/25; jadi k = 25."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 5² = 25."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-5",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 6d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "35",
+        "37",
+        "38",
+        "36"
+      ],
+      "answer": "D",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/6d)² = 1/36; jadi k = 36."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 6² = 36."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-flux-distance-6",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fluks dan jarak",
+      "prompt": "Dua bintang identik memancarkan cahaya isotropik dan memiliki jarak masing-masing d dan 7d. Abaikan penyerapan cahaya. Fluks bintang yang lebih jauh adalah 1/k kali fluks yang dekat. Nilai k adalah …",
+      "options": [
+        "50",
+        "51",
+        "49",
+        "48"
+      ],
+      "answer": "C",
+      "general": [
+        "Untuk luminositas sama, fluks F berbanding terbalik dengan kuadrat jarak.",
+        "F jauh/F dekat = (d/7d)² = 1/49; jadi k = 49."
+      ],
+      "quick": [
+        "Kuadratkan faktor jarak: k = 7² = 49."
+      ],
+      "quickCondition": "Luminositas intrinsik sama dan penyerapan cahaya diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-flux-distance",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-1",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 12 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": "A",
+      "general": [
+        "Pendapatan R(Q) = (12 − 2Q)Q = 12Q − 2Q².",
+        "Titik puncak parabola berada di Q = 12/4 = 3."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 12/4 = 3."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-2",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 16 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "general": [
+        "Pendapatan R(Q) = (16 − 2Q)Q = 16Q − 2Q².",
+        "Titik puncak parabola berada di Q = 16/4 = 4."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 16/4 = 4."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-3",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 20 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "C",
+      "general": [
+        "Pendapatan R(Q) = (20 − 2Q)Q = 20Q − 2Q².",
+        "Titik puncak parabola berada di Q = 20/4 = 5."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 20/4 = 5."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-4",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 24 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "general": [
+        "Pendapatan R(Q) = (24 − 2Q)Q = 24Q − 2Q².",
+        "Titik puncak parabola berada di Q = 24/4 = 6."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 24/4 = 6."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-5",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 28 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": "A",
+      "general": [
+        "Pendapatan R(Q) = (28 − 2Q)Q = 28Q − 2Q².",
+        "Titik puncak parabola berada di Q = 28/4 = 7."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 28/4 = 7."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-revenue-6",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Optimasi pendapatan",
+      "prompt": "Permintaan suatu barang mengikuti P = 32 − 2Q. Untuk Q ≥ 0 dan P ≥ 0, pada Q berapa pendapatan total PQ maksimum?",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": "D",
+      "general": [
+        "Pendapatan R(Q) = (32 − 2Q)Q = 32Q − 2Q².",
+        "Titik puncak parabola berada di Q = 32/4 = 8."
+      ],
+      "quick": [
+        "Untuk P = a − bQ, pendapatan maksimum di Q = a/(2b); 32/4 = 8."
+      ],
+      "quickCondition": "Yang dimaksimalkan adalah pendapatan, bukan laba; Q kontinu pada rentang permintaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-revenue",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-1",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 200.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "Jarak sebenarnya = 2 × 200.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 4 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 2 km, maka 2 × 2 = 4 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-2",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 300.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "Jarak sebenarnya = 2 × 300.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 6 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 3 km, maka 2 × 3 = 6 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-3",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 400.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "Jarak sebenarnya = 2 × 400.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 8 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 4 km, maka 2 × 4 = 8 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-4",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 500.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Jarak sebenarnya = 2 × 500.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 10 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 5 km, maka 2 × 5 = 10 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-5",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 600.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "12",
+        "11",
+        "13",
+        "14"
+      ],
+      "answer": "A",
+      "general": [
+        "Jarak sebenarnya = 2 × 600.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 12 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 6 km, maka 2 × 6 = 12 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-map-distance-6",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Skala dan jarak peta",
+      "prompt": "Pada peta skala 1 : 700.000, jarak dua titik 2 cm. Jarak sesungguhnya dalam km adalah …",
+      "options": [
+        "13",
+        "15",
+        "16",
+        "14"
+      ],
+      "answer": "D",
+      "general": [
+        "Jarak sebenarnya = 2 × 700.000 cm.",
+        "Konversi 100.000 cm per km menghasilkan 14 km."
+      ],
+      "quick": [
+        "Setiap 1 cm mewakili 7 km, maka 2 × 7 = 14 km."
+      ],
+      "quickCondition": "Skala seragam dan jarak yang diukur adalah jarak lurus pada peta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-map-distance",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-1",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 2 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "14",
+        "12",
+        "11",
+        "13"
+      ],
+      "answer": "B",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 2 = 12 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 2 = 12 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-2",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 3 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "18",
+        "17",
+        "19",
+        "20"
+      ],
+      "answer": "A",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 3 = 18 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 3 = 18 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-3",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 4 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "23",
+        "25",
+        "26",
+        "24"
+      ],
+      "answer": "D",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 4 = 24 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 4 = 24 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-4",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 5 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "29"
+      ],
+      "answer": "C",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 5 = 30 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 5 = 30 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-5",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 6 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "38",
+        "36",
+        "35",
+        "37"
+      ],
+      "answer": "B",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 6 = 36 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 6 = 36 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-seismic-6",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang gempa P dan S",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dari gempa yang sama dan menempuh jarak sama, dengan laju tetap 6 km/s dan 3 km/s. Selisih waktu tiba S − P adalah 7 s. Jarak sumber dalam km adalah …",
+      "options": [
+        "42",
+        "41",
+        "43",
+        "44"
+      ],
+      "answer": "A",
+      "general": [
+        "tₛ − tₚ = d/3 − d/6 = d/6.",
+        "Maka d = 6 × 7 = 42 km."
+      ],
+      "quick": [
+        "Untuk pasangan laju ini, d = 6Δt = 6 × 7 = 42 km."
+      ],
+      "quickCondition": "Laju dianggap konstan dan kedua gelombang menempuh lintasan dengan jarak sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-seismic",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-1",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 1/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "101",
+        "102",
+        "100",
+        "99"
+      ],
+      "answer": "C",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (1/10)² = 1/100.",
+        "Nilai harapan = 10.000 × 1/100 = 100 individu."
+      ],
+      "quick": [
+        "10.000 × (1/10)² = 100 × 1 = 100."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-2",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 2/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "402",
+        "400",
+        "399",
+        "401"
+      ],
+      "answer": "B",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (2/10)² = 4/100.",
+        "Nilai harapan = 10.000 × 4/100 = 400 individu."
+      ],
+      "quick": [
+        "10.000 × (2/10)² = 100 × 4 = 400."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-3",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 3/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "900",
+        "899",
+        "901",
+        "902"
+      ],
+      "answer": "A",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (3/10)² = 9/100.",
+        "Nilai harapan = 10.000 × 9/100 = 900 individu."
+      ],
+      "quick": [
+        "10.000 × (3/10)² = 100 × 9 = 900."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-4",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 4/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "1599",
+        "1601",
+        "1602",
+        "1600"
+      ],
+      "answer": "D",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (4/10)² = 16/100.",
+        "Nilai harapan = 10.000 × 16/100 = 1600 individu."
+      ],
+      "quick": [
+        "10.000 × (4/10)² = 100 × 16 = 1600."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-5",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 5/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "2501",
+        "2502",
+        "2500",
+        "2499"
+      ],
+      "answer": "C",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (5/10)² = 25/100.",
+        "Nilai harapan = 10.000 × 25/100 = 2500 individu."
+      ],
+      "quick": [
+        "10.000 × (5/10)² = 100 × 25 = 2500."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-hardy-weinberg-6",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan Hardy–Weinberg",
+      "prompt": "Dalam populasi ideal berkesetimbangan Hardy–Weinberg, frekuensi alel resesif q = 6/10. Dari 10.000 individu, nilai harapan jumlah homozigot resesif adalah …",
+      "options": [
+        "3602",
+        "3600",
+        "3599",
+        "3601"
+      ],
+      "answer": "B",
+      "general": [
+        "Frekuensi homozigot resesif adalah q² = (6/10)² = 36/100.",
+        "Nilai harapan = 10.000 × 36/100 = 3600 individu."
+      ],
+      "quick": [
+        "10.000 × (6/10)² = 100 × 36 = 3600."
+      ],
+      "quickCondition": "Asumsi kesetimbangan Hardy–Weinberg berlaku; hasil adalah nilai harapan, bukan jumlah pasti.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-hardy-weinberg",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-1",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 5 adalah …",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "C",
+      "general": [
+        "Pilih x dari 1 sampai 4; untuk setiap x, y = 5 − x bernilai positif.",
+        "Ada 4 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 5 − 1 = 4."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-2",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 6 adalah …",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "B",
+      "general": [
+        "Pilih x dari 1 sampai 5; untuk setiap x, y = 6 − x bernilai positif.",
+        "Ada 5 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 6 − 1 = 5."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-3",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 7 adalah …",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": "A",
+      "general": [
+        "Pilih x dari 1 sampai 6; untuk setiap x, y = 7 − x bernilai positif.",
+        "Ada 6 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 7 − 1 = 6."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-4",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 8 adalah …",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "7"
+      ],
+      "answer": "D",
+      "general": [
+        "Pilih x dari 1 sampai 7; untuk setiap x, y = 8 − x bernilai positif.",
+        "Ada 7 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 8 − 1 = 7."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-5",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 9 adalah …",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "Pilih x dari 1 sampai 8; untuk setiap x, y = 9 − x bernilai positif.",
+        "Ada 8 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 9 − 1 = 8."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-positive-solutions-6",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Persamaan diofantin",
+      "prompt": "Banyak pasangan terurut (x,y) dari bilangan bulat positif yang memenuhi x + y = 10 adalah …",
+      "options": [
+        "11",
+        "9",
+        "8",
+        "10"
+      ],
+      "answer": "B",
+      "general": [
+        "Pilih x dari 1 sampai 9; untuk setiap x, y = 10 − x bernilai positif.",
+        "Ada 9 pasangan berurutan."
+      ],
+      "quick": [
+        "Untuk jumlah S, pasangan positif berurutan berjumlah S − 1 = 10 − 1 = 9."
+      ],
+      "quickCondition": "x dan y bilangan bulat positif, dan (x,y) dibedakan dari (y,x) jika berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-positive-solutions",
+        "variant": 6
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-1",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 4 mol H₂ dan 1 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "B",
+      "general": [
+        "1 mol O₂ memerlukan 2 mol H₂, kurang dari 4 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 1 = 2 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 1 = 2 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 1
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-2",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 6 mol H₂ dan 2 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "A",
+      "general": [
+        "2 mol O₂ memerlukan 4 mol H₂, kurang dari 6 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 2 = 4 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 2 = 4 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 2
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-3",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 8 mol H₂ dan 3 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": "D",
+      "general": [
+        "3 mol O₂ memerlukan 6 mol H₂, kurang dari 8 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 3 = 6 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 3 = 6 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 3
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-4",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 10 mol H₂ dan 4 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "7"
+      ],
+      "answer": "C",
+      "general": [
+        "4 mol O₂ memerlukan 8 mol H₂, kurang dari 10 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 4 = 8 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 4 = 8 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 4
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-5",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 12 mol H₂ dan 5 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "5 mol O₂ memerlukan 10 mol H₂, kurang dari 12 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 5 = 10 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 5 = 10 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 5
+      }
+    },
+    {
+      "id": "latihan-osn-osn-limiting-6",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pereaksi pembatas",
+      "prompt": "Reaksi 2 H₂ + O₂ → 2 H₂O. Jika tersedia 14 mol H₂ dan 6 mol O₂ lalu reaksi berlangsung sempurna, jumlah maksimum H₂O dalam mol adalah …",
+      "options": [
+        "12",
+        "11",
+        "13",
+        "14"
+      ],
+      "answer": "A",
+      "general": [
+        "6 mol O₂ memerlukan 12 mol H₂, kurang dari 14 mol yang tersedia, sehingga O₂ membatasi.",
+        "Perbandingan O₂ : H₂O = 1 : 2; air maksimum = 2 × 6 = 12 mol."
+      ],
+      "quick": [
+        "O₂ pembatas, jadi H₂O = 2 × 6 = 12 mol."
+      ],
+      "quickCondition": "Reaksi setara, berlangsung sempurna, dan tidak ada reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-variants-v1",
+        "template": "osn-limiting",
+        "variant": 6
+      }
+    },
+    {
+      "id": "kurasi-x-ide-pokok",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Indonesia",
+      "topic": "Ide pokok",
+      "prompt": "Bacalah: “Sisa sayur dapat diolah menjadi kompos. Kompos mengurangi sampah organik dan membantu memperbaiki tanah.” Ide pokok paragraf tersebut adalah …",
+      "options": [
+        "Semua sampah harus dibakar",
+        "Pemanfaatan sisa sayur sebagai kompos memiliki manfaat",
+        "Sayur selalu tumbuh tanpa tanah",
+        "Kompos hanya dibuat dari plastik"
+      ],
+      "answer": "B",
+      "general": [
+        "Kedua kalimat membahas pengolahan sisa sayur menjadi kompos dan manfaatnya; pilihan B merangkum keduanya."
+      ],
+      "quick": [
+        "Cari gagasan yang mencakup kedua kalimat: pemanfaatan sisa sayur menjadi kompos beserta manfaatnya."
+      ],
+      "quickCondition": "Ide pokok harus sesuai dengan seluruh informasi paragraf, bukan sekadar satu kata yang muncul.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-fakta",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Indonesia",
+      "topic": "Fakta dan opini",
+      "prompt": "Manakah pernyataan yang dapat diuji sebagai fakta dengan kondisi yang disebutkan?",
+      "options": [
+        "Warna biru adalah warna paling indah",
+        "Air murni mendidih sekitar 100 °C pada tekanan 1 atm",
+        "Semua pelajaran terasa membosankan",
+        "Sekolah ini pasti paling menyenangkan"
+      ],
+      "answer": "B",
+      "general": [
+        "Titik didih air murni pada tekanan yang disebutkan dapat diuji dengan pengukuran; pilihan lain berupa penilaian subjektif."
+      ],
+      "quick": [
+        "Cari pernyataan yang dapat diukur dan memiliki kondisi yang jelas: pilihan B."
+      ],
+      "quickCondition": "Pernyataan faktual tetap perlu diuji; titik didih air berubah jika tekanannya berubah.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-efektif",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Indonesia",
+      "topic": "Kalimat efektif",
+      "prompt": "Pilih kalimat yang paling efektif dan tidak menggunakan penanda jamak secara berlebihan.",
+      "options": [
+        "Para siswa-siswa mengikuti lomba itu",
+        "Para siswa mengikuti lomba itu",
+        "Para siswa semua-siswa mengikuti lomba itu",
+        "Siswa-siswa para mengikuti lomba itu"
+      ],
+      "answer": "B",
+      "general": [
+        "Kata “para” sudah menyatakan jamak, sehingga bentuk “siswa-siswa” tidak perlu ditambahkan setelahnya."
+      ],
+      "quick": [
+        "Gunakan satu penanda jamak: “para siswa”."
+      ],
+      "quickCondition": "Kata ulang dapat memiliki fungsi lain dalam konteks berbeda; masalah pada pilihan ini adalah pengulangan jamak.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-present",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Inggris",
+      "topic": "Simple present tense",
+      "prompt": "Every morning, Dini ___ to school by bus. Pilih bentuk kata kerja yang tepat.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "are going"
+      ],
+      "answer": "B",
+      "general": [
+        "Subjek tunggal orang ketiga “Dini” dengan kebiasaan rutin memakai simple present “goes”."
+      ],
+      "quick": [
+        "Kebiasaan + subjek she/Dini: gunakan goes."
+      ],
+      "quickCondition": "Pilihan ini berlaku untuk kalimat positif simple present dengan subjek tunggal orang ketiga.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-agreement",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Inggris",
+      "topic": "Subject–verb agreement",
+      "prompt": "The books ___ on the table. Pilih pelengkap yang benar.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "was"
+      ],
+      "answer": "C",
+      "general": [
+        "Subjek “the books” berbentuk jamak. Dalam present tense, bentuk be yang sesuai adalah “are”."
+      ],
+      "quick": [
+        "Books jamak → are."
+      ],
+      "quickCondition": "Bentuk ini sesuai present tense; keterangan waktu lampau dapat mengubah pilihan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-reading",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Bahasa Inggris",
+      "topic": "Reading inference",
+      "prompt": "Maya took an umbrella because the forecast predicted rain. What can be concluded from the sentence?",
+      "options": [
+        "It definitely rained all day",
+        "Rain was predicted",
+        "Maya lost her umbrella",
+        "The forecast predicted snow"
+      ],
+      "answer": "B",
+      "general": [
+        "Kalimat menyatakan ramalan memperkirakan hujan; kalimat itu tidak memastikan hujan benar-benar terjadi."
+      ],
+      "quick": [
+        "Predicted rain berarti hujan diperkirakan, bukan pasti terjadi."
+      ],
+      "quickCondition": "Kesimpulan dibatasi pada informasi dalam kalimat; prediksi bukan bukti kejadian aktual.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-sumber",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Sejarah",
+      "topic": "Sumber sejarah",
+      "prompt": "Untuk meneliti pengalaman seorang saksi suatu peristiwa, manakah contoh sumber primer?",
+      "options": [
+        "Buku pelajaran yang ditulis seratus tahun kemudian",
+        "Surat yang ditulis saksi ketika peristiwa berlangsung",
+        "Novel fiksi yang terinspirasi peristiwa itu",
+        "Ringkasan tanpa keterangan penulis"
+      ],
+      "answer": "B",
+      "general": [
+        "Surat dari saksi yang dibuat pada masa peristiwa merupakan sumber langsung untuk meneliti kesaksian penulisnya."
+      ],
+      "quick": [
+        "Pilih sumber yang dibuat pelaku atau saksi pada masa kejadian: surat saksi."
+      ],
+      "quickCondition": "Sumber primer tetap dapat bias atau keliru dan perlu dibandingkan dengan sumber lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-kronologi",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Sejarah",
+      "topic": "Kronologi",
+      "prompt": "Apa manfaat utama menyusun kronologi dalam kajian sejarah?",
+      "options": [
+        "Memastikan setiap peristiwa hanya memiliki satu penyebab",
+        "Menata peristiwa menurut urutan waktu untuk memahami rangkaian kejadian",
+        "Mengganti kebutuhan memeriksa sumber",
+        "Membuktikan semua cerita lisan benar"
+      ],
+      "answer": "B",
+      "general": [
+        "Kronologi menempatkan peristiwa dalam urutan waktu sehingga hubungan dan perubahan dapat dianalisis lebih jelas."
+      ],
+      "quick": [
+        "Kronologi berkaitan dengan urutan waktu, bukan pembuktian sebab secara otomatis."
+      ],
+      "quickCondition": "Dua peristiwa yang berurutan belum tentu memiliki hubungan sebab-akibat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-musyawarah",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "PPKn",
+      "topic": "Musyawarah",
+      "prompt": "Dalam rapat kelas, keputusan bersama dicari melalui musyawarah dan pendapat yang berbeda tetap dihargai. Praktik ini paling berkaitan dengan …",
+      "options": [
+        "Musyawarah perwakilan pada sila keempat Pancasila",
+        "Mengabaikan seluruh pendapat minoritas",
+        "Memaksakan kehendak satu orang",
+        "Menghindari tanggung jawab atas keputusan"
+      ],
+      "answer": "A",
+      "general": [
+        "Musyawarah untuk mencapai keputusan bersama mencerminkan nilai kerakyatan dan permusyawaratan pada sila keempat."
+      ],
+      "quick": [
+        "Kata kuncinya musyawarah untuk keputusan bersama → sila keempat."
+      ],
+      "quickCondition": "Penerapan nilai Pancasila saling berkaitan; soal meminta hubungan yang paling langsung.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-hukum",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "PPKn",
+      "topic": "Kesetaraan di depan hukum",
+      "prompt": "Contoh prinsip kesetaraan di depan hukum adalah …",
+      "options": [
+        "Aturan hanya berlaku bagi orang tertentu",
+        "Setiap orang diproses berdasarkan hukum tanpa perlakuan istimewa yang sewenang-wenang",
+        "Pejabat bebas mengabaikan putusan pengadilan",
+        "Kesalahan tidak perlu diperiksa jika pelakunya terkenal"
+      ],
+      "answer": "B",
+      "general": [
+        "Kesetaraan di depan hukum berarti perlakuan berdasarkan aturan yang berlaku, bukan kedudukan sosial seseorang."
+      ],
+      "quick": [
+        "Cari penerapan aturan untuk semua tanpa keistimewaan sewenang-wenang: B."
+      ],
+      "quickCondition": "Kesetaraan hukum tidak menghapus perlindungan prosedural yang memang ditetapkan hukum.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-interaksi",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Sosiologi",
+      "topic": "Interaksi sosial",
+      "prompt": "Manakah contoh interaksi sosial dua arah?",
+      "options": [
+        "Membaca buku sendirian",
+        "Dua siswa saling menanggapi saat berdiskusi",
+        "Melihat papan kosong",
+        "Mendengar suara hujan tanpa berkomunikasi"
+      ],
+      "answer": "B",
+      "general": [
+        "Diskusi melibatkan tindakan dan tanggapan antara dua orang, sehingga memenuhi ciri interaksi sosial."
+      ],
+      "quick": [
+        "Cari hubungan timbal balik antarmanusia: dua siswa berdiskusi."
+      ],
+      "quickCondition": "Interaksi dapat berlangsung langsung atau melalui media; yang penting ada hubungan sosial timbal balik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-x-kontur",
+      "collection": "sma",
+      "grade": "X",
+      "subject": "Geografi",
+      "topic": "Garis kontur",
+      "prompt": "Pada peta dengan skala dan interval kontur yang sama, lereng dengan garis kontur lebih rapat umumnya …",
+      "options": [
+        "Lebih curam",
+        "Lebih landai",
+        "Memiliki ketinggian selalu nol",
+        "Tidak memiliki perbedaan ketinggian"
+      ],
+      "answer": "A",
+      "general": [
+        "Selisih ketinggian yang sama dicapai dalam jarak horizontal lebih pendek, sehingga kemiringannya lebih besar."
+      ],
+      "quick": [
+        "Beda tinggi sama dalam jarak lebih pendek → lereng lebih curam."
+      ],
+      "quickCondition": "Perbandingan ini mengandaikan skala peta dan interval kontur yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-deduksi",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Indonesia",
+      "topic": "Penalaran deduktif",
+      "prompt": "Anggap kedua premis benar: “Jika alarm aktif, lampu berkedip. Alarm aktif.” Kesimpulan yang sah adalah …",
+      "options": [
+        "Lampu berkedip",
+        "Alarm pasti mati",
+        "Lampu tidak berkedip",
+        "Tidak dapat disimpulkan apa pun"
+      ],
+      "answer": "A",
+      "general": [
+        "Dari P → Q dan P, modus ponens menyimpulkan Q: lampu berkedip."
+      ],
+      "quick": [
+        "P → Q, P, maka Q."
+      ],
+      "quickCondition": "Kesimpulan mengikuti premis yang diasumsikan benar; ini bukan pemeriksaan keadaan alarm nyata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-argumen",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Indonesia",
+      "topic": "Bukti argumen",
+      "prompt": "Seseorang mengklaim taman baru mengurangi suhu kawasan. Bukti mana paling langsung untuk menilai klaim tersebut?",
+      "options": [
+        "Pendapat satu orang tentang warna taman",
+        "Pengukuran suhu sebelum dan sesudah, dengan lokasi pembanding yang relevan",
+        "Jumlah huruf dalam nama taman",
+        "Foto taman tanpa tanggal atau lokasi"
+      ],
+      "answer": "B",
+      "general": [
+        "Pengukuran sebelum–sesudah dengan lokasi pembanding memberi data yang lebih relevan terhadap perubahan suhu daripada opini atau foto tanpa konteks."
+      ],
+      "quick": [
+        "Cari data suhu dan pembanding, bukan kesan visual."
+      ],
+      "quickCondition": "Data tersebut belum otomatis membuktikan sebab; faktor cuaca dan desain pengukuran tetap perlu diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-sebab",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Indonesia",
+      "topic": "Hubungan antarkalimat",
+      "prompt": "“Hujan deras menyebabkan jalan tergenang. Karena itu, warga menggunakan jalur alternatif.” Hubungan yang dinyatakan adalah …",
+      "options": [
+        "Jalur alternatif menyebabkan hujan",
+        "Genangan menjadi alasan warga memakai jalur alternatif",
+        "Hujan membuktikan semua jalan rusak",
+        "Warga menyebabkan hujan"
+      ],
+      "answer": "B",
+      "general": [
+        "Frasa “karena itu” merujuk pada keadaan sebelumnya, yaitu jalan yang tergenang."
+      ],
+      "quick": [
+        "Telusuri rujukan “karena itu” ke kalimat sebelumnya: genangan."
+      ],
+      "quickCondition": "Jawaban hanya menyimpulkan hubungan yang dinyatakan, bukan penyebab lain yang tidak disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-passive",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Inggris",
+      "topic": "Passive voice",
+      "prompt": "The samples ___ in a cold room every day. Pilih bentuk yang tepat.",
+      "options": [
+        "are stored",
+        "is stored",
+        "stores",
+        "was storing"
+      ],
+      "answer": "A",
+      "general": [
+        "Subjek jamak “samples” menerima tindakan rutin: present passive berbentuk are + past participle."
+      ],
+      "quick": [
+        "Samples jamak + kegiatan rutin yang dikenai tindakan → are stored."
+      ],
+      "quickCondition": "Gunakan bentuk ini untuk present passive; waktu lampau memerlukan bentuk yang berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-conditional",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Inggris",
+      "topic": "First conditional",
+      "prompt": "If it rains tomorrow, we ___ the match. Pilih pelengkap yang tepat.",
+      "options": [
+        "will postpone",
+        "would postponed",
+        "postpones",
+        "had postponing"
+      ],
+      "answer": "A",
+      "general": [
+        "First conditional memakai if + present simple dan klausa utama will + bentuk dasar kata kerja."
+      ],
+      "quick": [
+        "If it rains → we will postpone."
+      ],
+      "quickCondition": "First conditional digunakan untuk kemungkinan masa depan; tidak semua kalimat if memakai pola ini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-since",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Bahasa Inggris",
+      "topic": "Present perfect",
+      "prompt": "She has worked here ___ 2020. Pilih kata yang tepat untuk menyatakan titik awal waktu.",
+      "options": [
+        "since",
+        "for",
+        "during for",
+        "until since"
+      ],
+      "answer": "A",
+      "general": [
+        "“Since” digunakan untuk titik awal, yaitu tahun 2020; “for” digunakan untuk durasi."
+      ],
+      "quick": [
+        "Titik awal 2020 → since."
+      ],
+      "quickCondition": "Present perfect sesuai jika pekerjaan berlanjut hingga saat berbicara, sesuai konteks kalimat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-mobilitas",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Sosiologi",
+      "topic": "Mobilitas sosial",
+      "prompt": "Seorang guru dipromosikan menjadi kepala sekolah. Perubahan kedudukan ini merupakan contoh …",
+      "options": [
+        "Mobilitas sosial vertikal naik",
+        "Mobilitas horizontal tanpa perubahan kedudukan",
+        "Tidak ada mobilitas sosial",
+        "Perpindahan geografis semata"
+      ],
+      "answer": "A",
+      "general": [
+        "Promosi ke jabatan dengan kedudukan lebih tinggi menunjukkan mobilitas vertikal naik."
+      ],
+      "quick": [
+        "Perubahan ke kedudukan lebih tinggi → mobilitas vertikal naik."
+      ],
+      "quickCondition": "Klasifikasi ini bergantung pada perubahan kedudukan sosial, bukan sekadar lokasi kerja.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-sosialisasi",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Sosiologi",
+      "topic": "Sosialisasi",
+      "prompt": "Seorang anak mempelajari aturan bergiliran melalui permainan bersama teman. Lingkungan pertemanan dalam contoh ini berperan sebagai …",
+      "options": [
+        "Agen sosialisasi",
+        "Bukti bahwa aturan tidak dipelajari",
+        "Sumber perubahan iklim",
+        "Hambatan yang selalu meniadakan norma"
+      ],
+      "answer": "A",
+      "general": [
+        "Kelompok sebaya dapat menjadi agen sosialisasi karena individu belajar norma melalui interaksi."
+      ],
+      "quick": [
+        "Belajar norma melalui teman sebaya → kelompok sebaya sebagai agen sosialisasi."
+      ],
+      "quickCondition": "Agen sosialisasi lain seperti keluarga dan sekolah juga dapat berperan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-verifikasi",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Sejarah",
+      "topic": "Kritik sumber",
+      "prompt": "Dua dokumen sejarah memberikan tanggal berbeda untuk peristiwa yang sama. Langkah awal yang paling tepat adalah …",
+      "options": [
+        "Memilih tanggal yang paling disukai",
+        "Memeriksa asal, waktu pembuatan, dan membandingkan dokumen dengan sumber lain",
+        "Menganggap keduanya pasti palsu tanpa memeriksa",
+        "Menghapus kedua tanggal dari penelitian"
+      ],
+      "answer": "B",
+      "general": [
+        "Kritik sumber memeriksa asal dan konteks dokumen serta membandingkan informasi sebelum menarik kesimpulan."
+      ],
+      "quick": [
+        "Periksa provenance dan silang informasi, bukan memilih secara acak."
+      ],
+      "quickCondition": "Perbedaan tanggal juga dapat berasal dari perbedaan kalender atau definisi peristiwa; jangan langsung menuduh palsu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-peluang-biaya",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Ekonomi",
+      "topic": "Biaya peluang",
+      "prompt": "Rina hanya dapat memilih satu kegiatan sore: belajar atau menonton pertunjukan yang paling ia inginkan. Jika ia memilih belajar, biaya peluangnya adalah …",
+      "options": [
+        "Kegiatan menonton pertunjukan yang dikorbankan",
+        "Seluruh kegiatan yang pernah ia lakukan",
+        "Hanya uang yang ada di dompetnya",
+        "Tidak ada pilihan lain yang dikorbankan"
+      ],
+      "answer": "A",
+      "general": [
+        "Biaya peluang adalah nilai alternatif terbaik yang dikorbankan ketika memilih suatu tindakan."
+      ],
+      "quick": [
+        "Tentukan alternatif terbaik yang tidak dipilih: menonton pertunjukan."
+      ],
+      "quickCondition": "Nilai biaya peluang bergantung pada alternatif terbaik yang benar-benar tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-atom",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Kimia",
+      "topic": "Penyetaraan reaksi",
+      "prompt": "Pada persamaan setara N₂ + 3H₂ → 2NH₃, jumlah atom H pada ruas kanan adalah …",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "9"
+      ],
+      "answer": "C",
+      "general": [
+        "Setiap molekul NH₃ mengandung 3 atom H dan koefisien 2 berarti 2 × 3 = 6 atom H."
+      ],
+      "quick": [
+        "Kalikan koefisien dengan indeks H: 2 × 3 = 6."
+      ],
+      "quickCondition": "Koefisien mengalikan seluruh rumus, sedangkan indeks hanya unsur yang mengikutinya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xi-katup",
+      "collection": "sma",
+      "grade": "XI",
+      "subject": "Biologi",
+      "topic": "Sistem peredaran darah",
+      "prompt": "Fungsi utama katup pada jantung adalah …",
+      "options": [
+        "Mencegah aliran darah berbalik arah",
+        "Menghasilkan seluruh sel darah merah",
+        "Menyerap oksigen langsung dari udara",
+        "Menghentikan seluruh aliran darah secara permanen"
+      ],
+      "answer": "A",
+      "general": [
+        "Katup membuka dan menutup sesuai perbedaan tekanan sehingga membantu menjaga aliran satu arah."
+      ],
+      "quick": [
+        "Katup menjaga darah mengalir satu arah dan mencegah aliran balik."
+      ],
+      "quickCondition": "Gangguan katup dapat menyebabkan aliran balik; jawaban menjelaskan fungsi katup normal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-korelasi",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Indonesia",
+      "topic": "Korelasi dan sebab-akibat",
+      "prompt": "Survei menemukan siswa yang sering berolahraga juga lebih sering tidur cukup. Kesimpulan yang paling hati-hati adalah …",
+      "options": [
+        "Olahraga pasti menyebabkan tidur cukup pada setiap siswa",
+        "Ada hubungan pada data survei, tetapi sebab-akibat belum terbukti",
+        "Tidur cukup pasti menyebabkan semua siswa berolahraga",
+        "Survei membuktikan tidak ada faktor lain"
+      ],
+      "answer": "B",
+      "general": [
+        "Survei menunjukkan hubungan, tetapi faktor lain dan arah hubungan perlu diuji sebelum menyatakan sebab-akibat."
+      ],
+      "quick": [
+        "Korelasi pada survei tidak otomatis membuktikan sebab."
+      ],
+      "quickCondition": "Kesimpulan yang lebih kuat memerlukan desain dan bukti tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-sumber",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Indonesia",
+      "topic": "Evaluasi sumber",
+      "prompt": "Untuk memeriksa klaim jumlah penduduk suatu wilayah, sumber awal yang paling relevan adalah …",
+      "options": [
+        "Data statistik resmi yang mencantumkan tahun dan metode",
+        "Komentar anonim tanpa sumber",
+        "Iklan yang tidak menyebutkan data",
+        "Unggahan lama tanpa tanggal"
+      ],
+      "answer": "A",
+      "general": [
+        "Data statistik resmi dengan tahun dan metode memberikan dasar yang dapat ditelusuri untuk klaim kuantitatif."
+      ],
+      "quick": [
+        "Pilih data yang dapat ditelusuri dan menyebut waktu serta metode."
+      ],
+      "quickCondition": "Sumber resmi tetap harus diperiksa kesesuaian wilayah, tahun, definisi, dan metodenya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-generalisasi",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Indonesia",
+      "topic": "Generalisasi",
+      "prompt": "Dua siswa dalam satu kelas menyukai film sains. Manakah simpulan yang sah dari data ini?",
+      "options": [
+        "Semua siswa di sekolah menyukai film sains",
+        "Setidaknya dua siswa tersebut menyukai film sains",
+        "Tidak ada siswa lain yang menyukai film sains",
+        "Semua guru menyukai film sains"
+      ],
+      "answer": "B",
+      "general": [
+        "Data hanya menjamin pernyataan tentang dua siswa yang diamati; generalisasi untuk seluruh sekolah tidak didukung."
+      ],
+      "quick": [
+        "Batasi kesimpulan pada dua orang yang benar-benar diamati."
+      ],
+      "quickCondition": "Data dua orang tidak cukup untuk menyimpulkan preferensi seluruh populasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-past-passive",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Inggris",
+      "topic": "Past passive",
+      "prompt": "The experiment ___ yesterday. Pilih bentuk yang tepat.",
+      "options": [
+        "was completed",
+        "is complete yesterday",
+        "were complete",
+        "completes yesterday"
+      ],
+      "answer": "A",
+      "general": [
+        "“Yesterday” menunjukkan waktu lampau, dan experiment menerima tindakan: was + completed."
+      ],
+      "quick": [
+        "Subjek tunggal + past passive → was completed."
+      ],
+      "quickCondition": "Gunakan bentuk ini untuk tindakan lampau yang sudah selesai pada subjek tunggal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-reading",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Inggris",
+      "topic": "Reading data",
+      "prompt": "Twelve of twenty students submitted the form. How many did not submit it?",
+      "options": [
+        "6",
+        "8",
+        "12",
+        "20"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlah yang tidak menyerahkan = total siswa − jumlah yang menyerahkan = 20 − 12 = 8."
+      ],
+      "quick": [
+        "20 − 12 = 8."
+      ],
+      "quickCondition": "Diasumsikan setiap siswa termasuk tepat salah satu kelompok: menyerahkan atau tidak.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-second-conditional",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Bahasa Inggris",
+      "topic": "Second conditional",
+      "prompt": "If I had more time, I ___ another book. Pilih pelengkap yang tepat.",
+      "options": [
+        "would read",
+        "will reads",
+        "had reading",
+        "would reads"
+      ],
+      "answer": "A",
+      "general": [
+        "Second conditional menggunakan if + past simple dan would + kata kerja dasar untuk situasi hipotetis."
+      ],
+      "quick": [
+        "If I had … → I would read …"
+      ],
+      "quickCondition": "Pola ini sesuai konteks hipotetis masa kini; bentuk conditional lain memiliki fungsi berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-pendapat",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "PPKn",
+      "topic": "Kebebasan berpendapat",
+      "prompt": "Penerapan kebebasan berpendapat yang bertanggung jawab adalah …",
+      "options": [
+        "Menyampaikan kritik dengan menghormati hak orang lain dan aturan yang berlaku",
+        "Mengancam siapa pun yang berbeda pendapat",
+        "Menyebarkan data pribadi orang lain tanpa izin",
+        "Melarang semua kritik terhadap keputusan publik"
+      ],
+      "answer": "A",
+      "general": [
+        "Kebebasan berpendapat perlu dijalankan dengan menghormati hak orang lain dan ketentuan hukum."
+      ],
+      "quick": [
+        "Pilih kritik yang menghormati hak orang lain, bukan ancaman atau pelanggaran privasi."
+      ],
+      "quickCondition": "Penilaian hukum pada kasus konkret memerlukan konteks dan ketentuan yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-checks",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "PPKn",
+      "topic": "Checks and balances",
+      "prompt": "Tujuan umum mekanisme checks and balances dalam ketatanegaraan adalah …",
+      "options": [
+        "Mencegah kekuasaan terkonsentrasi tanpa pengawasan",
+        "Menghapus seluruh lembaga negara",
+        "Menyerahkan semua keputusan kepada satu orang",
+        "Menghilangkan aturan tentang kewenangan"
+      ],
+      "answer": "A",
+      "general": [
+        "Pembagian kewenangan disertai mekanisme saling mengawasi membantu mencegah penyalahgunaan kekuasaan."
+      ],
+      "quick": [
+        "Checks and balances = pembatasan dan pengawasan antar-kewenangan."
+      ],
+      "quickCondition": "Bentuk dan kewenangan lembaga harus mengikuti konstitusi dan hukum negara yang dibahas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-inflasi",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Ekonomi",
+      "topic": "Inflasi",
+      "prompt": "Inflasi secara umum adalah …",
+      "options": [
+        "Kenaikan tingkat harga umum yang berlangsung terus-menerus",
+        "Kenaikan harga satu barang selama satu hari saja",
+        "Penurunan semua harga untuk selamanya",
+        "Peningkatan jumlah barang tanpa perubahan harga"
+      ],
+      "answer": "A",
+      "general": [
+        "Inflasi merujuk kenaikan tingkat harga umum secara berkelanjutan, bukan setiap kenaikan harga satu barang."
+      ],
+      "quick": [
+        "Ingat dua unsur: tingkat harga umum dan berlangsung terus-menerus."
+      ],
+      "quickCondition": "Pengukuran inflasi memakai indeks dan periode tertentu; perubahan satu harga tidak cukup.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-seleksi",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Biologi",
+      "topic": "Seleksi alam",
+      "prompt": "Dalam populasi bakteri yang memiliki variasi ketahanan, antibiotik membunuh bakteri yang rentan. Mengapa proporsi bakteri tahan dapat meningkat?",
+      "options": [
+        "Bakteri tahan yang sudah ada lebih mungkin bertahan dan berkembang biak",
+        "Semua bakteri sengaja memilih menjadi tahan",
+        "Antibiotik selalu membuat setiap bakteri langsung kebal",
+        "Bakteri rentan berubah menjadi mineral"
+      ],
+      "answer": "A",
+      "general": [
+        "Seleksi dapat meningkatkan proporsi varian tahan yang bertahan dan bereproduksi lebih banyak daripada varian rentan."
+      ],
+      "quick": [
+        "Variasi ketahanan + seleksi → varian tahan lebih banyak diwariskan."
+      ],
+      "quickCondition": "Resistansi juga dapat menyebar melalui transfer gen; soal hanya menanyakan seleksi atas variasi yang sudah ada.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-asam-basa",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Kimia",
+      "topic": "Netralisasi",
+      "prompt": "Untuk reaksi HCl + NaOH → NaCl + H₂O, jika HCl dan NaOH bereaksi sempurna, perbandingan mol HCl : NaOH adalah …",
+      "options": [
+        "1 : 1",
+        "1 : 2",
+        "2 : 1",
+        "2 : 3"
+      ],
+      "answer": "A",
+      "general": [
+        "Koefisien setara HCl dan NaOH masing-masing 1, sehingga perbandingan mol yang bereaksi adalah 1 : 1."
+      ],
+      "quick": [
+        "Baca koefisien 1 dan 1 → perbandingan 1 : 1."
+      ],
+      "quickCondition": "Perbandingan ini mengacu pada jumlah yang bereaksi, bukan selalu jumlah mula-mula.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-xii-bencana",
+      "collection": "sma",
+      "grade": "XII",
+      "subject": "Geografi",
+      "topic": "Mitigasi bencana",
+      "prompt": "Sebelum bencana, tindakan mitigasi yang paling tepat adalah …",
+      "options": [
+        "Mengenali peta bahaya dan jalur evakuasi resmi serta berlatih evakuasi",
+        "Menutup semua akses informasi resmi",
+        "Menunggu tanpa mengetahui jalur keluar",
+        "Mengabaikan peringatan karena belum pernah mengalami bencana"
+      ],
+      "answer": "A",
+      "general": [
+        "Pemetaan bahaya, jalur evakuasi, dan latihan membantu mengurangi risiko sebelum kejadian."
+      ],
+      "quick": [
+        "Mitigasi dilakukan sebelum kejadian: kenali risiko dan siapkan evakuasi."
+      ],
+      "quickCondition": "Tindakan rinci harus disesuaikan dengan jenis bahaya dan arahan otoritas setempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-premis",
+      "collection": "ptn",
+      "subject": "Penalaran",
+      "topic": "Silogisme",
+      "prompt": "Semua anggota klub sains membaca jurnal. Sebagian siswa kelas XII adalah anggota klub sains. Kesimpulan yang pasti benar adalah …",
+      "options": [
+        "Sebagian siswa kelas XII membaca jurnal",
+        "Semua siswa kelas XII anggota klub sains",
+        "Tidak ada siswa kelas XII membaca jurnal",
+        "Semua pembaca jurnal anggota klub sains"
+      ],
+      "answer": "A",
+      "general": [
+        "Anggota klub yang merupakan sebagian siswa kelas XII termasuk pembaca jurnal karena semua anggota klub membaca jurnal."
+      ],
+      "quick": [
+        "Sebagian XII ⊂ klub, dan klub ⊂ pembaca jurnal; maka sebagian XII membaca jurnal."
+      ],
+      "quickCondition": "“Sebagian” menyatakan setidaknya satu; kebalikan dari semua anggota membaca jurnal tidak otomatis benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-sesat",
+      "collection": "ptn",
+      "subject": "Penalaran",
+      "topic": "Kekeliruan logika",
+      "prompt": "Anggap premis “Jika hujan, jalan basah” benar. Seseorang melihat jalan basah lalu menyimpulkan pasti hujan. Mengapa penalarannya tidak sah?",
+      "options": [
+        "Jalan basah dapat memiliki penyebab lain",
+        "Hujan tidak pernah membuat jalan basah",
+        "Setiap premis bersyarat selalu salah",
+        "Jalan yang basah pasti kering"
+      ],
+      "answer": "A",
+      "general": [
+        "Dari P → Q dan Q tidak selalu dapat disimpulkan P; jalan mungkin basah karena penyebab lain."
+      ],
+      "quick": [
+        "Jangan membalik implikasi: Q dapat terjadi tanpa P."
+      ],
+      "quickCondition": "Kesimpulan hujan dapat diperkuat oleh bukti lain, tetapi tidak mengikuti premis itu saja.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-persen",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Persentase berturut-turut",
+      "prompt": "Harga suatu barang naik 20% lalu turun 20% dari harga setelah kenaikan. Harga akhirnya menjadi berapa persen dari harga awal?",
+      "options": [
+        "96%",
+        "100%",
+        "104%",
+        "80%"
+      ],
+      "answer": "A",
+      "general": [
+        "Misalkan harga awal 100. Setelah naik menjadi 120, lalu turun 20% dari 120 menjadi 96."
+      ],
+      "quick": [
+        "Kalikan faktor: 1,2 × 0,8 = 0,96 = 96% dari awal."
+      ],
+      "quickCondition": "Persentase kedua dihitung dari harga setelah kenaikan, bukan dari harga awal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-koin",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Peluang",
+      "prompt": "Dua koin seimbang dilempar independen. Peluang tepat satu sisi gambar adalah …",
+      "options": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "1"
+      ],
+      "answer": "B",
+      "general": [
+        "Empat hasil sama peluang: GG, GA, AG, AA. Tepat satu gambar muncul pada GA dan AG, jadi 2/4 = 1/2."
+      ],
+      "quick": [
+        "Ada 2 hasil yang cocok dari 4 hasil sama peluang: 1/2."
+      ],
+      "quickCondition": "Koin seimbang dan lemparan independen; tepat satu berbeda dari paling sedikit satu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-rata",
+      "collection": "ptn",
+      "subject": "Matematika",
+      "topic": "Rata-rata",
+      "prompt": "Rata-rata dari data 2, 3, 5, dan 10 adalah …",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "10"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlah data 2 + 3 + 5 + 10 = 20, lalu bagi 4: rata-rata = 5."
+      ],
+      "quick": [
+        "20/4 = 5."
+      ],
+      "quickCondition": "Rata-rata aritmetika menggunakan jumlah semua nilai dibagi banyak data.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-percepatan",
+      "collection": "ptn",
+      "subject": "Fisika",
+      "topic": "Percepatan rata-rata",
+      "prompt": "Kecepatan benda bertambah dari 0 menjadi 12 m/s dalam 3 s pada satu garis lurus. Percepatan rata-rata dalam m/s² adalah …",
+      "options": [
+        "3",
+        "4",
+        "9",
+        "36"
+      ],
+      "answer": "B",
+      "general": [
+        "Percepatan rata-rata adalah perubahan kecepatan dibagi selang waktu: (12 − 0)/3 = 4 m/s²."
+      ],
+      "quick": [
+        "Δv/Δt = 12/3 = 4 m/s²."
+      ],
+      "quickCondition": "Nilai ini percepatan rata-rata; tidak memerlukan asumsi percepatan konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-pengenceran",
+      "collection": "ptn",
+      "subject": "Kimia",
+      "topic": "Pengenceran",
+      "prompt": "Larutan diencerkan dengan menambahkan pelarut tanpa kehilangan zat terlarut. Besaran manakah yang tetap?",
+      "options": [
+        "Jumlah mol zat terlarut",
+        "Molaritas larutan",
+        "Volume larutan",
+        "Perbandingan mol zat terlarut per liter"
+      ],
+      "answer": "A",
+      "general": [
+        "Penambahan pelarut mengubah volume dan konsentrasi, tetapi jumlah mol zat terlarut tetap jika tidak ada yang hilang atau bereaksi."
+      ],
+      "quick": [
+        "Saat hanya pelarut ditambah, mol zat terlarut tetap."
+      ],
+      "quickCondition": "Tidak berlaku jika zat terlarut hilang, menguap, mengendap, atau bereaksi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-respirasi",
+      "collection": "ptn",
+      "subject": "Biologi",
+      "topic": "Respirasi sel",
+      "prompt": "Dalam respirasi aerob, fungsi utama oksigen pada rantai transpor elektron adalah …",
+      "options": [
+        "Akseptor elektron terakhir",
+        "Sumber langsung seluruh atom karbon glukosa",
+        "Penghambat seluruh pembentukan ATP",
+        "Pengganti DNA sebagai materi genetik"
+      ],
+      "answer": "A",
+      "general": [
+        "Oksigen menerima elektron pada akhir rantai transpor elektron dan bersama proton membentuk air."
+      ],
+      "quick": [
+        "Pada respirasi aerob, O₂ menjadi akseptor elektron terakhir."
+      ],
+      "quickCondition": "Ini untuk rantai transpor elektron aerob; organisme anaerob dapat memakai akseptor lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-english",
+      "collection": "ptn",
+      "subject": "Bahasa Inggris",
+      "topic": "Reading comprehension",
+      "prompt": "“Because of rain, the practice moved indoors. It still began at 4 p.m.” Which statement follows?",
+      "options": [
+        "The location changed, but the start time remained 4 p.m.",
+        "The practice was cancelled",
+        "The practice started at 3 p.m.",
+        "The rain stopped before practice"
+      ],
+      "answer": "A",
+      "general": [
+        "Kalimat pertama menyatakan tempat dipindah ke dalam ruangan; kalimat kedua menyatakan waktu mulai tetap pukul 4."
+      ],
+      "quick": [
+        "Moved indoors = tempat berubah; still began at 4 = waktu tetap."
+      ],
+      "quickCondition": "Jangan menyimpulkan hujan berhenti atau latihan dibatalkan karena tidak disebutkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-pilihan",
+      "collection": "ptn",
+      "subject": "Ekonomi",
+      "topic": "Biaya peluang",
+      "prompt": "Dari dua pekerjaan yang sama-sama tersedia, Rafi memilih pekerjaan A. Pekerjaan B adalah alternatif terbaik yang ia tinggalkan. Biaya peluang keputusan itu adalah …",
+      "options": [
+        "Manfaat terbaik dari pekerjaan B yang dikorbankan",
+        "Seluruh pengeluaran masyarakat",
+        "Manfaat pekerjaan A yang diperoleh",
+        "Nol karena ia sudah membuat keputusan"
+      ],
+      "answer": "A",
+      "general": [
+        "Biaya peluang adalah nilai alternatif terbaik yang tidak dipilih, yaitu manfaat pekerjaan B yang dikorbankan."
+      ],
+      "quick": [
+        "Cari alternatif terbaik yang dilepas: pekerjaan B."
+      ],
+      "quickCondition": "Nilai peluang dapat mencakup manfaat nonuang dan bergantung pada alternatif yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-bukti",
+      "collection": "ptn",
+      "subject": "Bahasa Indonesia",
+      "topic": "Kekuatan bukti",
+      "prompt": "Klaim: “Program membaca meningkatkan pemahaman.” Bukti mana paling membantu menilai klaim?",
+      "options": [
+        "Perbandingan hasil tes yang relevan sebelum dan sesudah dengan kelompok pembanding",
+        "Warna sampul buku program",
+        "Satu komentar tanpa informasi peserta",
+        "Jumlah kata pada nama program"
+      ],
+      "answer": "A",
+      "general": [
+        "Pengukuran yang relevan dan kelompok pembanding menyediakan informasi tentang perubahan pemahaman dan kemungkinan pengaruh lain."
+      ],
+      "quick": [
+        "Cari ukuran pemahaman dan pembanding, bukan ciri yang tidak terkait."
+      ],
+      "quickCondition": "Validitas tes, pemilihan kelompok, dan faktor lain masih perlu diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-ptn-inferensi",
+      "collection": "ptn",
+      "subject": "Bahasa Indonesia",
+      "topic": "Inferensi bacaan",
+      "prompt": "Teks: “Perpustakaan buka Senin sampai Jumat. Hari ini Sabtu.” Simpulan yang mengikuti informasi tersebut adalah …",
+      "options": [
+        "Teks tidak menyatakan perpustakaan buka pada hari Sabtu",
+        "Perpustakaan pasti buka pada hari Sabtu",
+        "Hari ini pasti Senin",
+        "Perpustakaan tidak pernah buka"
+      ],
+      "answer": "A",
+      "general": [
+        "Informasi hanya menyebut jadwal Senin–Jumat dan hari ini Sabtu; teks tidak memberi jadwal khusus Sabtu."
+      ],
+      "quick": [
+        "Jangan menambahkan jadwal Sabtu yang tidak disebutkan."
+      ],
+      "quickCondition": "Pernyataan ini berhati-hati: tidak menyatakan jadwal Sabtu bukan bukti mutlak tentang semua keadaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-modulo",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Aritmetika modular",
+      "prompt": "Sisa pembagian 3^100 oleh 7 adalah …",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": "C",
+      "general": [
+        "Pangkat 3 modulo 7 berulang: 3, 2, 6, 4, 5, 1. Karena 100 bersisa 4 modulo 6, sisanya adalah suku keempat, 4."
+      ],
+      "quick": [
+        "3⁶ ≡ 1 (mod 7) dan 100 ≡ 4 (mod 6), maka 3^100 ≡ 3⁴ ≡ 4."
+      ],
+      "quickCondition": "Periode pangkat harus diperiksa untuk basis dan modulus yang digunakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-stars-bars",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kombinatorika",
+      "prompt": "Banyak tripel terurut bilangan bulat tak negatif (a,b,c) yang memenuhi a + b + c = 5 adalah …",
+      "options": [
+        "10",
+        "15",
+        "21",
+        "35"
+      ],
+      "answer": "C",
+      "general": [
+        "Dengan metode bintang dan sekat, susun 5 bintang dan 2 sekat. Pilihan posisi sekat ada C(7,2) = 21."
+      ],
+      "quick": [
+        "Jumlah solusi tak negatif tiga variabel = C(5 + 3 − 1, 3 − 1) = C(7,2) = 21."
+      ],
+      "quickCondition": "Variabel boleh bernilai nol dan urutan (a,b,c) dibedakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-arus",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Rangkaian campuran",
+      "prompt": "Dua hambatan 6 Ω dipasang paralel, kemudian hasilnya diseri dengan 2 Ω. Jika dihubungkan ke sumber ideal 10 V, arus total adalah …",
+      "options": [
+        "1 A",
+        "2 A",
+        "3 A",
+        "5 A"
+      ],
+      "answer": "B",
+      "general": [
+        "Dua 6 Ω paralel menjadi 3 Ω. Hambatan total seri 3 + 2 = 5 Ω, sehingga arus = 10/5 = 2 A."
+      ],
+      "quick": [
+        "R total = 6/2 + 2 = 5 Ω; I = 10/5 = 2 A."
+      ],
+      "quickCondition": "Kedua 6 Ω benar-benar paralel dan sumber dianggap ideal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-proyektil",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Gerak parabola",
+      "prompt": "Dua proyektil diluncurkan dengan sudut elevasi sama θ, dengan 0° < θ ≤ 90°, dan kecepatan awal masing-masing v dan 2v dengan v > 0. Abaikan hambatan udara. Perbandingan tinggi maksimum relatif terhadap titik luncur untuk proyektil kedua terhadap pertama adalah …",
+      "options": [
+        "1 : 2",
+        "1 : 1",
+        "2 : 1",
+        "4 : 1"
+      ],
+      "answer": "D",
+      "general": [
+        "Tinggi maksimum relatif terhadap titik luncur adalah v² sin²θ/(2g). Kecepatan dua kali memberi tinggi empat kali."
+      ],
+      "quick": [
+        "H maksimum ∝ v² pada sudut dan g sama, sehingga (2v/v)² = 4 : 1."
+      ],
+      "quickCondition": "Sudut sama dan tidak nol, gravitasi sama, hambatan udara diabaikan, dan tinggi diukur dari titik luncur.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-alumina",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Stoikiometri pereaksi",
+      "prompt": "Reaksi 4Al + 3O₂ → 2Al₂O₃ dimulai dengan 4 mol Al dan 3 mol O₂. Jika reaksi sempurna, berapa mol Al₂O₃ terbentuk?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlah awal tepat sesuai satu paket koefisien: 4 mol Al bereaksi dengan 3 mol O₂ menghasilkan 2 mol Al₂O₃."
+      ],
+      "quick": [
+        "Rasio yang tersedia sama dengan 4 : 3, sehingga produk sesuai koefisiennya yaitu 2 mol."
+      ],
+      "quickCondition": "Persamaan setara dan reaksi dianggap sempurna tanpa reaksi samping.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-rekombinasi",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Pautan gen",
+      "prompt": "Pada hasil persilangan uji, total gamet rekombinan 10% dan dua kelas rekombinan sama banyak. Frekuensi masing-masing kelas rekombinan adalah …",
+      "options": [
+        "2%",
+        "5%",
+        "10%",
+        "20%"
+      ],
+      "answer": "B",
+      "general": [
+        "Total 10% dibagi sama rata ke dua kelas rekombinan: 10%/2 = 5% per kelas."
+      ],
+      "quick": [
+        "Dua kelas sama besar → 10%/2 = 5% masing-masing."
+      ],
+      "quickCondition": "Pembagian sama rata adalah asumsi yang diberikan; frekuensi observasi dapat bervariasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-tree",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Graf pohon",
+      "prompt": "Graf tak berarah terhubung tanpa siklus memiliki 20 simpul. Banyak sisinya adalah …",
+      "options": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "answer": "B",
+      "general": [
+        "Graf terhubung tanpa siklus adalah pohon, dan pohon dengan n simpul memiliki n − 1 sisi: 20 − 1 = 19."
+      ],
+      "quick": [
+        "Pohon: sisi = simpul − 1 = 19."
+      ],
+      "quickCondition": "Rumus n − 1 memerlukan graf terhubung tanpa siklus; graf umum bisa memiliki jumlah sisi berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-kepler",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Hukum Kepler",
+      "prompt": "Dua planet mengorbit bintang yang sama dan massanya diabaikan dibanding massa bintang. Jika sumbu semimayor orbit kedua 4 kali orbit pertama, perbandingan periode kedua terhadap pertama adalah …",
+      "options": [
+        "2 : 1",
+        "4 : 1",
+        "8 : 1",
+        "16 : 1"
+      ],
+      "answer": "C",
+      "general": [
+        "Hukum Kepler memberi T² ∝ a³ untuk bintang pusat yang sama. Maka T₂/T₁ = √(4³) = 8."
+      ],
+      "quick": [
+        "T ∝ a^(3/2); 4^(3/2) = 8."
+      ],
+      "quickCondition": "Bintang pusat sama dan massa planet diabaikan dibanding massa bintang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-elastisitas",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Elastisitas",
+      "prompt": "Di sekitar suatu titik, kenaikan harga 2% disertai penurunan jumlah diminta 3%. Nilai mutlak elastisitas harga permintaan yang diperkirakan adalah …",
+      "options": [
+        "0,5",
+        "1",
+        "1,5",
+        "6"
+      ],
+      "answer": "C",
+      "general": [
+        "Elastisitas harga permintaan adalah persentase perubahan jumlah dibagi persentase perubahan harga. Nilai mutlak −3%/2% = 1,5."
+      ],
+      "quick": [
+        "Ambil nilai mutlak perbandingan persentase: 3/2 = 1,5."
+      ],
+      "quickCondition": "Ini perkiraan lokal dan kedua persentase harus dihitung dengan dasar yang konsisten.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-slope",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Kemiringan lereng",
+      "prompt": "Suatu lereng naik 100 m pada jarak horizontal 500 m. Kemiringan lereng dalam persen adalah …",
+      "options": [
+        "5%",
+        "20%",
+        "50%",
+        "500%"
+      ],
+      "answer": "B",
+      "general": [
+        "Kemiringan persen = beda tinggi/jarak horizontal × 100% = 100/500 × 100% = 20%."
+      ],
+      "quick": [
+        "100/500 = 0,2, jadi kemiringan 20%."
+      ],
+      "quickCondition": "Penyebut adalah jarak horizontal, bukan panjang miring permukaan lereng.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-gempa",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Gelombang seismik",
+      "prompt": "Gelombang P dan S dilepaskan bersamaan dan menempuh jarak sama dengan laju konstan 8 km/s dan 4 km/s. Jika S tiba 15 s setelah P, jarak sumber dalam km adalah …",
+      "options": [
+        "60",
+        "90",
+        "120",
+        "180"
+      ],
+      "answer": "C",
+      "general": [
+        "Selisih waktu d/4 − d/8 = d/8. Dengan selisih 15 s, jarak d = 15 × 8 = 120 km."
+      ],
+      "quick": [
+        "Untuk laju 8 dan 4 km/s, d = 8Δt = 8 × 15 = 120 km."
+      ],
+      "quickCondition": "Kedua gelombang berangkat bersamaan dan menempuh jarak sama dengan laju yang dianggap konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
+    },
+    {
+      "id": "kurasi-osn-hardy",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Kesetimbangan genetik",
+      "prompt": "Pada populasi yang memenuhi Hardy–Weinberg, frekuensi alel resesif q = 0,2. Frekuensi heterozigot adalah …",
+      "options": [
+        "16%",
+        "20%",
+        "32%",
+        "64%"
+      ],
+      "answer": "C",
+      "general": [
+        "p = 1 − q = 0,8. Frekuensi heterozigot 2pq = 2 × 0,8 × 0,2 = 0,32 = 32%."
+      ],
+      "quick": [
+        "2q(1 − q) = 2 × 0,2 × 0,8 = 32%."
+      ],
+      "quickCondition": "Rumus 2pq mengasumsikan kesetimbangan Hardy–Weinberg untuk dua alel.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "generation": {
+        "set": "original-curated-v1"
+      }
     }
   ],
   "materials": [

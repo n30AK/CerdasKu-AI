@@ -227,9 +227,9 @@ test('UMPTN catalogue shows original samples, two solutions, subject and search 
   click(dom, '#sideNav [data-view="ptn"]');
   let view = dom.window.document.querySelector('#view');
   assert.match(view.textContent, /Arsip soal resmi per tahun belum tersedia/);
-  assert.match(view.textContent, /9 soal/);
+  assert.match(view.textContent, /93 soal/);
   assert.match(view.textContent, /Contoh orisinal · bukan soal resmi/);
-  assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 8);
+  assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 9);
   click(dom, '.bank-card summary');
   assert.match(view.querySelector('.bank-card').textContent, /Kunci: C\. 29/);
   assert.match(view.querySelector('.bank-card').textContent, /Penyelesaian teori umum/);
@@ -239,7 +239,7 @@ test('UMPTN catalogue shows original samples, two solutions, subject and search 
   subject.value = 'Matematika';
   subject.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   view = dom.window.document.querySelector('#view');
-  assert.match(view.textContent, /3 soal/);
+  assert.match(view.textContent, /36 soal/);
   const form = view.querySelector('.bank-search');
   form.querySelector('input').value = 'kantong';
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
@@ -254,13 +254,13 @@ test('OSN provides materials and questions with theory and quick methods, filter
   click(dom, '#sideNav [data-view="osn"]');
   let view = dom.window.document.querySelector('#view');
   assert.match(view.textContent, /10 materi/);
-  assert.match(view.textContent, /12 soal/);
+  assert.match(view.textContent, /102 soal/);
   const subject = view.querySelector('select[aria-label="Mata pelajaran"]');
   subject.value = 'Biologi';
   subject.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   view = dom.window.document.querySelector('#view');
   assert.match(view.textContent, /1 materi/);
-  assert.match(view.textContent, /1 soal/);
+  assert.match(view.textContent, /15 soal/);
   assert.match(view.textContent, /Peluang pada persilangan genetika/);
   assert.match(view.textContent, /3\/16/);
   assert.match(view.textContent, /Landasan teori/);
@@ -293,10 +293,12 @@ test('catalogue escapes content and search input instead of treating them as HTM
   const dom = await openDemo(t);
   const bank = dom.window.CerdasKuExamBank;
   bank.questions[0].prompt = '<img src=x onerror=alert(1)>';
+  bank.questions[0].id = '\"><img src=x onerror=alert(9)>';
   bank.questions[0].source = { kind: 'licensed', exam: 'Tes', year: 1997, name: 'Tes', url: 'javascript:alert(1)', license: 'Tes', rights: 'Tes', review: 'draft' };
   click(dom, '#sideNav [data-view="ptn"]');
   let view = dom.window.document.querySelector('#view');
   assert.equal(view.querySelector('.bank-card img'), null);
+  assert.equal(view.querySelector('.bank-card [data-bank-action="select"]').dataset.questionId, '\"><img src=x onerror=alert(9)>');
   assert.equal(view.querySelector('.bank-card .bank-source a'), null, 'non-HTTPS source links are not rendered');
   assert.match(view.querySelector('.bank-card').textContent, /<img src=x onerror=alert\(1\)>/);
   const form = view.querySelector('.bank-search');
@@ -305,4 +307,156 @@ test('catalogue escapes content and search input instead of treating them as HTM
   view = dom.window.document.querySelector('#view');
   assert.equal(view.querySelector('.bank-filters img'), null);
   assert.match(view.textContent, /Belum ada soal/);
+});
+
+test('physics practice opens the trick for the current question rather than an algebra example', async t => {
+  const dom = await openDemo(t);
+  click(dom, '.subject:nth-child(2)');
+  assert.match(dom.window.document.querySelector('.question-text').textContent, /ketinggian 45 m/);
+  clickButton(dom, 'Lihat trik terkait');
+  const view = dom.window.document.querySelector('#view').textContent;
+  assert.match(view, /FISIKA/i);
+  assert.match(view, /√\(2h\/g\)/);
+  assert.match(view, /= 3 s/);
+  assert.doesNotMatch(view, /Jumlah & hasil kali akar|MATEMATIKA · ALJABAR/i);
+});
+
+test('local tutor uses only an explicitly active question for an unqualified trick request', async t => {
+  const dom = await openDemo(t);
+  click(dom, '.subject:nth-child(2)');
+  clickButton(dom, 'Tanya AI Tutor');
+  clickButton(dom, 'Trik cepat dong');
+  let reply = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.match(reply, /FISIKA/i);
+  assert.match(reply, /√\(2h\/g\)/);
+  assert.match(reply, /= 3 s/);
+  assert.doesNotMatch(reply, /persamaan kuadrat|−b\/a/i);
+  dom.window.document.querySelector('#chatInput').value = 'Saya ingin jawaban trick cepat soal ini';
+  dom.window.document.querySelector('#chatForm').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  reply = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.match(reply, /= 3 s/);
+  dom.window.document.querySelector('#chatInput').value = 'Trik cepat untuk soal kimia pH 0,01 M HCl?';
+  dom.window.document.querySelector('#chatForm').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  reply = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.doesNotMatch(reply, /√\(2h\/g\)|−b\/a|persamaan kuadrat/i, 'a different free-form problem must not inherit the active trick');
+});
+
+test('local tutor asks for context instead of guessing algebra when no question is active', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="tutor"]');
+  clickButton(dom, 'Trik cepat dong');
+  const reply = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.match(reply, /soal|konteks/i);
+  assert.doesNotMatch(reply, /−b\/a|persamaan kuadrat/i);
+});
+
+test('class X, XI, XII catalogue supports grade/subject filters, pagination, and checking answers', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="sma"]');
+  const view = () => dom.window.document.querySelector('#view');
+  assert.match(view().textContent, /270 soal/);
+  assert.equal(view().querySelectorAll('.bank-question').length, 12);
+  const change = (selector, value) => {
+    const control = view().querySelector(selector);
+    control.value = value;
+    control.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  };
+  change('select[aria-label="Kelas"]', 'X');
+  assert.match(view().textContent, /90 soal/);
+  assert.match(view().querySelector('.bank-question').textContent, /Kelas X/);
+  const firstId = view().querySelector('[data-bank-action="select"]').dataset.questionId;
+  clickButton(dom, 'Berikutnya');
+  assert.match(view().textContent, /Halaman 2 dari 8/);
+  assert.notEqual(view().querySelector('[data-bank-action="select"]').dataset.questionId, firstId);
+  clickButton(dom, 'Sebelumnya');
+  assert.equal(view().querySelector('[data-bank-action="select"]').dataset.questionId, firstId);
+  change('select[aria-label="Kelas"]', 'XI');
+  assert.match(view().textContent, /90 soal/);
+  assert.match(view().querySelector('.bank-question').textContent, /Kelas XI/);
+  change('select[aria-label="Kelas"]', 'XII');
+  change('select[aria-label="Mata pelajaran"]', 'Fisika');
+  assert.match(view().textContent, /18 soal/);
+  const question = dom.window.CerdasKuExamBank.questions.find(q => q.id === 'latihan-sma-xii-xii-ohm-1');
+  assert.ok(question);
+  const correct = question.answer.charCodeAt(0) - 65;
+  const wrong = (correct + 1) % question.options.length;
+  click(dom, `[data-bank-action="select"][data-question-id="${question.id}"][data-option="${wrong}"]`);
+  assert.equal(dom.window.document.activeElement.dataset.bankAction, 'select');
+  assert.equal(Number(dom.window.document.activeElement.dataset.option), wrong);
+  click(dom, `[data-bank-action="check"][data-question-id="${question.id}"]`);
+  assert.equal(dom.window.document.activeElement.dataset.bankAction, 'retry');
+  let card = view().querySelector(`[data-question-id="${question.id}"]`).closest('.bank-question');
+  assert.match(card.querySelector('[role="status"]').textContent, /Belum tepat/);
+  assert.equal(card.querySelector('details').open, true);
+  assert.match(card.textContent, /Hukum Ohm|V = IR/);
+  assert.match(card.textContent, /Batas berlaku/);
+  click(dom, `[data-bank-action="retry"][data-question-id="${question.id}"]`);
+  click(dom, `[data-bank-action="select"][data-question-id="${question.id}"][data-option="${correct}"]`);
+  click(dom, `[data-bank-action="check"][data-question-id="${question.id}"]`);
+  card = view().querySelector(`[data-question-id="${question.id}"]`).closest('.bank-question');
+  assert.match(card.querySelector('[role="status"]').textContent, /Tepat!/);
+  assert.equal(dom.window.document.querySelector('#xpCount').textContent, '0', 'bank attempts do not claim XP');
+  click(dom, `[data-bank-action="trick"][data-question-id="${question.id}"]`);
+  assert.match(view().textContent, /Fisika/i);
+  assert.ok(view().textContent.includes(question.quick[0]));
+  assert.doesNotMatch(view().textContent, /persamaan kuadrat/i);
+  clickButton(dom, 'Kembali ke soal');
+  assert.equal(view().querySelector('select[aria-label="Kelas"]').value, 'XII');
+  assert.equal(view().querySelector('select[aria-label="Mata pelajaran"]').value, 'Fisika');
+});
+
+test('catalogue tutor and global trick always use the selected question and clear stale filter context', async t => {
+  const dom = await openDemo(t);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const view = () => dom.window.document.querySelector('#view');
+  const subject = view().querySelector('select[aria-label="Mata pelajaran"]');
+  subject.value = 'Fisika';
+  subject.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  const id = 'ptn-jatuh';
+  const q = dom.window.CerdasKuExamBank.questions.find(item => item.id === id);
+  click(dom, `[data-bank-action="tutor"][data-question-id="${id}"]`);
+  assert.match(view().querySelector('.chat-context').textContent, /Fisika · Gerak jatuh bebas/);
+  clickButton(dom, 'Trik cepat dong');
+  const reply = [...view().querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.ok(reply.includes(q.quick[0]));
+  assert.match(reply, /80 m/);
+  assert.doesNotMatch(reply, /persamaan kuadrat/);
+  click(dom, '#sideNav [data-view="ptn"]');
+  const after = view().querySelector('select[aria-label="Mata pelajaran"]');
+  after.value = 'Kimia';
+  after.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  click(dom, '#sideNav [data-view="tricks"]');
+  assert.doesNotMatch(view().textContent, /80 m/, 'filtering must discard the old active question');
+});
+
+test('individually written language and OSN astronomy questions are discoverable and answerable', async t => {
+  const dom = await openDemo(t);
+  const view = () => dom.window.document.querySelector('#view');
+  const select = (label, value) => {
+    const element = view().querySelector(`select[aria-label="${label}"]`);
+    element.value = value;
+    element.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  };
+  click(dom, '#sideNav [data-view="sma"]');
+  select('Kelas', 'X');
+  select('Mata pelajaran', 'Bahasa Inggris');
+  assert.match(view().textContent, /3 soal/);
+  const englishId = 'kurasi-x-present';
+  click(dom, `[data-bank-action="select"][data-question-id="${englishId}"][data-option="1"]`);
+  click(dom, `[data-bank-action="check"][data-question-id="${englishId}"]`);
+  assert.match(view().querySelector(`[data-question-id="${englishId}"]`).closest('.bank-question').textContent, /Tepat!/);
+
+  click(dom, '#sideNav [data-view="osn"]');
+  select('Mata pelajaran', 'Astronomi');
+  assert.match(view().textContent, /8 soal/);
+  const astronomyId = 'kurasi-osn-kepler';
+  click(dom, `[data-bank-action="select"][data-question-id="${astronomyId}"][data-option="2"]`);
+  click(dom, `[data-bank-action="check"][data-question-id="${astronomyId}"]`);
+  const card = view().querySelector(`[data-question-id="${astronomyId}"]`).closest('.bank-question');
+  assert.match(card.textContent, /Tepat!/);
+  assert.match(card.textContent, /8 : 1/);
+  click(dom, `[data-bank-action="trick"][data-question-id="${astronomyId}"]`);
+  assert.match(view().textContent, /Astronomi.*Hukum Kepler/s);
+  assert.match(view().textContent, /4\^\(3\/2\) = 8/);
+  assert.doesNotMatch(view().textContent, /persamaan kuadrat/i);
 });

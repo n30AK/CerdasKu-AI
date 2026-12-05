@@ -3,6 +3,7 @@ package id.cerdasku.ui
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,10 +20,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -57,6 +60,7 @@ private data class CatalogSource(
 private data class CatalogQuestion(
     val id: String,
     val collection: String,
+    val grade: String?,
     val subject: String,
     val topic: String,
     val prompt: String,
@@ -83,7 +87,7 @@ private data class CatalogMaterial(
 private data class ExamCatalog(val questions: List<CatalogQuestion>, val materials: List<CatalogMaterial>)
 
 private fun JSONArray.stringList(): List<String> = (0 until length()).map { getString(it) }
-private fun JSONObject.optionalText(key: String): String? = if (isNull(key)) null else getString(key)
+private fun JSONObject.optionalText(key: String): String? = if (!has(key) || isNull(key)) null else getString(key)
 
 private fun JSONObject.catalogSource(): CatalogSource {
     val obj = getJSONObject("source")
@@ -109,7 +113,7 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
     val questions = (0 until questionRows.length()).map { index ->
         val row = questionRows.getJSONObject(index)
         CatalogQuestion(
-            id = row.getString("id"), collection = row.getString("collection"),
+            id = row.getString("id"), collection = row.getString("collection"), grade = row.optionalText("grade"),
             subject = row.getString("subject"), topic = row.getString("topic"),
             prompt = row.getString("prompt"), options = row.getJSONArray("options").stringList(),
             answer = row.getString("answer"), general = row.getJSONArray("general").stringList(),
@@ -132,13 +136,20 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
 }
 
 @Composable
-fun ExamCatalogScreen(collection: String) {
+fun ExamCatalogScreen(
+    collection: String,
+    onContext: (QuestionTrick) -> Unit,
+    onClearContext: () -> Unit,
+    onTrick: (QuestionTrick) -> Unit,
+) {
     val context = LocalContext.current
     val catalog = remember(context) { runCatching { loadExamCatalog(context) }.getOrNull() }
     var subject by rememberSaveable(collection) { mutableStateOf("Semua") }
+    var grade by rememberSaveable(collection) { mutableStateOf("Semua kelas") }
     var year by rememberSaveable(collection) { mutableStateOf("Semua tahun") }
     var query by rememberSaveable(collection) { mutableStateOf("") }
     val osn = collection == "osn"
+    val school = collection == "sma"
 
     if (catalog == null) {
         Text("Katalog belum tersedia. Pastikan aset exam-bank.json ikut dibangun.", color = CatalogMuted, modifier = Modifier.padding(20.dp))
@@ -152,6 +163,7 @@ fun ExamCatalogScreen(collection: String) {
     val search = query.trim()
     val filteredQuestions = allQuestions.filter { item ->
         (subject == "Semua" || item.subject == subject) &&
+            (!school || grade == "Semua kelas" || item.grade == grade) &&
             (year == "Semua tahun" || (year == "Contoh" && item.source.year == null) || item.source.year?.toString() == year) &&
             (search.isEmpty() || listOf(item.subject, item.topic, item.prompt, item.source.exam.orEmpty(), item.source.year?.toString().orEmpty())
                 .any { it.contains(search, ignoreCase = true) })
@@ -169,33 +181,41 @@ fun ExamCatalogScreen(collection: String) {
         item {
             Column {
                 Spacer(Modifier.height(6.dp))
-                Text(if (osn) "OLIMPIADE SAINS NASIONAL" else "PERSIAPAN SELEKSI MASUK PTN", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
-                Text(if (osn) "Materi & soal OSN" else "Bank soal UMPTN & PTN", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-                Text("Pelajari teori, bandingkan cara cepat, dan periksa batas berlakunya.", color = CatalogMuted, fontSize = 12.sp)
+                Text(if (school) "LATIHAN BERDASARKAN KELAS" else if (osn) "OLIMPIADE SAINS NASIONAL" else "PERSIAPAN SELEKSI MASUK PTN", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                Text(if (school) "Latihan kelas X, XI & XII" else if (osn) "Materi & soal OSN" else "Bank soal UMPTN & PTN", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                Text("Pilih jawaban, periksa, lalu pelajari dua cara penyelesaian dan batas berlakunya.", color = CatalogMuted, fontSize = 12.sp)
             }
         }
         item {
-            val notice = if (hasLicensed) {
+            val notice = if (school) {
+                "Latihan ini contoh orisinal dan variasi angka, masih draf dan perlu ditinjau guru. Penempatan kelas dapat berbeda menurut kurikulum sekolah."
+            } else if (hasLicensed) {
                 "Setiap soal berlabel sumber dan tahun; contoh orisinal dibedakan dari arsip berizin."
             } else {
-                "Arsip soal resmi per tahun belum tersedia. Isi awal berupa contoh orisinal, bukan soal UMPTN/OSN asli; semuanya draf dan perlu ditinjau guru."
+                "Arsip soal resmi per tahun belum tersedia. Ini contoh orisinal, bukan soal UMPTN/OSN asli; semuanya draf dan perlu ditinjau guru."
             }
             Text(notice, color = CatalogInk, fontSize = 11.sp, lineHeight = 17.sp,
                 modifier = Modifier.fillMaxWidth().background(Color(0xFFEDEBFF), RoundedCornerShape(16.dp)).padding(14.dp))
         }
         item {
             OutlinedTextField(
-                value = query, onValueChange = { query = it.take(120) },
+                value = query, onValueChange = { query = it.take(120); onClearContext() },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text("Cari topik atau soal") },
             )
         }
         item {
             Column {
+                if (school) {
+                    Text("Kelas", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    CatalogFilterRow(listOf("Semua kelas", "X", "XI", "XII"), grade) { grade = it; subject = "Semua"; onClearContext() }
+                }
                 Text("Mata pelajaran", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                CatalogFilterRow(listOf("Semua") + subjects, subject) { subject = it }
-                Text("Tahun soal", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                CatalogFilterRow(listOf("Semua tahun", "Contoh") + years, year) { year = it }
+                CatalogFilterRow(listOf("Semua") + subjects, subject) { subject = it; onClearContext() }
+                if (!school) {
+                    Text("Tahun soal", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    CatalogFilterRow(listOf("Semua tahun", "Contoh") + years, year) { year = it; onClearContext() }
+                }
             }
         }
         if (osn) {
@@ -205,8 +225,8 @@ fun ExamCatalogScreen(collection: String) {
         }
         item { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal") }
         if (filteredQuestions.isEmpty()) item { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
-        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item) }
-        item { Text("Contoh lokal perlu review guru; tidak tersinkron ke Supabase.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
+        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, onContext, onTrick) }
+        item { Text("Jawaban bank hanya selama sesi dan belum masuk XP. Contoh perlu review guru; tidak tersinkron ke Supabase.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
     }
 }
 
@@ -250,25 +270,58 @@ private fun CatalogSourceInfo(source: CatalogSource) {
     }
 }
 
+private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
+    subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,
+    origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; else -> "OSN" },
+)
+
 @Composable
-private fun CatalogQuestionCard(item: CatalogQuestion) {
+private fun CatalogQuestionCard(item: CatalogQuestion, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit) {
     var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
+    var selected by rememberSaveable(item.id) { mutableIntStateOf(-1) }
+    var checked by rememberSaveable(item.id) { mutableStateOf(false) }
+    val answerIndex = item.answer.firstOrNull()?.minus('A') ?: -1
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            Text("${item.subject} · ${item.topic}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+            Text("${item.subject}${item.grade?.let { " · Kelas $it" } ?: ""} · ${item.topic}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             Spacer(Modifier.height(5.dp))
             CatalogSourceInfo(item.source)
             Spacer(Modifier.height(10.dp))
             Text(item.prompt, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp)
             Spacer(Modifier.height(8.dp))
             item.options.forEachIndexed { index, option ->
-                Text("${'A' + index}. $option", color = CatalogInk, fontSize = 12.sp, lineHeight = 20.sp)
+                val tint = when {
+                    checked && index == answerIndex -> Color(0xFFE7F7F1)
+                    checked && index == selected && index != answerIndex -> Color(0xFFFFEBE9)
+                    index == selected -> Color(0xFFEDEBFF)
+                    else -> Color(0xFFF5F6FC)
+                }
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clickable(enabled = !checked) {
+                        selected = index
+                        onContext(item.asTrick())
+                    },
+                    shape = RoundedCornerShape(12.dp), color = tint,
+                ) {
+                    Text("${'A' + index}. $option", color = CatalogInk, fontSize = 12.sp, lineHeight = 20.sp, modifier = Modifier.padding(10.dp))
+                }
+            }
+            TextButton(
+                enabled = selected >= 0,
+                onClick = {
+                    if (checked) { selected = -1; checked = false; expanded = false }
+                    else { checked = true; expanded = true }
+                    onContext(item.asTrick())
+                },
+            ) { Text(if (checked) "Coba lagi" else "Periksa jawaban", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+            TextButton(onClick = { onTrick(item.asTrick()) }) { Text("Lihat trik untuk soal ini", color = CatalogPurple, fontSize = 11.sp) }
+            if (checked) {
+                Text(if (selected == answerIndex) "Tepat!" else "Belum tepat.", color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
             }
             TextButton(onClick = { expanded = !expanded }) {
                 Text(if (expanded) "Tutup pembahasan" else "Lihat kunci dan dua cara penyelesaian", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             }
             if (expanded) {
-                val answerIndex = item.answer.firstOrNull()?.minus('A') ?: -1
                 Text("Kunci: ${item.answer}. ${item.options.getOrNull(answerIndex).orEmpty()}", color = Color(0xFF16875C), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 CatalogSteps("1. Penyelesaian teori umum", item.general)
                 CatalogSteps("2. Trik penyelesaian cepat", item.quick)

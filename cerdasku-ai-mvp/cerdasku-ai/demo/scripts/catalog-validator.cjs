@@ -61,10 +61,13 @@ function validateCatalog(catalog) {
   (Array.isArray(catalog.questions) ? catalog.questions : []).forEach((item, index) => {
     const where = `questions[${index}]`;
     if (!common(item, where)) return;
-    if (!['ptn', 'osn'].includes(item.collection)) fail(where, 'invalid collection');
+    if (!['sma', 'ptn', 'osn'].includes(item.collection)) fail(where, 'invalid collection');
+    if (item.collection === 'sma' && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'school questions require grade X, XI or XII');
+    if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
     if (!text(item.topic) || !text(item.prompt)) fail(where, 'topic and prompt are required');
     if (!strings(item.general)) fail(where, 'general solution steps are required');
     if (!strings(item.options) || item.options.length < 2 || item.options.length > 5) fail(where, '2–5 answer options are required');
+    else if (new Set(item.options.map(option => option.trim().toLocaleLowerCase('id-ID'))).size !== item.options.length) fail(where, 'answer options must be distinct');
     if (typeof item.answer !== 'string' || !/^[A-E]$/.test(item.answer) || !Array.isArray(item.options) || item.answer.charCodeAt(0) - 65 >= item.options.length) {
       fail(where, 'answer must identify an existing option');
     }

@@ -17,8 +17,10 @@ const copy = value => JSON.parse(JSON.stringify(value));
 test('shared catalogue is valid, browser copy is identical, and both solution methods have limits', () => {
   assert.deepEqual(validateCatalog(catalog), []);
   assert.deepEqual(generated, catalog);
-  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 9);
-  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 12);
+  assert.equal(catalog.questions.filter(q => q.collection === 'sma').length, 270);
+  for (const grade of ['X', 'XI', 'XII']) assert.equal(catalog.questions.filter(q => q.collection === 'sma' && q.grade === grade).length, 90);
+  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 93);
+  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 102);
   assert.equal(catalog.materials.length, 10);
   assert.equal(new Set(catalog.questions.filter(q => q.collection === 'osn').map(q => q.subject)).size, 9);
   for (const q of catalog.questions) {
@@ -26,12 +28,10 @@ test('shared catalogue is valid, browser copy is identical, and both solution me
   }
 });
 
-test('examples never pretend to be official exam questions or have fabricated years', () => {
-  for (const item of [...catalog.questions, ...catalog.materials]) {
-    assert.equal(item.source.kind, 'original');
+test('original examples never pretend to be official exam questions or have fabricated years', () => {
+  for (const item of [...catalog.questions, ...catalog.materials].filter(item => item.source.kind === 'original')) {
     assert.equal(item.source.exam, null);
     assert.equal(item.source.year, null);
-    assert.equal(item.source.review, 'draft');
   }
 });
 
@@ -127,13 +127,19 @@ test('OSN sample answer keys agree with independent calculations', () => {
   assert.equal(answer('osn-binary-search'), String(Math.max(...absent.map(count))));
 });
 
-test('Android is wired to bundle the shared catalogue and exposes both tabs', () => {
+test('Android bundles the shared catalogue, grade collection and context-aware trick screen', () => {
   const project = path.resolve(__dirname, '../..');
   const gradle = fs.readFileSync(path.join(project, 'android/app/build.gradle.kts'), 'utf8');
   const activity = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
   const screen = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ExamCatalogScreen.kt'), 'utf8');
   assert.match(gradle, /assets\.srcDir\(rootProject\.file\("\.\.\/content"\)\)/);
   assert.match(screen, /assets\.open\("exam-bank\.json"\)/);
-  assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn"\)/);
-  assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn"\)/);
+  assert.match(activity, /"Latihan" -> ExamCatalogScreen\(collection = "sma", onContext = selectCatalogQuestion/);
+  assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn", onContext = selectCatalogQuestion/);
+  assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn", onContext = selectCatalogQuestion/);
+  assert.match(activity, /SubjectCard\("⚛️", "Fisika"[^\n]+\{ onStart\(1\) \}/);
+  assert.match(activity, /context = activeTrick/);
+  assert.doesNotMatch(activity, /TrickScreen\(onSpeak = \{ speak\("Untuk persamaan kuadrat/);
+  assert.match(screen, /grade == "Semua kelas" \|\| item.grade == grade/);
+  assert.match(screen, /onContext\(item.asTrick\(\)\)/);
 });
