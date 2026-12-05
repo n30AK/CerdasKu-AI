@@ -15,6 +15,8 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Nara, AI Tutor**: rancangan tutor bahasa Indonesia yang menjelaskan bertahap, memakai analogi, dan menerima pertanyaan tanpa menghakimi.
 - **Literasi**: bacaan singkat dengan sumber, lisensi, audio/TTS, dan kuis pemahaman.
 - **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
+- **Bank UMPTN & PTN**: contoh latihan dengan penyelesaian teori dan trik cepat beserta batasnya; arsip soal resmi per tahun belum tersedia.
+- **OSN**: materi dan soal contoh olimpiade dengan dua pendekatan penyelesaian. Konten awal masih draf dan perlu review guru.
 
 ### Pengalaman guru/admin
 Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.
@@ -27,7 +29,9 @@ cerdasku-ai/
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
 │   ├── index.html
 │   ├── progress.js
+│   ├── catalog-ui.js / exam-bank.js # katalog UMPTN/PTN dan OSN offline
 │   └── test/                       # tes logika dan interaksi demo
+├── content/exam-bank.json          # sumber bersama web dan Android
 ├── admin-dashboard/index.html      # prototype admin: analitik dan CRUD demo lokal
 ├── android/                        # project Kotlin + Jetpack Compose
 │   ├── README.md

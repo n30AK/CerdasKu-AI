@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.cerdasku.ui.ExamCatalogScreen
 import java.util.Locale
 
 private val Ink = Color(0xFF17223B)
@@ -118,7 +119,7 @@ private fun CerdasKuApp() {
             contentWindowInsets = WindowInsets.navigationBars,
             bottomBar = {
                 NavigationBar(containerColor = Color.White) {
-                    listOf("Beranda" to "⌂", "Latihan" to "✎", "Trik" to "✦", "Progres" to "↗").forEach { (label, icon) ->
+                    listOf("Beranda" to "⌂", "Latihan" to "✎", "UMPTN" to "▧", "OSN" to "◇", "Trik" to "✦", "Progres" to "↗").forEach { (label, icon) ->
                         NavigationBarItem(
                             selected = selectedTab == label,
                             onClick = { selectedTab = label },
@@ -156,6 +157,8 @@ private fun CerdasKuApp() {
                         },
                         onSpeak = { speak(question.prompt + " " + question.explanation) },
                     )
+                    "UMPTN" -> ExamCatalogScreen(collection = "ptn")
+                    "OSN" -> ExamCatalogScreen(collection = "osn")
                     "Trik" -> TrickScreen(onSpeak = { speak("Untuk persamaan kuadrat, jumlah akar adalah minus b per a dan hasil kali akar adalah c per a.") })
                     else -> ProgressScreen(correctCount = correctCount, xp = xp)
                 }

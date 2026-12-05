@@ -26,6 +26,8 @@ android {
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(localProperties.getProperty("SUPABASE_ANON_KEY", ""))}\"")
     }
 
+    // Bundle the same catalogue used to generate the offline web demo.
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("../content"))
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

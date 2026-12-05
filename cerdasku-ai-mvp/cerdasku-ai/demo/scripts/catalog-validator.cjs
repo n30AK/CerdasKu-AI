@@ -1,0 +1,81 @@
+'use strict';
+
+// Validation is a publishing guard, not proof that a third-party licence is valid.
+function validateCatalog(catalog) {
+  const errors = [];
+  const ids = new Set();
+  const text = value => typeof value === 'string' && value.trim().length > 0;
+  const strings = value => Array.isArray(value) && value.length > 0 && value.every(text);
+  const fail = (where, message) => errors.push(`${where}: ${message}`);
+
+  function sourceCheck(source, where) {
+    if (!source || typeof source !== 'object' || Array.isArray(source)) {
+      fail(where, 'source is required');
+      return;
+    }
+    if (!text(source.name)) fail(where, 'source name is required');
+    if (!['draft', 'verified'].includes(source.review)) fail(where, 'review must be draft or verified');
+    if (source.review === 'verified') {
+      if (!text(source.reviewer)) fail(where, 'verified content requires a reviewer');
+      const reviewedAt = source.reviewedAt;
+      const date = typeof reviewedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(reviewedAt)
+        ? new Date(`${reviewedAt}T00:00:00Z`) : new Date(NaN);
+      if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== reviewedAt) {
+        fail(where, 'verified content requires a valid review date');
+      }
+    }
+    if (source.kind === 'original') {
+      if (source.exam !== null || source.year !== null) fail(where, 'original examples must not claim an official exam or year');
+    } else if (source.kind === 'licensed') {
+      if (!text(source.exam)) fail(where, 'licensed exam name is required');
+      if (!Number.isInteger(source.year) || source.year < 1900 || source.year > 2100) fail(where, 'licensed exam year is required');
+      if (!text(source.license) || !text(source.rights)) fail(where, 'license and reuse rights are required');
+      try {
+        if (typeof source.url !== 'string' || new URL(source.url).protocol !== 'https:') throw new Error();
+      } catch (_) { fail(where, 'an https source URL is required'); }
+    } else {
+      fail(where, 'source kind must be original or licensed');
+    }
+  }
+
+  function common(item, where) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      fail(where, 'must be an object');
+      return false;
+    }
+    if (!text(item.id) || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(item.id)) fail(where, 'invalid id');
+    else if (ids.has(item.id)) fail(where, 'duplicate id');
+    else ids.add(item.id);
+    if (!text(item.subject)) fail(where, 'subject is required');
+    if (!strings(item.quick)) fail(where, 'quick steps are required');
+    if (!text(item.quickCondition)) fail(where, 'quick-method conditions are required');
+    sourceCheck(item.source, `${where}.source`);
+    return true;
+  }
+
+  if (!catalog || typeof catalog !== 'object' || catalog.schemaVersion !== 1) {
+    return ['catalog: unsupported schemaVersion'];
+  }
+  if (!Array.isArray(catalog.questions)) fail('catalog', 'questions must be an array');
+  if (!Array.isArray(catalog.materials)) fail('catalog', 'materials must be an array');
+  (Array.isArray(catalog.questions) ? catalog.questions : []).forEach((item, index) => {
+    const where = `questions[${index}]`;
+    if (!common(item, where)) return;
+    if (!['ptn', 'osn'].includes(item.collection)) fail(where, 'invalid collection');
+    if (!text(item.topic) || !text(item.prompt)) fail(where, 'topic and prompt are required');
+    if (!strings(item.general)) fail(where, 'general solution steps are required');
+    if (!strings(item.options) || item.options.length < 2 || item.options.length > 5) fail(where, '2–5 answer options are required');
+    if (typeof item.answer !== 'string' || !/^[A-E]$/.test(item.answer) || !Array.isArray(item.options) || item.answer.charCodeAt(0) - 65 >= item.options.length) {
+      fail(where, 'answer must identify an existing option');
+    }
+  });
+  (Array.isArray(catalog.materials) ? catalog.materials : []).forEach((item, index) => {
+    const where = `materials[${index}]`;
+    if (!common(item, where)) return;
+    if (item.collection !== 'osn') fail(where, 'material must belong to OSN');
+    if (!text(item.title) || !text(item.summary) || !strings(item.theory)) fail(where, 'title, summary and theory are required');
+  });
+  return errors;
+}
+
+module.exports = { validateCatalog };

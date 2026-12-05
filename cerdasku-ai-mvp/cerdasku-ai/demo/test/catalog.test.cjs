@@ -1,0 +1,139 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const catalog = require('../../content/exam-bank.json');
+const generated = require('../exam-bank.js');
+const { validateCatalog } = require('../scripts/catalog-validator.cjs');
+
+const question = id => catalog.questions.find(q => q.id === id);
+const answer = id => {
+  const q = question(id);
+  assert.ok(q, `missing question ${id}`);
+  return q.options[q.answer.charCodeAt(0) - 65];
+};
+const copy = value => JSON.parse(JSON.stringify(value));
+
+test('shared catalogue is valid, browser copy is identical, and both solution methods have limits', () => {
+  assert.deepEqual(validateCatalog(catalog), []);
+  assert.deepEqual(generated, catalog);
+  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 9);
+  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 12);
+  assert.equal(catalog.materials.length, 10);
+  assert.equal(new Set(catalog.questions.filter(q => q.collection === 'osn').map(q => q.subject)).size, 9);
+  for (const q of catalog.questions) {
+    assert.ok(q.general.length > 0 && q.quick.length > 0 && q.quickCondition);
+  }
+});
+
+test('examples never pretend to be official exam questions or have fabricated years', () => {
+  for (const item of [...catalog.questions, ...catalog.materials]) {
+    assert.equal(item.source.kind, 'original');
+    assert.equal(item.source.exam, null);
+    assert.equal(item.source.year, null);
+    assert.equal(item.source.review, 'draft');
+  }
+});
+
+test('a licensed archive requires exam name, year, HTTPS source, licence and reuse rights', () => {
+  const sample = copy(catalog);
+  sample.questions[0].source = {
+    kind: 'licensed', exam: 'UMPTN', year: 1997, name: 'Sumber contoh untuk tes',
+    url: 'https://example.test/archive', license: 'Izin contoh untuk tes',
+    rights: 'Penggunaan diberikan untuk tes', review: 'draft',
+  };
+  assert.deepEqual(validateCatalog(sample), []);
+  sample.questions[0].source.rights = '';
+  sample.questions[0].source.url = 'javascript:alert(1)';
+  sample.questions[0].source.year = null;
+  const errors = validateCatalog(sample).join('\n');
+  assert.match(errors, /year/);
+  assert.match(errors, /rights/);
+  assert.match(errors, /https/);
+});
+
+test('verified content records a reviewer and a valid review date', () => {
+  const sample = copy(catalog);
+  sample.questions[0].source.review = 'verified';
+  assert.match(validateCatalog(sample).join('\n'), /reviewer/);
+  sample.questions[0].source.reviewer = 'Guru peninjau';
+  sample.questions[0].source.reviewedAt = '2026-02-30';
+  assert.match(validateCatalog(sample).join('\n'), /review date/);
+  sample.questions[0].source.reviewedAt = '2026-12-05';
+  assert.deepEqual(validateCatalog(sample), []);
+});
+
+test('validator rejects fabricated official labels, duplicate ids, missing methods and invalid keys', () => {
+  const sample = copy(catalog);
+  sample.questions[0].source.exam = 'UMPTN';
+  sample.questions[0].source.year = 1999;
+  sample.questions[1].id = sample.questions[0].id;
+  sample.questions[2].general = [];
+  sample.questions[3].quickCondition = '';
+  sample.questions[4].answer = 'Z';
+  const errors = validateCatalog(sample).join('\n');
+  assert.match(errors, /original examples must not claim/);
+  assert.match(errors, /duplicate id/);
+  assert.match(errors, /general solution/);
+  assert.match(errors, /quick-method conditions/);
+  assert.match(errors, /answer must identify/);
+  assert.deepEqual(validateCatalog({ schemaVersion: 99 }), ['catalog: unsupported schemaVersion']);
+});
+
+test('PTN sample answer keys agree with independent calculations', () => {
+  assert.equal(answer('ptn-kuadrat'), String(2 ** 2 + 5 ** 2));
+  assert.equal(answer('ptn-peluang'), '3/5'); // 6 different-colour pairs out of C(5,2)=10.
+  assert.equal(answer('ptn-barisan'), String(Array.from({ length: 20 }, (_, i) => 2 + 3 * i).reduce((a, b) => a + b, 0)));
+  assert.equal(answer('ptn-himpunan'), String(24 + 18 - 6));
+  assert.equal(answer('ptn-jatuh'), `${Math.sqrt(2 * 80 / 10)} s`);
+  assert.equal(answer('ptn-paralel'), `${12 / 6 + 12 / 3} A`);
+  assert.equal(answer('ptn-stoikiometri'), '3 mol');
+  assert.equal(answer('ptn-genetika'), '1/4');
+  assert.equal(answer('ptn-logika'), 'Rani tidak lulus seleksi');
+});
+
+test('OSN sample answer keys agree with independent calculations', () => {
+  assert.equal(answer('osn-modulo'), String(2n ** 100n % 7n));
+  const multiples = Array.from({ length: 1000 }, (_, i) => i + 1).filter(n => n % 6 === 0 || n % 10 === 0);
+  assert.equal(answer('osn-inklusi'), String(multiples.length));
+  const digits = [1, 2, 3, 4, 5];
+  let fourDigits = 0;
+  for (const a of digits) for (const b of digits) for (const c of digits) for (const d of digits) {
+    if (new Set([a, b, c, d]).size === 4 && d === 5) fourDigits++;
+  }
+  assert.equal(answer('osn-digit'), String(fourDigits));
+  let solutions = 0;
+  for (let x = 1; x <= 17; x++) for (let y = 1; y <= 17; y++) if (2 * x + 3 * y === 17) solutions++;
+  assert.equal(answer('osn-diofantin'), String(solutions));
+  assert.equal(answer('osn-gerak'), '5 : 1');
+  assert.equal(answer('osn-pereaksi'), `${Math.min(4 / 2, 3 / 3) * 2} mol`);
+  assert.equal(answer('osn-dihibrid'), '3/16');
+  assert.equal(answer('osn-astronomi'), '1/4');
+  assert.equal(answer('osn-ekonomi'), (Math.abs((-10 / 95) / (2 / 11))).toFixed(2).replace('.', ','));
+  assert.equal(answer('osn-geografi'), `${8 * 250000 / 100000} km`);
+  assert.equal(answer('osn-kebumian'), `${Math.round(70 / (1 / 3.5 - 1 / 6))} km`);
+  const values = Array.from({ length: 64 }, (_, i) => i * 2);
+  const count = target => {
+    let lo = 0, hi = values.length - 1, checks = 0;
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      checks++;
+      if (values[mid] === target) return checks;
+      if (values[mid] < target) lo = mid + 1; else hi = mid - 1;
+    }
+    return checks;
+  };
+  const absent = [-1, ...values.map(n => n + 1)];
+  assert.equal(answer('osn-binary-search'), String(Math.max(...absent.map(count))));
+});
+
+test('Android is wired to bundle the shared catalogue and exposes both tabs', () => {
+  const project = path.resolve(__dirname, '../..');
+  const gradle = fs.readFileSync(path.join(project, 'android/app/build.gradle.kts'), 'utf8');
+  const activity = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
+  const screen = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ExamCatalogScreen.kt'), 'utf8');
+  assert.match(gradle, /assets\.srcDir\(rootProject\.file\("\.\.\/content"\)\)/);
+  assert.match(screen, /assets\.open\("exam-bank\.json"\)/);
+  assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn"\)/);
+  assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn"\)/);
+});
