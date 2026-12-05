@@ -44,6 +44,7 @@
 <div class="toast" id="toast"></div>
 <script src="progress.js"></script>
 <script src="exam-bank.js"></script>
+<script src="human-audio.js"></script>
 <script src="comparison-ui.js"></script>
 <script src="catalog-ui.js"></script>
 <script>
@@ -378,6 +379,9 @@ viewElement.addEventListener('click', handleCatalogAction);
 viewElement.addEventListener('click', window.CerdasKuComparison.handleClick);
 viewElement.addEventListener('change', window.CerdasKuComparison.handleChange);
 viewElement.addEventListener('play', window.CerdasKuComparison.pauseOtherAudio, true);
+viewElement.addEventListener('timeupdate', window.CerdasKuComparison.syncAudio, true);
+viewElement.addEventListener('seeked', window.CerdasKuComparison.syncAudio, true);
+viewElement.addEventListener('loadedmetadata', window.CerdasKuComparison.syncAudio, true);
 viewElement.addEventListener('error', window.CerdasKuComparison.audioError, true);
 viewElement.addEventListener('toggle', window.CerdasKuComparison.closeDetails, true);
 render();

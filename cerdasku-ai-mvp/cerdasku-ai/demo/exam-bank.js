@@ -23287,7 +23287,19 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            2
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi memakai periode yang telah dibuktikan untuk mereduksi pangkat 100.",
+          "why": "Karena 2³ ≡ 1 (mod 7), setiap tambahan tiga pangkat memberi sisa yang sama; 100 bersisa 1 ketika dibagi 3."
+        }
+      ]
     },
     {
       "id": "osn-materi-hitung",
@@ -23313,7 +23325,19 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menerapkan inklusi-eksklusi pada blok yang panjangnya KPK 6 dan 10.",
+          "why": "Pola kelipatan keduanya berulang tiap 30 bilangan, dan irisan dalam setiap blok harus dihitung sekali."
+        }
+      ]
     },
     {
       "id": "osn-materi-gerak",
@@ -23339,7 +23363,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menghitung selisih posisi pada selang waktu satuan berturut-turut dari keadaan diam.",
+          "why": "Untuk s(t) = ½at², selisih n² − (n − 1)² = 2n − 1 menghasilkan faktor 1, 3, 5, dan seterusnya."
+        }
+      ]
     },
     {
       "id": "osn-materi-pereaksi",
@@ -23365,7 +23402,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi membaca hasil satu paket reaksi setelah reaktan pembatas dan persamaan setara diperiksa.",
+          "why": "Satu paket koefisien memakai dan menghasilkan jumlah mol sesuai koefisien reaksi; reaktan lain harus cukup."
+        }
+      ]
     },
     {
       "id": "osn-materi-genetika",
@@ -23391,7 +23442,21 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1,
+            2
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menggabungkan peluang aa dan fenotipe dominan B untuk dua gen.",
+          "why": "Peluang aa adalah 1/4 dan B_ adalah 3/4; dengan asortasi bebas peluang bersama adalah hasil kalinya."
+        }
+      ]
     },
     {
       "id": "osn-materi-biner",
@@ -23417,7 +23482,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            2
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menghitung batas logaritmik dengan membandingkan 65 terhadap pangkat dua.",
+          "why": "Karena 2⁶ < 65 ≤ 2⁷, ⌈log₂(64 + 1)⌉ = 7 pemeriksaan untuk kasus terburuk."
+        }
+      ]
     },
     {
       "id": "osn-materi-astronomi",
@@ -23442,7 +23520,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi memakai rasio jarak tanpa menghitung luminositas dan 4π berulang.",
+          "why": "Pada luminositas sama, F berbanding 1/d²; jarak dua kali membuat fluks 1/2² dari semula."
+        }
+      ]
     },
     {
       "id": "osn-materi-ekonomi",
@@ -23467,7 +23558,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menyederhanakan pembagian dua perubahan relatif dalam rumus titik tengah.",
+          "why": "Faktor 1/2 pada rata-rata harga dan kuantitas saling menghapus dalam rasio kedua perubahan relatif."
+        }
+      ]
     },
     {
       "id": "osn-materi-geografi",
@@ -23492,7 +23596,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi mengubah skala menjadi kilometer per sentimeter sebelum mengalikan jarak.",
+          "why": "Pada 1 : 250.000, 1 cm di peta mewakili 250.000 cm di lapangan, yaitu 2,5 km."
+        }
+      ]
     },
     {
       "id": "osn-materi-kebumian",
@@ -23517,7 +23634,20 @@
         "license": null,
         "rights": null,
         "review": "draft"
-      }
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Strategi menyusun ulang persamaan selisih waktu dengan laju P dan S yang diberikan.",
+          "why": "1/3,5 − 1/6 = 5/42, sehingga Δt = 5d/42 dan d = 42Δt/5 = 8,4Δt."
+        }
+      ]
     }
   ]
 };

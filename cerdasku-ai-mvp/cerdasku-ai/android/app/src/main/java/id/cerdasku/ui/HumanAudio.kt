@@ -28,12 +28,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 
 private val AudioPurple = Color(0xFF6558E8)
 private val AudioMuted = Color(0xFF626D84)
@@ -42,7 +42,7 @@ enum class AudioSide { GENERAL, QUICK }
 data class RecordingKey(val questionId: String, val side: AudioSide)
 enum class RecordingPlayback { IDLE, LOADING, PLAYING, PAUSED }
 
-/** Only user-selected content URIs are used. The app does not upload or synthesize audio. */
+/** Only bundled assets or user-selected content URIs are used; no upload or synthetic voice. */
 class HumanAudioController(context: Context) {
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -52,18 +52,25 @@ class HumanAudioController(context: Context) {
         .setAudioAttributes(attributes)
         .setOnAudioFocusChangeListener { change -> if (change < 0) pause() }
         .build()
+    private val library = loadNarrationLibrary(appContext)
     private val recordings = mutableStateMapOf<RecordingKey, Uri>()
     private var player: MediaPlayer? = null
+    private var activeBundle: BundledNarration? = null
     var activeKey by mutableStateOf<RecordingKey?>(null)
         private set
     var playback by mutableStateOf(RecordingPlayback.IDLE)
+        private set
+    var durationMismatch by mutableStateOf(false)
         private set
     var errorKey by mutableStateOf<RecordingKey?>(null)
         private set
     var errorMessage by mutableStateOf("")
         private set
 
-    fun hasRecording(key: RecordingKey): Boolean = recordings.containsKey(key)
+    fun hasLocalRecording(key: RecordingKey): Boolean = recordings.containsKey(key)
+    fun hasRecording(key: RecordingKey): Boolean = hasLocalRecording(key) || library.containsKey(key)
+    fun bundledFor(key: RecordingKey): BundledNarration? = if (hasLocalRecording(key)) null else library[key]
+    fun hasBundled(key: RecordingKey): Boolean = library.containsKey(key)
 
     fun select(key: RecordingKey, uri: Uri) {
         if (uri.scheme != "content") {
@@ -86,7 +93,9 @@ class HumanAudioController(context: Context) {
     private fun requestFocus(): Boolean = audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
 
     fun play(key: RecordingKey) {
-        val uri = recordings[key] ?: return
+        val uri = recordings[key]
+        val bundle = if (uri == null) library[key] else null
+        if (uri == null && bundle == null) return
         errorKey = null
         errorMessage = ""
         if (activeKey == key && playback == RecordingPlayback.PAUSED && player != null) {
@@ -97,6 +106,7 @@ class HumanAudioController(context: Context) {
         }
         stop()
         activeKey = key
+        activeBundle = bundle
         playback = RecordingPlayback.LOADING
         try {
             val next = MediaPlayer()
@@ -104,6 +114,8 @@ class HumanAudioController(context: Context) {
             next.setAudioAttributes(attributes)
             next.setOnPreparedListener { prepared ->
                 if (player === prepared && activeKey == key) {
+                    durationMismatch = bundle != null && bundle.cues.isNotEmpty() &&
+                        !runCatching { audioDurationMatches(bundle.durationMs, prepared.duration.toLong()) }.getOrDefault(false)
                     if (!requestFocus()) fail(key, "Audio sedang digunakan aplikasi lain.")
                     else try { prepared.start(); playback = RecordingPlayback.PLAYING }
                     catch (_: Exception) { fail(key, "Berkas tidak dapat diputar. Coba format lain.") }
@@ -114,11 +126,22 @@ class HumanAudioController(context: Context) {
                 if (player === failed) fail(key, "Berkas tidak dapat diputar. Coba format lain.")
                 true
             }
-            next.setDataSource(appContext, uri)
+            if (uri != null) next.setDataSource(appContext, uri)
+            else appContext.assets.openFd(requireNotNull(bundle).file).use { asset ->
+                next.setDataSource(asset.fileDescriptor, asset.startOffset, asset.length)
+            }
             next.prepareAsync()
         } catch (_: Exception) {
             fail(key, "Berkas tidak dapat dibuka. Pilih rekaman lain.")
         }
+    }
+
+    /** Called only while a comparison is visible; positions come from MediaPlayer, not a timer guess. */
+    fun syncedStage(comparison: SolutionComparison): Int? {
+        val bundle = activeBundle ?: return null
+        if (activeKey?.questionId != comparison.id || playback != RecordingPlayback.PLAYING || durationMismatch) return null
+        val position = runCatching { player?.currentPosition?.toLong() }.getOrNull() ?: return null
+        return comparison.stageAtPosition(bundle.cues, bundle.durationMs, position)
     }
 
     fun pause() {
@@ -129,11 +152,15 @@ class HumanAudioController(context: Context) {
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
 
+    fun pauseFor(questionId: String) { if (activeKey?.questionId == questionId) pause() }
+
     fun stop() {
         val old = player
         player = null
         activeKey = null
+        activeBundle = null
         playback = RecordingPlayback.IDLE
+        durationMismatch = false
         runCatching { old?.release() }
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
@@ -157,19 +184,23 @@ fun rememberHumanAudioController(): HumanAudioController {
 }
 
 @Composable
-fun HumanAudioControls(questionId: String, controller: HumanAudioController) {
+fun HumanAudioControls(comparison: SolutionComparison, controller: HumanAudioController, motionEnabled: Boolean) {
+    val questionId = comparison.id
     var requestedSide by rememberSaveable(questionId) { mutableStateOf("") }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val side = AudioSide.entries.firstOrNull { it.name == requestedSide }
         if (uri != null && side != null) controller.select(RecordingKey(questionId, side), uri)
         requestedSide = ""
     }
+    val hasBundled = AudioSide.entries.any { controller.hasBundled(RecordingKey(questionId, it)) }
     Column(Modifier.fillMaxWidth().padding(top = 14.dp).background(Color.White, RoundedCornerShape(14.dp)).padding(12.dp)) {
         Text("🎧 Rekaman suara manusia", color = Color(0xFF17223B), fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        Text("Belum ada rekaman bawaan. Pilih rekaman manusia untuk tiap cara; tidak ada suara sintetis pengganti.", color = AudioMuted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
+        Text(if (hasBundled) "Dengarkan rekaman bawaan atau pilih rekaman manusia sendiri untuk tiap cara." else "Belum ada rekaman bawaan. Pilih rekaman manusia untuk tiap cara; tidak ada suara sintetis pengganti.", color = AudioMuted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
         AudioSide.entries.forEach { side ->
             val key = RecordingKey(questionId, side)
             val label = if (side == AudioSide.GENERAL) "umum" else "cepat"
+            val hasLocal = controller.hasLocalRecording(key)
+            val bundle = controller.bundledFor(key)
             val hasRecording = controller.hasRecording(key)
             val current = controller.activeKey == key
             val playback = if (current) controller.playback else RecordingPlayback.IDLE
@@ -179,8 +210,19 @@ fun HumanAudioControls(questionId: String, controller: HumanAudioController) {
                 playback == RecordingPlayback.LOADING -> "Menyiapkan rekaman…"
                 playback == RecordingPlayback.PLAYING -> "Rekaman sedang diputar."
                 playback == RecordingPlayback.PAUSED -> "Rekaman dijeda."
-                else -> "Berkas dipilih; tersedia selama sesi aplikasi."
+                hasLocal -> "Berkas dipilih; tersedia selama sesi aplikasi."
+                else -> "Rekaman bawaan · ${bundle?.narrator.orEmpty()}."
             }
+            val cueAvailable = bundle != null && comparison.stageAtPosition(bundle.cues, bundle.durationMs, 0) != null
+            val timing = when {
+                hasLocal -> "Rekaman pilihan tidak memiliki penanda waktu; ikuti langkah secara manual."
+                bundle == null -> ""
+                current && controller.durationMismatch -> "Durasi rekaman tidak cocok dengan penanda. Gunakan langkah manual."
+                !cueAvailable -> "Belum ada penanda waktu yang sesuai; ikuti langkah secara manual."
+                !motionEnabled -> "Gerak dikurangi aktif; ikuti langkah secara manual."
+                else -> "Penanda mengikuti rekaman saat diputar."
+            }
+            var showTranscript by rememberSaveable(questionId, side) { mutableStateOf(false) }
             Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Text("Cara $label · $status", color = AudioMuted, fontSize = 10.sp, lineHeight = 15.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -193,10 +235,18 @@ fun HumanAudioControls(questionId: String, controller: HumanAudioController) {
                     }) {
                         Text(if (playback == RecordingPlayback.PLAYING || playback == RecordingPlayback.LOADING) "Jeda" else "Putar", fontSize = 11.sp)
                     }
-                    if (hasRecording) TextButton(onClick = { controller.remove(key) }) { Text("Hapus", color = Color(0xFFA94C40), fontSize = 11.sp) }
+                    if (hasLocal) TextButton(onClick = { controller.remove(key) }) { Text("Hapus", color = Color(0xFFA94C40), fontSize = 11.sp) }
+                }
+                if (timing.isNotEmpty()) Text(timing, color = AudioMuted, fontSize = 10.sp, lineHeight = 15.sp)
+                if (bundle != null) {
+                    TextButton(onClick = { showTranscript = !showTranscript }) { Text(if (showTranscript) "Tutup transkrip" else "Transkrip dan kredit", fontSize = 11.sp) }
+                    if (showTranscript) {
+                        Text(bundle.transcript, color = Color(0xFF17223B), fontSize = 11.sp, lineHeight = 16.sp)
+                        Text("Narator: ${bundle.narrator} · Lisensi: ${bundle.license}", color = AudioMuted, fontSize = 10.sp, lineHeight = 15.sp)
+                    }
                 }
             }
         }
-        Text("Aplikasi tidak mengunggah berkas; penyedia dokumen dapat menyinkronkannya. Audio tidak disinkronkan dengan animasi.", color = AudioMuted, fontSize = 10.sp, lineHeight = 15.sp)
+        Text("Aplikasi tidak mengunggah berkas pilihan; penyedia dokumen dapat menyinkronkannya. Penanda hanya tersedia untuk rekaman bawaan yang memilikinya.", color = AudioMuted, fontSize = 10.sp, lineHeight = 15.sp)
     }
 }
