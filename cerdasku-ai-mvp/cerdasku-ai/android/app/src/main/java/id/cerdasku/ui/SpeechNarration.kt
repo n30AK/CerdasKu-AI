@@ -250,7 +250,8 @@ fun SpeechNarrationControls(comparison: SolutionComparison, audio: HumanAudioCon
     Column(Modifier.fillMaxWidth().padding(top = 12.dp).background(Color(0xFFF0EEFF), RoundedCornerShape(14.dp)).padding(12.dp)) {
         Text("🔊 Dengarkan asal trik · TTS", color = Color(0xFF29215F), fontWeight = FontWeight.Bold, fontSize = 12.sp)
         Text(
-            if (comparison.hasDetailedExplanation()) "Narasi mengikuti penurunan yang ditulis untuk soal ini."
+            if (!hasLinks) "Narasi belum tersedia karena hubungan khusus belum ditulis."
+            else if (comparison.hasDetailedExplanation()) "Narasi mengikuti penurunan yang ditulis untuk soal ini."
             else "Narasi membacakan ringkasan hubungan yang tersedia, bukan penurunan lengkap.",
             color = Color(0xFF626D84), fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 4.dp),
         )

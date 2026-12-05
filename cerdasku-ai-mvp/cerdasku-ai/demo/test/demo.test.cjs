@@ -1062,3 +1062,28 @@ test('a missing relationship has no generated narrative; detailed speech text is
   assert.match(b.querySelector('.compare-derivation').textContent, /belum tersedia/);
   assert.equal(speechButton(b, 'play').disabled, true);
 });
+
+test('the exact detailed script survives bank trick and scheduled review contexts', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  click(dom, '[data-bank-action="trick"][data-question-id="ptn-kuadrat"]');
+  let el = comparisonFor(dom);
+  assert.match(el.querySelector('.compare-derivation h4').textContent, /langkah demi langkah/);
+  assert.match(el.querySelector('.compare-tts-transcript').textContent, /koefisien utama a harus tidak nol/);
+  speechButton(el, 'play').click();
+  assert.match(synth.utterances.at(-1).text, /dikurangi 2.*dikurangi 5/);
+
+  const progress = P.recordAttempt(P.empty(), 'ptn-kuadrat', false, '2026-12-05').progress;
+  const review = await openDemo(t, {
+    setupSpeech: window => fakeSpeech().install(window),
+    saved: { [P.STORAGE_KEY]: JSON.stringify(progress) }, now: timestamp(2026, 12, 6),
+  });
+  clickButton(review, 'Mulai pengulangan');
+  click(review, '.option:nth-child(3)');
+  click(review, '.quiz-actions .btn-primary');
+  el = comparisonFor(review);
+  assert.match(el.querySelector('.compare-derivation h4').textContent, /langkah demi langkah/);
+  assert.match(el.querySelector('.compare-tts-transcript').textContent, /koefisien utama a harus tidak nol/);
+  assert.match(el.querySelector('.compare-derivation').textContent, /49 − 20 = 29/);
+});

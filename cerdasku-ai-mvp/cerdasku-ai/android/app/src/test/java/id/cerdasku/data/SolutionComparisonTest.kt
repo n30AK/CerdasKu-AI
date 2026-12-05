@@ -99,6 +99,9 @@ class SolutionComparisonTest {
         assertTrue(segments[2].text.contains("akar-akarnya adalah dua dan tiga"))
         assertTrue(segments.last().text.contains("Batas berlaku"))
         assertTrue(segments.last().text.contains("2 dan 3"))
+        val withSpokenCondition = math.copy(conditionSpeech = "Koefisien utama a harus tidak nol.")
+        assertTrue(withSpokenCondition.speechSegments().last().text.contains("a harus tidak nol"))
+        assertTrue(withSpokenCondition.speechSegments().last().text.contains("2 dan 3"))
         segments.dropLast(1).forEach { assertTrue(math.stages()[it.stageIndex].linked) }
 
         val physics = sampleQuestions.single { it.id == "physics-fall" }.asTrick().asComparison()
