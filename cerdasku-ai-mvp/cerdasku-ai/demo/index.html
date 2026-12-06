@@ -51,6 +51,7 @@
       <button data-view="progress"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>Progresku</button>
       <button data-view="account"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Akun &amp; sinkronisasi</button>
     </nav>
+    <a class="admin-nav-link" href="/studio/">Studio admin <span aria-hidden="true">↗</span><small>Pilot editorial</small></a>
     <div class="side-bottom">
       <div class="coach-card"><div class="coach-top"><img class="coach-avatar" src="assets/nara-tutor.jpg" width="36" height="36" alt=""><div><strong>Belajar bareng Nara</strong><div class="coach-subtitle">TUTOR · MODE DEMO</div></div></div><p>Butuh teman berpikir? Mulai dari soal yang sedang kamu pelajari.</p><button class="tiny-link" onclick="setView('tutor')">Buka tutor <span aria-hidden="true">↗</span></button></div>
       <div class="side-profile"><div class="profile-avatar">C</div><div><strong id="profileName">Pelajar CerdasKu</strong><small id="profileStatus">Mode tamu · perangkat ini</small></div></div>
@@ -109,8 +110,9 @@ const state = {
   xpEarned: 0, reviewDate: null, storageAvailable: !!storage,
   activeQuestion: null,
   progress: progress.load(storage, questionIds, practiceIds),
-  catalogFilters: {sma:{subject:'all',grade:'all',year:'all',query:'',page:1}, ptn:{subject:'all',track:'all',year:'all',query:'',page:1}, osn:{subject:'all',year:'all',query:'',page:1}},
-  catalogLessons: {sma:null, ptn:null, osn:null},
+  catalogFilters: {sma:{subject:'all',grade:'all',year:'all',query:'',page:1,materialPage:1}, ptn:{subject:'all',track:'all',year:'all',query:'',page:1,materialPage:1}, osn:{subject:'all',year:'all',query:'',page:1,materialPage:1}, literacy:{subject:'all',year:'all',query:'',page:1,materialPage:1}},
+  catalogLessons: {sma:null, ptn:null, osn:null, literacy:null},
+  trickFilters: {collection:'all', query:'', page:1},
   catalogAnswers: Object.create(null),
 };
 // Keep the guest snapshot independently of the active account. If browser storage
@@ -201,7 +203,7 @@ function setView(name){
   if ((state.reviewMode || state.reviewBankId) && !['practice','tricks','tutor'].includes(name)) {
     state.reviewBankId = null; state.reviewMode = false; state.selected = -1; state.checked = false;
   }
-  if (['sma','ptn','osn'].includes(name) && state.view !== name) state.activeQuestion = null;
+  if (['sma','ptn','osn','literacy'].includes(name) && state.view !== name) state.activeQuestion = null;
   if (name === 'practice') activatePracticeQuestion();
   state.view=name;render();document.getElementById('view').focus({preventScroll:true});window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
@@ -226,10 +228,11 @@ function syncNav() {
   const makeButton = ([id, icon, label], cls = '') => `<button type="button" data-view="${id}" class="${cls}" onclick="setView('${id}')">${navIcon(icon)}<span>${label}</span></button>`;
   const menu = document.getElementById('mobileMenu');
   const mobileNav = document.getElementById('mobileNav');
+  document.querySelector('.admin-nav-link').setAttribute('href', window.CerdasKuCatalogUI.studioHref());
   // Build once: account/sync updates may refresh navigation while the menu is
   // open, and replacing its DOM would close it and lose the user's focus.
   if (!mobileNav.firstElementChild) {
-    menu.innerHTML = `<div class="mobile-menu-title">JELAJAHI CERDASKU</div>${more.map(item => makeButton(item, 'mobile-menu-item')).join('')}`;
+    menu.innerHTML = `<div class="mobile-menu-title">JELAJAHI CERDASKU</div>${more.map(item => makeButton(item, 'mobile-menu-item')).join('')}<a class="mobile-menu-item admin-mobile-link" href="${window.CerdasKuCatalogUI.studioHref()}">Studio admin <span aria-hidden="true">↗</span></a>`;
     mobileNav.innerHTML = primary.map(id => makeButton(navItems.find(item => item[0] === id))).join('') +
       `<button type="button" id="mobileMore" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">${navIcon('menu')}<span>Lainnya</span></button>`;
   }
@@ -373,7 +376,7 @@ function openPracticeTutor() { activatePracticeQuestion(); setView('tutor'); }
 function clearActiveQuestion() { state.activeQuestion = null; render(); }
 function returnToActiveQuestion() {
   const origin = state.activeQuestion?.origin;
-  setView(['practice','sma','ptn','osn'].includes(origin) ? origin : 'practice');
+  setView(['practice','sma','ptn','osn','literacy'].includes(origin) ? origin : 'practice');
 }
 function startPractice(index = state.index, reviewMode = false) {
   state.index = index;
@@ -413,6 +416,7 @@ function renderPractice() {
     ? (state.xpEarned ? `Tepat sekali! Kamu dapat +${state.xpEarned} XP 🎉` : 'Tepat sekali! Jawaban benar pertama untuk soal ini sudah mendapat XP.')
     : 'Belum tepat — kita pahami bareng, ya.';
   return `<div class="page-head"><div><div class="eyebrow">BELAJAR DENGAN LATIHAN</div><h1>${state.reviewMode ? 'Ulangi latihan' : 'Latihan soal'}</h1><p>Coba dulu sendiri. Pembahasan akan muncul setelah kamu menjawab.</p></div></div>
+  <div class="practice-bank-links"><span>Latihan lebih banyak:</span> <button class="btn-outline" onclick="setView('sma')">Kelas X–XII</button> <button class="btn-outline" onclick="setView('ptn')">PTN / SNBT</button> <button class="btn-outline" onclick="setView('osn')">OSN</button> <button class="btn-outline" onclick="setView('literacy')">Baca &amp; latihan</button></div>
   <div class="practice-layout"><section class="soft-card quiz-card"><div class="quiz-meta"><span class="tag">${esc(q.subject)} · ${state.reviewMode ? 'PENGULANGAN' : 'LATIHAN LOKAL'}</span><span class="timer">${bank ? 'Soal bank' : `${questions.length} soal contoh`}</span></div>
   ${bank ? `<div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">BANK ${esc(bank.collection.toUpperCase())} &nbsp;·&nbsp; ${esc(q.topic)}</div><p class="bank-source">${esc(window.CerdasKuCatalogUI.sourceInfo(bank.source))}</p>` : `<div class="quiz-progress"><i style="width:${((state.index+1)/questions.length)*100}%"></i></div><div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">SOAL ${state.index+1} DARI ${questions.length} &nbsp;·&nbsp; ${esc(q.topic)}</div>`}
   <h2 class="question-text">${esc(q.question)}</h2><div>${q.options.map((option,i) => {
@@ -479,9 +483,36 @@ function nextQuestion() {
 }
 function renderTricks(){
   const q = state.activeQuestion;
-  if (q) return `<div class="page-head"><div><div class="eyebrow">TRIK UNTUK SOAL AKTIF</div><h1>Trik cepat terkait</h1><p>Trik berikut berasal dari soal yang sedang kamu pelajari, bukan contoh dari topik lain.</p></div></div><section class="soft-card bank-card"><div class="bank-meta"><span class="tag">${esc(q.subject)}</span><span>${esc(q.topic)}</span></div><h3>${esc(q.prompt)}</h3>${window.CerdasKuComparison.render(q)}<button class="btn-outline" onclick="returnToActiveQuestion()">Kembali ke soal</button> <button class="btn-outline" onclick="clearActiveQuestion()">Jelajahi trik umum</button></section><div class="demo-note">Ini pembahasan lokal untuk soal yang ditampilkan. Periksa kondisi dan satuannya.</div>`;
-  return `<div class="page-head"><div><div class="eyebrow">PINTAR STRATEGI, KUASAI KONSEP</div><h1>Trik cepat</h1><p>Bukan jalan pintas ajaib—tapi cara ringkas yang tetap masuk akal.</p></div><button class="btn-outline" onclick="toast('Filter mapel akan tersedia saat konten terhubung ke Supabase')">☷ Filter topik</button></div><div class="bank-notice"><strong>Belum ada soal aktif</strong><p>Contoh umum di bawah bukan jawaban untuk soal tertentu. Pilih soal dari latihan untuk melihat trik yang sesuai.</p><button class="btn-outline" onclick="setView('sma')">Pilih soal latihan</button></div><div class="trick-grid"><div class="soft-card trick-main"><div><span class="tag">🔢 MATEMATIKA · ALJABAR</span><h2>Jumlah & hasil kali akar</h2><p>Gunakan hubungan koefisien untuk memeriksa akar tanpa mengembangkan langkah panjang. Cocok untuk persamaan kuadrat bentuk umum.</p><div style="display:flex;gap:8px;align-items:center;margin-top:13px"><button class="btn-primary" onclick="startPractice(0)">Coba soal serupa →</button><span style="font-size:10px;color:#667088">Pembahasan memiliki TTS jika suara tersedia.</span></div></div><div class="formula-board"><div class="formula">x₁ + x₂ = −b/a<br>x₁ × x₂ = c/a<small>untuk ax² + bx + c = 0</small></div><div class="example">Contoh: x² − 5x + 6 → akar 2 dan 3</div></div></div><div class="soft-card trick-card"><div class="emoji">⚛️</div><h3>Gerak jatuh bebas</h3><p>Mulai dari benda diam: t = √(2h/g). Periksa satuan sebelum menghitung, dan jangan gunakan bila ada kecepatan awal.</p><button class="tiny-link" onclick="startPractice(1)">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">🧬</div><h3>Kotak Punnett 2 × 2</h3><p>Tulis gamet kedua induk di sisi tabel, lalu gabungkan alel. Pisahkan rasio genotipe dan fenotipe.</p><button class="tiny-link" onclick="startPractice(2)">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">📊</div><h3>Median data tunggal</h3><p>Urutkan data dulu. Banyak data ganjil: ambil yang di tengah. Genap: rata-ratakan dua data tengah.</p><button class="tiny-link" onclick="toast('Latihan median segera hadir')">Lihat langkah →</button></div><div class="soft-card trick-card"><div class="emoji">🧠</div><h3>Literasi: klaim vs bukti</h3><p>Tandai klaim utama, cari bukti, lalu cek sumber. Korelasi tidak otomatis berarti sebab-akibat.</p><button class="tiny-link" onclick="setView('literacy')">Baca ringkasan →</button></div></div><div class="demo-note">Setiap trik perlu disesuaikan dengan kondisi soal. Periksa asumsi dan satuan.</div>`}
-function renderLiteracy(){return `<div class="page-head"><div><div class="eyebrow">BACA SINGKAT · PAHAM LEBIH DALAM</div><h1>Ruang literasi</h1><p>Materi ringkas, sumber jelas, lalu uji pemahamanmu.</p></div></div><div class="soft-card literacy-spot"><span class="tag">📌 PILIHAN HARI INI · 4 MENIT</span><h2>Jangan mudah percaya judul: cara membaca informasi secara kritis</h2><p>Bedakan klaim, bukti, dan opini. Tanyakan siapa penulisnya, kapan diterbitkan, data apa yang dipakai, dan apakah sumber tepercaya lain mengonfirmasi. Hubungan antara dua hal belum otomatis membuktikan sebab-akibat.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" onclick="startPractice(3)">Uji pemahaman →</button><span style="font-size:10px;color:#667088">Pembahasan memiliki TTS jika suara tersedia.</span></div></div><section id="studioMaterials" class="studio-materials"><div class="section-head"><h2>Materi dari Studio pilot</h2><span class="studio-pilot-label">SERVER PILOT</span></div><p class="studio-feed-status" data-studio-status>Memuat materi yang diterbitkan…</p><div data-studio-list></div></section><div class="section-head"><h2>Jelajahi bacaan</h2><span style="font-size:9px;color:var(--muted)">Kurasi contoh</span></div><div class="soft-card read-card"><div class="read-art" style="background:#f0eeff">🧠</div><div><div class="tag">STRATEGI BELAJAR</div><h3>Belajar efektif dalam sesi 10 menit</h3><p>Pilih satu tujuan, coba soal tanpa melihat pembahasan, periksa alasan, lalu catat satu kesalahan untuk ditinjau kembali.</p><div class="read-meta">4 menit baca · Kelas X–XII · Konten demo</div><details class="reading-expansion" data-preserve-open="literacy-strategy"><summary>Baca ringkasan</summary><p>Tentukan satu tujuan kecil. Coba mengingat atau menjawab tanpa melihat catatan, lalu bandingkan dengan penjelasan. Catat satu bagian yang perlu diperbaiki dan rencanakan pengulangan. Sesuaikan durasi dan istirahat dengan kebutuhanmu.</p><small>Contoh edukasi, belum ditinjau guru.</small></details></div></div><div class="soft-card read-card"><div class="read-art" style="background:#e7f7f1">🌿</div><div><div class="tag" style="color:#268b5e;background:#eaf9f1">BIOLOGI</div><h3>Ekosistem: hubungan dalam jaring kehidupan</h3><p>Kenali produsen, konsumen, dan pengurai; satu perubahan dapat memengaruhi banyak bagian ekosistem.</p><div class="read-meta">6 menit baca · Kelas X · Konten contoh</div><details class="reading-expansion" data-preserve-open="literacy-ecosystem"><summary>Baca ringkasan</summary><p>Produsen, konsumen, dan pengurai saling terhubung melalui aliran energi dan daur materi. Hubungan makan yang saling bertaut membentuk jaring-jaring makanan. Perubahan pada satu populasi dapat berdampak pada populasi lain; dampaknya bergantung pada konteks ekosistem.</p><small>Contoh edukasi, belum ditinjau guru.</small></details></div></div><div class="demo-note">Konten pada prototype adalah contoh ringkas. Materi produksi harus ditautkan ke sumber dan lisensi yang sesuai.</div>`}
+  if (q) return `<div class="page-head"><div><div class="eyebrow">TRIK UNTUK SOAL AKTIF</div><h1>Trik cepat terkait</h1><p>Trik berikut berasal dari soal yang sedang kamu pelajari, bukan contoh dari topik lain.</p></div></div><section class="soft-card bank-card"><div class="bank-meta"><span class="tag">${esc(q.subject)}</span><span>${esc(q.topic)}</span></div><h3>${esc(q.prompt)}</h3><div class="bank-actions"><button class="btn-outline" onclick="returnToActiveQuestion()">Kembali ke soal</button> <button class="btn-outline" onclick="clearActiveQuestion()">Jelajahi trik umum</button></div>${window.CerdasKuComparison.render(q)}</section><div class="demo-note">Ini pembahasan lokal untuk soal yang ditampilkan. Periksa kondisi dan satuannya.</div>`;
+  return `<div class="page-head"><div><div class="eyebrow">PINTAR STRATEGI, KUASAI KONSEP</div><h1>Trik cepat</h1><p>Bukan jalan pintas ajaib—tapi cara ringkas yang tetap masuk akal.</p></div><button class="btn-outline" onclick="focusTrickLibrary()">☷ Filter topik</button></div><div class="bank-notice"><strong>Belum ada soal aktif</strong><p>Contoh umum di bawah bukan jawaban untuk soal tertentu. Pilih soal dari latihan untuk melihat trik yang sesuai.</p><button class="btn-outline" onclick="setView('sma')">Pilih soal latihan</button></div><div class="trick-grid"><div class="soft-card trick-main"><div><span class="tag">🔢 MATEMATIKA · ALJABAR</span><h2>Jumlah & hasil kali akar</h2><p>Gunakan hubungan koefisien untuk memeriksa akar tanpa mengembangkan langkah panjang. Cocok untuk persamaan kuadrat bentuk umum.</p><div style="display:flex;gap:8px;align-items:center;margin-top:13px"><button class="btn-primary" onclick="startPractice(0)">Coba soal serupa →</button><span style="font-size:10px;color:#667088">Pembahasan memiliki TTS jika suara tersedia.</span></div></div><div class="formula-board"><div class="formula">x₁ + x₂ = −b/a<br>x₁ × x₂ = c/a<small>untuk ax² + bx + c = 0</small></div><div class="example">Contoh: x² − 5x + 6 → akar 2 dan 3</div></div></div><div class="soft-card trick-card"><div class="emoji">⚛️</div><h3>Gerak jatuh bebas</h3><p>Mulai dari benda diam: t = √(2h/g). Periksa satuan sebelum menghitung, dan jangan gunakan bila ada kecepatan awal.</p><button class="tiny-link" onclick="startPractice(1)">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">🧬</div><h3>Kotak Punnett 2 × 2</h3><p>Tulis gamet kedua induk di sisi tabel, lalu gabungkan alel. Pisahkan rasio genotipe dan fenotipe.</p><button class="tiny-link" onclick="startPractice(2)">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">📊</div><h3>Median data tunggal</h3><p>Urutkan data dulu. Banyak data ganjil: ambil yang di tengah. Genap: rata-ratakan dua data tengah.</p><button class="tiny-link" onclick="openLibraryMaterial('bacaan-materi-mean-median')">Lihat langkah →</button></div><div class="soft-card trick-card"><div class="emoji">🧠</div><h3>Literasi: klaim vs bukti</h3><p>Tandai klaim utama, cari bukti, lalu cek sumber. Korelasi tidak otomatis berarti sebab-akibat.</p><button class="tiny-link" onclick="setView('literacy')">Baca ringkasan →</button></div></div><div class="demo-note">Setiap trik perlu disesuaikan dengan kondisi soal. Periksa asumsi dan satuan.</div>${renderTrickLibrary()}`}
+function renderTrickLibrary() {
+  const {collection, query} = state.trickFilters;
+  const items = window.CerdasKuExamBank.materials.filter(item => (collection === 'all' || item.collection === collection)
+    && (!query || [item.subject, item.title, item.summary, ...item.quick, item.quickCondition].join(' ').toLocaleLowerCase('id-ID').includes(query.toLocaleLowerCase('id-ID'))));
+  const size = 8, pages = Math.max(1, Math.ceil(items.length / size));
+  const page = Math.max(1, Math.min(pages, state.trickFilters.page));
+  const labels = {sma:'Kelas', ptn:'PTN / SNBT', osn:'OSN', literacy:'Baca'};
+  return `<section id="trickLibrary" class="trick-library" aria-labelledby="trickLibraryTitle"><div class="section-head"><div><h2 id="trickLibraryTitle" tabindex="-1">Pustaka strategi &amp; trik</h2><p class="lesson-hint">Strategi tiap materi terhubung ke soal, dengan asumsi yang harus diperiksa. Pembahasan memiliki TTS jika suara tersedia.</p></div><span aria-live="polite">${items.length} strategi</span></div><form class="soft-card trick-filter" onsubmit="event.preventDefault();setTrickQuery(this.elements.query.value)"><label>Jalur<select aria-label="Jalur trik" onchange="setTrickCollection(this.value)">${[['all','Semua jalur'],...Object.entries(labels)].map(([value,label])=>`<option value="${esc(value)}" ${collection===value?'selected':''}>${esc(label)}</option>`).join('')}</select></label><label>Topik<input name="query" maxlength="120" value="${esc(query)}" placeholder="Cari konsep atau strategi…"></label><button type="submit" class="btn-primary">Cari trik</button></form><div class="bank-list material-grid">${items.slice((page-1)*size,page*size).map(item=>`<article class="soft-card bank-card trick-library-card"><div class="bank-meta"><span class="tag">${esc(labels[item.collection])}</span><span>${esc(item.subject)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.quick.join(' '))}</p><p class="trick-limit"><strong>Batas:</strong> ${esc(item.quickCondition)}</p><small>Contoh ${item.source.review === 'verified' ? 'ditinjau' : 'draf · belum ditinjau guru'}</small><button class="btn-outline" onclick="openLibraryMaterial('${esc(item.id)}')">Buka materi &amp; latihan →</button></article>`).join('') || '<p class="bank-empty">Tidak ada strategi yang cocok. Coba kata lain.</p>'}</div>${pages>1?`<nav class="bank-pagination" aria-label="Halaman trik"><button class="btn-outline" onclick="setTrickPage(${page-1})" ${page===1?'disabled':''}>← Sebelumnya</button><span>Halaman ${page} dari ${pages}</span><button class="btn-outline" onclick="setTrickPage(${page+1})" ${page===pages?'disabled':''}>Berikutnya →</button></nav>`:''}</section>`;
+}
+function focusTrickLibrary() {
+  document.getElementById('trickLibrary')?.scrollIntoView?.({block:'start'});
+  document.getElementById('trickLibraryTitle')?.focus({preventScroll:true});
+}
+function setTrickQuery(query) { state.trickFilters.query = String(query).trim().slice(0,120); state.trickFilters.page = 1; render(); document.querySelector('.trick-filter input')?.focus({preventScroll:true}); }
+function setTrickCollection(collection) { if (!['all','sma','ptn','osn','literacy'].includes(collection)) return; state.trickFilters.collection = collection; state.trickFilters.page = 1; render(); document.querySelector('.trick-filter select')?.focus({preventScroll:true}); }
+function setTrickPage(page) { if (!Number.isInteger(page)) return; state.trickFilters.page = Math.max(1,page); render(); focusTrickLibrary(); }
+function openLibraryMaterial(id) {
+  const item = window.CerdasKuExamBank.materials.find(material => material.id === id);
+  if (!item || !state.catalogFilters[item.collection]) return;
+  // Clear unrelated filters so the return-to-list button always finds the card.
+  Object.assign(state.catalogFilters[item.collection], {subject:'all',year:'all',status:'all',query:'',page:1,materialPage:1}, item.collection === 'sma' ? {grade:'all'} : {}, item.collection === 'ptn' ? {track:'all'} : {});
+  const siblings = window.CerdasKuCatalogUI.filterMaterials(item.collection, state.catalogFilters[item.collection]);
+  state.catalogFilters[item.collection].materialPage = Math.floor(siblings.findIndex(material => material.id === id) / window.CerdasKuCatalogUI.pageSize) + 1;
+  state.catalogLessons[item.collection] = item.id; state.activeQuestion = null;
+  setView(item.collection);
+  document.getElementById('lessonHeading')?.focus({preventScroll:true});
+}
+function renderLiteracy() { return window.CerdasKuCatalogUI.render('literacy', state.catalogFilters.literacy, state.catalogAnswers, state.progress, state.catalogLessons.literacy); }
 function renderTutor() {
   return window.CerdasKuTutorUI.render({ memory:naraMemory.view(), context:state.activeQuestion, signedIn:accountView.signedIn, aiEnabled:naraOnline,
     aiPending:naraPending, voices:window.CerdasKuTutorSpeech.voices(), speechSupported:window.CerdasKuTutorSpeech.supported(),
@@ -684,14 +715,14 @@ function setCatalogFilter(collection, key, value) {
   filters[key] = String(value);
   if (key === 'grade' || key === 'track') filters.subject = 'all';
   state.activeQuestion = null;
-  filters.page = 1;
+  filters.page = 1; filters.materialPage = 1;
   render();
   document.querySelector(`[data-bank-filter="${key}"]`)?.focus({preventScroll:true});
 }
 function clearCatalogFilters(collection) {
   const filters = state.catalogFilters[collection];
   if (!filters) return;
-  Object.assign(filters, {subject:'all', year:'all', status:'all', query:'', page:1}, collection === 'sma' ? {grade:'all'} : {}, collection === 'ptn' ? {track:'all'} : {});
+  Object.assign(filters, {subject:'all', year:'all', status:'all', query:'', page:1, materialPage:1}, collection === 'sma' ? {grade:'all'} : {}, collection === 'ptn' ? {track:'all'} : {});
   state.activeQuestion = null; render();
   document.querySelector('.bank-search input')?.focus({preventScroll:true});
 }
@@ -699,7 +730,7 @@ function setCatalogQuery(collection, value) {
   if (!state.catalogFilters[collection]) return;
   state.catalogFilters[collection].query = String(value).trim().slice(0, 120);
   state.activeQuestion = null;
-  state.catalogFilters[collection].page = 1;
+  state.catalogFilters[collection].page = 1; state.catalogFilters[collection].materialPage = 1;
   render();
   document.querySelector('.bank-search input')?.focus({preventScroll:true});
 }
@@ -711,6 +742,16 @@ function setCatalogPage(collection, page) {
   state.activeQuestion = null;
   render();
   document.getElementById('bankQuestions')?.scrollIntoView?.({block:'start'});
+}
+function setCatalogMaterialPage(collection, page) {
+  const filters = state.catalogFilters[collection];
+  if (!filters || !Number.isInteger(page)) return;
+  const count = window.CerdasKuCatalogUI.filterMaterials(collection, filters).length;
+  filters.materialPage = Math.max(1, Math.min(Math.max(1, Math.ceil(count / window.CerdasKuCatalogUI.pageSize)), page));
+  state.activeQuestion = null;
+  render();
+  const heading = document.getElementById('bankMaterials');
+  heading?.scrollIntoView?.({block:'start'}); heading?.focus({preventScroll:true});
 }
 function setActiveCatalogQuestion(q) {
   const correctIndex = q.answer.charCodeAt(0) - 65;

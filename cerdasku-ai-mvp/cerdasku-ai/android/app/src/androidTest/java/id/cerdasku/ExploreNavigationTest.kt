@@ -5,12 +5,16 @@ import android.content.res.Configuration
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -65,8 +69,42 @@ class ExploreNavigationTest {
         compose.onNodeWithText("Periksa jawaban").performScrollTo().performClick()
         compose.onNodeWithText("Tepat sekali! 🎉").performScrollTo().assertIsDisplayed()
         pressBack()
-        // Returning restores the reading page's previous scroll position.
-        compose.onNodeWithText("Ruang literasi").performScrollTo().assertIsDisplayed()
+        // Lazy items outside the viewport may not yet be composed after restoration.
+        compose.onNodeWithTag("catalog-list").performScrollToNode(hasText("Ruang literasi"))
+        compose.onNodeWithText("Ruang literasi").assertIsDisplayed()
+    }
+
+    @Test
+    fun readingLibrarySearchOpensAnAnswerableLinkedQuestionAndItsTrick() {
+        openMenu()
+        choose("Baca")
+        compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("catalog-search"))
+        compose.onNodeWithTag("catalog-search").performTextInput("kata sandi unik")
+        compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("material-bacaan-materi-kata-sandi"))
+        compose.onNodeWithTag("material-bacaan-materi-kata-sandi").performClick()
+        compose.onNodeWithText("Menjaga akun dengan kata sandi unik").assertIsDisplayed()
+        compose.onNodeWithTag("lesson-list").performScrollToNode(hasTestTag("question-bacaan-soal-kata-sandi"))
+        compose.onNodeWithText("Kebocoran satu kata sandi tidak langsung", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Periksa jawaban").performScrollTo().performClick()
+        compose.onNodeWithText("Tepat!").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Lihat trik untuk soal ini").performScrollTo().performClick()
+        compose.onNodeWithText("Trik cepat terkait").assertIsDisplayed()
+        compose.onNodeWithText("Kembali ke soal").performScrollTo().performClick()
+        compose.onNodeWithTag("lesson-list").assertExists()
+    }
+
+    @Test
+    fun strategyLibrarySearchOpensTheExactOsnLesson() {
+        openMenu()
+        choose("Trik")
+        compose.onNodeWithTag("trick-list").performScrollToNode(hasTestTag("trick-search"))
+        compose.onNodeWithTag("trick-search").performTextInput("Paralaks bintang")
+        compose.onNodeWithTag("trick-list").performScrollToNode(hasTestTag("trick-osn-baru-materi-paralaks"))
+        compose.onNodeWithTag("trick-osn-baru-materi-paralaks").performClick()
+        compose.onNodeWithTag("lesson-list").assertExists()
+        compose.onNodeWithText("Paralaks bintang").assertIsDisplayed()
+        compose.onNodeWithTag("lesson-list").performScrollToNode(hasTestTag("question-osn-baru-soal-paralaks"))
+        compose.onNodeWithText("Paralaks tahunan sebuah bintang", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test

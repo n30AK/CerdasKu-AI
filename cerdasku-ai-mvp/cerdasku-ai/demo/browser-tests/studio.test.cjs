@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const puppeteer = require('puppeteer-core');
 
 const root = path.resolve(__dirname, '../..');
@@ -214,4 +215,87 @@ test('server-mode login and draft requests use verified-role API contract withou
     assert.ok(authRequests.some(r=>r.url.endsWith('/auth/v1/logout')));
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});
+
+test('reading, linked practice, searchable tricks and Studio access work on desktop and a small phone', async () => {
+  const {server,origin} = await serve(), browser = await browserStart();
+  const page = await browser.newPage(), errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  async function openView(name, mobile) {
+    if (mobile) {
+      await page.click('#mobileMore');
+      await page.$eval(`#mobileMenu [data-view="${name}"]`, node => node.scrollIntoView({block:'nearest'}));
+      await page.click(`#mobileMenu [data-view="${name}"]`);
+    } else await page.click(`#sideNav [data-view="${name}"]`);
+  }
+  try {
+    for (const viewport of [{width:1440,height:900}, {width:320,height:568}]) {
+      const mobile = viewport.width <= 800;
+      await page.setViewport({...viewport, isMobile:mobile, hasTouch:mobile});
+      await page.goto(`${origin}/demo/`, {waitUntil:'load'});
+      await openView('literacy',mobile);
+      assert.match(await page.$eval('#bankMaterials', node=>node.textContent), /50 bacaan/);
+      assert.equal(await page.$$eval('.material-card', nodes=>nodes.length), 12);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true, `reading ${JSON.stringify(viewport)}`);
+      await page.click('.bank-search input');
+      await page.type('.bank-search input', 'kata sandi unik');
+      await page.click('.bank-search button');
+      await page.click('[data-material-id="bacaan-materi-kata-sandi"]');
+      assert.match(await page.$eval('#lessonHeading',node=>node.textContent), /kata sandi unik/);
+      const id = 'bacaan-soal-kata-sandi';
+      const option = await page.evaluate(id => window.CerdasKuExamBank.questions.find(q=>q.id===id).answer.charCodeAt(0)-65, id);
+      await page.click(`[data-bank-action="select"][data-question-id="${id}"][data-option="${option}"]`);
+      await page.click(`[data-bank-action="check"][data-question-id="${id}"]`);
+      assert.match(await page.$eval('.bank-answer',node=>node.textContent), /Tepat!/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true, `lesson ${JSON.stringify(viewport)}`);
+      await page.click(`[data-bank-action="trick"][data-question-id="${id}"]`);
+      assert.match(await page.$eval('#view',node=>node.textContent), /kata sandi berbeda/i);
+      // Clear active context so the independent strategy catalogue is visible.
+      await page.evaluate(()=>clearActiveQuestion());
+      assert.match(await page.$eval('#trickLibrary',node=>node.textContent), /153 strategi/);
+      await page.select('.trick-filter select','osn');
+      await page.type('.trick-filter input','Paralaks bintang');
+      await page.click('.trick-filter button');
+      assert.match(await page.$eval('#trickLibrary',node=>node.textContent), /1 strategi/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true, `tricks ${JSON.stringify(viewport)}`);
+      await page.click('.trick-library-card button');
+      assert.match(await page.$eval('#lessonHeading',node=>node.textContent), /Paralaks bintang/);
+      await page.click('[data-bank-action="materials"]');
+      assert.equal(await page.evaluate(()=>document.activeElement?.dataset.materialId), 'osn-baru-materi-paralaks');
+      if (mobile) {
+        await page.click('#mobileMore');
+        await page.$eval('.admin-mobile-link',node=>node.scrollIntoView({block:'nearest'}));
+      }
+      const link = mobile ? '.admin-mobile-link' : '.admin-nav-link';
+      assert.equal(await page.$eval(link,node=>new URL(node.href).pathname), '/studio/');
+      await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.click(link)]);
+      assert.match(await page.$eval('#modeBanner',node=>node.textContent), /simulasi/i);
+    }
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});
+
+
+test('standalone demo opens the local Studio simulation without a server route', async () => {
+  const browser = await browserStart();
+  const page = await browser.newPage(), errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.setViewport({width:1280,height:900});
+    await page.goto(pathToFileURL(path.join(root, 'demo/index.html')).href, {waitUntil:'load'});
+    const expected = pathToFileURL(path.join(root, 'admin-dashboard/index.html')).href;
+    assert.equal(await page.$eval('.admin-nav-link', node=>node.href), expected);
+    await page.click('#sideNav [data-view="literacy"]');
+    assert.equal(await page.$eval('#studioMaterials a.studio-link', node=>node.href), expected);
+    await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.click('.admin-nav-link')]);
+    assert.match(await page.$eval('#modeBanner',node=>node.textContent), /simulasi/i);
+    await page.setViewport({width:320,height:568, isMobile:true, hasTouch:true});
+    await page.goto(pathToFileURL(path.join(root, 'demo/index.html')).href, {waitUntil:'load'});
+    await page.click('#mobileMore');
+    await page.$eval('.admin-mobile-link', node=>node.scrollIntoView({block:'nearest'}));
+    assert.equal(await page.$eval('.admin-mobile-link', node=>node.href), expected);
+    await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.click('.admin-mobile-link')]);
+    assert.match(await page.$eval('#modeBanner',node=>node.textContent), /simulasi/i);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
 });

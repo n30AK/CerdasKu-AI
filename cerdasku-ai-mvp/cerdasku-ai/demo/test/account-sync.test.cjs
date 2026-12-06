@@ -275,3 +275,51 @@ test('logout reports failed session or event removal rather than claiming privac
   assert.match(c.view().status, /tidak dapat dihapus/);
   assert.equal(c.view().signedIn,false, 'current in-memory identity was cleared');
 });
+
+// Independent jsonb text representation for sanitized snapshots: PG adds a
+// space after every structural comma/colon; ordering has no effect on length.
+function postgresJsonText(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(postgresJsonText).join(', ')}]`;
+  return `{${Object.entries(value).map(([key,item]) => `${JSON.stringify(key)}: ${postgresJsonText(item)}`).join(', ')}}`;
+}
+function fullCatalogueGuest() {
+  const ids = require('../../content/exam-bank.json').questions.map(q => q.id);
+  let snapshot = P.empty();
+  for (const id of ids) snapshot = P.recordAttempt(snapshot,id,true,'2026-12-05').progress;
+  return {ids, snapshot};
+}
+function fullCatalogueClient(s, ids) {
+  return createClient({progress:P,questionIds:ids,storage:new Storage(),sessionStorage:new Storage(),config,fetch:s.fetch,crypto,
+    now:() => Date.parse('2026-12-05T10:00:00Z')});
+}
+
+test('one guest attempt for every expanded catalogue question fits and imports intact', async () => {
+  const s = server(), {ids,snapshot} = fullCatalogueGuest(), c = fullCatalogueClient(s,ids);
+  assert.equal(ids.length, 627);
+  assert.ok(Buffer.byteLength(postgresJsonText(snapshot)) <= 131072);
+  await c.signIn('a@example.test','pass');
+  assert.equal(c.importGuest(snapshot), true);
+  await c.sync();
+  const rows = [...s.db.values()];
+  assert.equal(rows.length, 1);
+  assert.equal(Object.keys(rows[0].payload.questions).length, ids.length);
+  assert.equal(stat(c).attempts, ids.length);
+  assert.equal(c.view().pending, 0);
+});
+
+test('oversized guest snapshot is rejected before any partial or misleading import', async () => {
+  const s = server(), {ids,snapshot} = fullCatalogueGuest(), c = fullCatalogueClient(s,ids);
+  // This remains under the client character limit, but exceeds the server's
+  // jsonb byte limit after PostgreSQL adds its structural whitespace.
+  for (let i=0; i<2600; i++) snapshot.activity[new Date(Date.UTC(2010,0,i+1)).toISOString().slice(0,10)] = 1;
+  assert.ok(JSON.stringify(snapshot).length < 130000);
+  assert.ok(Buffer.byteLength(postgresJsonText(snapshot)) > 131072);
+  await c.signIn('a@example.test','pass');
+  assert.throws(() => c.importGuest(snapshot), /terlalu besar.*tidak ada data yang diimpor/i);
+  assert.equal(c.view().pending, 0);
+  assert.equal(c.view().canImport, true);
+  assert.equal(s.db.size, 0);
+  assert.equal(Object.keys(snapshot.questions).length, ids.length);
+  assert.equal(Object.keys(snapshot.activity).length, 2601); // includes the original attempt day
+});

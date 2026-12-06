@@ -141,7 +141,7 @@ function validateCatalog(catalog) {
   (Array.isArray(catalog.questions) ? catalog.questions : []).forEach((item, index) => {
     const where = `questions[${index}]`;
     if (!common(item, where)) return;
-    if (!['sma', 'ptn', 'osn'].includes(item.collection)) fail(where, 'invalid collection');
+    if (!['sma', 'ptn', 'osn', 'literacy'].includes(item.collection)) fail(where, 'invalid collection');
     if (item.collection === 'sma' && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'school questions require grade X, XI or XII');
     if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
     if (item.track != null && (item.track !== 'snbt-2026' || item.collection !== 'ptn' || !snbtSubjects.has(item.subject))) fail(where, 'invalid SNBT track or subject');
@@ -158,7 +158,7 @@ function validateCatalog(catalog) {
   (Array.isArray(catalog.materials) ? catalog.materials : []).forEach((item, index) => {
     const where = `materials[${index}]`;
     if (!common(item, where)) return;
-    if (!['sma', 'ptn', 'osn'].includes(item.collection)) fail(where, 'invalid material collection');
+    if (!['sma', 'ptn', 'osn', 'literacy'].includes(item.collection)) fail(where, 'invalid material collection');
     if (item.collection === 'sma' && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'school materials require grade X, XI or XII');
     if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
     if (item.track != null && (item.track !== 'snbt-2026' || item.collection !== 'ptn' || !snbtSubjects.has(item.subject))) fail(where, 'invalid SNBT track or subject');

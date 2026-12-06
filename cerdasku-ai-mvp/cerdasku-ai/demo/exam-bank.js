@@ -2815,6 +2815,6082 @@
       "comparisonDepth": "summary"
     },
     {
+      "id": "bacaan-soal-klaim-bukti",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Klaim, alasan, dan bukti",
+      "prompt": "Klaim: perpustakaan baru meningkatkan waktu membaca. Bukti mana paling relevan?",
+      "options": [
+        "Warna rak perpustakaan",
+        "Jumlah huruf pada nama sekolah",
+        "Catatan waktu membaca sebelum dan sesudah yang dikumpulkan dengan cara yang sama",
+        "Pendapat satu orang tanpa keterangan"
+      ],
+      "answer": "C",
+      "general": [
+        "Catatan waktu membaca mengukur hal yang diklaim; desain dan faktor lain masih perlu diperiksa."
+      ],
+      "quick": [
+        "Cari bukti yang mengukur waktu membaca, bukan ciri gedung."
+      ],
+      "quickCondition": "Penilaian bergantung pada mutu sumber dan kecocokan bukti dengan klaim.",
+      "conditionSpeech": "Penilaian bergantung pada mutu sumber dan kecocokan bukti dengan klaim.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari bukti yang mengukur waktu membaca, bukan ciri gedung.",
+          "why": "Catatan waktu membaca mengukur hal yang diklaim; desain dan faktor lain masih perlu diperiksa.",
+          "speech": "Catatan waktu membaca mengukur hal yang diklaim; desain dan faktor lain masih perlu diperiksa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-fakta-opini",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Membedakan fakta dan pendapat",
+      "prompt": "Kalimat mana terutama menyatakan pendapat?",
+      "options": [
+        "Taman dibuka pada pukul tujuh.",
+        "Di taman terdapat lima bangku.",
+        "Luas taman tercatat 200 meter persegi.",
+        "Menurut saya, taman itu nyaman."
+      ],
+      "answer": "D",
+      "general": [
+        "Kenyamanan dalam kalimat itu adalah penilaian pribadi, sedangkan pilihan lain berupa pernyataan yang dapat diperiksa."
+      ],
+      "quick": [
+        "Cari kata yang menunjukkan penilaian pribadi."
+      ],
+      "quickCondition": "Beberapa penilaian dapat didukung alasan, tetapi tetap bukan pengukuran langsung.",
+      "conditionSpeech": "Beberapa penilaian dapat didukung alasan, tetapi tetap bukan pengukuran langsung.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari kata yang menunjukkan penilaian pribadi.",
+          "why": "Kenyamanan dalam kalimat itu adalah penilaian pribadi, sedangkan pilihan lain berupa pernyataan yang dapat diperiksa.",
+          "speech": "Kenyamanan dalam kalimat itu adalah penilaian pribadi, sedangkan pilihan lain berupa pernyataan yang dapat diperiksa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-sumber-primer",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Sumber primer dan sekunder",
+      "prompt": "Untuk meneliti proses penyusunan aturan sekolah, dokumen mana paling langsung?",
+      "options": [
+        "Ringkasan blog yang tidak menyebut sumber",
+        "Poster acara yang tidak terkait",
+        "Notulen rapat penyusunan aturan",
+        "Cerita rekaan tentang rapat"
+      ],
+      "answer": "C",
+      "general": [
+        "Notulen merupakan catatan langsung tentang proses rapat, meskipun keaslian dan kelengkapannya tetap harus diperiksa."
+      ],
+      "quick": [
+        "Cari catatan langsung dari proses yang diteliti."
+      ],
+      "quickCondition": "Penggolongan primer atau sekunder selalu bergantung pada tujuan penelitian.",
+      "conditionSpeech": "Penggolongan primer atau sekunder selalu bergantung pada tujuan penelitian.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari catatan langsung dari proses yang diteliti.",
+          "why": "Notulen merupakan catatan langsung tentang proses rapat, meskipun keaslian dan kelengkapannya tetap harus diperiksa.",
+          "speech": "Notulen merupakan catatan langsung tentang proses rapat, meskipun keaslian dan kelengkapannya tetap harus diperiksa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-judul-konteks",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Membaca melampaui judul",
+      "prompt": "Judul menyatakan “Sekolah libur”, tetapi isi menyebut libur hanya untuk kelas X pada Jumat. Apa pembacaan paling tepat?",
+      "options": [
+        "Libur yang dijelaskan hanya untuk kelas X pada Jumat.",
+        "Semua kelas libur sebulan.",
+        "Tidak ada kelas yang libur.",
+        "Semua sekolah di kota pasti libur."
+      ],
+      "answer": "A",
+      "general": [
+        "Isi memberi batas kelas dan hari; memperluasnya ke semua sekolah tidak didukung."
+      ],
+      "quick": [
+        "Cari batas pada isi, bukan hanya judul."
+      ],
+      "quickCondition": "Kesimpulan hanya mengikuti informasi yang dapat dibuktikan dalam sumber.",
+      "conditionSpeech": "Kesimpulan hanya mengikuti informasi yang dapat dibuktikan dalam sumber.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari batas pada isi, bukan hanya judul.",
+          "why": "Isi memberi batas kelas dan hari; memperluasnya ke semua sekolah tidak didukung.",
+          "speech": "Isi memberi batas kelas dan hari; memperluasnya ke semua sekolah tidak didukung."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-korelasi-sebab",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Hubungan bukan otomatis penyebab",
+      "prompt": "Siswa yang ikut klub membaca memiliki nilai tinggi. Kesimpulan yang paling hati-hati?",
+      "options": [
+        "Anggota klub yang diamati memiliki nilai tinggi; penyebabnya belum diketahui.",
+        "Klub pasti menyebabkan nilai tinggi.",
+        "Nilai tinggi mustahil memengaruhi pilihan ikut klub.",
+        "Tidak ada hubungan sama sekali."
+      ],
+      "answer": "A",
+      "general": [
+        "Data hanya menyebut anggota klub yang diamati; tanpa kelompok pembanding dan rancangan memadai, penyebabnya belum dapat ditentukan."
+      ],
+      "quick": [
+        "Catat yang benar-benar diamati, lalu periksa pembanding sebelum menyimpulkan sebab."
+      ],
+      "quickCondition": "Kesimpulan kausal memerlukan bukti tambahan, bukan sekadar dua angka yang bergerak bersama.",
+      "conditionSpeech": "Kesimpulan kausal memerlukan bukti tambahan, bukan sekadar dua angka yang bergerak bersama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Catat yang benar-benar diamati, lalu periksa pembanding sebelum menyimpulkan sebab.",
+          "why": "Data hanya menyebut anggota klub yang diamati; tanpa kelompok pembanding dan rancangan memadai, penyebabnya belum dapat ditentukan.",
+          "speech": "Data hanya menyebut anggota klub yang diamati; tanpa kelompok pembanding dan rancangan memadai, penyebabnya belum dapat ditentukan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-bias-sampel",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Siapa yang masuk sampel?",
+      "prompt": "Survei kepuasan aplikasi hanya ditampilkan kepada pengguna yang memberi lima bintang. Masalah utamanya?",
+      "options": [
+        "Ukuran huruf survei terlalu besar.",
+        "Semua pengguna pasti tidak puas.",
+        "Pengguna yang kurang puas tidak mendapat kesempatan yang sama untuk merespons.",
+        "Survei pasti mewakili seluruh pengguna."
+      ],
+      "answer": "C",
+      "general": [
+        "Cara merekrut peserta memilih satu kelompok penilaian dan dapat menghasilkan bias seleksi."
+      ],
+      "quick": [
+        "Periksa siapa yang tidak masuk kesempatan survei."
+      ],
+      "quickCondition": "Keterwakilan tidak dapat dipastikan hanya dari jumlah responden.",
+      "conditionSpeech": "Keterwakilan tidak dapat dipastikan hanya dari jumlah responden.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa siapa yang tidak masuk kesempatan survei.",
+          "why": "Cara merekrut peserta memilih satu kelompok penilaian dan dapat menghasilkan bias seleksi.",
+          "speech": "Cara merekrut peserta memilih satu kelompok penilaian dan dapat menghasilkan bias seleksi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-konflik-kepentingan",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Mengenali kepentingan sumber",
+      "prompt": "Artikel kesehatan tidak mencantumkan penulis tetapi menjual produk yang dipuji. Langkah pertama yang paling baik?",
+      "options": [
+        "Anggap klaim pasti benar karena ada toko.",
+        "Sebarkan tanpa membaca.",
+        "Anggap semua sumber independen pasti salah.",
+        "Cari sumber independen dan bukti tentang klaim produk."
+      ],
+      "answer": "D",
+      "general": [
+        "Hubungan penjualan meningkatkan kebutuhan memeriksa bukti dan sumber independen; tidak cukup untuk menetapkan benar atau salah."
+      ],
+      "quick": [
+        "Kenali kepentingan, lalu verifikasi klaimnya."
+      ],
+      "quickCondition": "Kepentingan adalah petunjuk untuk memeriksa lebih lanjut, bukan bukti kesalahan otomatis.",
+      "conditionSpeech": "Kepentingan adalah petunjuk untuk memeriksa lebih lanjut, bukan bukti kesalahan otomatis.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kenali kepentingan, lalu verifikasi klaimnya.",
+          "why": "Hubungan penjualan meningkatkan kebutuhan memeriksa bukti dan sumber independen; tidak cukup untuk menetapkan benar atau salah.",
+          "speech": "Hubungan penjualan meningkatkan kebutuhan memeriksa bukti dan sumber independen; tidak cukup untuk menetapkan benar atau salah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-verifikasi-silang",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Membandingkan sumber",
+      "prompt": "Tiga blog menyalin statistik dari satu laporan. Apa yang paling masuk akal?",
+      "options": [
+        "Periksa laporan asal dan cari pengukuran independen.",
+        "Jumlah blog membuktikan statistik benar.",
+        "Tidak perlu melihat laporan asal.",
+        "Semua blog pasti melakukan survei sendiri."
+      ],
+      "answer": "A",
+      "general": [
+        "Tiga pengulangan dapat berasal dari satu data sehingga belum merupakan tiga pengukuran independen."
+      ],
+      "quick": [
+        "Hitung sumber data asal, bukan jumlah situs yang menyalin."
+      ],
+      "quickCondition": "Independensi sumber dan kualitas data keduanya perlu dinilai.",
+      "conditionSpeech": "Independensi sumber dan kualitas data keduanya perlu dinilai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung sumber data asal, bukan jumlah situs yang menyalin.",
+          "why": "Tiga pengulangan dapat berasal dari satu data sehingga belum merupakan tiga pengukuran independen.",
+          "speech": "Tiga pengulangan dapat berasal dari satu data sehingga belum merupakan tiga pengukuran independen."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-angka-tanpa-pembagi",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Angka memerlukan pembagi",
+      "prompt": "Tim A menang 3 dari 5 pertandingan, tim B menang 4 dari 10. Siapa memiliki proporsi kemenangan lebih tinggi?",
+      "options": [
+        "Tim B",
+        "Tim A",
+        "Keduanya sama",
+        "Tidak mungkin dihitung"
+      ],
+      "answer": "B",
+      "general": [
+        "A memiliki 60% kemenangan dan B 40%, meskipun B menang lebih banyak pertandingan."
+      ],
+      "quick": [
+        "Bandingkan 3/5 dengan 4/10, bukan 3 dengan 4."
+      ],
+      "quickCondition": "Perbandingan proporsi masuk akal jika definisi dan periode sebanding.",
+      "conditionSpeech": "Perbandingan proporsi masuk akal jika definisi dan periode sebanding.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 3/5 dengan 4/10, bukan 3 dengan 4.",
+          "why": "A memiliki 60% kemenangan dan B 40%, meskipun B menang lebih banyak pertandingan.",
+          "speech": "A memiliki 60% kemenangan dan B 40%, meskipun B menang lebih banyak pertandingan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-generalisasi",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "topic": "Hati-hati dengan kata semua",
+      "prompt": "Tiga siswa senang membaca. Pernyataan mana yang pasti didukung?",
+      "options": [
+        "Semua siswa di sekolah senang membaca.",
+        "Tidak ada siswa yang senang membaca.",
+        "Semua siswa di kota membaca setiap hari.",
+        "Setidaknya tiga siswa tersebut senang membaca."
+      ],
+      "answer": "D",
+      "general": [
+        "Informasi hanya memastikan keadaan tiga siswa yang disebut, bukan seluruh populasi."
+      ],
+      "quick": [
+        "Jangan perluas tiga orang menjadi semua orang."
+      ],
+      "quickCondition": "Batas kesimpulan ditentukan oleh cakupan dan mutu pengamatan.",
+      "conditionSpeech": "Batas kesimpulan ditentukan oleh cakupan dan mutu pengamatan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jangan perluas tiga orang menjadi semua orang.",
+          "why": "Informasi hanya memastikan keadaan tiga siswa yang disebut, bukan seluruh populasi.",
+          "speech": "Informasi hanya memastikan keadaan tiga siswa yang disebut, bukan seluruh populasi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-mean-median",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Rata-rata dan median",
+      "prompt": "Data 1, 2, 3, 4, 20 memiliki median …",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "20"
+      ],
+      "answer": "A",
+      "general": [
+        "Data sudah urut dan nilai ketiga dari lima data adalah 3; rata-ratanya justru 6."
+      ],
+      "quick": [
+        "Untuk lima data urut, pilih nilai ketiga."
+      ],
+      "quickCondition": "Ukuran ringkas tidak menunjukkan seluruh bentuk sebaran.",
+      "conditionSpeech": "Ukuran ringkas tidak menunjukkan seluruh bentuk sebaran.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Untuk lima data urut, pilih nilai ketiga.",
+          "why": "Data sudah urut dan nilai ketiga dari lima data adalah 3; rata-ratanya justru 6.",
+          "speech": "Data sudah urut dan nilai ketiga dari lima data adalah 3; rata-ratanya justru 6."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-persen-dasar",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Membaca persentase",
+      "prompt": "Sebanyak 30% dari 50 peserta memilih lokakarya menulis. Berapa pesertanya?",
+      "options": [
+        "20",
+        "15",
+        "30",
+        "35"
+      ],
+      "answer": "B",
+      "general": [
+        "30/100 × 50 = 15 peserta."
+      ],
+      "quick": [
+        "Sepersepuluh dari 50 adalah 5; tiga kali 5 adalah 15."
+      ],
+      "quickCondition": "Perhitungan berlaku jika persen yang diberikan memang dari total tersebut.",
+      "conditionSpeech": "Perhitungan berlaku jika persen yang diberikan memang dari total tersebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Sepersepuluh dari 50 adalah 5; tiga kali 5 adalah 15.",
+          "why": "30/100 × 50 = 15 peserta.",
+          "speech": "30/100 × 50 = 15 peserta."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-poin-persentase",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Persen dan poin persentase",
+      "prompt": "Tingkat kehadiran naik dari 60% menjadi 75%. Kenaikan dalam poin persentase adalah …",
+      "options": [
+        "15%",
+        "15 poin persentase",
+        "25 poin persentase",
+        "135 poin persentase"
+      ],
+      "answer": "B",
+      "general": [
+        "75% − 60% = 15 poin persentase; perubahan relatifnya 25%, bukan yang ditanyakan."
+      ],
+      "quick": [
+        "Kurangkan persentase akhir dengan awal."
+      ],
+      "quickCondition": "Perubahan relatif dengan pembagi awal nol tidak terdefinisi.",
+      "conditionSpeech": "Perubahan relatif dengan pembagi awal nol tidak terdefinisi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangkan persentase akhir dengan awal.",
+          "why": "75% − 60% = 15 poin persentase; perubahan relatifnya 25%, bukan yang ditanyakan.",
+          "speech": "75% − 60% = 15 poin persentase; perubahan relatifnya 25%, bukan yang ditanyakan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-sumbu-grafik",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Membaca sumbu grafik",
+      "prompt": "Grafik menunjukkan 98 dan 100 dengan sumbu vertikal dimulai dari 96. Apa yang harus diperhatikan?",
+      "options": [
+        "Nilai 100 pasti dua kali 98.",
+        "Skala yang dipotong dapat membuat selisih 2 tampak besar.",
+        "Sumbu tidak memengaruhi tampilan.",
+        "Kedua nilai tidak dapat diketahui."
+      ],
+      "answer": "B",
+      "general": [
+        "Selisih nilainya 2, tetapi sumbu terpotong memperbesar perbedaan visual."
+      ],
+      "quick": [
+        "Bandingkan nilai sebenarnya dan titik awal sumbu."
+      ],
+      "quickCondition": "Bentuk visual harus ditafsirkan sesuai jenis grafik dan skala yang digunakan.",
+      "conditionSpeech": "Bentuk visual harus ditafsirkan sesuai jenis grafik dan skala yang digunakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan nilai sebenarnya dan titik awal sumbu.",
+          "why": "Selisih nilainya 2, tetapi sumbu terpotong memperbesar perbedaan visual.",
+          "speech": "Selisih nilainya 2, tetapi sumbu terpotong memperbesar perbedaan visual."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-per-kapita",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Membandingkan per orang",
+      "prompt": "Kota A mengumpulkan 900 kg dari 300 warga. Rata-rata per warga adalah …",
+      "options": [
+        "0,3 kg",
+        "30 kg",
+        "3 kg",
+        "600 kg"
+      ],
+      "answer": "C",
+      "general": [
+        "900 kg dibagi 300 warga adalah 3 kg per warga."
+      ],
+      "quick": [
+        "Bagi total dengan banyak warga."
+      ],
+      "quickCondition": "Ukuran per kapita tidak menggantikan data tentang sebaran atau ketimpangan.",
+      "conditionSpeech": "Ukuran per kapita tidak menggantikan data tentang sebaran atau ketimpangan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi total dengan banyak warga.",
+          "why": "900 kg dibagi 300 warga adalah 3 kg per warga.",
+          "speech": "900 kg dibagi 300 warga adalah 3 kg per warga."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-rata-tertimbang",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Rata-rata gabungan",
+      "prompt": "Kelompok A berisi 1 orang dengan nilai 100; B berisi 3 orang dengan rata-rata 60. Rata-rata keempat orang adalah …",
+      "options": [
+        "80",
+        "60",
+        "70",
+        "100"
+      ],
+      "answer": "C",
+      "general": [
+        "Jumlah nilai 100 + 3 × 60 = 280; bagi 4 menghasilkan 70."
+      ],
+      "quick": [
+        "Ubah rata-rata kelompok menjadi total, lalu bagi jumlah orang."
+      ],
+      "quickCondition": "Rata-rata tiap kelompok harus menggunakan satuan dan definisi yang sama.",
+      "conditionSpeech": "Rata-rata tiap kelompok harus menggunakan satuan dan definisi yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah rata-rata kelompok menjadi total, lalu bagi jumlah orang.",
+          "why": "Jumlah nilai 100 + 3 × 60 = 280; bagi 4 menghasilkan 70.",
+          "speech": "Jumlah nilai 100 + 3 × 60 = 280; bagi 4 menghasilkan 70."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-ketidakpastian",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Membaca rentang perkiraan",
+      "prompt": "Sebuah laporan menyajikan perkiraan dan rentangnya. Informasi tambahan yang paling membantu?",
+      "options": [
+        "Warna halaman laporan",
+        "Metode, data, dan arti rentang yang digunakan",
+        "Nama huruf yang dipakai",
+        "Banyak paragraf pendahuluan"
+      ],
+      "answer": "B",
+      "general": [
+        "Metode dan definisi diperlukan untuk menafsirkan rentang dan keterbatasannya."
+      ],
+      "quick": [
+        "Periksa bagaimana angka dan rentang diperoleh."
+      ],
+      "quickCondition": "Interpretasi statistik tertentu memerlukan definisi dan asumsi metode yang jelas.",
+      "conditionSpeech": "Interpretasi statistik tertentu memerlukan definisi dan asumsi metode yang jelas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa bagaimana angka dan rentang diperoleh.",
+          "why": "Metode dan definisi diperlukan untuk menafsirkan rentang dan keterbatasannya.",
+          "speech": "Metode dan definisi diperlukan untuk menafsirkan rentang dan keterbatasannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-data-representasi",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "topic": "Jumlah dan proporsi dalam tabel",
+      "prompt": "Dari 20 peserta lokakarya, 8 memilih sesi A. Berapa proporsi peserta lokakarya yang memilih A?",
+      "options": [
+        "40%",
+        "8%",
+        "20%",
+        "80%"
+      ],
+      "answer": "A",
+      "general": [
+        "8/20 = 0,4 atau 40% dari peserta lokakarya."
+      ],
+      "quick": [
+        "Gunakan 20 sebagai pembagi karena itulah kelompok acuannya."
+      ],
+      "quickCondition": "Pembagi harus sesuai dengan populasi yang disebut dalam pertanyaan.",
+      "conditionSpeech": "Pembagi harus sesuai dengan populasi yang disebut dalam pertanyaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan 20 sebagai pembagi karena itulah kelompok acuannya.",
+          "why": "8/20 = 0,4 atau 40% dari peserta lokakarya.",
+          "speech": "8/20 = 0,4 atau 40% dari peserta lokakarya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-mengingat-aktif",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Mengingat tanpa melihat catatan",
+      "prompt": "Tindakan mana paling jelas merupakan mengingat aktif?",
+      "options": [
+        "Membaca judul berkali-kali tanpa menguji diri",
+        "Menyalin seluruh halaman tanpa memahami",
+        "Menjawab pertanyaan tanpa melihat catatan lalu memeriksa jawabannya",
+        "Membiarkan buku terbuka tanpa membaca"
+      ],
+      "answer": "C",
+      "general": [
+        "Mencoba mengambil jawaban dari ingatan dan memeriksanya memenuhi kedua langkah latihan."
+      ],
+      "quick": [
+        "Cari usaha mengingat sebelum melihat sumber."
+      ],
+      "quickCondition": "Strategi perlu disesuaikan dengan materi, waktu, dan kebutuhan belajar.",
+      "conditionSpeech": "Strategi perlu disesuaikan dengan materi, waktu, dan kebutuhan belajar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari usaha mengingat sebelum melihat sumber.",
+          "why": "Mencoba mengambil jawaban dari ingatan dan memeriksanya memenuhi kedua langkah latihan.",
+          "speech": "Mencoba mengambil jawaban dari ingatan dan memeriksanya memenuhi kedua langkah latihan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-jeda-ulangan",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Mengatur jeda pengulangan",
+      "prompt": "Strategi mana menggunakan pengulangan berjeda?",
+      "options": [
+        "Membaca sekali lalu tidak pernah kembali",
+        "Menunda semua latihan sampai menit terakhir",
+        "Menghafal jawaban tanpa memeriksa",
+        "Berlatih singkat pada beberapa hari berbeda"
+      ],
+      "answer": "D",
+      "general": [
+        "Latihan di beberapa hari memberi jeda antara kesempatan mengingat."
+      ],
+      "quick": [
+        "Cari sesi yang tersebar, bukan satu sesi saja."
+      ],
+      "quickCondition": "Jadwal harus realistis dan disesuaikan dengan kemajuan dan tenggat.",
+      "conditionSpeech": "Jadwal harus realistis dan disesuaikan dengan kemajuan dan tenggat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari sesi yang tersebar, bukan satu sesi saja.",
+          "why": "Latihan di beberapa hari memberi jeda antara kesempatan mengingat.",
+          "speech": "Latihan di beberapa hari memberi jeda antara kesempatan mengingat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-campur-topik",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Mencampur jenis soal",
+      "prompt": "Setelah memahami dua metode, latihan mana membantu memilih metode secara mandiri?",
+      "options": [
+        "Mengerjakan soal campuran dan menjelaskan pilihan metode",
+        "Mengerjakan jawaban yang sudah diberi label metodenya terus-menerus",
+        "Menebak tanpa memeriksa",
+        "Menghindari soal baru"
+      ],
+      "answer": "A",
+      "general": [
+        "Soal campuran meminta pelajar mengidentifikasi jenis masalah sebelum memilih penyelesaian."
+      ],
+      "quick": [
+        "Pilih kegiatan yang melatih pemilihan metode."
+      ],
+      "quickCondition": "Latihan campuran melengkapi penjelasan dan latihan dasar, bukan menggantikannya.",
+      "conditionSpeech": "Latihan campuran melengkapi penjelasan dan latihan dasar, bukan menggantikannya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih kegiatan yang melatih pemilihan metode.",
+          "why": "Soal campuran meminta pelajar mengidentifikasi jenis masalah sebelum memilih penyelesaian.",
+          "speech": "Soal campuran meminta pelajar mengidentifikasi jenis masalah sebelum memilih penyelesaian."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-jelaskan-sendiri",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Menjelaskan alasan sendiri",
+      "prompt": "Setelah melihat contoh, apa tindakan paling membantu memeriksa pemahaman?",
+      "options": [
+        "Menjelaskan mengapa setiap langkah berlaku lalu mengeceknya",
+        "Menghafal nomor halaman",
+        "Menyalin jawaban tanpa membaca",
+        "Mengubah angka secara acak"
+      ],
+      "answer": "A",
+      "general": [
+        "Menjelaskan alasan dan mengecek penjelasan menguji pemahaman, bukan sekadar ingatan tampilan."
+      ],
+      "quick": [
+        "Cari kegiatan yang menyatakan alasan dan memeriksanya."
+      ],
+      "quickCondition": "Metode ini paling berguna jika penjelasan dibandingkan dengan umpan balik yang benar.",
+      "conditionSpeech": "Metode ini paling berguna jika penjelasan dibandingkan dengan umpan balik yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari kegiatan yang menyatakan alasan dan memeriksanya.",
+          "why": "Menjelaskan alasan dan mengecek penjelasan menguji pemahaman, bukan sekadar ingatan tampilan.",
+          "speech": "Menjelaskan alasan dan mengecek penjelasan menguji pemahaman, bukan sekadar ingatan tampilan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-catatan-salah",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Membuat catatan kesalahan",
+      "prompt": "Rani sering lupa satuan pada soal kecepatan. Catatan mana paling berguna?",
+      "options": [
+        "Saya tidak pintar.",
+        "Hafalkan pilihan A.",
+        "Periksa km/jam dan m/s sebelum menghitung; coba ulang soal konversi.",
+        "Jangan pernah mengerjakan fisika."
+      ],
+      "answer": "C",
+      "general": [
+        "Catatan tersebut mengidentifikasi kesalahan dan langkah perbaikan yang dapat dicoba."
+      ],
+      "quick": [
+        "Cari catatan yang spesifik dan dapat ditindaklanjuti."
+      ],
+      "quickCondition": "Gunakan umpan balik yang benar sebelum menyimpan kesimpulan.",
+      "conditionSpeech": "Gunakan umpan balik yang benar sebelum menyimpan kesimpulan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari catatan yang spesifik dan dapat ditindaklanjuti.",
+          "why": "Catatan tersebut mengidentifikasi kesalahan dan langkah perbaikan yang dapat dicoba.",
+          "speech": "Catatan tersebut mengidentifikasi kesalahan dan langkah perbaikan yang dapat dicoba."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-target-belajar",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Menetapkan tujuan kecil",
+      "prompt": "Target mana paling mudah diperiksa setelah sesi belajar?",
+      "options": [
+        "Menjadi sempurna sekarang",
+        "Menjelaskan cara mencari median dan mencoba dua soal",
+        "Belajar semuanya tanpa batas",
+        "Tidak boleh bertanya"
+      ],
+      "answer": "B",
+      "general": [
+        "Target tersebut menyebut keterampilan dan tindakan yang dapat diamati."
+      ],
+      "quick": [
+        "Pilih target yang spesifik dan dapat diperiksa."
+      ],
+      "quickCondition": "Target adalah panduan fleksibel, bukan kewajiban yang sama untuk semua orang.",
+      "conditionSpeech": "Target adalah panduan fleksibel, bukan kewajiban yang sama untuk semua orang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih target yang spesifik dan dapat diperiksa.",
+          "why": "Target tersebut menyebut keterampilan dan tindakan yang dapat diamati.",
+          "speech": "Target tersebut menyebut keterampilan dan tindakan yang dapat diamati."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-umpan-balik",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Memakai umpan balik",
+      "prompt": "Guru menulis “jelaskan sumber data grafik”. Tindakan berikut yang paling sesuai?",
+      "options": [
+        "Hapus seluruh grafik tanpa memeriksa",
+        "Tambahkan asal data yang dapat diperiksa dan jelaskan konteksnya",
+        "Ganti warna halaman",
+        "Abaikan komentar"
+      ],
+      "answer": "B",
+      "general": [
+        "Umpan balik secara spesifik meminta sumber data, sehingga tindakan yang sesuai adalah melengkapinya."
+      ],
+      "quick": [
+        "Hubungkan komentar dengan perbaikan yang diminta."
+      ],
+      "quickCondition": "Perbaikan harus disesuaikan dengan alasan dan konteks pekerjaan.",
+      "conditionSpeech": "Perbaikan harus disesuaikan dengan alasan dan konteks pekerjaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan komentar dengan perbaikan yang diminta.",
+          "why": "Umpan balik secara spesifik meminta sumber data, sehingga tindakan yang sesuai adalah melengkapinya.",
+          "speech": "Umpan balik secara spesifik meminta sumber data, sehingga tindakan yang sesuai adalah melengkapinya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-diskusi-belajar",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "topic": "Belajar bersama secara produktif",
+      "prompt": "Kelompok menemukan dua jawaban berbeda. Apa langkah terbaik?",
+      "options": [
+        "Memilih orang yang paling keras suaranya",
+        "Menghapus semua pekerjaan",
+        "Periksa langkah dan asumsi kedua jawaban bersama",
+        "Menganggap perbedaan selalu kesalahan pribadi"
+      ],
+      "answer": "C",
+      "general": [
+        "Membandingkan langkah dan asumsi dapat menunjukkan asal perbedaan tanpa bergantung pada dominasi suara."
+      ],
+      "quick": [
+        "Cari alasan di balik kedua jawaban."
+      ],
+      "quickCondition": "Diskusi memerlukan komunikasi aman dan kesempatan yang adil untuk berpartisipasi.",
+      "conditionSpeech": "Diskusi memerlukan komunikasi aman dan kesempatan yang adil untuk berpartisipasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari alasan di balik kedua jawaban.",
+          "why": "Membandingkan langkah dan asumsi dapat menunjukkan asal perbedaan tanpa bergantung pada dominasi suara.",
+          "speech": "Membandingkan langkah dan asumsi dapat menunjukkan asal perbedaan tanpa bergantung pada dominasi suara."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-jaring-makanan",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Jaring-jaring makanan",
+      "prompt": "Dalam rantai daun → ulat → burung, organisme yang langsung memakan daun adalah …",
+      "options": [
+        "Burung",
+        "Daun",
+        "Cahaya",
+        "Ulat"
+      ],
+      "answer": "D",
+      "general": [
+        "Panah dari daun menuju ulat menunjukkan ulat memakan daun dalam rantai yang diberikan."
+      ],
+      "quick": [
+        "Ikuti panah pertama dari daun."
+      ],
+      "quickCondition": "Dampak nyata memerlukan data tentang seluruh hubungan dan kondisi ekosistem.",
+      "conditionSpeech": "Dampak nyata memerlukan data tentang seluruh hubungan dan kondisi ekosistem.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ikuti panah pertama dari daun.",
+          "why": "Panah dari daun menuju ulat menunjukkan ulat memakan daun dalam rantai yang diberikan.",
+          "speech": "Panah dari daun menuju ulat menunjukkan ulat memakan daun dalam rantai yang diberikan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-siklus-air",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Perjalanan air dalam siklus",
+      "prompt": "Proses air cair di permukaan berubah menjadi uap disebut …",
+      "options": [
+        "Penguapan",
+        "Kondensasi",
+        "Pembekuan",
+        "Presipitasi"
+      ],
+      "answer": "A",
+      "general": [
+        "Penguapan adalah perubahan air cair menjadi uap; kondensasi berlangsung sebaliknya."
+      ],
+      "quick": [
+        "Cair ke gas berarti penguapan."
+      ],
+      "quickCondition": "Kecepatan tiap proses bergantung pada kondisi lingkungan.",
+      "conditionSpeech": "Kecepatan tiap proses bergantung pada kondisi lingkungan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cair ke gas berarti penguapan.",
+          "why": "Penguapan adalah perubahan air cair menjadi uap; kondensasi berlangsung sebaliknya.",
+          "speech": "Penguapan adalah perubahan air cair menjadi uap; kondensasi berlangsung sebaliknya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-fotosintesis-respirasi",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Fotosintesis dan respirasi sel",
+      "prompt": "Pernyataan mana benar untuk tumbuhan?",
+      "options": [
+        "Tumbuhan tidak pernah menggunakan energi.",
+        "Tumbuhan juga melakukan respirasi sel.",
+        "Fotosintesis dan respirasi adalah reaksi identik.",
+        "Respirasi hanya terjadi pada hewan."
+      ],
+      "answer": "B",
+      "general": [
+        "Sel tumbuhan melakukan respirasi untuk memperoleh energi yang dapat dipakai."
+      ],
+      "quick": [
+        "Jangan membatasi respirasi hanya pada hewan."
+      ],
+      "quickCondition": "Penjelasan ini menyederhanakan proses biokimia yang memiliki banyak tahap.",
+      "conditionSpeech": "Penjelasan ini menyederhanakan proses biokimia yang memiliki banyak tahap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jangan membatasi respirasi hanya pada hewan.",
+          "why": "Sel tumbuhan melakukan respirasi untuk memperoleh energi yang dapat dipakai.",
+          "speech": "Sel tumbuhan melakukan respirasi untuk memperoleh energi yang dapat dipakai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-mikroorganisme",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Mikroorganisme di sekitar kita",
+      "prompt": "Apa peran ragi pada adonan roti?",
+      "options": [
+        "Mengubah semua air menjadi garam",
+        "Menjamin semua makanan aman",
+        "Menghilangkan seluruh udara dari adonan",
+        "Menghasilkan gas karbon dioksida yang membantu adonan mengembang"
+      ],
+      "answer": "D",
+      "general": [
+        "Fermentasi oleh ragi menghasilkan gas yang terperangkap dalam adonan."
+      ],
+      "quick": [
+        "Hubungkan fermentasi ragi dengan gas yang terbentuk."
+      ],
+      "quickCondition": "Keamanan pangan memerlukan penanganan dan panduan yang sesuai, bukan penilaian dari bacaan singkat.",
+      "conditionSpeech": "Keamanan pangan memerlukan penanganan dan panduan yang sesuai, bukan penilaian dari bacaan singkat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan fermentasi ragi dengan gas yang terbentuk.",
+          "why": "Fermentasi oleh ragi menghasilkan gas yang terperangkap dalam adonan.",
+          "speech": "Fermentasi oleh ragi menghasilkan gas yang terperangkap dalam adonan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-variabel-eksperimen",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Variabel dalam percobaan",
+      "prompt": "Siswa mengubah jumlah air dan mengukur pertumbuhan tanaman. Apa variabel bebasnya?",
+      "options": [
+        "Tinggi tanaman yang diukur",
+        "Hasil kesimpulan",
+        "Jumlah air",
+        "Nama siswa"
+      ],
+      "answer": "C",
+      "general": [
+        "Jumlah air adalah faktor yang sengaja diubah; pertumbuhan merupakan hasil pengukuran."
+      ],
+      "quick": [
+        "Cari faktor yang sengaja diubah."
+      ],
+      "quickCondition": "Hubungan sebab memerlukan rancangan yang memadai dan penilaian faktor pengganggu.",
+      "conditionSpeech": "Hubungan sebab memerlukan rancangan yang memadai dan penilaian faktor pengganggu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari faktor yang sengaja diubah.",
+          "why": "Jumlah air adalah faktor yang sengaja diubah; pertumbuhan merupakan hasil pengukuran.",
+          "speech": "Jumlah air adalah faktor yang sengaja diubah; pertumbuhan merupakan hasil pengukuran."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-cuaca-iklim",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Cuaca berbeda dari iklim",
+      "prompt": "Pernyataan mana paling langsung menggambarkan cuaca?",
+      "options": [
+        "Suhu sore ini di kota A adalah 30 derajat Celsius.",
+        "Rata-rata suhu kota A selama puluhan tahun",
+        "Pola musim suatu wilayah selama periode panjang",
+        "Rata-rata hujan tahunan selama beberapa dekade"
+      ],
+      "answer": "A",
+      "general": [
+        "Pengamatan suhu sore ini menunjukkan kondisi pada waktu dan tempat tertentu."
+      ],
+      "quick": [
+        "Cari informasi untuk waktu singkat dan lokasi tertentu."
+      ],
+      "quickCondition": "Kesimpulan iklim memerlukan data jangka panjang dan metode yang sesuai.",
+      "conditionSpeech": "Kesimpulan iklim memerlukan data jangka panjang dan metode yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari informasi untuk waktu singkat dan lokasi tertentu.",
+          "why": "Pengamatan suhu sore ini menunjukkan kondisi pada waktu dan tempat tertentu.",
+          "speech": "Pengamatan suhu sore ini menunjukkan kondisi pada waktu dan tempat tertentu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-dampak-pilihan",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Menimbang dampak pilihan",
+      "prompt": "Untuk membandingkan dua tas belanja, informasi mana paling relevan?",
+      "options": [
+        "Bahan dan perkiraan jumlah pemakaian masing-masing tas",
+        "Warna favorit penjual",
+        "Jumlah huruf pada merek",
+        "Harga tanpa informasi lain sebagai satu-satunya ukuran dampak"
+      ],
+      "answer": "A",
+      "general": [
+        "Bahan dan frekuensi pemakaian relevan terhadap perbandingan dampak; data lain masih mungkin diperlukan."
+      ],
+      "quick": [
+        "Bandingkan fungsi dan cara pakainya."
+      ],
+      "quickCondition": "Dampak bergantung pada konteks, penggunaan, dan data setempat.",
+      "conditionSpeech": "Dampak bergantung pada konteks, penggunaan, dan data setempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan fungsi dan cara pakainya.",
+          "why": "Bahan dan frekuensi pemakaian relevan terhadap perbandingan dampak; data lain masih mungkin diperlukan.",
+          "speech": "Bahan dan frekuensi pemakaian relevan terhadap perbandingan dampak; data lain masih mungkin diperlukan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-keanekaragaman",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "topic": "Mengenal keanekaragaman hayati",
+      "prompt": "Keanekaragaman hayati mencakup …",
+      "options": [
+        "Hanya jumlah individu satu jenis",
+        "Hanya tumbuhan yang terlihat",
+        "Hanya warna daun",
+        "Variasi gen, spesies, dan ekosistem"
+      ],
+      "answer": "D",
+      "general": [
+        "Keanekaragaman hayati mencakup beberapa tingkat, termasuk variasi gen, spesies, dan ekosistem."
+      ],
+      "quick": [
+        "Ingat tiga tingkat: gen, spesies, ekosistem."
+      ],
+      "quickCondition": "Penilaian konservasi memerlukan data dan keahlian sesuai lokasi.",
+      "conditionSpeech": "Penilaian konservasi memerlukan data dan keahlian sesuai lokasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ingat tiga tingkat: gen, spesies, ekosistem.",
+          "why": "Keanekaragaman hayati mencakup beberapa tingkat, termasuk variasi gen, spesies, dan ekosistem.",
+          "speech": "Keanekaragaman hayati mencakup beberapa tingkat, termasuk variasi gen, spesies, dan ekosistem."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-ide-pokok",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Menemukan gagasan utama",
+      "prompt": "“Bus sekolah mengurangi perjalanan kendaraan pribadi. Bus juga membantu siswa mencapai sekolah.” Gagasan utamanya?",
+      "options": [
+        "Warna kendaraan pribadi",
+        "Cara membuat bus",
+        "Semua siswa punya kendaraan pribadi",
+        "Manfaat bus sekolah"
+      ],
+      "answer": "D",
+      "general": [
+        "Kedua kalimat menjelaskan manfaat bus sekolah dari sisi perjalanan dan akses."
+      ],
+      "quick": [
+        "Cari payung yang mencakup kedua manfaat."
+      ],
+      "quickCondition": "Gagasan utama harus didukung isi, bukan asumsi di luar paragraf.",
+      "conditionSpeech": "Gagasan utama harus didukung isi, bukan asumsi di luar paragraf.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari payung yang mencakup kedua manfaat.",
+          "why": "Kedua kalimat menjelaskan manfaat bus sekolah dari sisi perjalanan dan akses.",
+          "speech": "Kedua kalimat menjelaskan manfaat bus sekolah dari sisi perjalanan dan akses."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-rincian-pendukung",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Mencari rincian pendukung",
+      "prompt": "“Taman lebih teduh. Dua pohon besar ditanam di sisi timur.” Rincian yang tertulis adalah …",
+      "options": [
+        "Seluruh kota menanam pohon.",
+        "Taman selalu sejuk.",
+        "Dua pohon besar ditanam di sisi timur.",
+        "Tidak ada pohon di taman."
+      ],
+      "answer": "C",
+      "general": [
+        "Kalimat kedua memberikan rincian jumlah dan lokasi pohon."
+      ],
+      "quick": [
+        "Cari keterangan yang dinyatakan secara langsung."
+      ],
+      "quickCondition": "Gunakan hanya informasi yang tersedia dalam teks.",
+      "conditionSpeech": "Gunakan hanya informasi yang tersedia dalam teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari keterangan yang dinyatakan secara langsung.",
+          "why": "Kalimat kedua memberikan rincian jumlah dan lokasi pohon.",
+          "speech": "Kalimat kedua memberikan rincian jumlah dan lokasi pohon."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-inferensi",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Menyimpulkan secara terbatas",
+      "prompt": "“Perpustakaan tutup pukul 16.00. Dani tiba pukul 16.30.” Jika jadwal berlaku, apa simpulannya?",
+      "options": [
+        "Dani pasti meminjam buku.",
+        "Perpustakaan buka sepanjang malam.",
+        "Dani tiba sebelum jam tutup.",
+        "Dani tiba setelah jam tutup."
+      ],
+      "answer": "D",
+      "general": [
+        "Pukul 16.30 lebih lambat daripada pukul 16.00, sehingga Dani tiba setelah jam tutup yang disebut."
+      ],
+      "quick": [
+        "Bandingkan waktu dalam teks."
+      ],
+      "quickCondition": "Kesimpulan terbatas pada informasi dan asumsi yang diberikan.",
+      "conditionSpeech": "Kesimpulan terbatas pada informasi dan asumsi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan waktu dalam teks.",
+          "why": "Pukul 16.30 lebih lambat daripada pukul 16.00, sehingga Dani tiba setelah jam tutup yang disebut.",
+          "speech": "Pukul 16.30 lebih lambat daripada pukul 16.00, sehingga Dani tiba setelah jam tutup yang disebut."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-makna-konteks",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Menebak makna kata dari konteks",
+      "prompt": "“Suasana rapat mulai mencair setelah peserta bercanda.” Makna mencair dalam kalimat itu adalah …",
+      "options": [
+        "Menjadi lebih santai",
+        "Berubah menjadi air",
+        "Bertambah dingin",
+        "Berhenti selamanya"
+      ],
+      "answer": "A",
+      "general": [
+        "Konteks suasana rapat dan bercanda menunjukkan makna kiasan menjadi lebih santai."
+      ],
+      "quick": [
+        "Periksa apakah kata itu dipakai secara harfiah atau kiasan."
+      ],
+      "quickCondition": "Konteks bisa tidak cukup; gunakan kamus atau sumber tambahan bila perlu.",
+      "conditionSpeech": "Konteks bisa tidak cukup; gunakan kamus atau sumber tambahan bila perlu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa apakah kata itu dipakai secara harfiah atau kiasan.",
+          "why": "Konteks suasana rapat dan bercanda menunjukkan makna kiasan menjadi lebih santai.",
+          "speech": "Konteks suasana rapat dan bercanda menunjukkan makna kiasan menjadi lebih santai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-rujukan-kata",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Menelusuri kata rujukan",
+      "prompt": "“Tim membuat poster. Mereka memasangnya di aula.” Kata mereka merujuk pada …",
+      "options": [
+        "Poster",
+        "Aula",
+        "Tim",
+        "Warna poster"
+      ],
+      "answer": "C",
+      "general": [
+        "Mereka merujuk pada orang-orang dalam tim yang membuat dan memasang poster."
+      ],
+      "quick": [
+        "Cari pelaku jamak yang masuk akal."
+      ],
+      "quickCondition": "Rujukan harus konsisten dengan konteks dan tidak selalu tunggal jika kalimat ambigu.",
+      "conditionSpeech": "Rujukan harus konsisten dengan konteks dan tidak selalu tunggal jika kalimat ambigu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari pelaku jamak yang masuk akal.",
+          "why": "Mereka merujuk pada orang-orang dalam tim yang membuat dan memasang poster.",
+          "speech": "Mereka merujuk pada orang-orang dalam tim yang membuat dan memasang poster."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-konjungsi",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Hubungan antarkalimat",
+      "prompt": "“Budi sudah berlatih, … ia masih perlu memperbaiki servis.” Penghubung yang tepat?",
+      "options": [
+        "tetapi",
+        "karena itu",
+        "sehingga",
+        "agar"
+      ],
+      "answer": "A",
+      "general": [
+        "Kedua bagian menyatakan keadaan yang berlawanan dengan harapan; tetapi menandai pertentangan."
+      ],
+      "quick": [
+        "Cari hubungan pertentangan antara dua bagian."
+      ],
+      "quickCondition": "Tanda baca dan bentuk kalimat juga perlu disesuaikan.",
+      "conditionSpeech": "Tanda baca dan bentuk kalimat juga perlu disesuaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari hubungan pertentangan antara dua bagian.",
+          "why": "Kedua bagian menyatakan keadaan yang berlawanan dengan harapan; tetapi menandai pertentangan.",
+          "speech": "Kedua bagian menyatakan keadaan yang berlawanan dengan harapan; tetapi menandai pertentangan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-parafrasa",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Parafrasa tanpa mengubah makna",
+      "prompt": "Parafrasa mana mempertahankan makna “Sebagian siswa membawa bekal”?",
+      "options": [
+        "Semua siswa membawa bekal.",
+        "Beberapa siswa membawa makanan dari rumah.",
+        "Tidak ada siswa membawa bekal.",
+        "Semua siswa membeli makanan."
+      ],
+      "answer": "B",
+      "general": [
+        "Sebagian dan beberapa menunjukkan cakupan yang sepadan; pilihan lain mengubah cakupan atau isi."
+      ],
+      "quick": [
+        "Jangan mengubah sebagian menjadi semua."
+      ],
+      "quickCondition": "Aturan sitasi dan hak pakai harus mengikuti konteks dan pedoman yang berlaku.",
+      "conditionSpeech": "Aturan sitasi dan hak pakai harus mengikuti konteks dan pedoman yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jangan mengubah sebagian menjadi semua.",
+          "why": "Sebagian dan beberapa menunjukkan cakupan yang sepadan; pilihan lain mengubah cakupan atau isi.",
+          "speech": "Sebagian dan beberapa menunjukkan cakupan yang sepadan; pilihan lain mengubah cakupan atau isi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-kalimat-efektif",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "topic": "Menyunting kalimat agar jelas",
+      "prompt": "Kalimat mana lebih ringkas tanpa mengubah maksud?",
+      "options": [
+        "Para peserta-peserta masuk ke aula.",
+        "Para peserta masuk ke aula ke aula.",
+        "Para peserta masuk ke aula.",
+        "Masuk karena agar."
+      ],
+      "answer": "C",
+      "general": [
+        "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat."
+      ],
+      "quick": [
+        "Hilangkan pengulangan yang tidak menambah makna."
+      ],
+      "quickCondition": "Pilihan gaya tetap bergantung pada konteks dan pedoman bahasa yang digunakan.",
+      "conditionSpeech": "Pilihan gaya tetap bergantung pada konteks dan pedoman bahasa yang digunakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hilangkan pengulangan yang tidak menambah makna.",
+          "why": "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat.",
+          "speech": "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-tautan-mencurigakan",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Mengenali upaya phishing",
+      "prompt": "Pesan tak dikenal meminta kode masuk sekali pakai. Apa yang paling aman?",
+      "options": [
+        "Mengirim kode agar cepat selesai",
+        "Meneruskan kode ke grup",
+        "Memasukkan kode pada semua tautan",
+        "Tidak memberikan kode dan memeriksa melalui kanal resmi yang dikenal"
+      ],
+      "answer": "D",
+      "general": [
+        "Kode sekali pakai dapat dipakai untuk masuk; verifikasi permintaan melalui kanal yang dikenal."
+      ],
+      "quick": [
+        "Kode masuk bersifat rahasia meskipun pesan terasa mendesak."
+      ],
+      "quickCondition": "Langkah keamanan bergantung pada layanan; jika terlanjur membagikan kode, segera hubungi dukungan resmi.",
+      "conditionSpeech": "Langkah keamanan bergantung pada layanan; jika terlanjur membagikan kode, segera hubungi dukungan resmi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kode masuk bersifat rahasia meskipun pesan terasa mendesak.",
+          "why": "Kode sekali pakai dapat dipakai untuk masuk; verifikasi permintaan melalui kanal yang dikenal.",
+          "speech": "Kode sekali pakai dapat dipakai untuk masuk; verifikasi permintaan melalui kanal yang dikenal."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-kata-sandi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Menjaga akun dengan kata sandi unik",
+      "prompt": "Apa manfaat kata sandi unik untuk tiap akun?",
+      "options": [
+        "Semua perangkat menjadi kebal masalah keamanan.",
+        "Kebocoran satu kata sandi tidak langsung membuka akun lain yang memakai kata sandi berbeda.",
+        "Kode verifikasi boleh dibagikan.",
+        "Tidak perlu memperbarui akun yang bocor."
+      ],
+      "answer": "B",
+      "general": [
+        "Kata sandi yang berbeda mengurangi dampak penggunaan ulang kredensial yang bocor."
+      ],
+      "quick": [
+        "Pisahkan rahasia tiap layanan."
+      ],
+      "quickCondition": "Ikuti petunjuk keamanan resmi layanan dan jangan simpan rahasia pada perangkat bersama.",
+      "conditionSpeech": "Ikuti petunjuk keamanan resmi layanan dan jangan simpan rahasia pada perangkat bersama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan rahasia tiap layanan.",
+          "why": "Kata sandi yang berbeda mengurangi dampak penggunaan ulang kredensial yang bocor.",
+          "speech": "Kata sandi yang berbeda mengurangi dampak penggunaan ulang kredensial yang bocor."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-jejak-digital",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Memikirkan jejak digital",
+      "prompt": "Sebelum mengunggah foto teman, apa yang sebaiknya dilakukan?",
+      "options": [
+        "Meminta persetujuan teman untuk penggunaan tersebut",
+        "Mengunggah tanpa memberi tahu",
+        "Membagikan data lokasi dan nomor telepon teman",
+        "Menganggap semua foto bebas dipakai"
+      ],
+      "answer": "A",
+      "general": [
+        "Foto melibatkan orang lain, sehingga meminta izin dan menghormati pilihannya merupakan langkah penting."
+      ],
+      "quick": [
+        "Tanyakan izin orang yang terlibat."
+      ],
+      "quickCondition": "Aturan dan risiko bergantung pada layanan dan situasi; perlindungan anak perlu perhatian khusus.",
+      "conditionSpeech": "Aturan dan risiko bergantung pada layanan dan situasi; perlindungan anak perlu perhatian khusus.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan izin orang yang terlibat.",
+          "why": "Foto melibatkan orang lain, sehingga meminta izin dan menghormati pilihannya merupakan langkah penting.",
+          "speech": "Foto melibatkan orang lain, sehingga meminta izin dan menghormati pilihannya merupakan langkah penting."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-rekomendasi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Bagaimana umpan rekomendasi bekerja",
+      "prompt": "Mengapa sebuah unggahan yang sering muncul tetap perlu diverifikasi?",
+      "options": [
+        "Semua rekomendasi pasti salah.",
+        "Jumlah tayangan selalu membuktikan kebenaran.",
+        "Frekuensi rekomendasi bukan bukti bahwa isinya benar.",
+        "Sumber tidak penting di internet."
+      ],
+      "answer": "C",
+      "general": [
+        "Urutan rekomendasi dan kebenaran isi adalah hal berbeda; klaim tetap perlu diperiksa."
+      ],
+      "quick": [
+        "Jangan samakan sering muncul dengan terbukti benar."
+      ],
+      "quickCondition": "Cara kerja spesifik perlu diperiksa pada penjelasan dan pengaturan layanan masing-masing.",
+      "conditionSpeech": "Cara kerja spesifik perlu diperiksa pada penjelasan dan pengaturan layanan masing-masing.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jangan samakan sering muncul dengan terbukti benar.",
+          "why": "Urutan rekomendasi dan kebenaran isi adalah hal berbeda; klaim tetap perlu diperiksa.",
+          "speech": "Urutan rekomendasi dan kebenaran isi adalah hal berbeda; klaim tetap perlu diperiksa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-ai-kritis",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Menggunakan AI dengan kritis",
+      "prompt": "AI memberikan jawaban yang tampak meyakinkan. Apa tindakan paling bertanggung jawab?",
+      "options": [
+        "Menganggap semua jawaban AI pasti benar",
+        "Memeriksa fakta dan sumber sebelum menggunakannya",
+        "Memasukkan kata sandi untuk memastikan jawaban",
+        "Menyebarkan tanpa membaca"
+      ],
+      "answer": "B",
+      "general": [
+        "AI dapat keliru; verifikasi independen membantu menemukan kesalahan atau sumber yang tidak ada."
+      ],
+      "quick": [
+        "Periksa isi dan sumber, bukan tingkat keyakinan bahasanya."
+      ],
+      "quickCondition": "Kelayakan penggunaan bergantung pada tugas, layanan, dan aturan privasi yang berlaku.",
+      "conditionSpeech": "Kelayakan penggunaan bergantung pada tugas, layanan, dan aturan privasi yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa isi dan sumber, bukan tingkat keyakinan bahasanya.",
+          "why": "AI dapat keliru; verifikasi independen membantu menemukan kesalahan atau sumber yang tidak ada.",
+          "speech": "AI dapat keliru; verifikasi independen membantu menemukan kesalahan atau sumber yang tidak ada."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-atribusi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Menghargai karya dan sumber",
+      "prompt": "Apa yang perlu diperiksa selain mencantumkan nama pembuat gambar?",
+      "options": [
+        "Hanya warna gambar",
+        "Apakah gambar muncul pertama dalam pencarian",
+        "Jumlah pengikut pembuat sebagai izin",
+        "Izin atau lisensi untuk penggunaan yang direncanakan"
+      ],
+      "answer": "D",
+      "general": [
+        "Atribusi mengidentifikasi pembuat, sedangkan hak untuk memakai karya memerlukan dasar yang sesuai."
+      ],
+      "quick": [
+        "Atribusi dan izin adalah dua hal berbeda."
+      ],
+      "quickCondition": "Penerapan hak cipta dan pengecualian bergantung pada konteks dan aturan yang berlaku.",
+      "conditionSpeech": "Penerapan hak cipta dan pengecualian bergantung pada konteks dan aturan yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Atribusi dan izin adalah dua hal berbeda.",
+          "why": "Atribusi mengidentifikasi pembuat, sedangkan hak untuk memakai karya memerlukan dasar yang sesuai.",
+          "speech": "Atribusi mengidentifikasi pembuat, sedangkan hak untuk memakai karya memerlukan dasar yang sesuai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-diskusi-sopan",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Berdiskusi tanpa menyerang orang",
+      "prompt": "Tanggapan mana membahas gagasan secara konstruktif?",
+      "options": [
+        "Kamu pasti bodoh.",
+        "Pendapatmu salah karena aku tidak suka kamu.",
+        "Apa data yang mendukung usulan itu? Mari kita bandingkan.",
+        "Tidak perlu mendengar alasan siapa pun."
+      ],
+      "answer": "C",
+      "general": [
+        "Pertanyaan tersebut meminta alasan dan membuka kesempatan membandingkan bukti tanpa menyerang pribadi."
+      ],
+      "quick": [
+        "Cari tanggapan yang menilai alasan, bukan menghina orang."
+      ],
+      "quickCondition": "Penanganan perundungan atau ancaman memerlukan bantuan dan prosedur yang sesuai.",
+      "conditionSpeech": "Penanganan perundungan atau ancaman memerlukan bantuan dan prosedur yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari tanggapan yang menilai alasan, bukan menghina orang.",
+          "why": "Pertanyaan tersebut meminta alasan dan membuka kesempatan membandingkan bukti tanpa menyerang pribadi.",
+          "speech": "Pertanyaan tersebut meminta alasan dan membuka kesempatan membandingkan bukti tanpa menyerang pribadi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-soal-izin-data",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "topic": "Berbagi data seperlunya",
+      "prompt": "Formulir komunitas meminta kata sandi email untuk mendaftar. Langkah paling aman?",
+      "options": [
+        "Memberikan kata sandi kepada semua admin grup",
+        "Tidak membagikan kata sandi dan memverifikasi permintaan melalui kanal resmi",
+        "Memposting kata sandi di komentar",
+        "Menggunakan kata sandi teman"
+      ],
+      "answer": "B",
+      "general": [
+        "Kata sandi adalah rahasia akun dan tidak diperlukan sebagai informasi pendaftaran biasa."
+      ],
+      "quick": [
+        "Jangan bagikan rahasia akun; verifikasi permintaan."
+      ],
+      "quickCondition": "Kewajiban perlindungan data dan persetujuan anak harus dinilai sesuai hukum dan situasi.",
+      "conditionSpeech": "Kewajiban perlindungan data dan persetujuan anak harus dinilai sesuai hukum dan situasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jangan bagikan rahasia akun; verifikasi permintaan.",
+          "why": "Kata sandi adalah rahasia akun dan tidak diperlukan sebagai informasi pendaftaran biasa.",
+          "speech": "Kata sandi adalah rahasia akun dan tidak diperlukan sebagai informasi pendaftaran biasa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-modus-tollens",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Menarik kontraposisi",
+      "prompt": "Jika peserta terdaftar, namanya ada dalam daftar. Nama Sari tidak ada dalam daftar. Kesimpulan yang mengikuti?",
+      "options": [
+        "Sari pasti terdaftar.",
+        "Semua orang terdaftar.",
+        "Sari tidak terdaftar.",
+        "Daftar tidak memiliki nama."
+      ],
+      "answer": "C",
+      "general": [
+        "Terdaftar mengakibatkan nama ada; nama tidak ada berarti Sari tidak terdaftar menurut kontraposisi."
+      ],
+      "quick": [
+        "Tidak ada akibat berarti tidak ada syarat yang cukup menurut premis."
+      ],
+      "quickCondition": "Kesimpulan berlaku bila premis implikasi dan fakta yang diberikan benar.",
+      "conditionSpeech": "Kesimpulan berlaku bila premis implikasi dan fakta yang diberikan benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tidak ada akibat berarti tidak ada syarat yang cukup menurut premis.",
+          "why": "Terdaftar mengakibatkan nama ada; nama tidak ada berarti Sari tidak terdaftar menurut kontraposisi.",
+          "speech": "Terdaftar mengakibatkan nama ada; nama tidak ada berarti Sari tidak terdaftar menurut kontraposisi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-rantai-implikasi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Rantai syarat logis",
+      "prompt": "Jika lulus pelatihan, Dina mendapat kartu. Jika mendapat kartu, Dina boleh masuk ruang praktik. Dina lulus pelatihan. Kesimpulannya?",
+      "options": [
+        "Dina pasti tidak mendapat kartu.",
+        "Semua orang boleh masuk.",
+        "Dina belum mengikuti pelatihan.",
+        "Dina boleh masuk ruang praktik."
+      ],
+      "answer": "D",
+      "general": [
+        "Kelulusan memberi kartu, dan kartu memberi izin masuk; rantai kedua implikasi menghasilkan izin masuk."
+      ],
+      "quick": [
+        "Ikuti panah dari lulus ke kartu ke izin masuk."
+      ],
+      "quickCondition": "Kesimpulan mengikuti bentuk premis yang diberikan, bukan hubungan lain yang tidak disebut.",
+      "conditionSpeech": "Kesimpulan mengikuti bentuk premis yang diberikan, bukan hubungan lain yang tidak disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ikuti panah dari lulus ke kartu ke izin masuk.",
+          "why": "Kelulusan memberi kartu, dan kartu memberi izin masuk; rantai kedua implikasi menghasilkan izin masuk.",
+          "speech": "Kelulusan memberi kartu, dan kartu memberi izin masuk; rantai kedua implikasi menghasilkan izin masuk."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-negasi-kuantor",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Menegasikan semua dan sebagian",
+      "prompt": "Negasi “Semua peserta membawa pensil” adalah …",
+      "options": [
+        "Ada peserta yang tidak membawa pensil.",
+        "Tidak ada peserta yang membawa pensil.",
+        "Semua peserta membawa pensil.",
+        "Ada peserta yang membawa pensil."
+      ],
+      "answer": "A",
+      "general": [
+        "Satu peserta tanpa pensil cukup membantah semua peserta membawa pensil; peserta lain masih dapat membawanya."
+      ],
+      "quick": [
+        "Satu pengecualian membantah pernyataan semua."
+      ],
+      "quickCondition": "Negasi harus mempertahankan kelompok dan sifat yang sama.",
+      "conditionSpeech": "Negasi harus mempertahankan kelompok dan sifat yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Satu pengecualian membantah pernyataan semua.",
+          "why": "Satu peserta tanpa pensil cukup membantah semua peserta membawa pensil; peserta lain masih dapat membawanya.",
+          "speech": "Satu peserta tanpa pensil cukup membantah semua peserta membawa pensil; peserta lain masih dapat membawanya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-pilihan-atau",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Membaca pilihan atau",
+      "prompt": "Sebuah kotak berisi pensil atau pulpen, setidaknya satu jenis. Tidak ada pensil. Apa yang pasti?",
+      "options": [
+        "Kotak kosong.",
+        "Ada pulpen di kotak.",
+        "Ada pensil dan pulpen.",
+        "Tidak ada pulpen."
+      ],
+      "answer": "B",
+      "general": [
+        "Karena setidaknya satu jenis ada dan pensil tidak ada, pulpen harus ada."
+      ],
+      "quick": [
+        "Hilangkan pilihan yang tidak ada; pilihan lain harus ada."
+      ],
+      "quickCondition": "Interpretasi atau mengikuti definisi yang dinyatakan dalam soal.",
+      "conditionSpeech": "Interpretasi atau mengikuti definisi yang dinyatakan dalam soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hilangkan pilihan yang tidak ada; pilihan lain harus ada.",
+          "why": "Karena setidaknya satu jenis ada dan pensil tidak ada, pulpen harus ada.",
+          "speech": "Karena setidaknya satu jenis ada dan pensil tidak ada, pulpen harus ada."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-asumsi-argumen",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Mencari asumsi yang diperlukan",
+      "prompt": "“Semua peserta menerima email, jadi semua peserta membaca pengumuman di email itu.” Asumsi yang diperlukan?",
+      "options": [
+        "Email selalu berwarna biru.",
+        "Semua peserta tinggal di kota yang sama.",
+        "Peserta yang menerima email membaca pengumumannya.",
+        "Tidak ada peserta menerima email."
+      ],
+      "answer": "C",
+      "general": [
+        "Penerimaan email saja tidak menjamin isinya dibaca; argumen memerlukan hubungan itu."
+      ],
+      "quick": [
+        "Uji celah antara menerima dan membaca."
+      ],
+      "quickCondition": "Uji asumsi dalam batas argumen, bukan dengan menambahkan fakta yang tidak ada.",
+      "conditionSpeech": "Uji asumsi dalam batas argumen, bukan dengan menambahkan fakta yang tidak ada.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Uji celah antara menerima dan membaca.",
+          "why": "Penerimaan email saja tidak menjamin isinya dibaca; argumen memerlukan hubungan itu.",
+          "speech": "Penerimaan email saja tidak menjamin isinya dibaca; argumen memerlukan hubungan itu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-memperlemah",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Memperlemah sebuah argumen",
+      "prompt": "Klaim: penjualan naik semata-mata karena poster baru. Fakta mana paling melemahkan?",
+      "options": [
+        "Poster berwarna hijau.",
+        "Pada saat yang sama toko mulai buka dua jam lebih lama.",
+        "Toko memiliki nama pendek.",
+        "Penjualan dicatat dalam tabel."
+      ],
+      "answer": "B",
+      "general": [
+        "Jam buka yang bertambah memberikan penjelasan alternatif untuk kenaikan penjualan."
+      ],
+      "quick": [
+        "Cari faktor lain yang dapat menjelaskan kenaikan."
+      ],
+      "quickCondition": "Kekuatan pelemahan bergantung pada informasi dan asumsi yang diberikan.",
+      "conditionSpeech": "Kekuatan pelemahan bergantung pada informasi dan asumsi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari faktor lain yang dapat menjelaskan kenaikan.",
+          "why": "Jam buka yang bertambah memberikan penjelasan alternatif untuk kenaikan penjualan.",
+          "speech": "Jam buka yang bertambah memberikan penjelasan alternatif untuk kenaikan penjualan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-memperkuat",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "topic": "Memperkuat dukungan argumen",
+      "prompt": "Klaim: petunjuk baru membantu siswa menemukan ruang. Fakta mana paling mendukung?",
+      "options": [
+        "Petunjuk baru dicetak hari Senin.",
+        "Kertas petunjuk berwarna putih.",
+        "Gedung memiliki banyak jendela.",
+        "Dalam uji sebanding, lebih sedikit siswa salah menuju ruang saat memakai petunjuk baru."
+      ],
+      "answer": "D",
+      "general": [
+        "Perbandingan yang mengukur kesalahan menemukan ruang berkaitan langsung dengan klaim."
+      ],
+      "quick": [
+        "Cari ukuran hasil yang sesuai dengan klaim."
+      ],
+      "quickCondition": "Nilai kekuatan bukti dengan memperhatikan desain dan faktor lain.",
+      "conditionSpeech": "Nilai kekuatan bukti dengan memperhatikan desain dan faktor lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari ukuran hasil yang sesuai dengan klaim.",
+          "why": "Perbandingan yang mengukur kesalahan menemukan ruang berkaitan langsung dengan klaim.",
+          "speech": "Perbandingan yang mengukur kesalahan menemukan ruang berkaitan langsung dengan klaim."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-makna-kontekstual",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Makna kata sesuai konteks",
+      "prompt": "“Masukan guru menjadi landasan perbaikan.” Makna landasan adalah …",
+      "options": [
+        "Atap",
+        "Hambatan",
+        "Dasar",
+        "Hiasan"
+      ],
+      "answer": "C",
+      "general": [
+        "Dalam konteks perbaikan, landasan berarti dasar yang menjadi pijakan."
+      ],
+      "quick": [
+        "Ganti dengan dasar dan periksa kesesuaian kalimat."
+      ],
+      "quickCondition": "Kata yang sama dapat memiliki makna berbeda pada konteks lain.",
+      "conditionSpeech": "Kata yang sama dapat memiliki makna berbeda pada konteks lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti dengan dasar dan periksa kesesuaian kalimat.",
+          "why": "Dalam konteks perbaikan, landasan berarti dasar yang menjadi pijakan.",
+          "speech": "Dalam konteks perbaikan, landasan berarti dasar yang menjadi pijakan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-kata-baku",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Memeriksa bentuk kata baku",
+      "prompt": "Kata baku dalam kalimat formal adalah …",
+      "options": [
+        "resiko",
+        "risiko",
+        "resikko",
+        "risikko"
+      ],
+      "answer": "B",
+      "general": [
+        "Bentuk baku yang digunakan adalah risiko."
+      ],
+      "quick": [
+        "Periksa ejaan dalam kamus, bukan hanya pelafalan."
+      ],
+      "quickCondition": "Gunakan pedoman bahasa yang berlaku pada konteks penulisan.",
+      "conditionSpeech": "Gunakan pedoman bahasa yang berlaku pada konteks penulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa ejaan dalam kamus, bukan hanya pelafalan.",
+          "why": "Bentuk baku yang digunakan adalah risiko.",
+          "speech": "Bentuk baku yang digunakan adalah risiko."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-hubungan-analogi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Membaca hubungan analogi",
+      "prompt": "Kuas : melukis = gunting : …",
+      "options": [
+        "memotong",
+        "mengukur suhu",
+        "menimbang",
+        "memasak air"
+      ],
+      "answer": "A",
+      "general": [
+        "Kuas digunakan untuk melukis dan gunting digunakan untuk memotong."
+      ],
+      "quick": [
+        "Cari fungsi dari alat, dengan urutan yang sama."
+      ],
+      "quickCondition": "Analogi mengikuti hubungan yang paling sesuai dengan pilihan dan konteks.",
+      "conditionSpeech": "Analogi mengikuti hubungan yang paling sesuai dengan pilihan dan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari fungsi dari alat, dengan urutan yang sama.",
+          "why": "Kuas digunakan untuk melukis dan gunting digunakan untuk memotong.",
+          "speech": "Kuas digunakan untuk melukis dan gunting digunakan untuk memotong."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-rujukan-frasa",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Menentukan acuan frasa",
+      "prompt": "“Panitia mengubah jadwal. Perubahan itu diumumkan pagi ini.” Perubahan itu merujuk pada …",
+      "options": [
+        "Pembuatan gedung baru",
+        "Penutupan seluruh sekolah",
+        "Perubahan jadwal oleh panitia",
+        "Kegiatan yang tidak disebut"
+      ],
+      "answer": "C",
+      "general": [
+        "Frasa perubahan itu merujuk pada perubahan jadwal yang baru dijelaskan."
+      ],
+      "quick": [
+        "Cari perubahan yang dinyatakan sebelumnya."
+      ],
+      "quickCondition": "Acuan harus cocok dengan struktur dan konteks teks.",
+      "conditionSpeech": "Acuan harus cocok dengan struktur dan konteks teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari perubahan yang dinyatakan sebelumnya.",
+          "why": "Frasa perubahan itu merujuk pada perubahan jadwal yang baru dijelaskan.",
+          "speech": "Frasa perubahan itu merujuk pada perubahan jadwal yang baru dijelaskan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-kelompok-kata",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Kelas dan fungsi kata",
+      "prompt": "Dalam kalimat “Siswa menulis ringkasan”, kata yang menyatakan tindakan adalah …",
+      "options": [
+        "menulis",
+        "siswa",
+        "ringkasan",
+        "yang"
+      ],
+      "answer": "A",
+      "general": [
+        "Menulis menyatakan tindakan yang dilakukan siswa; ringkasan adalah objeknya."
+      ],
+      "quick": [
+        "Tanyakan apa yang dilakukan siswa."
+      ],
+      "quickCondition": "Penjelasan ini menyederhanakan analisis tata bahasa yang lebih luas.",
+      "conditionSpeech": "Penjelasan ini menyederhanakan analisis tata bahasa yang lebih luas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan apa yang dilakukan siswa.",
+          "why": "Menulis menyatakan tindakan yang dilakukan siswa; ringkasan adalah objeknya.",
+          "speech": "Menulis menyatakan tindakan yang dilakukan siswa; ringkasan adalah objeknya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-hubungan-pernyataan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Membaca hubungan umum dan khusus",
+      "prompt": "“Transportasi umum membantu mobilitas. Bus membawa penumpang antarkawasan.” Kalimat kedua berfungsi sebagai …",
+      "options": [
+        "Contoh bentuk layanan transportasi umum",
+        "Bantahan bahwa bus membawa penumpang",
+        "Kesimpulan bahwa semua orang memiliki mobil",
+        "Informasi yang tidak berkaitan"
+      ],
+      "answer": "A",
+      "general": [
+        "Bus adalah contoh transportasi umum yang membantu perjalanan antarkawasan."
+      ],
+      "quick": [
+        "Hubungkan contoh bus dengan gagasan transportasi umum."
+      ],
+      "quickCondition": "Hubungan umum-khusus ditafsirkan dari keseluruhan konteks.",
+      "conditionSpeech": "Hubungan umum-khusus ditafsirkan dari keseluruhan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan contoh bus dengan gagasan transportasi umum.",
+          "why": "Bus adalah contoh transportasi umum yang membantu perjalanan antarkawasan.",
+          "speech": "Bus adalah contoh transportasi umum yang membantu perjalanan antarkawasan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-struktur-kalimat",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Melengkapi unsur kalimat",
+      "prompt": "Kalimat yang memiliki subjek dan predikat jelas adalah …",
+      "options": [
+        "Siswa membaca buku di perpustakaan.",
+        "Di perpustakaan para siswa.",
+        "Karena siswa di perpustakaan.",
+        "Yang di perpustakaan."
+      ],
+      "answer": "A",
+      "general": [
+        "Siswa adalah subjek dan membaca adalah predikat; pilihan lain belum menyatakan hubungan utuh dalam contoh."
+      ],
+      "quick": [
+        "Cari pelaku dan tindakan."
+      ],
+      "quickCondition": "Penilaian mengikuti ragam tulisan dan konteks yang diminta.",
+      "conditionSpeech": "Penilaian mengikuti ragam tulisan dan konteks yang diminta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari pelaku dan tindakan.",
+          "why": "Siswa adalah subjek dan membaca adalah predikat; pilihan lain belum menyatakan hubungan utuh dalam contoh.",
+          "speech": "Siswa adalah subjek dan membaca adalah predikat; pilihan lain belum menyatakan hubungan utuh dalam contoh."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-urutan-paragraf",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Menyusun urutan gagasan",
+      "prompt": "Urutkan kalimat: (1) Mereka kemudian mempresentasikan hasilnya. (2) Siswa melakukan pengamatan.",
+      "options": [
+        "2 lalu 1",
+        "1 lalu 2",
+        "Hanya 1",
+        "Hanya 2"
+      ],
+      "answer": "A",
+      "general": [
+        "Kalimat 2 memperkenalkan siswa dan kegiatan; mereka dan hasilnya pada kalimat 1 merujuk pada unsur itu."
+      ],
+      "quick": [
+        "Temukan kalimat yang memperkenalkan mereka dan hasil."
+      ],
+      "quickCondition": "Urutan terbaik mengikuti informasi yang tersedia; paragraf berbeda dapat memiliki lebih dari satu susunan.",
+      "conditionSpeech": "Urutan terbaik mengikuti informasi yang tersedia; paragraf berbeda dapat memiliki lebih dari satu susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Temukan kalimat yang memperkenalkan mereka dan hasil.",
+          "why": "Kalimat 2 memperkenalkan siswa dan kegiatan; mereka dan hasilnya pada kalimat 1 merujuk pada unsur itu.",
+          "speech": "Kalimat 2 memperkenalkan siswa dan kegiatan; mereka dan hasilnya pada kalimat 1 merujuk pada unsur itu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-penanda-kohesi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Kohesi rujukan dalam paragraf",
+      "prompt": "Kalimat “Dina menemui Sita ketika ia pulang” ambigu. Perbaikan jika yang pulang Sita?",
+      "options": [
+        "Dina menemui Sita ketika ia pulang.",
+        "Mereka menemui ketika.",
+        "Semua orang pulang sebelum Dina lahir.",
+        "Dina menemui Sita ketika Sita pulang."
+      ],
+      "answer": "D",
+      "general": [
+        "Mengulang nama Sita memperjelas siapa yang pulang tanpa menambah peristiwa baru."
+      ],
+      "quick": [
+        "Sebutkan nama orang yang dimaksud."
+      ],
+      "quickCondition": "Perbaikan harus sesuai maksud penulis dan konteks.",
+      "conditionSpeech": "Perbaikan harus sesuai maksud penulis dan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Sebutkan nama orang yang dimaksud.",
+          "why": "Mengulang nama Sita memperjelas siapa yang pulang tanpa menambah peristiwa baru.",
+          "speech": "Mengulang nama Sita memperjelas siapa yang pulang tanpa menambah peristiwa baru."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-tanda-baca",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Tanda baca pada pemerincian",
+      "prompt": "Manakah penulisan pemerincian yang jelas?",
+      "options": [
+        "Ia membawa buku, pena, dan penggaris.",
+        "Ia membawa, buku pena dan penggaris.",
+        "Ia, membawa buku pena dan penggaris.",
+        "Ia membawa buku pena, dan."
+      ],
+      "answer": "A",
+      "general": [
+        "Koma memisahkan unsur daftar, sedangkan predikat tetap terhubung dengan subjek."
+      ],
+      "quick": [
+        "Cari daftar tiga unsur dengan pemisah jelas."
+      ],
+      "quickCondition": "Ikuti pedoman ejaan yang berlaku untuk konteks tulisan.",
+      "conditionSpeech": "Ikuti pedoman ejaan yang berlaku untuk konteks tulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari daftar tiga unsur dengan pemisah jelas.",
+          "why": "Koma memisahkan unsur daftar, sedangkan predikat tetap terhubung dengan subjek.",
+          "speech": "Koma memisahkan unsur daftar, sedangkan predikat tetap terhubung dengan subjek."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-kalimat-tidak-relevan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Menjaga kepaduan paragraf",
+      "prompt": "Paragraf tentang cara merawat tanaman memuat satu kalimat tak terkait. Mana yang menyimpang?",
+      "options": [
+        "Tanaman disiram sesuai kebutuhannya.",
+        "Periksa kondisi tanah sebelum menyiram.",
+        "Letakkan tanaman sesuai kebutuhan cahaya.",
+        "Sepatu saya berwarna biru."
+      ],
+      "answer": "D",
+      "general": [
+        "Warna sepatu tidak membantu menjelaskan perawatan tanaman dalam paragraf ini."
+      ],
+      "quick": [
+        "Cari kalimat yang tidak mendukung topik perawatan tanaman."
+      ],
+      "quickCondition": "Keputusan penyuntingan tetap bergantung pada tujuan dan isi tulisan.",
+      "conditionSpeech": "Keputusan penyuntingan tetap bergantung pada tujuan dan isi tulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari kalimat yang tidak mendukung topik perawatan tanaman.",
+          "why": "Warna sepatu tidak membantu menjelaskan perawatan tanaman dalam paragraf ini.",
+          "speech": "Warna sepatu tidak membantu menjelaskan perawatan tanaman dalam paragraf ini."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-simpulan-paragraf",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Menulis simpulan yang sepadan",
+      "prompt": "“Sebagian peserta memilih kelas pagi; sisanya memilih kelas sore.” Simpulan yang tepat?",
+      "options": [
+        "Semua peserta memilih pagi.",
+        "Tidak ada peserta memilih sore.",
+        "Peserta terbagi antara kelas pagi dan kelas sore.",
+        "Semua peserta memilih kedua kelas."
+      ],
+      "answer": "C",
+      "general": [
+        "Informasi menyatakan sebagian memilih pagi dan sisanya sore, tanpa menyatakan semua memilih keduanya."
+      ],
+      "quick": [
+        "Jaga cakupan sebagian dan sisanya."
+      ],
+      "quickCondition": "Simpulan hanya mengikuti isi dan data yang tersedia.",
+      "conditionSpeech": "Simpulan hanya mengikuti isi dan data yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jaga cakupan sebagian dan sisanya.",
+          "why": "Informasi menyatakan sebagian memilih pagi dan sisanya sore, tanpa menyatakan semua memilih keduanya.",
+          "speech": "Informasi menyatakan sebagian memilih pagi dan sisanya sore, tanpa menyatakan semua memilih keduanya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-rasio-satuan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Menyederhanakan rasio",
+      "prompt": "Rasio pensil merah : biru = 3 : 2 dan total 25. Banyak pensil biru?",
+      "options": [
+        "5",
+        "15",
+        "20",
+        "10"
+      ],
+      "answer": "D",
+      "general": [
+        "Ada 5 bagian, masing-masing 5 pensil; biru 2 × 5 = 10."
+      ],
+      "quick": [
+        "Dua dari lima bagian total adalah biru."
+      ],
+      "quickCondition": "Pembagian total berlaku jika kelompok yang disebut mencakup seluruh total.",
+      "conditionSpeech": "Pembagian total berlaku jika kelompok yang disebut mencakup seluruh total.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Dua dari lima bagian total adalah biru.",
+          "why": "Ada 5 bagian, masing-masing 5 pensil; biru 2 × 5 = 10.",
+          "speech": "Ada 5 bagian, masing-masing 5 pensil; biru 2 × 5 = 10."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-diskon-berurutan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Diskon berturut-turut",
+      "prompt": "Harga Rp200.000 didiskon 50% lalu 10%. Harga akhir?",
+      "options": [
+        "Rp80.000",
+        "Rp90.000",
+        "Rp100.000",
+        "Rp120.000"
+      ],
+      "answer": "B",
+      "general": [
+        "Setelah diskon pertama menjadi Rp100.000; diskon kedua menyisakan 90%, yaitu Rp90.000."
+      ],
+      "quick": [
+        "Setengah dari 200.000 lalu ambil 90%."
+      ],
+      "quickCondition": "Asumsikan tidak ada biaya tambahan dan kedua diskon benar-benar diterapkan berurutan.",
+      "conditionSpeech": "Asumsikan tidak ada biaya tambahan dan kedua diskon benar-benar diterapkan berurutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Setengah dari 200.000 lalu ambil 90%.",
+          "why": "Setelah diskon pertama menjadi Rp100.000; diskon kedua menyisakan 90%, yaitu Rp90.000.",
+          "speech": "Setelah diskon pertama menjadi Rp100.000; diskon kedua menyisakan 90%, yaitu Rp90.000."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-persamaan-dua",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Persamaan dua variabel",
+      "prompt": "Jika a + b = 10 dan a − b = 4, nilai b adalah …",
+      "options": [
+        "2",
+        "4",
+        "7",
+        "3"
+      ],
+      "answer": "D",
+      "general": [
+        "Jumlah kedua persamaan memberi 2a = 14 sehingga a = 7 dan b = 3."
+      ],
+      "quick": [
+        "Jumlahkan untuk memperoleh a, lalu gunakan a + b = 10."
+      ],
+      "quickCondition": "Hasil harus memenuhi semua persamaan yang diberikan.",
+      "conditionSpeech": "Hasil harus memenuhi semua persamaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan untuk memperoleh a, lalu gunakan a + b = 10.",
+          "why": "Jumlah kedua persamaan memberi 2a = 14 sehingga a = 7 dan b = 3.",
+          "speech": "Jumlah kedua persamaan memberi 2a = 14 sehingga a = 7 dan b = 3."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-median-genap",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Median pada banyak data genap",
+      "prompt": "Median data 8, 2, 6, 4 adalah …",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "8"
+      ],
+      "answer": "C",
+      "general": [
+        "Urutannya 2, 4, 6, 8; median (4 + 6)/2 = 5."
+      ],
+      "quick": [
+        "Dua nilai tengah setelah diurutkan adalah 4 dan 6."
+      ],
+      "quickCondition": "Ini berlaku untuk median data tunggal yang diberikan, bukan semua tabel berkelompok.",
+      "conditionSpeech": "Ini berlaku untuk median data tunggal yang diberikan, bukan semua tabel berkelompok.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Dua nilai tengah setelah diurutkan adalah 4 dan 6.",
+          "why": "Urutannya 2, 4, 6, 8; median (4 + 6)/2 = 5.",
+          "speech": "Urutannya 2, 4, 6, 8; median (4 + 6)/2 = 5."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-peluang-komplemen",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Peluang melalui komplemen",
+      "prompt": "Satu dadu adil dilempar. Peluang tidak mendapat angka 6 adalah …",
+      "options": [
+        "1/6",
+        "5/6",
+        "1/2",
+        "6/5"
+      ],
+      "answer": "B",
+      "general": [
+        "Peluang mendapat 6 adalah 1/6; komplemennya 1 − 1/6 = 5/6."
+      ],
+      "quick": [
+        "Kurangi peluang angka 6 dari satu."
+      ],
+      "quickCondition": "Percobaan koin adil dan independen hanya asumsi pada contoh.",
+      "conditionSpeech": "Percobaan koin adil dan independen hanya asumsi pada contoh.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi peluang angka 6 dari satu.",
+          "why": "Peluang mendapat 6 adalah 1/6; komplemennya 1 − 1/6 = 5/6.",
+          "speech": "Peluang mendapat 6 adalah 1/6; komplemennya 1 − 1/6 = 5/6."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-perbandingan-kerja",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Laju kerja dan waktu",
+      "prompt": "Dua mesin identik masing-masing menyelesaikan satu pekerjaan dalam 6 jam. Bersama-sama, berapa waktu yang dibutuhkan?",
+      "options": [
+        "6 jam",
+        "12 jam",
+        "2 jam",
+        "3 jam"
+      ],
+      "answer": "D",
+      "general": [
+        "Setiap mesin bekerja 1/6 pekerjaan per jam; bersama 1/3 per jam, sehingga perlu 3 jam."
+      ],
+      "quick": [
+        "Dua mesin identik menggandakan laju dan membagi dua waktu."
+      ],
+      "quickCondition": "Asumsikan laju tetap, mulai bersama, dan pekerjaan dapat dibagi tanpa gangguan.",
+      "conditionSpeech": "Asumsikan laju tetap, mulai bersama, dan pekerjaan dapat dibagi tanpa gangguan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Dua mesin identik menggandakan laju dan membagi dua waktu.",
+          "why": "Setiap mesin bekerja 1/6 pekerjaan per jam; bersama 1/3 per jam, sehingga perlu 3 jam.",
+          "speech": "Setiap mesin bekerja 1/6 pekerjaan per jam; bersama 1/3 per jam, sehingga perlu 3 jam."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-tujuan-penulis",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Mengidentifikasi tujuan penulis",
+      "prompt": "“Matikan lampu saat ruangan tidak digunakan agar energi tidak terbuang.” Tujuan utama kalimat?",
+      "options": [
+        "Mengajak pembaca menghemat energi.",
+        "Menceritakan sejarah lampu.",
+        "Menjelaskan bentuk ruangan.",
+        "Membuktikan semua lampu rusak."
+      ],
+      "answer": "A",
+      "general": [
+        "Kata perintah matikan dan alasannya mengajak pembaca melakukan tindakan penghematan."
+      ],
+      "quick": [
+        "Cari tindakan yang dianjurkan kepada pembaca."
+      ],
+      "quickCondition": "Jawaban harus didukung oleh keseluruhan isi yang tersedia.",
+      "conditionSpeech": "Jawaban harus didukung oleh keseluruhan isi yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari tindakan yang dianjurkan kepada pembaca.",
+          "why": "Kata perintah matikan dan alasannya mengajak pembaca melakukan tindakan penghematan.",
+          "speech": "Kata perintah matikan dan alasannya mengajak pembaca melakukan tindakan penghematan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-fakta-dan-sikap",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Membedakan data dan sikap penulis",
+      "prompt": "Dalam “Ada 20 buku baru. Menurutku pilihan bukunya menarik”, bagian yang berupa pendapat adalah …",
+      "options": [
+        "Menurutku pilihan bukunya menarik.",
+        "Ada 20 buku baru.",
+        "Jumlahnya dua puluh.",
+        "Buku baru dapat dihitung."
+      ],
+      "answer": "A",
+      "general": [
+        "Kata menurutku dan menarik menyatakan penilaian penulis terhadap pilihan buku."
+      ],
+      "quick": [
+        "Cari penilaian subjektif yang dinyatakan penulis."
+      ],
+      "quickCondition": "Kecukupan bukti untuk suatu penilaian tetap perlu diperiksa.",
+      "conditionSpeech": "Kecukupan bukti untuk suatu penilaian tetap perlu diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari penilaian subjektif yang dinyatakan penulis.",
+          "why": "Kata menurutku dan menarik menyatakan penilaian penulis terhadap pilihan buku.",
+          "speech": "Kata menurutku dan menarik menyatakan penilaian penulis terhadap pilihan buku."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-simpulan-teks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Menarik simpulan dari dua informasi",
+      "prompt": "“Semua relawan memakai lencana. Tia adalah relawan.” Apa yang mengikuti?",
+      "options": [
+        "Semua pemakai lencana adalah relawan.",
+        "Tia memakai lencana.",
+        "Tia tidak memakai lencana.",
+        "Tidak ada relawan di acara itu."
+      ],
+      "answer": "B",
+      "general": [
+        "Tia termasuk kelompok relawan, dan semua relawan memakai lencana."
+      ],
+      "quick": [
+        "Terapkan aturan semua pada anggota yang disebut."
+      ],
+      "quickCondition": "Kesimpulan mengikuti premis soal jika premis-premis itu diasumsikan benar.",
+      "conditionSpeech": "Kesimpulan mengikuti premis soal jika premis-premis itu diasumsikan benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Terapkan aturan semua pada anggota yang disebut.",
+          "why": "Tia termasuk kelompok relawan, dan semua relawan memakai lencana.",
+          "speech": "Tia termasuk kelompok relawan, dan semua relawan memakai lencana."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-bukti-relevan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Menilai relevansi bukti teks",
+      "prompt": "Klaim: program menambah jumlah buku yang dipinjam. Data mana paling relevan?",
+      "options": [
+        "Warna dinding perpustakaan",
+        "Jumlah peminjaman sebelum dan sesudah program",
+        "Tinggi rak tanpa data peminjaman",
+        "Nama program"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlah peminjaman mengukur hal yang disebut pada klaim; faktor lain tetap perlu dinilai."
+      ],
+      "quick": [
+        "Cari angka peminjaman, bukan ciri ruangan."
+      ],
+      "quickCondition": "Mutu dan rancangan data tetap harus diperiksa.",
+      "conditionSpeech": "Mutu dan rancangan data tetap harus diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari angka peminjaman, bukan ciri ruangan.",
+          "why": "Jumlah peminjaman mengukur hal yang disebut pada klaim; faktor lain tetap perlu dinilai.",
+          "speech": "Jumlah peminjaman mengukur hal yang disebut pada klaim; faktor lain tetap perlu dinilai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-sudut-pandang",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Mengenali sudut pandang",
+      "prompt": "“Sebagai peminjam, saya berharap jam buka lebih panjang.” Perspektif yang jelas adalah …",
+      "options": [
+        "Pembangun jalan",
+        "Petani di luar kota",
+        "Penjual tiket kereta",
+        "Peminjam perpustakaan"
+      ],
+      "answer": "D",
+      "general": [
+        "Pembicara secara eksplisit menyebut dirinya sebagai peminjam dan membahas jam buka."
+      ],
+      "quick": [
+        "Gunakan identitas yang dinyatakan dalam teks."
+      ],
+      "quickCondition": "Jangan mengada-ada motif yang tidak didukung teks.",
+      "conditionSpeech": "Jangan mengada-ada motif yang tidak didukung teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan identitas yang dinyatakan dalam teks.",
+          "why": "Pembicara secara eksplisit menyebut dirinya sebagai peminjam dan membahas jam buka.",
+          "speech": "Pembicara secara eksplisit menyebut dirinya sebagai peminjam dan membahas jam buka."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-perbandingan-teks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Membandingkan dua teks",
+      "prompt": "Teks A menjelaskan cara menanam pohon; teks B menjelaskan cara menyiramnya. Persamaan keduanya?",
+      "options": [
+        "Keduanya pasti menjelaskan biaya bus.",
+        "Keduanya berkaitan dengan perawatan atau penanaman pohon.",
+        "Keduanya menyatakan pohon tidak butuh air.",
+        "Tidak ada topik yang berkaitan."
+      ],
+      "answer": "B",
+      "general": [
+        "Keduanya membahas kegiatan berkaitan dengan pohon, meski menekankan tahap yang berbeda."
+      ],
+      "quick": [
+        "Cari topik bersama tanpa menyamakan seluruh isi."
+      ],
+      "quickCondition": "Perbandingan bergantung pada teks lengkap yang tersedia.",
+      "conditionSpeech": "Perbandingan bergantung pada teks lengkap yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari topik bersama tanpa menyamakan seluruh isi.",
+          "why": "Keduanya membahas kegiatan berkaitan dengan pohon, meski menekankan tahap yang berbeda.",
+          "speech": "Keduanya membahas kegiatan berkaitan dengan pohon, meski menekankan tahap yang berbeda."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-main-idea",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: main idea",
+      "prompt": "Read: “The club meets every Friday. Members share books and discuss stories.” What is the main idea?",
+      "options": [
+        "The club sells cars.",
+        "The club shares and discusses books.",
+        "Members never meet.",
+        "The club meets only on Mondays."
+      ],
+      "answer": "B",
+      "general": [
+        "Teks menyebut klub bertemu dan berbagi serta mendiskusikan buku; pilihan lain bertentangan atau tidak terkait."
+      ],
+      "quick": [
+        "Cari gagasan yang menaungi kegiatan berbagi buku dan berdiskusi."
+      ],
+      "quickCondition": "Use only the information stated or reasonably supported in the text.",
+      "conditionSpeech": "Gunakan informasi yang dinyatakan atau didukung secara wajar oleh teks.",
+      "answerSpeech": "B, Klub berbagi dan mendiskusikan buku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari gagasan yang menaungi kegiatan berbagi buku dan berdiskusi.",
+          "why": "Teks menyebut klub bertemu dan berbagi serta mendiskusikan buku; pilihan lain bertentangan atau tidak terkait.",
+          "speech": "Teks menyebut klub bertemu dan berbagi serta mendiskusikan buku; pilihan lain bertentangan atau tidak terkait."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-reference-words",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: pronoun reference",
+      "prompt": "Read: “The students built a model. They displayed it in class.” What does “it” refer to?",
+      "options": [
+        "The class",
+        "The students",
+        "A teacher",
+        "The model"
+      ],
+      "answer": "D",
+      "general": [
+        "Model adalah benda yang dibuat dan ditampilkan; “it” merujuk pada model tersebut."
+      ],
+      "quick": [
+        "Ganti it dengan benda yang dibuat lalu ditampilkan."
+      ],
+      "quickCondition": "Choose a reference supported by the given context.",
+      "conditionSpeech": "Pilih rujukan yang didukung oleh konteks yang tersedia.",
+      "answerSpeech": "D, Model yang dibuat para siswa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti it dengan benda yang dibuat lalu ditampilkan.",
+          "why": "Model adalah benda yang dibuat dan ditampilkan; “it” merujuk pada model tersebut.",
+          "speech": "Model adalah benda yang dibuat dan ditampilkan; “it” merujuk pada model tersebut."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-english-inference",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: careful inference",
+      "prompt": "Read: “The museum closes at five. Hana arrives at six.” Assuming the schedule applies, what follows?",
+      "options": [
+        "Hana arrives before closing.",
+        "Hana certainly enters the museum.",
+        "Hana arrives after closing time.",
+        "The museum closes at seven."
+      ],
+      "answer": "C",
+      "general": [
+        "Pukul enam lebih lambat daripada pukul lima, sehingga Hana tiba setelah jam tutup yang disebut."
+      ],
+      "quick": [
+        "Bandingkan waktu kedatangan dan jam tutup."
+      ],
+      "quickCondition": "The strength of the inference depends on the information in the passage.",
+      "conditionSpeech": "Kekuatan simpulan bergantung pada informasi dalam bacaan.",
+      "answerSpeech": "C, Hana tiba setelah waktu tutup.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan waktu kedatangan dan jam tutup.",
+          "why": "Pukul enam lebih lambat daripada pukul lima, sehingga Hana tiba setelah jam tutup yang disebut.",
+          "speech": "Pukul enam lebih lambat daripada pukul lima, sehingga Hana tiba setelah jam tutup yang disebut."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-vocabulary-context",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: vocabulary in context",
+      "prompt": "Read: “The library is closed on Sunday but open on Monday.” What does “closed” mean here?",
+      "options": [
+        "Very crowded",
+        "Newly painted",
+        "Not open",
+        "Far away"
+      ],
+      "answer": "C",
+      "general": [
+        "Dalam konteks jam layanan, closed berarti tidak buka."
+      ],
+      "quick": [
+        "Bandingkan closed dengan open pada kalimat."
+      ],
+      "quickCondition": "Context may be ambiguous; use additional information when needed.",
+      "conditionSpeech": "Konteks dapat ambigu; gunakan informasi tambahan bila diperlukan.",
+      "answerSpeech": "C, Tidak buka.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan closed dengan open pada kalimat.",
+          "why": "Dalam konteks jam layanan, closed berarti tidak buka.",
+          "speech": "Dalam konteks jam layanan, closed berarti tidak buka."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-english-purpose",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: author purpose",
+      "prompt": "Read: “To plant a seed, place it in soil and water it gently.” What is the main purpose?",
+      "options": [
+        "To sell a car",
+        "To explain how to plant a seed",
+        "To report a football score",
+        "To argue that plants need no water"
+      ],
+      "answer": "B",
+      "general": [
+        "Kalimat memberikan langkah menanam benih, sehingga tujuannya menjelaskan cara melakukannya."
+      ],
+      "quick": [
+        "Cari kata kerja yang menunjukkan langkah-langkah."
+      ],
+      "quickCondition": "The answer depends on the passage provided, not on the author’s imagined private motives.",
+      "conditionSpeech": "Jawaban mengikuti teks yang tersedia, bukan dugaan tentang niat pribadi penulis.",
+      "answerSpeech": "B, Menjelaskan cara menanam benih.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari kata kerja yang menunjukkan langkah-langkah.",
+          "why": "Kalimat memberikan langkah menanam benih, sehingga tujuannya menjelaskan cara melakukannya.",
+          "speech": "Kalimat memberikan langkah menanam benih, sehingga tujuannya menjelaskan cara melakukannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-english-contrast",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "English reading: contrast signals",
+      "prompt": "Read: “The shop is small, but it offers many books.” What does “but” signal?",
+      "options": [
+        "A cause of rain",
+        "A contrast between size and selection",
+        "A sequence of three events",
+        "A claim that the shop has no books"
+      ],
+      "answer": "B",
+      "general": [
+        "But menghubungkan ukuran toko yang kecil dengan banyaknya buku yang tersedia sebagai pertentangan harapan."
+      ],
+      "quick": [
+        "Bandingkan small dengan many books."
+      ],
+      "quickCondition": "The precise relationship depends on the entire sentence.",
+      "conditionSpeech": "Hubungan tepatnya bergantung pada seluruh kalimat.",
+      "answerSpeech": "B, Pertentangan antara ukuran toko dan banyaknya pilihan buku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan small dengan many books.",
+          "why": "But menghubungkan ukuran toko yang kecil dengan banyaknya buku yang tersedia sebagai pertentangan harapan.",
+          "speech": "But menghubungkan ukuran toko yang kecil dengan banyaknya buku yang tersedia sebagai pertentangan harapan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-model-ongkir",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Membangun model biaya linear",
+      "prompt": "Biaya tetap Rp5.000 dan Rp3.000 per kilometer. Biaya untuk 4 kilometer adalah …",
+      "options": [
+        "Rp17.000",
+        "Rp12.000",
+        "Rp20.000",
+        "Rp32.000"
+      ],
+      "answer": "A",
+      "general": [
+        "5.000 + 3.000 × 4 = Rp17.000."
+      ],
+      "quick": [
+        "Tambahkan biaya tetap ke empat kali tarif per kilometer."
+      ],
+      "quickCondition": "Asumsikan tarif tetap dan tidak ada biaya tambahan.",
+      "conditionSpeech": "Asumsikan tarif tetap dan tidak ada biaya tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tambahkan biaya tetap ke empat kali tarif per kilometer.",
+          "why": "5.000 + 3.000 × 4 = Rp17.000.",
+          "speech": "5.000 + 3.000 × 4 = Rp17.000."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-skala-denah",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Skala pada denah",
+      "prompt": "Pada skala 1 : 200.000, jarak 2 cm mewakili …",
+      "options": [
+        "2 km",
+        "4 km",
+        "20 km",
+        "40 km"
+      ],
+      "answer": "B",
+      "general": [
+        "2 × 200.000 cm = 400.000 cm = 4 km."
+      ],
+      "quick": [
+        "Pada skala ini satu sentimeter mewakili dua kilometer."
+      ],
+      "quickCondition": "Skala harus berlaku seragam dan pengukuran panjang memakai satuan yang sama.",
+      "conditionSpeech": "Skala harus berlaku seragam dan pengukuran panjang memakai satuan yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pada skala ini satu sentimeter mewakili dua kilometer.",
+          "why": "2 × 200.000 cm = 400.000 cm = 4 km.",
+          "speech": "2 × 200.000 cm = 400.000 cm = 4 km."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-luas-konteks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Luas dan biaya per satuan",
+      "prompt": "Lantai 4 m × 3 m ditutup bahan Rp20.000 per m². Biaya tanpa sisa?",
+      "options": [
+        "Rp140.000",
+        "Rp240.000",
+        "Rp120.000",
+        "Rp700.000"
+      ],
+      "answer": "B",
+      "general": [
+        "Luas 4 × 3 = 12 m²; biaya 12 × 20.000 = Rp240.000."
+      ],
+      "quick": [
+        "Kalikan 12 m² dengan tarif per m²."
+      ],
+      "quickCondition": "Contoh mengabaikan celah, sisa potongan, dan biaya pemasangan.",
+      "conditionSpeech": "Contoh mengabaikan celah, sisa potongan, dan biaya pemasangan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan 12 m² dengan tarif per m².",
+          "why": "Luas 4 × 3 = 12 m²; biaya 12 × 20.000 = Rp240.000.",
+          "speech": "Luas 4 × 3 = 12 m²; biaya 12 × 20.000 = Rp240.000."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-grafik-perubahan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Laju perubahan pada tabel",
+      "prompt": "Jarak bertambah dari 20 km pada jam 1 menjadi 80 km pada jam 3. Kecepatan rata-rata dalam interval itu?",
+      "options": [
+        "20 km/jam",
+        "40 km/jam",
+        "60 km/jam",
+        "30 km/jam"
+      ],
+      "answer": "D",
+      "general": [
+        "Perubahan jarak 60 km selama 2 jam, sehingga rata-rata 30 km/jam."
+      ],
+      "quick": [
+        "Bagi 80 − 20 dengan 3 − 1."
+      ],
+      "quickCondition": "Laju rata-rata tidak memastikan laju pada setiap saat konstan.",
+      "conditionSpeech": "Laju rata-rata tidak memastikan laju pada setiap saat konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 80 − 20 dengan 3 − 1.",
+          "why": "Perubahan jarak 60 km selama 2 jam, sehingga rata-rata 30 km/jam.",
+          "speech": "Perubahan jarak 60 km selama 2 jam, sehingga rata-rata 30 km/jam."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-kapasitas",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Membaca kendala kapasitas",
+      "prompt": "Kotak menampung paling banyak 30 buku. Sudah ada 18 buku. Maksimum buku tambahan?",
+      "options": [
+        "10",
+        "12",
+        "18",
+        "30"
+      ],
+      "answer": "B",
+      "general": [
+        "18 + tambahan ≤ 30, sehingga tambahan maksimum 12 buku."
+      ],
+      "quick": [
+        "Kurangi 18 dari kapasitas 30."
+      ],
+      "quickCondition": "Anggap setiap barang membutuhkan kapasitas yang sama seperti dinyatakan dalam soal.",
+      "conditionSpeech": "Anggap setiap barang membutuhkan kapasitas yang sama seperti dinyatakan dalam soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi 18 dari kapasitas 30.",
+          "why": "18 + tambahan ≤ 30, sehingga tambahan maksimum 12 buku.",
+          "speech": "18 + tambahan ≤ 30, sehingga tambahan maksimum 12 buku."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-soal-paket-ekonomis",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "topic": "Membandingkan harga per unit",
+      "prompt": "Paket A: 6 buku Rp30.000. Paket B: 4 buku Rp24.000. Mana lebih murah per buku?",
+      "options": [
+        "Paket B",
+        "Sama",
+        "Tidak dapat dihitung",
+        "Paket A"
+      ],
+      "answer": "D",
+      "general": [
+        "A Rp5.000 per buku dan B Rp6.000 per buku."
+      ],
+      "quick": [
+        "Bandingkan 30.000/6 dengan 24.000/4."
+      ],
+      "quickCondition": "Perbandingan ini mengasumsikan barang sejenis dan tidak ada biaya tambahan.",
+      "conditionSpeech": "Perbandingan ini mengasumsikan barang sejenis dan tidak ada biaya tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 30.000/6 dengan 24.000/4.",
+          "why": "A Rp5.000 per buku dan B Rp6.000 per buku.",
+          "speech": "A Rp5.000 per buku dan B Rp6.000 per buku."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-pigeonhole",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Prinsip rumah merpati",
+      "prompt": "Jika 25 kartu ditempatkan ke 6 kotak, berapa jaminan terbesar n sehingga sedikitnya satu kotak memuat minimal n kartu?",
+      "options": [
+        "4 kartu",
+        "6 kartu",
+        "7 kartu",
+        "5 kartu"
+      ],
+      "answer": "D",
+      "general": [
+        "Jika setiap kotak paling banyak 4 kartu, total paling banyak 24, sehingga satu kotak memuat minimal 5. Susunan 5, 4, 4, 4, 4, 4 menunjukkan bahwa 6 tidak selalu terjamin."
+      ],
+      "quick": [
+        "Bulatkan ke atas 25/6 menjadi 5."
+      ],
+      "quickCondition": "Setiap objek harus masuk tepat ke salah satu kategori yang dihitung.",
+      "conditionSpeech": "Setiap objek harus masuk tepat ke salah satu kategori yang dihitung.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bulatkan ke atas 25/6 menjadi 5.",
+          "why": "Jika setiap kotak paling banyak 4 kartu, total paling banyak 24, sehingga satu kotak memuat minimal 5. Susunan 5, 4, 4, 4, 4, 4 menunjukkan bahwa 6 tidak selalu terjamin.",
+          "speech": "Jika setiap kotak paling banyak 4 kartu, total paling banyak 24, sehingga satu kotak memuat minimal 5. Susunan 5, 4, 4, 4, 4, 4 menunjukkan bahwa 6 tidak selalu terjamin."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-euclid-fpb",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Algoritma Euclid untuk FPB",
+      "prompt": "FPB dari 42 dan 30 adalah …",
+      "options": [
+        "6",
+        "3",
+        "12",
+        "210"
+      ],
+      "answer": "A",
+      "general": [
+        "42 = 30 + 12, 30 = 2 × 12 + 6, dan 12 habis dibagi 6; FPB = 6."
+      ],
+      "quick": [
+        "Urutkan sisa 12, 6, lalu 0."
+      ],
+      "quickCondition": "Algoritma ini memakai pembagian bilangan bulat dan pembagi bukan nol.",
+      "conditionSpeech": "Algoritma ini memakai pembagian bilangan bulat dan pembagi bukan nol.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Urutkan sisa 12, 6, lalu 0.",
+          "why": "42 = 30 + 12, 30 = 2 × 12 + 6, dan 12 habis dibagi 6; FPB = 6.",
+          "speech": "42 = 30 + 12, 30 = 2 × 12 + 6, dan 12 habis dibagi 6; FPB = 6."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-paritas",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Paritas ganjil dan genap",
+      "prompt": "Jika a genap dan b ganjil, paritas a + b adalah …",
+      "options": [
+        "Genap",
+        "Ganjil",
+        "Selalu nol",
+        "Tidak dapat ditentukan"
+      ],
+      "answer": "B",
+      "general": [
+        "a = 2k dan b = 2m + 1, sehingga a + b = 2(k + m) + 1 adalah ganjil."
+      ],
+      "quick": [
+        "Genap ditambah ganjil menghasilkan ganjil."
+      ],
+      "quickCondition": "Pernyataan hanya mencakup bilangan bulat seperti diberikan.",
+      "conditionSpeech": "Pernyataan hanya mencakup bilangan bulat seperti diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Genap ditambah ganjil menghasilkan ganjil.",
+          "why": "a = 2k dan b = 2m + 1, sehingga a + b = 2(k + m) + 1 adalah ganjil.",
+          "speech": "a = 2k dan b = 2m + 1, sehingga a + b = 2(k + m) + 1 adalah ganjil."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-induksi",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kerangka induksi matematika",
+      "prompt": "Dalam induksi, setelah kasus dasar terbukti, apa yang perlu dibuktikan?",
+      "options": [
+        "Jika pernyataan benar untuk k, maka benar untuk k + 1.",
+        "Pernyataan benar untuk satu angka acak saja.",
+        "Pernyataan tidak perlu berlaku untuk k + 1.",
+        "Hanya mengulang kasus dasar."
+      ],
+      "answer": "A",
+      "general": [
+        "Langkah induksi menghubungkan setiap kasus dengan kasus berikutnya; bersama dasar, ini membuktikan seluruh domain yang dimaksud."
+      ],
+      "quick": [
+        "Cari jembatan dari k ke k + 1."
+      ],
+      "quickCondition": "Induksi berlaku pada domain bilangan bulat berurutan sesuai batas yang dibuktikan.",
+      "conditionSpeech": "Induksi berlaku pada domain bilangan bulat berurutan sesuai batas yang dibuktikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari jembatan dari k ke k + 1.",
+          "why": "Langkah induksi menghubungkan setiap kasus dengan kasus berikutnya; bersama dasar, ini membuktikan seluruh domain yang dimaksud.",
+          "speech": "Langkah induksi menghubungkan setiap kasus dengan kasus berikutnya; bersama dasar, ini membuktikan seluruh domain yang dimaksud."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-kombinasi-komplemen",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Menghitung dengan komplemen",
+      "prompt": "Berapa urutan tiga huruf dari A dan B yang memuat setidaknya satu A?",
+      "options": [
+        "3",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": "D",
+      "general": [
+        "Ada 2³ = 8 urutan; hanya BBB tidak memuat A. Jadi 8 − 1 = 7."
+      ],
+      "quick": [
+        "Kurangi satu urutan tanpa A dari 2³."
+      ],
+      "quickCondition": "Setiap posisi independen dan dua simbol tersedia pada contoh.",
+      "conditionSpeech": "Setiap posisi independen dan dua simbol tersedia pada contoh.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi satu urutan tanpa A dari 2³.",
+          "why": "Ada 2³ = 8 urutan; hanya BBB tidak memuat A. Jadi 8 − 1 = 7.",
+          "speech": "Ada 2³ = 8 urutan; hanya BBB tidak memuat A. Jadi 8 − 1 = 7."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-momentum",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Momentum dan tumbukan",
+      "prompt": "Tanpa impuls eksternal, benda 1 kg bergerak 4 m/s menumbuk benda diam 3 kg; keduanya menyatu. Kecepatan akhir?",
+      "options": [
+        "4 m/s",
+        "3 m/s",
+        "0,25 m/s",
+        "1 m/s"
+      ],
+      "answer": "D",
+      "general": [
+        "Momentum awal 1 × 4 = 4 kg m/s; massa gabungan 4 kg, sehingga v = 1 m/s."
+      ],
+      "quick": [
+        "Bagi momentum awal dengan massa gabungan."
+      ],
+      "quickCondition": "Impuls eksternal pada sistem diabaikan selama tumbukan.",
+      "conditionSpeech": "Impuls eksternal pada sistem diabaikan selama tumbukan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi momentum awal dengan massa gabungan.",
+          "why": "Momentum awal 1 × 4 = 4 kg m/s; massa gabungan 4 kg, sehingga v = 1 m/s.",
+          "speech": "Momentum awal 1 × 4 = 4 kg m/s; massa gabungan 4 kg, sehingga v = 1 m/s."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-proyektil",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Komponen gerak parabola",
+      "prompt": "Komponen vertikal awal ke atas 15 m/s dan g = 10 m/s². Jika hambatan udara diabaikan, berapa waktu mencapai puncak?",
+      "options": [
+        "1,5 s",
+        "0,5 s",
+        "3 s",
+        "15 s"
+      ],
+      "answer": "A",
+      "general": [
+        "Pada puncak 0 = 15 − 10t, sehingga t = 1,5 s."
+      ],
+      "quick": [
+        "Bagi komponen vertikal awal dengan g."
+      ],
+      "quickCondition": "Hambatan udara diabaikan dan gravitasi konstan; asumsi tinggi harus diperiksa.",
+      "conditionSpeech": "Hambatan udara diabaikan dan gravitasi konstan; asumsi tinggi harus diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi komponen vertikal awal dengan g.",
+          "why": "Pada puncak 0 = 15 − 10t, sehingga t = 1,5 s.",
+          "speech": "Pada puncak 0 = 15 − 10t, sehingga t = 1,5 s."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-hambatan-seri",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Hambatan listrik seri",
+      "prompt": "Dua hambatan 3 Ω dan 5 Ω seri pada sumber 16 V. Arusnya?",
+      "options": [
+        "1 A",
+        "2 A",
+        "4 A",
+        "8 A"
+      ],
+      "answer": "B",
+      "general": [
+        "Hambatan total 8 Ω sehingga I = 16/8 = 2 A."
+      ],
+      "quick": [
+        "Jumlahkan 3 dan 5, lalu bagi tegangan dengan 8."
+      ],
+      "quickCondition": "Komponen ideal dengan nilai hambatan konstan dan sumber tegangan sesuai soal.",
+      "conditionSpeech": "Komponen ideal dengan nilai hambatan konstan dan sumber tegangan sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan 3 dan 5, lalu bagi tegangan dengan 8.",
+          "why": "Hambatan total 8 Ω sehingga I = 16/8 = 2 A.",
+          "speech": "Hambatan total 8 Ω sehingga I = 16/8 = 2 A."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-archimedes",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Gaya apung dan volume tercelup",
+      "prompt": "Volume tercelup 0,002 m³ dalam air 1.000 kg/m³, g = 10 m/s². Gaya apung?",
+      "options": [
+        "2 N",
+        "10 N",
+        "20 N",
+        "200 N"
+      ],
+      "answer": "C",
+      "general": [
+        "1.000 × 10 × 0,002 = 20 N."
+      ],
+      "quick": [
+        "Kalikan ρ, g, dan volume tercelup."
+      ],
+      "quickCondition": "Fluida dianggap bermassa jenis seragam dan kondisi sesuai model hidrostatik.",
+      "conditionSpeech": "Fluida dianggap bermassa jenis seragam dan kondisi sesuai model hidrostatik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan ρ, g, dan volume tercelup.",
+          "why": "1.000 × 10 × 0,002 = 20 N.",
+          "speech": "1.000 × 10 × 0,002 = 20 N."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-gas-ideal",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Gas ideal pada suhu tetap",
+      "prompt": "Sejumlah gas ideal bertekanan 1 atm memiliki volume 8 L, lalu volumenya 4 L pada suhu dan jumlah mol tetap. Tekanan akhir?",
+      "options": [
+        "2 atm",
+        "0,5 atm",
+        "4 atm",
+        "8 atm"
+      ],
+      "answer": "A",
+      "general": [
+        "1 × 8 = P₂ × 4, sehingga P₂ = 2 atm."
+      ],
+      "quick": [
+        "Volume menjadi setengah sehingga tekanan menjadi dua kali."
+      ],
+      "quickCondition": "Gas ideal, jumlah mol tetap, dan suhu mutlak tetap.",
+      "conditionSpeech": "Gas ideal, jumlah mol tetap, dan suhu mutlak tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Volume menjadi setengah sehingga tekanan menjadi dua kali.",
+          "why": "1 × 8 = P₂ × 4, sehingga P₂ = 2 atm.",
+          "speech": "1 × 8 = P₂ × 4, sehingga P₂ = 2 atm."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-ph-kuat",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "pH asam kuat sederhana",
+      "prompt": "Dengan pendekatan ideal, pH HCl 10⁻² M adalah …",
+      "options": [
+        "1",
+        "10",
+        "12",
+        "2"
+      ],
+      "answer": "D",
+      "general": [
+        "HCl dianggap terdisosiasi sempurna, sehingga [H⁺] ≈ 10⁻² M dan pH ≈ 2."
+      ],
+      "quick": [
+        "Negatif log 10⁻² sama dengan 2."
+      ],
+      "quickCondition": "Asam kuat monoprotik, disosiasi sempurna, larutan ideal, dan kontribusi air diabaikan.",
+      "conditionSpeech": "Asam kuat monoprotik, disosiasi sempurna, larutan ideal, dan kontribusi air diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Negatif log 10⁻² sama dengan 2.",
+          "why": "HCl dianggap terdisosiasi sempurna, sehingga [H⁺] ≈ 10⁻² M dan pH ≈ 2.",
+          "speech": "HCl dianggap terdisosiasi sempurna, sehingga [H⁺] ≈ 10⁻² M dan pH ≈ 2."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-kesetimbangan",
+      "collection": "osn",
+      "subject": "Kimia",
+      "topic": "Pergeseran kesetimbangan kimia",
+      "prompt": "Untuk A ⇌ B pada suhu tetap, penambahan B cenderung menggeser reaksi bersih ke arah …",
+      "options": [
+        "Pembentukan B terus tanpa batas",
+        "Tidak ada reaksi maju maupun balik",
+        "Pembentukan A",
+        "Perubahan nilai K karena konsentrasi saja"
+      ],
+      "answer": "C",
+      "general": [
+        "Penambahan produk B memberi kecenderungan reaksi balik membentuk A; K tetap pada suhu yang sama."
+      ],
+      "quick": [
+        "Kurangi gangguan dengan mengonsumsi B."
+      ],
+      "quickCondition": "Prediksi sederhana ini mengasumsikan sistem mencapai kesetimbangan baru pada kondisi yang dijelaskan.",
+      "conditionSpeech": "Prediksi sederhana ini mengasumsikan sistem mencapai kesetimbangan baru pada kondisi yang dijelaskan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi gangguan dengan mengonsumsi B.",
+          "why": "Penambahan produk B memberi kecenderungan reaksi balik membentuk A; K tetap pada suhu yang sama.",
+          "speech": "Penambahan produk B memberi kecenderungan reaksi balik membentuk A; K tetap pada suhu yang sama."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-enzim",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Enzim dan laju reaksi",
+      "prompt": "Fungsi utama enzim dalam reaksi adalah …",
+      "options": [
+        "Mempercepat reaksi dengan menurunkan energi aktivasi",
+        "Mengubah hasil kesetimbangan tanpa batas",
+        "Habis seluruhnya pada setiap reaksi",
+        "Membuat semua reaksi berlangsung tanpa substrat"
+      ],
+      "answer": "A",
+      "general": [
+        "Katalis menurunkan hambatan energi jalur reaksi dan tidak habis sebagai reaktan secara keseluruhan."
+      ],
+      "quick": [
+        "Katalis memengaruhi laju, bukan posisi kesetimbangan."
+      ],
+      "quickCondition": "Perilaku enzim bergantung pada jenis dan kondisi percobaan.",
+      "conditionSpeech": "Perilaku enzim bergantung pada jenis dan kondisi percobaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Katalis memengaruhi laju, bukan posisi kesetimbangan.",
+          "why": "Katalis menurunkan hambatan energi jalur reaksi dan tidak habis sebagai reaktan secara keseluruhan.",
+          "speech": "Katalis menurunkan hambatan energi jalur reaksi dan tidak habis sebagai reaktan secara keseluruhan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-hardy-weinberg",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Frekuensi alel dan Hardy–Weinberg",
+      "prompt": "Dalam model ideal, jika q = 0,5 maka frekuensi heterozigot 2pq adalah …",
+      "options": [
+        "0,25",
+        "0,5",
+        "0,75",
+        "1"
+      ],
+      "answer": "B",
+      "general": [
+        "p = 1 − 0,5 = 0,5; 2pq = 2 × 0,5 × 0,5 = 0,5."
+      ],
+      "quick": [
+        "Dua kali 0,5 kali 0,5 sama dengan 0,5."
+      ],
+      "quickCondition": "Asumsi model Hardy–Weinberg untuk dua alel dipenuhi.",
+      "conditionSpeech": "Asumsi model Hardy–Weinberg untuk dua alel dipenuhi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Dua kali 0,5 kali 0,5 sama dengan 0,5.",
+          "why": "p = 1 − 0,5 = 0,5; 2pq = 2 × 0,5 × 0,5 = 0,5.",
+          "speech": "p = 1 − 0,5 = 0,5; 2pq = 2 × 0,5 × 0,5 = 0,5."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-osmosis",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Osmosis dan arah perpindahan air",
+      "prompt": "Membran hanya melewatkan air; sisi A lebih encer daripada B. Jika tekanan awal kedua sisi sama, bagaimana arah perpindahan bersih awal air?",
+      "options": [
+        "Dari B ke A",
+        "Tidak ada perpindahan molekul air",
+        "Dari A ke B",
+        "Selalu keluar dari kedua sisi"
+      ],
+      "answer": "C",
+      "general": [
+        "Pada tekanan awal yang sama, air berpindah bersih ke sisi B yang lebih pekat dalam model sederhana ini."
+      ],
+      "quick": [
+        "Air bergerak bersih dari larutan lebih encer ke lebih pekat dalam model ini."
+      ],
+      "quickCondition": "Arah awal ini mengasumsikan tekanan awal sama dan zat terlarut tidak melintasi membran; perubahan tekanan kemudian dapat memengaruhi aliran.",
+      "conditionSpeech": "Arah awal ini mengasumsikan tekanan awal sama dan zat terlarut tidak melintasi membran; perubahan tekanan kemudian dapat memengaruhi aliran.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Air bergerak bersih dari larutan lebih encer ke lebih pekat dalam model ini.",
+          "why": "Pada tekanan awal yang sama, air berpindah bersih ke sisi B yang lebih pekat dalam model sederhana ini.",
+          "speech": "Pada tekanan awal yang sama, air berpindah bersih ke sisi B yang lebih pekat dalam model sederhana ini."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-biner",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Representasi bilangan biner",
+      "prompt": "Nilai desimal dari 1101₂ adalah …",
+      "options": [
+        "11",
+        "13",
+        "12",
+        "14"
+      ],
+      "answer": "B",
+      "general": [
+        "1101₂ = 8 + 4 + 0 + 1 = 13."
+      ],
+      "quick": [
+        "Jumlahkan 8, 4, dan 1."
+      ],
+      "quickCondition": "Ini untuk bilangan biner tak bertanda tanpa bagian pecahan.",
+      "conditionSpeech": "Ini untuk bilangan biner tak bertanda tanpa bagian pecahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan 8, 4, dan 1.",
+          "why": "1101₂ = 8 + 4 + 0 + 1 = 13.",
+          "speech": "1101₂ = 8 + 4 + 0 + 1 = 13."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-stack",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Struktur data stack",
+      "prompt": "Stack kosong: push 2, push 5, pop, push 7, pop. Elemen pada pop terakhir?",
+      "options": [
+        "2",
+        "5",
+        "Tidak ada",
+        "7"
+      ],
+      "answer": "D",
+      "general": [
+        "Pop pertama mengeluarkan 5; setelah push 7, puncak 7 dan pop terakhir mengeluarkannya."
+      ],
+      "quick": [
+        "Lacak puncak setelah tiap operasi."
+      ],
+      "quickCondition": "Asumsikan stack awal kosong dan semua operasi pop valid.",
+      "conditionSpeech": "Asumsikan stack awal kosong dan semua operasi pop valid.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lacak puncak setelah tiap operasi.",
+          "why": "Pop pertama mengeluarkan 5; setelah push 7, puncak 7 dan pop terakhir mengeluarkannya.",
+          "speech": "Pop pertama mengeluarkan 5; setelah push 7, puncak 7 dan pop terakhir mengeluarkannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-kompleksitas-loop",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Menghitung iterasi loop",
+      "prompt": "Loop luar berjalan 5 kali; loop dalam 2 kali setiap putaran. Banyak operasi terdalam?",
+      "options": [
+        "7",
+        "5",
+        "25",
+        "10"
+      ],
+      "answer": "D",
+      "general": [
+        "Ada 5 × 2 = 10 pasangan putaran, masing-masing menjalankan satu operasi."
+      ],
+      "quick": [
+        "Kalikan jumlah putaran loop luar dan dalam."
+      ],
+      "quickCondition": "Hitungan ini mengasumsikan batas loop tetap dan tanpa penghentian dini.",
+      "conditionSpeech": "Hitungan ini mengasumsikan batas loop tetap dan tanpa penghentian dini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan jumlah putaran loop luar dan dalam.",
+          "why": "Ada 5 × 2 = 10 pasangan putaran, masing-masing menjalankan satu operasi.",
+          "speech": "Ada 5 × 2 = 10 pasangan putaran, masing-masing menjalankan satu operasi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-fase-bulan",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Fase bulan dan posisi relatif",
+      "prompt": "Pada bulan baru, arah Bulan dari Bumi kira-kira …",
+      "options": [
+        "Berlawanan dengan arah Matahari",
+        "Selalu tegak lurus arah Matahari",
+        "Tidak berkaitan dengan posisi Matahari",
+        "Sejajar dengan arah Matahari"
+      ],
+      "answer": "D",
+      "general": [
+        "Bulan baru terjadi ketika Bulan tampak berada dekat arah Matahari dari sudut pandang Bumi."
+      ],
+      "quick": [
+        "Bulan baru berada dekat arah Matahari."
+      ],
+      "quickCondition": "Penjelasan sederhana mengabaikan rincian kemiringan dan jarak sudut.",
+      "conditionSpeech": "Penjelasan sederhana mengabaikan rincian kemiringan dan jarak sudut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bulan baru berada dekat arah Matahari.",
+          "why": "Bulan baru terjadi ketika Bulan tampak berada dekat arah Matahari dari sudut pandang Bumi.",
+          "speech": "Bulan baru terjadi ketika Bulan tampak berada dekat arah Matahari dari sudut pandang Bumi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-paralaks",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Paralaks bintang",
+      "prompt": "Paralaks tahunan sebuah bintang adalah 0,25 detik busur. Jaraknya?",
+      "options": [
+        "4 parsek",
+        "0,25 parsek",
+        "2 parsek",
+        "25 parsek"
+      ],
+      "answer": "A",
+      "general": [
+        "Jarak d = 1/0,25 = 4 parsek menurut definisi parsek."
+      ],
+      "quick": [
+        "Ambil kebalikan paralaks dalam detik busur."
+      ],
+      "quickCondition": "Gunakan paralaks tahunan (setengah pergeseran sudut total), dalam detik busur, dan jarak dalam parsek.",
+      "conditionSpeech": "Gunakan paralaks tahunan (setengah pergeseran sudut total), dalam detik busur, dan jarak dalam parsek.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ambil kebalikan paralaks dalam detik busur.",
+          "why": "Jarak d = 1/0,25 = 4 parsek menurut definisi parsek.",
+          "speech": "Jarak d = 1/0,25 = 4 parsek menurut definisi parsek."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-magnitudo",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Magnitudo dan kecerlangan",
+      "prompt": "Dua bintang memiliki magnitudo tampak 2 dan 7 pada pita yang sama. Yang lebih terang secara tampak?",
+      "options": [
+        "Bintang bermagnitudo 7",
+        "Bintang bermagnitudo 2",
+        "Keduanya sama terang",
+        "Tidak bisa dibandingkan"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada skala magnitudo tampak, nilai lebih kecil menunjukkan fluks yang lebih besar."
+      ],
+      "quick": [
+        "Skala magnitudo terbalik: angka lebih kecil lebih terang."
+      ],
+      "quickCondition": "Bandingkan dalam pita pengamatan yang sama dan gunakan definisi magnitudo yang sesuai.",
+      "conditionSpeech": "Bandingkan dalam pita pengamatan yang sama dan gunakan definisi magnitudo yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Skala magnitudo terbalik: angka lebih kecil lebih terang.",
+          "why": "Pada skala magnitudo tampak, nilai lebih kecil menunjukkan fluks yang lebih besar.",
+          "speech": "Pada skala magnitudo tampak, nilai lebih kecil menunjukkan fluks yang lebih besar."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-keunggulan-komparatif",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Keunggulan komparatif",
+      "prompt": "A membuat 6 tas atau 3 topi; B membuat 4 tas atau 4 topi. Siapa berkeunggulan komparatif membuat topi?",
+      "options": [
+        "A",
+        "B",
+        "Keduanya pasti sama",
+        "Tidak dapat dihitung"
+      ],
+      "answer": "B",
+      "general": [
+        "Biaya satu topi A adalah 2 tas; B adalah 1 tas. B memiliki biaya peluang lebih rendah."
+      ],
+      "quick": [
+        "Bandingkan 6/3 dengan 4/4 tas per topi."
+      ],
+      "quickCondition": "Asumsikan sumber daya dan batas produksi sesuai data sederhana soal.",
+      "conditionSpeech": "Asumsikan sumber daya dan batas produksi sesuai data sederhana soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 6/3 dengan 4/4 tas per topi.",
+          "why": "Biaya satu topi A adalah 2 tas; B adalah 1 tas. B memiliki biaya peluang lebih rendah.",
+          "speech": "Biaya satu topi A adalah 2 tas; B adalah 1 tas. B memiliki biaya peluang lebih rendah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-eksternalitas",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Dampak eksternal kegiatan ekonomi",
+      "prompt": "Asap pabrik menimbulkan biaya pembersihan bagi warga yang tidak ikut transaksi. Ini contoh …",
+      "options": [
+        "Eksternalitas positif",
+        "Keuntungan pribadi pembeli saja",
+        "Tidak ada dampak ekonomi",
+        "Eksternalitas negatif"
+      ],
+      "answer": "D",
+      "general": [
+        "Warga menanggung biaya yang timbul dari kegiatan pabrik di luar transaksi yang disebut."
+      ],
+      "quick": [
+        "Cari biaya yang ditanggung pihak luar."
+      ],
+      "quickCondition": "Penilaian kebijakan nyata memerlukan data dan analisis lebih lengkap.",
+      "conditionSpeech": "Penilaian kebijakan nyata memerlukan data dan analisis lebih lengkap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari biaya yang ditanggung pihak luar.",
+          "why": "Warga menanggung biaya yang timbul dari kegiatan pabrik di luar transaksi yang disebut.",
+          "speech": "Warga menanggung biaya yang timbul dari kegiatan pabrik di luar transaksi yang disebut."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-biaya-marginal",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Biaya marginal",
+      "prompt": "Biaya total 10 unit Rp100.000 dan 11 unit Rp112.000. Biaya marginal unit ke-11?",
+      "options": [
+        "Rp10.000",
+        "Rp11.000",
+        "Rp112.000",
+        "Rp12.000"
+      ],
+      "answer": "D",
+      "general": [
+        "Tambahan satu unit menaikkan biaya Rp112.000 − Rp100.000 = Rp12.000."
+      ],
+      "quick": [
+        "Ambil selisih biaya total."
+      ],
+      "quickCondition": "Untuk lebih dari satu unit, hasil pembagian adalah biaya tambahan rata-rata per unit dalam interval.",
+      "conditionSpeech": "Untuk lebih dari satu unit, hasil pembagian adalah biaya tambahan rata-rata per unit dalam interval.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ambil selisih biaya total.",
+          "why": "Tambahan satu unit menaikkan biaya Rp112.000 − Rp100.000 = Rp12.000.",
+          "speech": "Tambahan satu unit menaikkan biaya Rp112.000 − Rp100.000 = Rp12.000."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-garis-kontur",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Membaca garis kontur",
+      "prompt": "Pada peta yang sama, lereng A memiliki kontur lebih rapat daripada B. Lereng yang lebih curam?",
+      "options": [
+        "B",
+        "Keduanya pasti datar",
+        "Tidak ada ketinggian",
+        "A"
+      ],
+      "answer": "D",
+      "general": [
+        "Dengan interval dan skala sama, perubahan tinggi yang sama terjadi pada jarak mendatar lebih pendek di A."
+      ],
+      "quick": [
+        "Bandingkan kerapatan garis pada peta yang sama."
+      ],
+      "quickCondition": "Perbandingan menggunakan interval kontur dan skala yang sama.",
+      "conditionSpeech": "Perbandingan menggunakan interval kontur dan skala yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan kerapatan garis pada peta yang sama.",
+          "why": "Dengan interval dan skala sama, perubahan tinggi yang sama terjadi pada jarak mendatar lebih pendek di A.",
+          "speech": "Dengan interval dan skala sama, perubahan tinggi yang sama terjadi pada jarak mendatar lebih pendek di A."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-kepadatan",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Kepadatan penduduk",
+      "prompt": "Wilayah 40 km² berpenduduk 8.000 orang. Kepadatannya?",
+      "options": [
+        "20 orang/km²",
+        "400 orang/km²",
+        "200 orang/km²",
+        "8.040 orang/km²"
+      ],
+      "answer": "C",
+      "general": [
+        "8.000 dibagi 40 = 200 orang per kilometer persegi."
+      ],
+      "quick": [
+        "Bagi 8.000 dengan 40."
+      ],
+      "quickCondition": "Ukuran ini memakai luas total dan mengasumsikan data penduduk serta wilayah sebanding.",
+      "conditionSpeech": "Ukuran ini memakai luas total dan mengasumsikan data penduduk serta wilayah sebanding.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 8.000 dengan 40.",
+          "why": "8.000 dibagi 40 = 200 orang per kilometer persegi.",
+          "speech": "8.000 dibagi 40 = 200 orang per kilometer persegi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-resolusi-citra",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Resolusi spasial citra",
+      "prompt": "Untuk mengenali objek kecil, citra dengan piksel 5 m dibanding 20 m memiliki resolusi spasial …",
+      "options": [
+        "Lebih kasar",
+        "Selalu sama",
+        "Tidak memiliki piksel",
+        "Lebih halus"
+      ],
+      "answer": "D",
+      "general": [
+        "Piksel 5 m mewakili ukuran lebih kecil di permukaan daripada 20 m; faktor lain juga memengaruhi pengenalan objek."
+      ],
+      "quick": [
+        "Ukuran piksel lebih kecil berarti resolusi spasial lebih halus."
+      ],
+      "quickCondition": "Perbandingan mengasumsikan ukuran piksel dinyatakan dengan satuan dan definisi yang sama.",
+      "conditionSpeech": "Perbandingan mengasumsikan ukuran piksel dinyatakan dengan satuan dan definisi yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ukuran piksel lebih kecil berarti resolusi spasial lebih halus.",
+          "why": "Piksel 5 m mewakili ukuran lebih kecil di permukaan daripada 20 m; faktor lain juga memengaruhi pengenalan objek.",
+          "speech": "Piksel 5 m mewakili ukuran lebih kecil di permukaan daripada 20 m; faktor lain juga memengaruhi pengenalan objek."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-stratigrafi",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Urutan relatif lapisan batuan",
+      "prompt": "Lapisan A berada di bawah B; keduanya sedimen dan belum terganggu. Mana lebih tua?",
+      "options": [
+        "B",
+        "A",
+        "Keduanya selalu sama umur",
+        "Tidak ada lapisan yang lebih tua"
+      ],
+      "answer": "B",
+      "general": [
+        "Prinsip superposisi pada urutan yang tidak terganggu menempatkan A lebih tua daripada B."
+      ],
+      "quick": [
+        "Lapisan bawah lebih tua dalam urutan normal."
+      ],
+      "quickCondition": "Prinsip sederhana berlaku untuk lapisan sedimen dalam urutan normal yang tidak terbalik.",
+      "conditionSpeech": "Prinsip sederhana berlaku untuk lapisan sedimen dalam urutan normal yang tidak terbalik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lapisan bawah lebih tua dalam urutan normal.",
+          "why": "Prinsip superposisi pada urutan yang tidak terganggu menempatkan A lebih tua daripada B.",
+          "speech": "Prinsip superposisi pada urutan yang tidak terganggu menempatkan A lebih tua daripada B."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-mineral-batuan",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Mineral dan batuan",
+      "prompt": "Pernyataan mana paling tepat?",
+      "options": [
+        "Semua batuan adalah satu unsur murni.",
+        "Batuan dapat tersusun atas satu atau lebih mineral.",
+        "Warna selalu cukup mengidentifikasi mineral.",
+        "Mineral selalu berupa cairan."
+      ],
+      "answer": "B",
+      "general": [
+        "Batuan merupakan agregat bahan geologi dan dapat terdiri dari satu atau lebih mineral."
+      ],
+      "quick": [
+        "Bedakan bahan penyusun dengan agregatnya."
+      ],
+      "quickCondition": "Definisi dan pengujian sederhana tidak mencakup seluruh kasus khusus mineralogi.",
+      "conditionSpeech": "Definisi dan pengujian sederhana tidak mencakup seluruh kasus khusus mineralogi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bedakan bahan penyusun dengan agregatnya.",
+          "why": "Batuan merupakan agregat bahan geologi dan dapat terdiri dari satu atau lebih mineral.",
+          "speech": "Batuan merupakan agregat bahan geologi dan dapat terdiri dari satu atau lebih mineral."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-soal-air-tanah",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Akuifer dan air tanah",
+      "prompt": "Sifat yang paling langsung berkaitan dengan kemudahan air melewati batuan adalah …",
+      "options": [
+        "Warna permukaan",
+        "Nama batuan saja",
+        "Permeabilitas",
+        "Jumlah huruf dalam nama mineral"
+      ],
+      "answer": "C",
+      "general": [
+        "Permeabilitas menggambarkan kemampuan fluida melewati material; porositas saja tidak selalu cukup."
+      ],
+      "quick": [
+        "Kemampuan mengalir berkaitan dengan permeabilitas."
+      ],
+      "quickCondition": "Kondisi akuifer nyata memerlukan pengukuran geologi dan hidrologi setempat.",
+      "conditionSpeech": "Kondisi akuifer nyata memerlukan pengukuran geologi dan hidrologi setempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kemampuan mengalir berkaitan dengan permeabilitas.",
+          "why": "Permeabilitas menggambarkan kemampuan fluida melewati material; porositas saja tidak selalu cukup.",
+          "speech": "Permeabilitas menggambarkan kemampuan fluida melewati material; porositas saja tidak selalu cukup."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
       "id": "latihan-sma-x-x-linear-1",
       "collection": "sma",
       "grade": "X",
@@ -28586,6 +34662,9479 @@
         }
       ],
       "comparisonDepth": "summary"
+    },
+    {
+      "id": "bacaan-materi-klaim-bukti",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Klaim, alasan, dan bukti",
+      "summary": "Klaim adalah pernyataan yang ingin diyakinkan penulis; alasan menjelaskan mengapa klaim dianggap benar.",
+      "theory": [
+        "Klaim adalah pernyataan yang ingin diyakinkan penulis; alasan menjelaskan mengapa klaim dianggap benar. Bukti berupa informasi yang dapat diperiksa, misalnya hasil pengukuran atau dokumen.",
+        "Tandai klaim, lalu tanyakan apakah bukti benar-benar mengukur hal yang diklaim. Bukti yang relevan tetap perlu diperiksa asal, cara pengumpulan, dan keterbatasannya."
+      ],
+      "quick": [
+        "Ubah klaim menjadi pertanyaan yang dapat diukur, lalu cari buktinya."
+      ],
+      "quickCondition": "Penilaian bergantung pada mutu sumber dan kecocokan bukti dengan klaim.",
+      "conditionSpeech": "Penilaian bergantung pada mutu sumber dan kecocokan bukti dengan klaim.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah klaim menjadi pertanyaan yang dapat diukur, lalu cari buktinya.",
+          "why": "Tandai klaim, lalu tanyakan apakah bukti benar-benar mengukur hal yang diklaim. Bukti yang relevan tetap perlu diperiksa asal, cara pengumpulan, dan keterbatasannya.",
+          "speech": "Tandai klaim, lalu tanyakan apakah bukti benar-benar mengukur hal yang diklaim. Bukti yang relevan tetap perlu diperiksa asal, cara pengumpulan, dan keterbatasannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep klaim, alasan, dan bukti."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Klaim adalah pernyataan yang ingin diyakinkan penulis; alasan menjelaskan mengapa klaim dianggap benar. Bukti berupa informasi yang dapat diperiksa, misalnya hasil pengukuran atau dokumen."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tandai klaim, lalu tanyakan apakah bukti benar-benar mengukur hal yang diklaim. Bukti yang relevan tetap perlu diperiksa asal, cara pengumpulan, dan keterbatasannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Sebuah poster menyatakan taman lebih bersih setelah tempat sampah ditambah. Data apa yang relevan?",
+          "explanation": "Bandingkan jumlah sampah dengan cara ukur yang sama sebelum dan sesudah, serta perhatikan perubahan kegiatan lain."
+        },
+        "pitfalls": [
+          "Satu contoh yang mendukung belum membuktikan semua keadaan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-klaim-bukti"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-fakta-opini",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Membedakan fakta dan pendapat",
+      "summary": "Pernyataan faktual dapat diperiksa menggunakan bukti; pendapat menyatakan penilaian atau preferensi.",
+      "theory": [
+        "Pernyataan faktual dapat diperiksa menggunakan bukti; pendapat menyatakan penilaian atau preferensi. Pernyataan faktual bisa benar atau salah, sehingga dapat diperiksa tidak berarti sudah terbukti.",
+        "Cari bagian yang menyatakan pengukuran atau kejadian, lalu pisahkan dari kata penilaian. Sebuah kalimat dapat memuat fakta sekaligus pendapat dan keduanya harus diuji secara berbeda."
+      ],
+      "quick": [
+        "Tanyakan: dapatkah pernyataan ini diuji dengan pengamatan atau dokumen?"
+      ],
+      "quickCondition": "Beberapa penilaian dapat didukung alasan, tetapi tetap bukan pengukuran langsung.",
+      "conditionSpeech": "Beberapa penilaian dapat didukung alasan, tetapi tetap bukan pengukuran langsung.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan: dapatkah pernyataan ini diuji dengan pengamatan atau dokumen?",
+          "why": "Cari bagian yang menyatakan pengukuran atau kejadian, lalu pisahkan dari kata penilaian. Sebuah kalimat dapat memuat fakta sekaligus pendapat dan keduanya harus diuji secara berbeda.",
+          "speech": "Cari bagian yang menyatakan pengukuran atau kejadian, lalu pisahkan dari kata penilaian. Sebuah kalimat dapat memuat fakta sekaligus pendapat dan keduanya harus diuji secara berbeda."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membedakan fakta dan pendapat."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pernyataan faktual dapat diperiksa menggunakan bukti; pendapat menyatakan penilaian atau preferensi. Pernyataan faktual bisa benar atau salah, sehingga dapat diperiksa tidak berarti sudah terbukti."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari bagian yang menyatakan pengukuran atau kejadian, lalu pisahkan dari kata penilaian. Sebuah kalimat dapat memuat fakta sekaligus pendapat dan keduanya harus diuji secara berbeda."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Buku ini 120 halaman dan sangat menarik.” Mana yang dapat diperiksa langsung?",
+          "explanation": "Jumlah halaman dapat dihitung; menarik adalah penilaian pembaca."
+        },
+        "pitfalls": [
+          "Jangan menganggap semua kalimat yang terdengar pasti sebagai fakta yang sudah benar."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-fakta-opini"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-sumber-primer",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Sumber primer dan sekunder",
+      "summary": "Sumber primer berasal langsung dari peristiwa atau pengukuran yang sedang dikaji, seperti catatan wawancara pelaku.",
+      "theory": [
+        "Sumber primer berasal langsung dari peristiwa atau pengukuran yang sedang dikaji, seperti catatan wawancara pelaku. Sumber sekunder mengolah atau menafsirkan sumber lain.",
+        "Kategori bergantung pada pertanyaan riset: artikel lama bisa menjadi sumber primer tentang cara orang pada masa itu menulis berita. Keduanya perlu diperiksa keaslian, konteks, dan sudut pandangnya."
+      ],
+      "quick": [
+        "Tentukan dahulu pertanyaannya, lalu lihat kedekatan sumber dengan peristiwa."
+      ],
+      "quickCondition": "Penggolongan primer atau sekunder selalu bergantung pada tujuan penelitian.",
+      "conditionSpeech": "Penggolongan primer atau sekunder selalu bergantung pada tujuan penelitian.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan dahulu pertanyaannya, lalu lihat kedekatan sumber dengan peristiwa.",
+          "why": "Kategori bergantung pada pertanyaan riset: artikel lama bisa menjadi sumber primer tentang cara orang pada masa itu menulis berita. Keduanya perlu diperiksa keaslian, konteks, dan sudut pandangnya.",
+          "speech": "Kategori bergantung pada pertanyaan riset: artikel lama bisa menjadi sumber primer tentang cara orang pada masa itu menulis berita. Keduanya perlu diperiksa keaslian, konteks, dan sudut pandangnya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep sumber primer dan sekunder."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sumber primer berasal langsung dari peristiwa atau pengukuran yang sedang dikaji, seperti catatan wawancara pelaku. Sumber sekunder mengolah atau menafsirkan sumber lain."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Kategori bergantung pada pertanyaan riset: artikel lama bisa menjadi sumber primer tentang cara orang pada masa itu menulis berita. Keduanya perlu diperiksa keaslian, konteks, dan sudut pandangnya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Untuk meneliti pengalaman peserta kegiatan kemarin, apa contoh sumber primer?",
+          "explanation": "Rekaman wawancara langsung dengan peserta dapat menjadi sumber primer untuk pengalaman itu."
+        },
+        "pitfalls": [
+          "Sumber primer tidak otomatis bebas kesalahan atau bias."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-sumber-primer"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-judul-konteks",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Membaca melampaui judul",
+      "summary": "Judul merangkum atau menarik perhatian, tetapi sering menghilangkan syarat, lokasi, atau ukuran temuan.",
+      "theory": [
+        "Judul merangkum atau menarik perhatian, tetapi sering menghilangkan syarat, lokasi, atau ukuran temuan. Makna berita baru dapat dinilai setelah membaca isi dan sumbernya.",
+        "Periksa kapan dan di mana peristiwa terjadi, siapa yang diteliti, serta apakah judul sesuai dengan isi. Jika informasi berasal dari studi, baca juga apa yang sebenarnya diukur."
+      ],
+      "quick": [
+        "Cocokkan subjek, waktu, dan cakupan judul dengan isi."
+      ],
+      "quickCondition": "Kesimpulan hanya mengikuti informasi yang dapat dibuktikan dalam sumber.",
+      "conditionSpeech": "Kesimpulan hanya mengikuti informasi yang dapat dibuktikan dalam sumber.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan subjek, waktu, dan cakupan judul dengan isi.",
+          "why": "Periksa kapan dan di mana peristiwa terjadi, siapa yang diteliti, serta apakah judul sesuai dengan isi. Jika informasi berasal dari studi, baca juga apa yang sebenarnya diukur.",
+          "speech": "Periksa kapan dan di mana peristiwa terjadi, siapa yang diteliti, serta apakah judul sesuai dengan isi. Jika informasi berasal dari studi, baca juga apa yang sebenarnya diukur."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca melampaui judul."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Judul merangkum atau menarik perhatian, tetapi sering menghilangkan syarat, lokasi, atau ukuran temuan. Makna berita baru dapat dinilai setelah membaca isi dan sumbernya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa kapan dan di mana peristiwa terjadi, siapa yang diteliti, serta apakah judul sesuai dengan isi. Jika informasi berasal dari studi, baca juga apa yang sebenarnya diukur."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Judul berbunyi “Semua siswa suka olahraga”, sedangkan isi menyebut survei pada satu kelas. Apa masalahnya?",
+          "explanation": "Kata semua memperluas kesimpulan melampaui peserta yang disebut dalam isi."
+        },
+        "pitfalls": [
+          "Membaca judul saja tidak cukup untuk membagikan kesimpulan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-judul-konteks"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-korelasi-sebab",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Hubungan bukan otomatis penyebab",
+      "summary": "Korelasi menunjukkan dua hal berubah bersama, tetapi tidak dengan sendirinya menentukan arah sebab.",
+      "theory": [
+        "Korelasi menunjukkan dua hal berubah bersama, tetapi tidak dengan sendirinya menentukan arah sebab. Faktor ketiga, kebetulan, atau hubungan terbalik dapat menjelaskan pola.",
+        "Untuk menilai penyebab, periksa rancangan penelitian, kelompok pembanding, dan faktor pengganggu. Penelitian yang lebih kuat masih memerlukan interpretasi sesuai desain dan konteksnya."
+      ],
+      "quick": [
+        "Tanyakan alternatif selain A menyebabkan B."
+      ],
+      "quickCondition": "Kesimpulan kausal memerlukan bukti tambahan, bukan sekadar dua angka yang bergerak bersama.",
+      "conditionSpeech": "Kesimpulan kausal memerlukan bukti tambahan, bukan sekadar dua angka yang bergerak bersama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan alternatif selain A menyebabkan B.",
+          "why": "Untuk menilai penyebab, periksa rancangan penelitian, kelompok pembanding, dan faktor pengganggu. Penelitian yang lebih kuat masih memerlukan interpretasi sesuai desain dan konteksnya.",
+          "speech": "Untuk menilai penyebab, periksa rancangan penelitian, kelompok pembanding, dan faktor pengganggu. Penelitian yang lebih kuat masih memerlukan interpretasi sesuai desain dan konteksnya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep hubungan bukan otomatis penyebab."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Korelasi menunjukkan dua hal berubah bersama, tetapi tidak dengan sendirinya menentukan arah sebab. Faktor ketiga, kebetulan, atau hubungan terbalik dapat menjelaskan pola."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk menilai penyebab, periksa rancangan penelitian, kelompok pembanding, dan faktor pengganggu. Penelitian yang lebih kuat masih memerlukan interpretasi sesuai desain dan konteksnya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Penjualan es dan penggunaan kipas sama-sama naik saat cuaca panas. Apa kemungkinan lain?",
+          "explanation": "Cuaca panas dapat memengaruhi keduanya; data itu saja tidak membuktikan es menyebabkan penggunaan kipas."
+        },
+        "pitfalls": [
+          "Jangan menghapus kemungkinan sebab hanya karena korelasi bukan bukti yang cukup."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-korelasi-sebab"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-bias-sampel",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Siapa yang masuk sampel?",
+      "summary": "Sampel adalah bagian dari populasi yang ingin dipelajari.",
+      "theory": [
+        "Sampel adalah bagian dari populasi yang ingin dipelajari. Cara memilih peserta memengaruhi sejauh mana hasil dapat mewakili populasi sasaran.",
+        "Survei yang hanya menjangkau kelompok tertentu dapat melewatkan pandangan kelompok lain. Lihat siapa yang diundang, siapa yang merespons, dan apakah ukuran serta pemilihannya dijelaskan."
+      ],
+      "quick": [
+        "Bandingkan kelompok yang dijangkau dengan kelompok yang ingin disimpulkan."
+      ],
+      "quickCondition": "Keterwakilan tidak dapat dipastikan hanya dari jumlah responden.",
+      "conditionSpeech": "Keterwakilan tidak dapat dipastikan hanya dari jumlah responden.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan kelompok yang dijangkau dengan kelompok yang ingin disimpulkan.",
+          "why": "Survei yang hanya menjangkau kelompok tertentu dapat melewatkan pandangan kelompok lain. Lihat siapa yang diundang, siapa yang merespons, dan apakah ukuran serta pemilihannya dijelaskan.",
+          "speech": "Survei yang hanya menjangkau kelompok tertentu dapat melewatkan pandangan kelompok lain. Lihat siapa yang diundang, siapa yang merespons, dan apakah ukuran serta pemilihannya dijelaskan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep siapa yang masuk sampel?."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sampel adalah bagian dari populasi yang ingin dipelajari. Cara memilih peserta memengaruhi sejauh mana hasil dapat mewakili populasi sasaran."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Survei yang hanya menjangkau kelompok tertentu dapat melewatkan pandangan kelompok lain. Lihat siapa yang diundang, siapa yang merespons, dan apakah ukuran serta pemilihannya dijelaskan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Survei kantin dilakukan hanya pada pembeli siang. Siapa yang mungkin tidak terwakili?",
+          "explanation": "Siswa yang tidak membeli saat siang atau tidak menggunakan kantin mungkin terlewat."
+        },
+        "pitfalls": [
+          "Sampel besar yang dipilih secara bias tidak otomatis mewakili populasi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-bias-sampel"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-konflik-kepentingan",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Mengenali kepentingan sumber",
+      "summary": "Penulis, penerbit, atau sponsor dapat memiliki kepentingan terhadap sebuah isu.",
+      "theory": [
+        "Penulis, penerbit, atau sponsor dapat memiliki kepentingan terhadap sebuah isu. Informasi tentang kepentingan membantu pembaca menilai kemungkinan sudut pandang, bukan otomatis membatalkan isi.",
+        "Cari identitas penulis, pendanaan, tujuan publikasi, dan bukti yang disajikan. Bandingkan dengan sumber independen yang membahas persoalan yang sama."
+      ],
+      "quick": [
+        "Periksa siapa yang berbicara, apa kepentingannya, dan apa buktinya."
+      ],
+      "quickCondition": "Kepentingan adalah petunjuk untuk memeriksa lebih lanjut, bukan bukti kesalahan otomatis.",
+      "conditionSpeech": "Kepentingan adalah petunjuk untuk memeriksa lebih lanjut, bukan bukti kesalahan otomatis.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa siapa yang berbicara, apa kepentingannya, dan apa buktinya.",
+          "why": "Cari identitas penulis, pendanaan, tujuan publikasi, dan bukti yang disajikan. Bandingkan dengan sumber independen yang membahas persoalan yang sama.",
+          "speech": "Cari identitas penulis, pendanaan, tujuan publikasi, dan bukti yang disajikan. Bandingkan dengan sumber independen yang membahas persoalan yang sama."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengenali kepentingan sumber."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Penulis, penerbit, atau sponsor dapat memiliki kepentingan terhadap sebuah isu. Informasi tentang kepentingan membantu pembaca menilai kemungkinan sudut pandang, bukan otomatis membatalkan isi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari identitas penulis, pendanaan, tujuan publikasi, dan bukti yang disajikan. Bandingkan dengan sumber independen yang membahas persoalan yang sama."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Ulasan produk menyebut penulis menerima barang gratis. Apa yang sebaiknya dilakukan?",
+          "explanation": "Catat hubungan tersebut dan bandingkan rincian pengujian dengan sumber independen."
+        },
+        "pitfalls": [
+          "Sumber bersponsor tidak selalu salah, sementara sumber tanpa sponsor pun dapat keliru."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-konflik-kepentingan"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-verifikasi-silang",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Membandingkan sumber",
+      "summary": "Dua situs yang mengutip laporan yang sama bukan selalu dua bukti independen.",
+      "theory": [
+        "Dua situs yang mengutip laporan yang sama bukan selalu dua bukti independen. Jejak sumber diperlukan untuk mengetahui apakah informasi benar-benar berasal dari pengamatan berbeda.",
+        "Telusuri kutipan ke dokumen atau data awal dan bandingkan metode, waktu, serta cakupan. Ketika sumber berbeda kesimpulan, cari perbedaan definisi dan data, bukan hanya memilih yang disukai."
+      ],
+      "quick": [
+        "Ikuti jejak kutipan sampai sumber data awal."
+      ],
+      "quickCondition": "Independensi sumber dan kualitas data keduanya perlu dinilai.",
+      "conditionSpeech": "Independensi sumber dan kualitas data keduanya perlu dinilai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ikuti jejak kutipan sampai sumber data awal.",
+          "why": "Telusuri kutipan ke dokumen atau data awal dan bandingkan metode, waktu, serta cakupan. Ketika sumber berbeda kesimpulan, cari perbedaan definisi dan data, bukan hanya memilih yang disukai.",
+          "speech": "Telusuri kutipan ke dokumen atau data awal dan bandingkan metode, waktu, serta cakupan. Ketika sumber berbeda kesimpulan, cari perbedaan definisi dan data, bukan hanya memilih yang disukai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membandingkan sumber."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dua situs yang mengutip laporan yang sama bukan selalu dua bukti independen. Jejak sumber diperlukan untuk mengetahui apakah informasi benar-benar berasal dari pengamatan berbeda."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Telusuri kutipan ke dokumen atau data awal dan bandingkan metode, waktu, serta cakupan. Ketika sumber berbeda kesimpulan, cari perbedaan definisi dan data, bukan hanya memilih yang disukai."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua berita sama-sama mengutip satu siaran pers. Berapa sumber yang langsung dikutip oleh kedua berita itu?",
+          "explanation": "Keduanya langsung mengutip satu sumber yang sama, yaitu siaran pers. Periksa siaran pers untuk mengetahui asal datanya."
+        },
+        "pitfalls": [
+          "Banyak salinan klaim tidak otomatis berarti banyak bukti independen."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-verifikasi-silang"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-angka-tanpa-pembagi",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Angka memerlukan pembagi",
+      "summary": "Jumlah kasus menunjukkan banyaknya kejadian, tetapi perbandingan antar kelompok sering memerlukan ukuran kelompok sebagai pembagi.",
+      "theory": [
+        "Jumlah kasus menunjukkan banyaknya kejadian, tetapi perbandingan antar kelompok sering memerlukan ukuran kelompok sebagai pembagi. Tanpa pembagi, perbedaan ukuran populasi dapat menyesatkan.",
+        "Bandingkan rasio dalam periode dan definisi yang sama. Jumlah absolut tetap penting untuk kapasitas layanan, sedangkan rasio membantu membandingkan proporsi."
+      ],
+      "quick": [
+        "Tulis kejadian dibagi ukuran kelompok sebelum membandingkan."
+      ],
+      "quickCondition": "Perbandingan proporsi masuk akal jika definisi dan periode sebanding.",
+      "conditionSpeech": "Perbandingan proporsi masuk akal jika definisi dan periode sebanding.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tulis kejadian dibagi ukuran kelompok sebelum membandingkan.",
+          "why": "Bandingkan rasio dalam periode dan definisi yang sama. Jumlah absolut tetap penting untuk kapasitas layanan, sedangkan rasio membantu membandingkan proporsi.",
+          "speech": "Bandingkan rasio dalam periode dan definisi yang sama. Jumlah absolut tetap penting untuk kapasitas layanan, sedangkan rasio membantu membandingkan proporsi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep angka memerlukan pembagi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Jumlah kasus menunjukkan banyaknya kejadian, tetapi perbandingan antar kelompok sering memerlukan ukuran kelompok sebagai pembagi. Tanpa pembagi, perbedaan ukuran populasi dapat menyesatkan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Bandingkan rasio dalam periode dan definisi yang sama. Jumlah absolut tetap penting untuk kapasitas layanan, sedangkan rasio membantu membandingkan proporsi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Kelas A memiliki 4 peserta dari 20 siswa dan kelas B 6 dari 40. Kelas mana proporsinya lebih besar?",
+          "explanation": "A sebesar 4/20 = 20%, B sebesar 6/40 = 15%; jumlah B lebih besar tetapi proporsinya lebih kecil."
+        },
+        "pitfalls": [
+          "Gunakan pembagi dan periode yang sesuai dengan pertanyaan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-angka-tanpa-pembagi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-generalisasi",
+      "collection": "literacy",
+      "subject": "Membaca kritis",
+      "title": "Hati-hati dengan kata semua",
+      "summary": "Generalisasi menerapkan kesimpulan pada banyak anggota kelompok.",
+      "theory": [
+        "Generalisasi menerapkan kesimpulan pada banyak anggota kelompok. Contoh yang terbatas dapat menunjukkan kemungkinan, tetapi belum cukup untuk membenarkan pernyataan universal.",
+        "Periksa siapa yang diamati dan cari kemungkinan pengecualian. Gunakan istilah yang sesuai dengan bukti seperti “beberapa peserta” bila informasi hanya mencakup sebagian kecil."
+      ],
+      "quick": [
+        "Cocokkan kata semua, sebagian, dan satu dengan cakupan bukti."
+      ],
+      "quickCondition": "Batas kesimpulan ditentukan oleh cakupan dan mutu pengamatan.",
+      "conditionSpeech": "Batas kesimpulan ditentukan oleh cakupan dan mutu pengamatan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan kata semua, sebagian, dan satu dengan cakupan bukti.",
+          "why": "Periksa siapa yang diamati dan cari kemungkinan pengecualian. Gunakan istilah yang sesuai dengan bukti seperti “beberapa peserta” bila informasi hanya mencakup sebagian kecil.",
+          "speech": "Periksa siapa yang diamati dan cari kemungkinan pengecualian. Gunakan istilah yang sesuai dengan bukti seperti “beberapa peserta” bila informasi hanya mencakup sebagian kecil."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep hati-hati dengan kata semua."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Generalisasi menerapkan kesimpulan pada banyak anggota kelompok. Contoh yang terbatas dapat menunjukkan kemungkinan, tetapi belum cukup untuk membenarkan pernyataan universal."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa siapa yang diamati dan cari kemungkinan pengecualian. Gunakan istilah yang sesuai dengan bukti seperti “beberapa peserta” bila informasi hanya mencakup sebagian kecil."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua tanaman di tempat teduh tumbuh lambat. Dapatkah disimpulkan semua tanaman tumbuh lambat di tempat teduh?",
+          "explanation": "Belum; jenis tanaman, kondisi, dan sampel lain perlu diteliti."
+        },
+        "pitfalls": [
+          "Satu pengecualian yang sah membantah pernyataan semua, tetapi tidak membantah pernyataan sebagian."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-generalisasi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-mean-median",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Rata-rata dan median",
+      "summary": "Rata-rata aritmetika adalah jumlah nilai dibagi banyaknya data.",
+      "theory": [
+        "Rata-rata aritmetika adalah jumlah nilai dibagi banyaknya data. Median adalah nilai tengah setelah data diurutkan, atau rata-rata dua nilai tengah jika jumlah data genap.",
+        "Nilai yang sangat besar atau kecil dapat menarik rata-rata, sementara median lebih menggambarkan posisi tengah. Pilih ukuran berdasarkan pertanyaan dan tampilkan sebaran bila memungkinkan."
+      ],
+      "quick": [
+        "Urutkan data dahulu dan catat jumlah pengamatan."
+      ],
+      "quickCondition": "Ukuran ringkas tidak menunjukkan seluruh bentuk sebaran.",
+      "conditionSpeech": "Ukuran ringkas tidak menunjukkan seluruh bentuk sebaran.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Urutkan data dahulu dan catat jumlah pengamatan.",
+          "why": "Nilai yang sangat besar atau kecil dapat menarik rata-rata, sementara median lebih menggambarkan posisi tengah. Pilih ukuran berdasarkan pertanyaan dan tampilkan sebaran bila memungkinkan.",
+          "speech": "Nilai yang sangat besar atau kecil dapat menarik rata-rata, sementara median lebih menggambarkan posisi tengah. Pilih ukuran berdasarkan pertanyaan dan tampilkan sebaran bila memungkinkan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep rata-rata dan median."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Rata-rata aritmetika adalah jumlah nilai dibagi banyaknya data. Median adalah nilai tengah setelah data diurutkan, atau rata-rata dua nilai tengah jika jumlah data genap."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Nilai yang sangat besar atau kecil dapat menarik rata-rata, sementara median lebih menggambarkan posisi tengah. Pilih ukuran berdasarkan pertanyaan dan tampilkan sebaran bila memungkinkan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Data 2, 3, 4, 11. Berapa rata-rata dan mediannya?",
+          "explanation": "Rata-rata 20/4 = 5; median (3 + 4)/2 = 3,5."
+        },
+        "pitfalls": [
+          "Median harus dihitung dari data yang sudah diurutkan; rata-rata bukan selalu nilai yang paling sering muncul."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-mean-median"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-persen-dasar",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Membaca persentase",
+      "summary": "Persentase menyatakan bagian per seratus dari suatu keseluruhan.",
+      "theory": [
+        "Persentase menyatakan bagian per seratus dari suatu keseluruhan. Selalu tentukan kelompok atau jumlah yang menjadi dasar pembagian.",
+        "Ubah persen menjadi pecahan per seratus dan kalikan dengan total. Sebelum membandingkan dua persen, periksa apakah masing-masing memakai dasar dan periode yang relevan."
+      ],
+      "quick": [
+        "Temukan total sebagai pembagi, kemudian hitung bagian yang diminta."
+      ],
+      "quickCondition": "Perhitungan berlaku jika persen yang diberikan memang dari total tersebut.",
+      "conditionSpeech": "Perhitungan berlaku jika persen yang diberikan memang dari total tersebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Temukan total sebagai pembagi, kemudian hitung bagian yang diminta.",
+          "why": "Ubah persen menjadi pecahan per seratus dan kalikan dengan total. Sebelum membandingkan dua persen, periksa apakah masing-masing memakai dasar dan periode yang relevan.",
+          "speech": "Ubah persen menjadi pecahan per seratus dan kalikan dengan total. Sebelum membandingkan dua persen, periksa apakah masing-masing memakai dasar dan periode yang relevan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca persentase."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Persentase menyatakan bagian per seratus dari suatu keseluruhan. Selalu tentukan kelompok atau jumlah yang menjadi dasar pembagian."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ubah persen menjadi pecahan per seratus dan kalikan dengan total. Sebelum membandingkan dua persen, periksa apakah masing-masing memakai dasar dan periode yang relevan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dari 80 buku, 25% adalah buku sains. Berapa buku sains?",
+          "explanation": "25/100 × 80 = 20 buku."
+        },
+        "pitfalls": [
+          "Persentase yang sama pada total berbeda dapat menghasilkan jumlah yang berbeda."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-persen-dasar"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-poin-persentase",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Persen dan poin persentase",
+      "summary": "Perubahan dari satu persentase ke persentase lain dapat dinyatakan dalam poin persentase atau perubahan relatif.",
+      "theory": [
+        "Perubahan dari satu persentase ke persentase lain dapat dinyatakan dalam poin persentase atau perubahan relatif. Keduanya menjawab pertanyaan berbeda.",
+        "Selisih poin persentase adalah persentase akhir dikurangi awal. Perubahan relatif adalah selisih tersebut dibagi nilai awal; gunakan pembagi awal yang bukan nol."
+      ],
+      "quick": [
+        "Tulis selisih dahulu, lalu bagi nilai awal hanya jika ditanya perubahan relatif."
+      ],
+      "quickCondition": "Perubahan relatif dengan pembagi awal nol tidak terdefinisi.",
+      "conditionSpeech": "Perubahan relatif dengan pembagi awal nol tidak terdefinisi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tulis selisih dahulu, lalu bagi nilai awal hanya jika ditanya perubahan relatif.",
+          "why": "Selisih poin persentase adalah persentase akhir dikurangi awal. Perubahan relatif adalah selisih tersebut dibagi nilai awal; gunakan pembagi awal yang bukan nol.",
+          "speech": "Selisih poin persentase adalah persentase akhir dikurangi awal. Perubahan relatif adalah selisih tersebut dibagi nilai awal; gunakan pembagi awal yang bukan nol."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep persen dan poin persentase."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Perubahan dari satu persentase ke persentase lain dapat dinyatakan dalam poin persentase atau perubahan relatif. Keduanya menjawab pertanyaan berbeda."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Selisih poin persentase adalah persentase akhir dikurangi awal. Perubahan relatif adalah selisih tersebut dibagi nilai awal; gunakan pembagi awal yang bukan nol."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Angka naik dari 20% ke 30%. Berapa kenaikannya?",
+          "explanation": "Selisihnya 10 poin persentase; secara relatif kenaikannya 10/20 = 50%."
+        },
+        "pitfalls": [
+          "Kenaikan 10 poin persentase tidak selalu sama dengan kenaikan relatif 10%."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-poin-persentase"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-sumbu-grafik",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Membaca sumbu grafik",
+      "summary": "Grafik merangkum data secara visual, tetapi bentuknya dipengaruhi skala, satuan, dan titik awal sumbu.",
+      "theory": [
+        "Grafik merangkum data secara visual, tetapi bentuknya dipengaruhi skala, satuan, dan titik awal sumbu. Batang yang tampak dua kali lebih tinggi tidak selalu berarti nilainya dua kali lipat.",
+        "Baca label, satuan, rentang, dan selang tiap sumbu sebelum menafsirkan tinggi atau kemiringan. Periksa apakah data yang dibandingkan memakai dasar yang sama."
+      ],
+      "quick": [
+        "Baca angka pada sumbu sebelum membandingkan gambar."
+      ],
+      "quickCondition": "Bentuk visual harus ditafsirkan sesuai jenis grafik dan skala yang digunakan.",
+      "conditionSpeech": "Bentuk visual harus ditafsirkan sesuai jenis grafik dan skala yang digunakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Baca angka pada sumbu sebelum membandingkan gambar.",
+          "why": "Baca label, satuan, rentang, dan selang tiap sumbu sebelum menafsirkan tinggi atau kemiringan. Periksa apakah data yang dibandingkan memakai dasar yang sama.",
+          "speech": "Baca label, satuan, rentang, dan selang tiap sumbu sebelum menafsirkan tinggi atau kemiringan. Periksa apakah data yang dibandingkan memakai dasar yang sama."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca sumbu grafik."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Grafik merangkum data secara visual, tetapi bentuknya dipengaruhi skala, satuan, dan titik awal sumbu. Batang yang tampak dua kali lebih tinggi tidak selalu berarti nilainya dua kali lipat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Baca label, satuan, rentang, dan selang tiap sumbu sebelum menafsirkan tinggi atau kemiringan. Periksa apakah data yang dibandingkan memakai dasar yang sama."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Sumbu batang dimulai pada 90, bukan 0; nilai batang 95 dan 100. Apakah nilai kedua dua kali pertama?",
+          "explanation": "Tidak. Nilainya 100/95, meski bagian batang yang terlihat dapat tampak dua kali lebih tinggi."
+        },
+        "pitfalls": [
+          "Tampilan yang dramatis bukan ukuran besarnya perubahan tanpa membaca skala."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-sumbu-grafik"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-per-kapita",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Membandingkan per orang",
+      "summary": "Nilai per kapita membagi total dengan jumlah penduduk atau orang yang relevan.",
+      "theory": [
+        "Nilai per kapita membagi total dengan jumlah penduduk atau orang yang relevan. Ukuran ini dapat membantu membandingkan kelompok berukuran berbeda.",
+        "Perhatikan satuan dan periode, lalu bagi total dengan populasi pada periode yang sama. Nilai rata-rata per orang tidak menjelaskan bagaimana nilai tersebar di antara individu."
+      ],
+      "quick": [
+        "Samakan periode, lalu bagi total setiap kelompok dengan jumlah orangnya."
+      ],
+      "quickCondition": "Ukuran per kapita tidak menggantikan data tentang sebaran atau ketimpangan.",
+      "conditionSpeech": "Ukuran per kapita tidak menggantikan data tentang sebaran atau ketimpangan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Samakan periode, lalu bagi total setiap kelompok dengan jumlah orangnya.",
+          "why": "Perhatikan satuan dan periode, lalu bagi total dengan populasi pada periode yang sama. Nilai rata-rata per orang tidak menjelaskan bagaimana nilai tersebar di antara individu.",
+          "speech": "Perhatikan satuan dan periode, lalu bagi total dengan populasi pada periode yang sama. Nilai rata-rata per orang tidak menjelaskan bagaimana nilai tersebar di antara individu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membandingkan per orang."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Nilai per kapita membagi total dengan jumlah penduduk atau orang yang relevan. Ukuran ini dapat membantu membandingkan kelompok berukuran berbeda."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Perhatikan satuan dan periode, lalu bagi total dengan populasi pada periode yang sama. Nilai rata-rata per orang tidak menjelaskan bagaimana nilai tersebar di antara individu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua wilayah menghasilkan 600 dan 400 buku dengan 30 dan 10 peserta. Berapa buku per peserta?",
+          "explanation": "Wilayah pertama 20 buku per peserta dan kedua 40 buku per peserta."
+        },
+        "pitfalls": [
+          "Per kapita adalah rata-rata; tidak berarti setiap orang menghasilkan jumlah yang sama."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-per-kapita"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-rata-tertimbang",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Rata-rata gabungan",
+      "summary": "Rata-rata gabungan memperhitungkan banyak anggota di setiap kelompok.",
+      "theory": [
+        "Rata-rata gabungan memperhitungkan banyak anggota di setiap kelompok. Mengambil rata-rata dua rata-rata secara langsung hanya tepat jika ukuran kelompok sama.",
+        "Kalikan rata-rata tiap kelompok dengan ukuran kelompoknya untuk mendapatkan jumlah, lalu bagi jumlah gabungan dengan total anggota."
+      ],
+      "quick": [
+        "Gunakan bobot banyak anggota pada setiap rata-rata."
+      ],
+      "quickCondition": "Rata-rata tiap kelompok harus menggunakan satuan dan definisi yang sama.",
+      "conditionSpeech": "Rata-rata tiap kelompok harus menggunakan satuan dan definisi yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan bobot banyak anggota pada setiap rata-rata.",
+          "why": "Kalikan rata-rata tiap kelompok dengan ukuran kelompoknya untuk mendapatkan jumlah, lalu bagi jumlah gabungan dengan total anggota.",
+          "speech": "Kalikan rata-rata tiap kelompok dengan ukuran kelompoknya untuk mendapatkan jumlah, lalu bagi jumlah gabungan dengan total anggota."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep rata-rata gabungan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Rata-rata gabungan memperhitungkan banyak anggota di setiap kelompok. Mengambil rata-rata dua rata-rata secara langsung hanya tepat jika ukuran kelompok sama."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Kalikan rata-rata tiap kelompok dengan ukuran kelompoknya untuk mendapatkan jumlah, lalu bagi jumlah gabungan dengan total anggota."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua siswa rata-rata 80 dan tiga siswa rata-rata 90. Berapa rata-rata gabungan?",
+          "explanation": "(2 × 80 + 3 × 90)/5 = 86."
+        },
+        "pitfalls": [
+          "Rata-rata 80 dan 90 saja tidak cukup jika ukuran kelompok tidak diketahui."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-rata-tertimbang"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-ketidakpastian",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Membaca rentang perkiraan",
+      "summary": "Perkiraan memiliki ketidakpastian karena data, metode, dan asumsi terbatas.",
+      "theory": [
+        "Perkiraan memiliki ketidakpastian karena data, metode, dan asumsi terbatas. Rentang dapat menyampaikan nilai yang dipertimbangkan, tetapi maknanya bergantung pada cara rentang itu dibuat.",
+        "Baca definisi yang diberikan peneliti dan jangan mengubah semua rentang menjadi jaminan. Bandingkan juga ukuran sampel, metode pengambilan data, dan kemungkinan bias."
+      ],
+      "quick": [
+        "Cari apa yang diukur dan bagaimana rentang dihitung."
+      ],
+      "quickCondition": "Interpretasi statistik tertentu memerlukan definisi dan asumsi metode yang jelas.",
+      "conditionSpeech": "Interpretasi statistik tertentu memerlukan definisi dan asumsi metode yang jelas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari apa yang diukur dan bagaimana rentang dihitung.",
+          "why": "Baca definisi yang diberikan peneliti dan jangan mengubah semua rentang menjadi jaminan. Bandingkan juga ukuran sampel, metode pengambilan data, dan kemungkinan bias.",
+          "speech": "Baca definisi yang diberikan peneliti dan jangan mengubah semua rentang menjadi jaminan. Bandingkan juga ukuran sampel, metode pengambilan data, dan kemungkinan bias."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca rentang perkiraan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Perkiraan memiliki ketidakpastian karena data, metode, dan asumsi terbatas. Rentang dapat menyampaikan nilai yang dipertimbangkan, tetapi maknanya bergantung pada cara rentang itu dibuat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Baca definisi yang diberikan peneliti dan jangan mengubah semua rentang menjadi jaminan. Bandingkan juga ukuran sampel, metode pengambilan data, dan kemungkinan bias."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Prakiraan waktu tiba 10–15 menit. Apa yang dinyatakan?",
+          "explanation": "Perkiraan berada pada rentang tersebut menurut metode yang digunakan; waktu sebenarnya tetap bisa berbeda."
+        },
+        "pitfalls": [
+          "Rentang yang sempit belum tentu akurat jika metode atau datanya bermasalah."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-ketidakpastian"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-data-representasi",
+      "collection": "literacy",
+      "subject": "Literasi data",
+      "title": "Jumlah dan proporsi dalam tabel",
+      "summary": "Tabel silang membagi data ke dalam beberapa kategori.",
+      "theory": [
+        "Tabel silang membagi data ke dalam beberapa kategori. Jumlah pada satu sel dan proporsi terhadap baris atau kolomnya dapat menjawab pertanyaan yang berbeda.",
+        "Tentukan kelompok yang menjadi dasar pertanyaan sebelum membagi. Jika ditanya proporsi peminjam buku sains di kelas A, pembaginya seluruh peminjam yang termasuk kelas A."
+      ],
+      "quick": [
+        "Lingkari kelompok yang disebut setelah kata “dari”."
+      ],
+      "quickCondition": "Pembagi harus sesuai dengan populasi yang disebut dalam pertanyaan.",
+      "conditionSpeech": "Pembagi harus sesuai dengan populasi yang disebut dalam pertanyaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Lingkari kelompok yang disebut setelah kata “dari”.",
+          "why": "Tentukan kelompok yang menjadi dasar pertanyaan sebelum membagi. Jika ditanya proporsi peminjam buku sains di kelas A, pembaginya seluruh peminjam yang termasuk kelas A.",
+          "speech": "Tentukan kelompok yang menjadi dasar pertanyaan sebelum membagi. Jika ditanya proporsi peminjam buku sains di kelas A, pembaginya seluruh peminjam yang termasuk kelas A."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep jumlah dan proporsi dalam tabel."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Tabel silang membagi data ke dalam beberapa kategori. Jumlah pada satu sel dan proporsi terhadap baris atau kolomnya dapat menjawab pertanyaan yang berbeda."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan kelompok yang menjadi dasar pertanyaan sebelum membagi. Jika ditanya proporsi peminjam buku sains di kelas A, pembaginya seluruh peminjam yang termasuk kelas A."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dari 12 peminjam kelas A, 3 meminjam sains. Berapa proporsinya?",
+          "explanation": "3/12 = 1/4 atau 25% dari peminjam kelas A."
+        },
+        "pitfalls": [
+          "Jangan memakai total seluruh sekolah jika pertanyaan membatasi hanya satu kelas."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-data-representasi"
+      ],
+      "references": [
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-mengingat-aktif",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Mengingat tanpa melihat catatan",
+      "summary": "Mengingat aktif berarti mencoba mengambil informasi dari ingatan, misalnya dengan menjawab pertanyaan tanpa membuka catatan.",
+      "theory": [
+        "Mengingat aktif berarti mencoba mengambil informasi dari ingatan, misalnya dengan menjawab pertanyaan tanpa membuka catatan. Upaya ini sekaligus menunjukkan bagian yang belum dikuasai.",
+        "Setelah mencoba, bandingkan dengan sumber yang tepercaya, perbaiki kesalahan, lalu ulangi di lain waktu. Mulailah dengan materi yang dipahami secukupnya, bukan sekadar menebak tanpa umpan balik."
+      ],
+      "quick": [
+        "Tutup sumber, coba jawab, lalu cek dan koreksi."
+      ],
+      "quickCondition": "Strategi perlu disesuaikan dengan materi, waktu, dan kebutuhan belajar.",
+      "conditionSpeech": "Strategi perlu disesuaikan dengan materi, waktu, dan kebutuhan belajar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tutup sumber, coba jawab, lalu cek dan koreksi.",
+          "why": "Setelah mencoba, bandingkan dengan sumber yang tepercaya, perbaiki kesalahan, lalu ulangi di lain waktu. Mulailah dengan materi yang dipahami secukupnya, bukan sekadar menebak tanpa umpan balik.",
+          "speech": "Setelah mencoba, bandingkan dengan sumber yang tepercaya, perbaiki kesalahan, lalu ulangi di lain waktu. Mulailah dengan materi yang dipahami secukupnya, bukan sekadar menebak tanpa umpan balik."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengingat tanpa melihat catatan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Mengingat aktif berarti mencoba mengambil informasi dari ingatan, misalnya dengan menjawab pertanyaan tanpa membuka catatan. Upaya ini sekaligus menunjukkan bagian yang belum dikuasai."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Setelah mencoba, bandingkan dengan sumber yang tepercaya, perbaiki kesalahan, lalu ulangi di lain waktu. Mulailah dengan materi yang dipahami secukupnya, bukan sekadar menebak tanpa umpan balik."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Setelah membaca tentang sel, bagaimana latihan mengingat aktif?",
+          "explanation": "Tutup catatan, jelaskan fungsi membran dengan kata sendiri, lalu periksa kembali."
+        },
+        "pitfalls": [
+          "Merasa sulit bukan ukuran tunggal keberhasilan; kualitas umpan balik tetap penting."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-mengingat-aktif"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-jeda-ulangan",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Mengatur jeda pengulangan",
+      "summary": "Pengulangan berjeda menyebarkan kesempatan belajar ke beberapa waktu, bukan mengandalkan satu sesi panjang.",
+      "theory": [
+        "Pengulangan berjeda menyebarkan kesempatan belajar ke beberapa waktu, bukan mengandalkan satu sesi panjang. Tujuannya memberi kesempatan untuk mengingat kembali setelah jeda.",
+        "Buat jadwal sederhana dan sesuaikan dengan tenggat, kesulitan, serta hasil latihan. Jika jawaban belum dipahami, kembali ke penjelasan sebelum mengulang."
+      ],
+      "quick": [
+        "Jadwalkan lebih dari satu kesempatan mengingat dan cek hasilnya."
+      ],
+      "quickCondition": "Jadwal harus realistis dan disesuaikan dengan kemajuan dan tenggat.",
+      "conditionSpeech": "Jadwal harus realistis dan disesuaikan dengan kemajuan dan tenggat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jadwalkan lebih dari satu kesempatan mengingat dan cek hasilnya.",
+          "why": "Buat jadwal sederhana dan sesuaikan dengan tenggat, kesulitan, serta hasil latihan. Jika jawaban belum dipahami, kembali ke penjelasan sebelum mengulang.",
+          "speech": "Buat jadwal sederhana dan sesuaikan dengan tenggat, kesulitan, serta hasil latihan. Jika jawaban belum dipahami, kembali ke penjelasan sebelum mengulang."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengatur jeda pengulangan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pengulangan berjeda menyebarkan kesempatan belajar ke beberapa waktu, bukan mengandalkan satu sesi panjang. Tujuannya memberi kesempatan untuk mengingat kembali setelah jeda."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Buat jadwal sederhana dan sesuaikan dengan tenggat, kesulitan, serta hasil latihan. Jika jawaban belum dipahami, kembali ke penjelasan sebelum mengulang."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Kamu belajar hari Senin dan punya waktu beberapa hari. Bagaimana membuat jeda?",
+          "explanation": "Coba kembali pada hari berikutnya, lalu ulangi lagi beberapa hari kemudian sesuai kebutuhan."
+        },
+        "pitfalls": [
+          "Tidak ada satu jarak waktu yang pasti terbaik untuk semua orang dan semua materi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-jeda-ulangan"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-campur-topik",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Mencampur jenis soal",
+      "summary": "Latihan campuran mengajak pelajar membedakan beberapa jenis persoalan dan memilih metode yang sesuai.",
+      "theory": [
+        "Latihan campuran mengajak pelajar membedakan beberapa jenis persoalan dan memilih metode yang sesuai. Ini berbeda dari mengerjakan semua soal dengan pola yang sama secara berurutan.",
+        "Pelajari dasar setiap metode terlebih dahulu, kemudian campur jenis soal secukupnya. Setelah menjawab, periksa tidak hanya hasil tetapi juga alasan memilih metode."
+      ],
+      "quick": [
+        "Kenali ciri masalah sebelum memilih rumus."
+      ],
+      "quickCondition": "Latihan campuran melengkapi penjelasan dan latihan dasar, bukan menggantikannya.",
+      "conditionSpeech": "Latihan campuran melengkapi penjelasan dan latihan dasar, bukan menggantikannya.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kenali ciri masalah sebelum memilih rumus.",
+          "why": "Pelajari dasar setiap metode terlebih dahulu, kemudian campur jenis soal secukupnya. Setelah menjawab, periksa tidak hanya hasil tetapi juga alasan memilih metode.",
+          "speech": "Pelajari dasar setiap metode terlebih dahulu, kemudian campur jenis soal secukupnya. Setelah menjawab, periksa tidak hanya hasil tetapi juga alasan memilih metode."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mencampur jenis soal."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Latihan campuran mengajak pelajar membedakan beberapa jenis persoalan dan memilih metode yang sesuai. Ini berbeda dari mengerjakan semua soal dengan pola yang sama secara berurutan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pelajari dasar setiap metode terlebih dahulu, kemudian campur jenis soal secukupnya. Setelah menjawab, periksa tidak hanya hasil tetapi juga alasan memilih metode."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Setelah mempelajari luas dan keliling, bagaimana latihan campuran?",
+          "explanation": "Campurkan soal yang menanyakan luas dan keliling, lalu jelaskan mengapa rumus dipilih."
+        },
+        "pitfalls": [
+          "Mencampur soal yang konsep dasarnya sama sekali belum dipahami dapat membuat frustrasi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-campur-topik"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-jelaskan-sendiri",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Menjelaskan alasan sendiri",
+      "summary": "Menjelaskan dengan kata sendiri membantu mengungkap hubungan antarlangkah dan bagian yang masih kabur.",
+      "theory": [
+        "Menjelaskan dengan kata sendiri membantu mengungkap hubungan antarlangkah dan bagian yang masih kabur. Penjelasan tidak harus panjang, tetapi perlu menunjukkan alasan.",
+        "Baca satu langkah penyelesaian, tutup contoh, dan jelaskan mengapa langkah itu sah. Periksa penjelasan dengan sumber atau guru untuk menghindari mempertahankan kesalahpahaman."
+      ],
+      "quick": [
+        "Tanyakan “mengapa langkah ini boleh dilakukan?”"
+      ],
+      "quickCondition": "Metode ini paling berguna jika penjelasan dibandingkan dengan umpan balik yang benar.",
+      "conditionSpeech": "Metode ini paling berguna jika penjelasan dibandingkan dengan umpan balik yang benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan “mengapa langkah ini boleh dilakukan?”",
+          "why": "Baca satu langkah penyelesaian, tutup contoh, dan jelaskan mengapa langkah itu sah. Periksa penjelasan dengan sumber atau guru untuk menghindari mempertahankan kesalahpahaman.",
+          "speech": "Baca satu langkah penyelesaian, tutup contoh, dan jelaskan mengapa langkah itu sah. Periksa penjelasan dengan sumber atau guru untuk menghindari mempertahankan kesalahpahaman."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menjelaskan alasan sendiri."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Menjelaskan dengan kata sendiri membantu mengungkap hubungan antarlangkah dan bagian yang masih kabur. Penjelasan tidak harus panjang, tetapi perlu menunjukkan alasan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Baca satu langkah penyelesaian, tutup contoh, dan jelaskan mengapa langkah itu sah. Periksa penjelasan dengan sumber atau guru untuk menghindari mempertahankan kesalahpahaman."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Mengapa kedua ruas 2x = 8 dibagi 2?",
+          "explanation": "Membagi kedua ruas dengan bilangan yang sama bukan nol mempertahankan kesetaraan dan menghasilkan x = 4."
+        },
+        "pitfalls": [
+          "Penjelasan yang terdengar lancar belum tentu benar; tetap periksa dasar dan contohnya."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-jelaskan-sendiri"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-catatan-salah",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Membuat catatan kesalahan",
+      "summary": "Kesalahan dapat menunjukkan apakah masalah ada pada konsep, pembacaan soal, perhitungan, atau satuan.",
+      "theory": [
+        "Kesalahan dapat menunjukkan apakah masalah ada pada konsep, pembacaan soal, perhitungan, atau satuan. Mencatat jenisnya membantu memilih langkah perbaikan.",
+        "Tuliskan soal singkat, alasan jawaban sebelumnya kurang tepat, dan cara yang benar. Setelah jeda, coba soal sejenis tanpa melihat catatan dan periksa lagi."
+      ],
+      "quick": [
+        "Catat pola salah dan satu tindakan untuk memperbaikinya."
+      ],
+      "quickCondition": "Gunakan umpan balik yang benar sebelum menyimpan kesimpulan.",
+      "conditionSpeech": "Gunakan umpan balik yang benar sebelum menyimpan kesimpulan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Catat pola salah dan satu tindakan untuk memperbaikinya.",
+          "why": "Tuliskan soal singkat, alasan jawaban sebelumnya kurang tepat, dan cara yang benar. Setelah jeda, coba soal sejenis tanpa melihat catatan dan periksa lagi.",
+          "speech": "Tuliskan soal singkat, alasan jawaban sebelumnya kurang tepat, dan cara yang benar. Setelah jeda, coba soal sejenis tanpa melihat catatan dan periksa lagi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membuat catatan kesalahan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kesalahan dapat menunjukkan apakah masalah ada pada konsep, pembacaan soal, perhitungan, atau satuan. Mencatat jenisnya membantu memilih langkah perbaikan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tuliskan soal singkat, alasan jawaban sebelumnya kurang tepat, dan cara yang benar. Setelah jeda, coba soal sejenis tanpa melihat catatan dan periksa lagi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Kamu mendapat 100 cm = 10 m. Apa catatan perbaikannya?",
+          "explanation": "Tulis bahwa 100 cm = 1 m; periksa arah konversi dan coba lagi dengan angka lain."
+        },
+        "pitfalls": [
+          "Catatan kesalahan bukan label kemampuan diri dan tidak menggantikan penjelasan konsep."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-catatan-salah"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-target-belajar",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Menetapkan tujuan kecil",
+      "summary": "Tujuan belajar yang jelas menyebut apa yang ingin dipahami atau dilakukan.",
+      "theory": [
+        "Tujuan belajar yang jelas menyebut apa yang ingin dipahami atau dilakukan. Tujuan kecil memudahkan memeriksa kemajuan dalam waktu yang tersedia.",
+        "Ubah tujuan luas menjadi kegiatan yang dapat diperiksa, misalnya menyelesaikan dua soal dan menjelaskan satu kesalahan. Sesuaikan target jika waktu atau kondisi berubah."
+      ],
+      "quick": [
+        "Pilih satu keterampilan, tindakan, dan cara memeriksanya."
+      ],
+      "quickCondition": "Target adalah panduan fleksibel, bukan kewajiban yang sama untuk semua orang.",
+      "conditionSpeech": "Target adalah panduan fleksibel, bukan kewajiban yang sama untuk semua orang.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih satu keterampilan, tindakan, dan cara memeriksanya.",
+          "why": "Ubah tujuan luas menjadi kegiatan yang dapat diperiksa, misalnya menyelesaikan dua soal dan menjelaskan satu kesalahan. Sesuaikan target jika waktu atau kondisi berubah.",
+          "speech": "Ubah tujuan luas menjadi kegiatan yang dapat diperiksa, misalnya menyelesaikan dua soal dan menjelaskan satu kesalahan. Sesuaikan target jika waktu atau kondisi berubah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menetapkan tujuan kecil."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Tujuan belajar yang jelas menyebut apa yang ingin dipahami atau dilakukan. Tujuan kecil memudahkan memeriksa kemajuan dalam waktu yang tersedia."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ubah tujuan luas menjadi kegiatan yang dapat diperiksa, misalnya menyelesaikan dua soal dan menjelaskan satu kesalahan. Sesuaikan target jika waktu atau kondisi berubah."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Ubah “belajar matematika” menjadi tujuan lebih jelas.",
+          "explanation": "Contohnya: menjelaskan cara mencari rata-rata dan memeriksa dua soal latihan."
+        },
+        "pitfalls": [
+          "Jumlah soal bukan satu-satunya ukuran; pemahaman dan istirahat juga penting."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-target-belajar"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-umpan-balik",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Memakai umpan balik",
+      "summary": "Umpan balik membantu membandingkan pekerjaan dengan tujuan dan menemukan langkah berikutnya.",
+      "theory": [
+        "Umpan balik membantu membandingkan pekerjaan dengan tujuan dan menemukan langkah berikutnya. Komentar yang menyebut alasan biasanya lebih berguna daripada hanya menyatakan benar atau salah.",
+        "Setelah menerima koreksi, identifikasi bagian yang perlu diubah, perbaiki, lalu coba lagi. Bertanya kepada guru atau teman dapat membantu ketika alasannya belum jelas."
+      ],
+      "quick": [
+        "Ubah komentar menjadi tindakan perbaikan yang spesifik."
+      ],
+      "quickCondition": "Perbaikan harus disesuaikan dengan alasan dan konteks pekerjaan.",
+      "conditionSpeech": "Perbaikan harus disesuaikan dengan alasan dan konteks pekerjaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah komentar menjadi tindakan perbaikan yang spesifik.",
+          "why": "Setelah menerima koreksi, identifikasi bagian yang perlu diubah, perbaiki, lalu coba lagi. Bertanya kepada guru atau teman dapat membantu ketika alasannya belum jelas.",
+          "speech": "Setelah menerima koreksi, identifikasi bagian yang perlu diubah, perbaiki, lalu coba lagi. Bertanya kepada guru atau teman dapat membantu ketika alasannya belum jelas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep memakai umpan balik."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Umpan balik membantu membandingkan pekerjaan dengan tujuan dan menemukan langkah berikutnya. Komentar yang menyebut alasan biasanya lebih berguna daripada hanya menyatakan benar atau salah."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Setelah menerima koreksi, identifikasi bagian yang perlu diubah, perbaiki, lalu coba lagi. Bertanya kepada guru atau teman dapat membantu ketika alasannya belum jelas."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jawabanmu salah karena pembagi rata-rata memakai nilai terbesar. Apa langkah berikutnya?",
+          "explanation": "Hitung jumlah seluruh nilai, lalu bagi dengan banyak data dan periksa ulang."
+        },
+        "pitfalls": [
+          "Umpan balik dapat keliru; periksa alasan dan sumbernya."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-umpan-balik"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-diskusi-belajar",
+      "collection": "literacy",
+      "subject": "Strategi belajar",
+      "title": "Belajar bersama secara produktif",
+      "summary": "Diskusi dapat memperlihatkan cara berpikir yang berbeda dan membantu menemukan bagian yang belum jelas.",
+      "theory": [
+        "Diskusi dapat memperlihatkan cara berpikir yang berbeda dan membantu menemukan bagian yang belum jelas. Semua anggota perlu kesempatan berbicara dan memeriksa alasan.",
+        "Mulai dengan mencoba sendiri, bandingkan langkah, lalu cari sumber ketika ada perbedaan. Jelaskan pendapat tanpa merendahkan dan beri ruang bagi orang yang membutuhkan waktu."
+      ],
+      "quick": [
+        "Bandingkan alasan dan periksa sumber, bukan hanya menghitung suara."
+      ],
+      "quickCondition": "Diskusi memerlukan komunikasi aman dan kesempatan yang adil untuk berpartisipasi.",
+      "conditionSpeech": "Diskusi memerlukan komunikasi aman dan kesempatan yang adil untuk berpartisipasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan alasan dan periksa sumber, bukan hanya menghitung suara.",
+          "why": "Mulai dengan mencoba sendiri, bandingkan langkah, lalu cari sumber ketika ada perbedaan. Jelaskan pendapat tanpa merendahkan dan beri ruang bagi orang yang membutuhkan waktu.",
+          "speech": "Mulai dengan mencoba sendiri, bandingkan langkah, lalu cari sumber ketika ada perbedaan. Jelaskan pendapat tanpa merendahkan dan beri ruang bagi orang yang membutuhkan waktu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep belajar bersama secara produktif."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Diskusi dapat memperlihatkan cara berpikir yang berbeda dan membantu menemukan bagian yang belum jelas. Semua anggota perlu kesempatan berbicara dan memeriksa alasan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Mulai dengan mencoba sendiri, bandingkan langkah, lalu cari sumber ketika ada perbedaan. Jelaskan pendapat tanpa merendahkan dan beri ruang bagi orang yang membutuhkan waktu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua teman mendapat hasil berbeda pada soal peluang. Apa langkah diskusi?",
+          "explanation": "Bandingkan ruang sampel dan langkah masing-masing, lalu periksa dengan penjelasan yang dapat dipercaya."
+        },
+        "pitfalls": [
+          "Jawaban yang disepakati kelompok belum otomatis benar."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-diskusi-belajar"
+      ],
+      "references": [
+        "openlearn-learning"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-jaring-makanan",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Jaring-jaring makanan",
+      "summary": "Jaring-jaring makanan menghubungkan beberapa rantai makan dalam ekosistem.",
+      "theory": [
+        "Jaring-jaring makanan menghubungkan beberapa rantai makan dalam ekosistem. Produsen menggunakan energi cahaya atau proses kimia; konsumen memperoleh energi dari organisme lain.",
+        "Panah biasanya menunjukkan arah perpindahan energi dari yang dimakan ke pemakan. Perubahan satu populasi dapat memengaruhi populasi lain, tetapi dampaknya bergantung pada hubungan dan kondisi setempat."
+      ],
+      "quick": [
+        "Ikuti arah panah dari sumber makanan menuju pemakannya."
+      ],
+      "quickCondition": "Dampak nyata memerlukan data tentang seluruh hubungan dan kondisi ekosistem.",
+      "conditionSpeech": "Dampak nyata memerlukan data tentang seluruh hubungan dan kondisi ekosistem.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ikuti arah panah dari sumber makanan menuju pemakannya.",
+          "why": "Panah biasanya menunjukkan arah perpindahan energi dari yang dimakan ke pemakan. Perubahan satu populasi dapat memengaruhi populasi lain, tetapi dampaknya bergantung pada hubungan dan kondisi setempat.",
+          "speech": "Panah biasanya menunjukkan arah perpindahan energi dari yang dimakan ke pemakan. Perubahan satu populasi dapat memengaruhi populasi lain, tetapi dampaknya bergantung pada hubungan dan kondisi setempat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep jaring-jaring makanan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Jaring-jaring makanan menghubungkan beberapa rantai makan dalam ekosistem. Produsen menggunakan energi cahaya atau proses kimia; konsumen memperoleh energi dari organisme lain."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Panah biasanya menunjukkan arah perpindahan energi dari yang dimakan ke pemakan. Perubahan satu populasi dapat memengaruhi populasi lain, tetapi dampaknya bergantung pada hubungan dan kondisi setempat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pada rantai rumput → belalang → burung, ke mana arah panah?",
+          "explanation": "Panah menunjukkan energi berpindah dari rumput ke belalang lalu ke burung."
+        },
+        "pitfalls": [
+          "Tidak semua energi berpindah ke tingkat berikutnya; jangan menganggap satu perubahan menentukan seluruh ekosistem."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-jaring-makanan"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-siklus-air",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Perjalanan air dalam siklus",
+      "summary": "Air dapat berpindah antara permukaan, atmosfer, dan bawah tanah melalui penguapan, kondensasi, presipitasi, limpasan, serta peresapan.",
+      "theory": [
+        "Air dapat berpindah antara permukaan, atmosfer, dan bawah tanah melalui penguapan, kondensasi, presipitasi, limpasan, serta peresapan. Air tidak harus melewati proses itu dalam satu urutan tetap.",
+        "Gunakan diagram untuk menelusuri perubahan wujud dan lokasi. Permukaan tanah, vegetasi, dan cuaca memengaruhi banyaknya air yang meresap atau mengalir."
+      ],
+      "quick": [
+        "Bedakan perubahan wujud dari perpindahan tempat."
+      ],
+      "quickCondition": "Kecepatan tiap proses bergantung pada kondisi lingkungan.",
+      "conditionSpeech": "Kecepatan tiap proses bergantung pada kondisi lingkungan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bedakan perubahan wujud dari perpindahan tempat.",
+          "why": "Gunakan diagram untuk menelusuri perubahan wujud dan lokasi. Permukaan tanah, vegetasi, dan cuaca memengaruhi banyaknya air yang meresap atau mengalir.",
+          "speech": "Gunakan diagram untuk menelusuri perubahan wujud dan lokasi. Permukaan tanah, vegetasi, dan cuaca memengaruhi banyaknya air yang meresap atau mengalir."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep perjalanan air dalam siklus."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Air dapat berpindah antara permukaan, atmosfer, dan bawah tanah melalui penguapan, kondensasi, presipitasi, limpasan, serta peresapan. Air tidak harus melewati proses itu dalam satu urutan tetap."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gunakan diagram untuk menelusuri perubahan wujud dan lokasi. Permukaan tanah, vegetasi, dan cuaca memengaruhi banyaknya air yang meresap atau mengalir."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa yang terjadi saat uap air membentuk titik-titik air di atmosfer?",
+          "explanation": "Kondensasi mengubah uap air menjadi tetes cair ketika kondisi memungkinkan."
+        },
+        "pitfalls": [
+          "Awan bukan seluruhnya uap air tak terlihat; awan mengandung tetes air kecil dan/atau kristal es."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-siklus-air"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-fotosintesis-respirasi",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Fotosintesis dan respirasi sel",
+      "summary": "Fotosintesis pada tumbuhan menggunakan energi cahaya untuk membentuk senyawa organik dari karbon dioksida dan air, serta menghasilkan oksigen.",
+      "theory": [
+        "Fotosintesis pada tumbuhan menggunakan energi cahaya untuk membentuk senyawa organik dari karbon dioksida dan air, serta menghasilkan oksigen. Respirasi sel melepaskan energi yang dapat dimanfaatkan sel dari pemecahan senyawa organik.",
+        "Keduanya bukan proses yang sama. Tumbuhan juga melakukan respirasi; laju masing-masing proses bergantung pada kondisi, termasuk cahaya dan ketersediaan bahan."
+      ],
+      "quick": [
+        "Pisahkan pembentukan senyawa organik dan pemecahannya untuk energi sel."
+      ],
+      "quickCondition": "Penjelasan ini menyederhanakan proses biokimia yang memiliki banyak tahap.",
+      "conditionSpeech": "Penjelasan ini menyederhanakan proses biokimia yang memiliki banyak tahap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan pembentukan senyawa organik dan pemecahannya untuk energi sel.",
+          "why": "Keduanya bukan proses yang sama. Tumbuhan juga melakukan respirasi; laju masing-masing proses bergantung pada kondisi, termasuk cahaya dan ketersediaan bahan.",
+          "speech": "Keduanya bukan proses yang sama. Tumbuhan juga melakukan respirasi; laju masing-masing proses bergantung pada kondisi, termasuk cahaya dan ketersediaan bahan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep fotosintesis dan respirasi sel."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Fotosintesis pada tumbuhan menggunakan energi cahaya untuk membentuk senyawa organik dari karbon dioksida dan air, serta menghasilkan oksigen. Respirasi sel melepaskan energi yang dapat dimanfaatkan sel dari pemecahan senyawa organik."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Keduanya bukan proses yang sama. Tumbuhan juga melakukan respirasi; laju masing-masing proses bergantung pada kondisi, termasuk cahaya dan ketersediaan bahan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apakah tumbuhan melakukan respirasi hanya saat gelap?",
+          "explanation": "Tidak; respirasi sel berlangsung juga saat terang jika kondisi dan sel memungkinkan."
+        },
+        "pitfalls": [
+          "Persamaan sederhana merangkum hasil bersih, bukan semua tahap reaksi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-fotosintesis-respirasi"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-mikroorganisme",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Mikroorganisme di sekitar kita",
+      "summary": "Mikroorganisme mencakup beragam makhluk atau agen mikroskopis; sebagian bermanfaat, sebagian dapat menyebabkan penyakit dalam kondisi tertentu.",
+      "theory": [
+        "Mikroorganisme mencakup beragam makhluk atau agen mikroskopis; sebagian bermanfaat, sebagian dapat menyebabkan penyakit dalam kondisi tertentu. Tidak semua mikroba berbahaya.",
+        "Ragi digunakan dalam fermentasi makanan, sementara mikroba lain membantu penguraian. Kebersihan makanan tetap penting karena jenis, jumlah, dan kondisi pertumbuhan dapat memengaruhi keamanan."
+      ],
+      "quick": [
+        "Tanyakan jenis mikroba, perannya, dan kondisi penggunaannya."
+      ],
+      "quickCondition": "Keamanan pangan memerlukan penanganan dan panduan yang sesuai, bukan penilaian dari bacaan singkat.",
+      "conditionSpeech": "Keamanan pangan memerlukan penanganan dan panduan yang sesuai, bukan penilaian dari bacaan singkat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan jenis mikroba, perannya, dan kondisi penggunaannya.",
+          "why": "Ragi digunakan dalam fermentasi makanan, sementara mikroba lain membantu penguraian. Kebersihan makanan tetap penting karena jenis, jumlah, dan kondisi pertumbuhan dapat memengaruhi keamanan.",
+          "speech": "Ragi digunakan dalam fermentasi makanan, sementara mikroba lain membantu penguraian. Kebersihan makanan tetap penting karena jenis, jumlah, dan kondisi pertumbuhan dapat memengaruhi keamanan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mikroorganisme di sekitar kita."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Mikroorganisme mencakup beragam makhluk atau agen mikroskopis; sebagian bermanfaat, sebagian dapat menyebabkan penyakit dalam kondisi tertentu. Tidak semua mikroba berbahaya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ragi digunakan dalam fermentasi makanan, sementara mikroba lain membantu penguraian. Kebersihan makanan tetap penting karena jenis, jumlah, dan kondisi pertumbuhan dapat memengaruhi keamanan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Mengapa adonan roti dapat mengembang saat menggunakan ragi?",
+          "explanation": "Ragi menghasilkan karbon dioksida selama fermentasi; gas membantu membentuk rongga pada adonan."
+        },
+        "pitfalls": [
+          "Jangan menyimpulkan suatu makanan aman hanya karena melibatkan fermentasi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-mikroorganisme"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-variabel-eksperimen",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Variabel dalam percobaan",
+      "summary": "Variabel bebas adalah faktor yang sengaja diubah; variabel terikat adalah hasil yang diukur.",
+      "theory": [
+        "Variabel bebas adalah faktor yang sengaja diubah; variabel terikat adalah hasil yang diukur. Variabel lain diusahakan tetap atau diperhitungkan agar penafsiran lebih jelas.",
+        "Rancang pengukuran yang adil, tentukan pembanding, dan ulangi jika memungkinkan. Mengendalikan variabel tidak menjamin hasil bebas kesalahan; kualitas alat dan jumlah pengamatan juga penting."
+      ],
+      "quick": [
+        "Tanyakan “apa yang diubah?” dan “apa yang diukur?”"
+      ],
+      "quickCondition": "Hubungan sebab memerlukan rancangan yang memadai dan penilaian faktor pengganggu.",
+      "conditionSpeech": "Hubungan sebab memerlukan rancangan yang memadai dan penilaian faktor pengganggu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan “apa yang diubah?” dan “apa yang diukur?”",
+          "why": "Rancang pengukuran yang adil, tentukan pembanding, dan ulangi jika memungkinkan. Mengendalikan variabel tidak menjamin hasil bebas kesalahan; kualitas alat dan jumlah pengamatan juga penting.",
+          "speech": "Rancang pengukuran yang adil, tentukan pembanding, dan ulangi jika memungkinkan. Mengendalikan variabel tidak menjamin hasil bebas kesalahan; kualitas alat dan jumlah pengamatan juga penting."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep variabel dalam percobaan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Variabel bebas adalah faktor yang sengaja diubah; variabel terikat adalah hasil yang diukur. Variabel lain diusahakan tetap atau diperhitungkan agar penafsiran lebih jelas."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Rancang pengukuran yang adil, tentukan pembanding, dan ulangi jika memungkinkan. Mengendalikan variabel tidak menjamin hasil bebas kesalahan; kualitas alat dan jumlah pengamatan juga penting."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Percobaan membandingkan tinggi tanaman pada dua jumlah cahaya. Apa variabel terikat?",
+          "explanation": "Tinggi tanaman yang diukur adalah variabel terikat; jumlah cahaya adalah variabel bebas."
+        },
+        "pitfalls": [
+          "Kelompok kontrol dan perlakuan harus dijelaskan sesuai pertanyaan penelitian."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-variabel-eksperimen"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-cuaca-iklim",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Cuaca berbeda dari iklim",
+      "summary": "Cuaca menggambarkan kondisi atmosfer pada tempat dan waktu tertentu.",
+      "theory": [
+        "Cuaca menggambarkan kondisi atmosfer pada tempat dan waktu tertentu. Iklim berkaitan dengan pola dan statistik kondisi cuaca dalam periode panjang.",
+        "Satu hari hujan atau panas tidak cukup untuk menggambarkan tren iklim. Kajian iklim menggunakan rangkaian data, wilayah, periode, serta metode yang dinyatakan."
+      ],
+      "quick": [
+        "Periksa rentang waktu dan wilayah sebelum menarik kesimpulan."
+      ],
+      "quickCondition": "Kesimpulan iklim memerlukan data jangka panjang dan metode yang sesuai.",
+      "conditionSpeech": "Kesimpulan iklim memerlukan data jangka panjang dan metode yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa rentang waktu dan wilayah sebelum menarik kesimpulan.",
+          "why": "Satu hari hujan atau panas tidak cukup untuk menggambarkan tren iklim. Kajian iklim menggunakan rangkaian data, wilayah, periode, serta metode yang dinyatakan.",
+          "speech": "Satu hari hujan atau panas tidak cukup untuk menggambarkan tren iklim. Kajian iklim menggunakan rangkaian data, wilayah, periode, serta metode yang dinyatakan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep cuaca berbeda dari iklim."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Cuaca menggambarkan kondisi atmosfer pada tempat dan waktu tertentu. Iklim berkaitan dengan pola dan statistik kondisi cuaca dalam periode panjang."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Satu hari hujan atau panas tidak cukup untuk menggambarkan tren iklim. Kajian iklim menggunakan rangkaian data, wilayah, periode, serta metode yang dinyatakan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Hari ini hujan di kotamu. Apa yang dapat disimpulkan?",
+          "explanation": "Itu menunjukkan cuaca hari ini di tempat tersebut, bukan sendirian membuktikan tren iklim."
+        },
+        "pitfalls": [
+          "Iklim tidak berarti cuaca harian selalu sama atau tidak berubah."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-cuaca-iklim"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-dampak-pilihan",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Menimbang dampak pilihan",
+      "summary": "Pilihan lingkungan sering memiliki manfaat dan biaya pada tahapan berbeda, dari produksi sampai penggunaan dan pembuangan.",
+      "theory": [
+        "Pilihan lingkungan sering memiliki manfaat dan biaya pada tahapan berbeda, dari produksi sampai penggunaan dan pembuangan. Satu label saja tidak selalu cukup untuk membandingkan dampak.",
+        "Tentukan fungsi yang sama, rentang penilaian, dan asumsi penggunaan. Misalnya, bandingkan wadah berdasarkan berapa kali digunakan serta bahan dan cara penanganannya."
+      ],
+      "quick": [
+        "Tentukan fungsi yang sama dan periksa seluruh tahap yang relevan."
+      ],
+      "quickCondition": "Dampak bergantung pada konteks, penggunaan, dan data setempat.",
+      "conditionSpeech": "Dampak bergantung pada konteks, penggunaan, dan data setempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan fungsi yang sama dan periksa seluruh tahap yang relevan.",
+          "why": "Tentukan fungsi yang sama, rentang penilaian, dan asumsi penggunaan. Misalnya, bandingkan wadah berdasarkan berapa kali digunakan serta bahan dan cara penanganannya.",
+          "speech": "Tentukan fungsi yang sama, rentang penilaian, dan asumsi penggunaan. Misalnya, bandingkan wadah berdasarkan berapa kali digunakan serta bahan dan cara penanganannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menimbang dampak pilihan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pilihan lingkungan sering memiliki manfaat dan biaya pada tahapan berbeda, dari produksi sampai penggunaan dan pembuangan. Satu label saja tidak selalu cukup untuk membandingkan dampak."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan fungsi yang sama, rentang penilaian, dan asumsi penggunaan. Misalnya, bandingkan wadah berdasarkan berapa kali digunakan serta bahan dan cara penanganannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua wadah dipakai untuk membawa jumlah air yang sama. Informasi apa membantu membandingkannya?",
+          "explanation": "Bahan, jumlah pemakaian, dan cara pengelolaan setelah digunakan membantu menilai dampak."
+        },
+        "pitfalls": [
+          "Tanpa data daur hidup, jangan mengklaim satu pilihan selalu paling ramah lingkungan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-dampak-pilihan"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-keanekaragaman",
+      "collection": "literacy",
+      "subject": "Sains dan lingkungan",
+      "title": "Mengenal keanekaragaman hayati",
+      "summary": "Keanekaragaman hayati mencakup variasi gen, spesies, dan ekosistem.",
+      "theory": [
+        "Keanekaragaman hayati mencakup variasi gen, spesies, dan ekosistem. Banyaknya spesies hanya salah satu ukuran dan belum menggambarkan seluruh kondisi suatu habitat.",
+        "Amati jenis, jumlah relatif, serta kondisi habitat dengan metode dan waktu yang sama. Menjaga habitat dan hubungan antarorganisme penting dalam upaya pelestarian."
+      ],
+      "quick": [
+        "Catat variasi, kelimpahan, lokasi, dan cara pengamatan."
+      ],
+      "quickCondition": "Penilaian konservasi memerlukan data dan keahlian sesuai lokasi.",
+      "conditionSpeech": "Penilaian konservasi memerlukan data dan keahlian sesuai lokasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Catat variasi, kelimpahan, lokasi, dan cara pengamatan.",
+          "why": "Amati jenis, jumlah relatif, serta kondisi habitat dengan metode dan waktu yang sama. Menjaga habitat dan hubungan antarorganisme penting dalam upaya pelestarian.",
+          "speech": "Amati jenis, jumlah relatif, serta kondisi habitat dengan metode dan waktu yang sama. Menjaga habitat dan hubungan antarorganisme penting dalam upaya pelestarian."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengenal keanekaragaman hayati."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Keanekaragaman hayati mencakup variasi gen, spesies, dan ekosistem. Banyaknya spesies hanya salah satu ukuran dan belum menggambarkan seluruh kondisi suatu habitat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Amati jenis, jumlah relatif, serta kondisi habitat dengan metode dan waktu yang sama. Menjaga habitat dan hubungan antarorganisme penting dalam upaya pelestarian."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua taman memiliki jumlah jenis burung sama. Apakah kondisinya pasti identik?",
+          "explanation": "Tidak; kelimpahan, jenis, habitat, dan hubungan ekologinya dapat berbeda."
+        },
+        "pitfalls": [
+          "Daftar spesies dari satu pengamatan dapat melewatkan spesies yang tidak terlihat saat itu."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-keanekaragaman"
+      ],
+      "references": [
+        "bio-open",
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-ide-pokok",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Menemukan gagasan utama",
+      "summary": "Gagasan utama adalah ide yang paling menaungi isi paragraf.",
+      "theory": [
+        "Gagasan utama adalah ide yang paling menaungi isi paragraf. Kalimat lain dapat memberi penjelasan, contoh, atau bukti yang mendukung ide tersebut.",
+        "Tanyakan apa yang dibahas berulang dan apa yang penulis katakan tentangnya. Rumuskan jawaban yang cukup luas untuk mencakup rincian, tetapi tidak menambah informasi baru."
+      ],
+      "quick": [
+        "Cari ide yang menaungi sebagian besar rincian."
+      ],
+      "quickCondition": "Gagasan utama harus didukung isi, bukan asumsi di luar paragraf.",
+      "conditionSpeech": "Gagasan utama harus didukung isi, bukan asumsi di luar paragraf.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari ide yang menaungi sebagian besar rincian.",
+          "why": "Tanyakan apa yang dibahas berulang dan apa yang penulis katakan tentangnya. Rumuskan jawaban yang cukup luas untuk mencakup rincian, tetapi tidak menambah informasi baru.",
+          "speech": "Tanyakan apa yang dibahas berulang dan apa yang penulis katakan tentangnya. Rumuskan jawaban yang cukup luas untuk mencakup rincian, tetapi tidak menambah informasi baru."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menemukan gagasan utama."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Gagasan utama adalah ide yang paling menaungi isi paragraf. Kalimat lain dapat memberi penjelasan, contoh, atau bukti yang mendukung ide tersebut."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tanyakan apa yang dibahas berulang dan apa yang penulis katakan tentangnya. Rumuskan jawaban yang cukup luas untuk mencakup rincian, tetapi tidak menambah informasi baru."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Kebun sekolah menghasilkan sayur. Siswa juga belajar merawat tanaman di sana.” Apa gagasan umumnya?",
+          "explanation": "Kebun sekolah memberi hasil dan kesempatan belajar merawat tanaman."
+        },
+        "pitfalls": [
+          "Kalimat pertama tidak selalu merupakan gagasan utama; periksa seluruh paragraf."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-ide-pokok"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-rincian-pendukung",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Mencari rincian pendukung",
+      "summary": "Rincian pendukung menjelaskan, memberi contoh, atau menyediakan data untuk suatu gagasan.",
+      "theory": [
+        "Rincian pendukung menjelaskan, memberi contoh, atau menyediakan data untuk suatu gagasan. Rincian dapat membantu menilai seberapa kuat sebuah pernyataan.",
+        "Cari kalimat yang berhubungan langsung dengan gagasan utama. Bedakan rincian yang tertulis dari kemungkinan lain yang tidak disebutkan."
+      ],
+      "quick": [
+        "Hubungkan setiap rincian dengan gagasan yang dijelaskannya."
+      ],
+      "quickCondition": "Gunakan hanya informasi yang tersedia dalam teks.",
+      "conditionSpeech": "Gunakan hanya informasi yang tersedia dalam teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan setiap rincian dengan gagasan yang dijelaskannya.",
+          "why": "Cari kalimat yang berhubungan langsung dengan gagasan utama. Bedakan rincian yang tertulis dari kemungkinan lain yang tidak disebutkan.",
+          "speech": "Cari kalimat yang berhubungan langsung dengan gagasan utama. Bedakan rincian yang tertulis dari kemungkinan lain yang tidak disebutkan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mencari rincian pendukung."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Rincian pendukung menjelaskan, memberi contoh, atau menyediakan data untuk suatu gagasan. Rincian dapat membantu menilai seberapa kuat sebuah pernyataan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari kalimat yang berhubungan langsung dengan gagasan utama. Bedakan rincian yang tertulis dari kemungkinan lain yang tidak disebutkan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Gagasan: perpustakaan memperpanjang layanan. Rincian: kini buka sampai pukul lima. Apa fungsinya?",
+          "explanation": "Jam tutup tersebut menjelaskan bentuk perpanjangan layanan."
+        },
+        "pitfalls": [
+          "Rincian pendukung belum tentu cukup untuk membuktikan klaim yang lebih luas."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-rincian-pendukung"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-inferensi",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Menyimpulkan secara terbatas",
+      "summary": "Inferensi adalah kesimpulan yang ditarik dari petunjuk dalam teks bersama penalaran yang wajar.",
+      "theory": [
+        "Inferensi adalah kesimpulan yang ditarik dari petunjuk dalam teks bersama penalaran yang wajar. Inferensi berbeda dari fakta yang dinyatakan langsung dan dari tebakan tanpa dasar.",
+        "Gabungkan petunjuk yang relevan dan hindari kata pasti jika masih ada alternatif. Kesimpulan terbaik tidak menambahkan peristiwa yang tidak perlu."
+      ],
+      "quick": [
+        "Tandai petunjuk dan tanyakan apakah alternatif lain masih mungkin."
+      ],
+      "quickCondition": "Kesimpulan terbatas pada informasi dan asumsi yang diberikan.",
+      "conditionSpeech": "Kesimpulan terbatas pada informasi dan asumsi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tandai petunjuk dan tanyakan apakah alternatif lain masih mungkin.",
+          "why": "Gabungkan petunjuk yang relevan dan hindari kata pasti jika masih ada alternatif. Kesimpulan terbaik tidak menambahkan peristiwa yang tidak perlu.",
+          "speech": "Gabungkan petunjuk yang relevan dan hindari kata pasti jika masih ada alternatif. Kesimpulan terbaik tidak menambahkan peristiwa yang tidak perlu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menyimpulkan secara terbatas."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Inferensi adalah kesimpulan yang ditarik dari petunjuk dalam teks bersama penalaran yang wajar. Inferensi berbeda dari fakta yang dinyatakan langsung dan dari tebakan tanpa dasar."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gabungkan petunjuk yang relevan dan hindari kata pasti jika masih ada alternatif. Kesimpulan terbaik tidak menambahkan peristiwa yang tidak perlu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Rina membawa payung karena langit mendung. Apakah hujan sudah pasti turun?",
+          "explanation": "Tidak. Membawa payung menunjukkan persiapan, tetapi hujan belum dinyatakan terjadi."
+        },
+        "pitfalls": [
+          "Sebuah kemungkinan tidak selalu merupakan kepastian."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-inferensi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-makna-konteks",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Menebak makna kata dari konteks",
+      "summary": "Sebuah kata dapat memiliki beberapa makna.",
+      "theory": [
+        "Sebuah kata dapat memiliki beberapa makna. Kalimat di sekitarnya membantu memilih makna yang sesuai dengan topik dan hubungan antargagasan.",
+        "Ganti kata itu dengan kandidat makna, lalu baca kembali kalimatnya. Jika masih ragu, periksa kamus dan pastikan maknanya cocok dengan konteks."
+      ],
+      "quick": [
+        "Coba pengganti kata yang membuat kalimat tetap masuk akal."
+      ],
+      "quickCondition": "Konteks bisa tidak cukup; gunakan kamus atau sumber tambahan bila perlu.",
+      "conditionSpeech": "Konteks bisa tidak cukup; gunakan kamus atau sumber tambahan bila perlu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Coba pengganti kata yang membuat kalimat tetap masuk akal.",
+          "why": "Ganti kata itu dengan kandidat makna, lalu baca kembali kalimatnya. Jika masih ragu, periksa kamus dan pastikan maknanya cocok dengan konteks.",
+          "speech": "Ganti kata itu dengan kandidat makna, lalu baca kembali kalimatnya. Jika masih ragu, periksa kamus dan pastikan maknanya cocok dengan konteks."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menebak makna kata dari konteks."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sebuah kata dapat memiliki beberapa makna. Kalimat di sekitarnya membantu memilih makna yang sesuai dengan topik dan hubungan antargagasan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ganti kata itu dengan kandidat makna, lalu baca kembali kalimatnya. Jika masih ragu, periksa kamus dan pastikan maknanya cocok dengan konteks."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dalam “air sungai meluap setelah hujan”, apa arti meluap?",
+          "explanation": "Air naik dan keluar dari batas biasanya; konteks hujan dan sungai memberi petunjuk."
+        },
+        "pitfalls": [
+          "Jangan memilih makna kamus tanpa memeriksa kecocokannya dalam kalimat."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-makna-konteks"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-rujukan-kata",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Menelusuri kata rujukan",
+      "summary": "Kata seperti “ia”, “mereka”, atau “tersebut” merujuk pada unsur lain dalam teks.",
+      "theory": [
+        "Kata seperti “ia”, “mereka”, atau “tersebut” merujuk pada unsur lain dalam teks. Pembaca perlu mencari unsur yang sesuai dengan makna dan hubungan kalimat.",
+        "Baca kalimat sebelum dan sesudah kata rujukan, lalu uji kandidatnya. Jika lebih dari satu kandidat masuk akal, kalimat mungkin perlu diperjelas."
+      ],
+      "quick": [
+        "Ganti kata rujukan dengan kandidat dan periksa maknanya."
+      ],
+      "quickCondition": "Rujukan harus konsisten dengan konteks dan tidak selalu tunggal jika kalimat ambigu.",
+      "conditionSpeech": "Rujukan harus konsisten dengan konteks dan tidak selalu tunggal jika kalimat ambigu.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti kata rujukan dengan kandidat dan periksa maknanya.",
+          "why": "Baca kalimat sebelum dan sesudah kata rujukan, lalu uji kandidatnya. Jika lebih dari satu kandidat masuk akal, kalimat mungkin perlu diperjelas.",
+          "speech": "Baca kalimat sebelum dan sesudah kata rujukan, lalu uji kandidatnya. Jika lebih dari satu kandidat masuk akal, kalimat mungkin perlu diperjelas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menelusuri kata rujukan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kata seperti “ia”, “mereka”, atau “tersebut” merujuk pada unsur lain dalam teks. Pembaca perlu mencari unsur yang sesuai dengan makna dan hubungan kalimat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Baca kalimat sebelum dan sesudah kata rujukan, lalu uji kandidatnya. Jika lebih dari satu kandidat masuk akal, kalimat mungkin perlu diperjelas."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Mira menanam bibit. Ia menyiramnya.” Siapa yang menyiram?",
+          "explanation": "Ia merujuk pada Mira berdasarkan kalimat yang tersedia."
+        },
+        "pitfalls": [
+          "Kedekatan kata saja tidak selalu cukup jika terdapat beberapa kemungkinan rujukan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-rujukan-kata"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-konjungsi",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Hubungan antarkalimat",
+      "summary": "Kata penghubung membantu menunjukkan hubungan seperti sebab, akibat, pertentangan, atau penambahan.",
+      "theory": [
+        "Kata penghubung membantu menunjukkan hubungan seperti sebab, akibat, pertentangan, atau penambahan. Pemilihan penghubung harus sesuai dengan makna kedua bagian kalimat.",
+        "Periksa arah hubungan. “Karena” memperkenalkan alasan; “tetapi” menunjukkan pertentangan; “sehingga” sering memperkenalkan akibat."
+      ],
+      "quick": [
+        "Tentukan hubungan ide sebelum memilih kata penghubung."
+      ],
+      "quickCondition": "Tanda baca dan bentuk kalimat juga perlu disesuaikan.",
+      "conditionSpeech": "Tanda baca dan bentuk kalimat juga perlu disesuaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan hubungan ide sebelum memilih kata penghubung.",
+          "why": "Periksa arah hubungan. “Karena” memperkenalkan alasan; “tetapi” menunjukkan pertentangan; “sehingga” sering memperkenalkan akibat.",
+          "speech": "Periksa arah hubungan. “Karena” memperkenalkan alasan; “tetapi” menunjukkan pertentangan; “sehingga” sering memperkenalkan akibat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep hubungan antarkalimat."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kata penghubung membantu menunjukkan hubungan seperti sebab, akibat, pertentangan, atau penambahan. Pemilihan penghubung harus sesuai dengan makna kedua bagian kalimat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa arah hubungan. “Karena” memperkenalkan alasan; “tetapi” menunjukkan pertentangan; “sehingga” sering memperkenalkan akibat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Jalan basah … hujan turun.” Penghubung apa sesuai?",
+          "explanation": "“Karena” sesuai: jalan basah karena hujan turun."
+        },
+        "pitfalls": [
+          "Penghubung yang benar secara tata bahasa tetap dapat salah jika hubungan maknanya tidak cocok."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-konjungsi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-parafrasa",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Parafrasa tanpa mengubah makna",
+      "summary": "Parafrasa menyampaikan kembali gagasan orang lain dengan susunan dan kata sendiri tanpa mengubah maksudnya.",
+      "theory": [
+        "Parafrasa menyampaikan kembali gagasan orang lain dengan susunan dan kata sendiri tanpa mengubah maksudnya. Sumber tetap perlu dicantumkan ketika gagasan berasal dari pihak lain.",
+        "Pahami gagasan, tulis ulang tanpa menyalin susunan, lalu bandingkan dengan sumber. Hindari menghapus syarat, melebih-lebihkan, atau mengganti kata secara mekanis."
+      ],
+      "quick": [
+        "Pertahankan makna, cakupan, dan syarat sambil menulis ulang."
+      ],
+      "quickCondition": "Aturan sitasi dan hak pakai harus mengikuti konteks dan pedoman yang berlaku.",
+      "conditionSpeech": "Aturan sitasi dan hak pakai harus mengikuti konteks dan pedoman yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pertahankan makna, cakupan, dan syarat sambil menulis ulang.",
+          "why": "Pahami gagasan, tulis ulang tanpa menyalin susunan, lalu bandingkan dengan sumber. Hindari menghapus syarat, melebih-lebihkan, atau mengganti kata secara mekanis.",
+          "speech": "Pahami gagasan, tulis ulang tanpa menyalin susunan, lalu bandingkan dengan sumber. Hindari menghapus syarat, melebih-lebihkan, atau mengganti kata secara mekanis."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep parafrasa tanpa mengubah makna."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Parafrasa menyampaikan kembali gagasan orang lain dengan susunan dan kata sendiri tanpa mengubah maksudnya. Sumber tetap perlu dicantumkan ketika gagasan berasal dari pihak lain."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pahami gagasan, tulis ulang tanpa menyalin susunan, lalu bandingkan dengan sumber. Hindari menghapus syarat, melebih-lebihkan, atau mengganti kata secara mekanis."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Parafrasakan “sebagian peserta datang lebih awal”.",
+          "explanation": "“Beberapa peserta tiba sebelum waktu yang ditentukan” mempertahankan cakupan sebagian."
+        },
+        "pitfalls": [
+          "Mengubah beberapa kata saja tidak otomatis cukup sebagai parafrasa, dan tetap perlu atribusi."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-parafrasa"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-kalimat-efektif",
+      "collection": "literacy",
+      "subject": "Bahasa dan bacaan",
+      "title": "Menyunting kalimat agar jelas",
+      "summary": "Kalimat yang jelas memiliki hubungan subjek dan predikat yang dapat dikenali serta menghindari pengulangan yang tidak diperlukan.",
+      "theory": [
+        "Kalimat yang jelas memiliki hubungan subjek dan predikat yang dapat dikenali serta menghindari pengulangan yang tidak diperlukan. Kejelasan juga bergantung pada konteks dan pembaca.",
+        "Baca kembali siapa melakukan apa, lalu hilangkan kata ganda yang tidak menambah makna. Periksa bahwa perubahan tidak menghapus informasi penting."
+      ],
+      "quick": [
+        "Cari pengulangan dan pastikan pelaku serta tindakannya jelas."
+      ],
+      "quickCondition": "Pilihan gaya tetap bergantung pada konteks dan pedoman bahasa yang digunakan.",
+      "conditionSpeech": "Pilihan gaya tetap bergantung pada konteks dan pedoman bahasa yang digunakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari pengulangan dan pastikan pelaku serta tindakannya jelas.",
+          "why": "Baca kembali siapa melakukan apa, lalu hilangkan kata ganda yang tidak menambah makna. Periksa bahwa perubahan tidak menghapus informasi penting.",
+          "speech": "Baca kembali siapa melakukan apa, lalu hilangkan kata ganda yang tidak menambah makna. Periksa bahwa perubahan tidak menghapus informasi penting."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menyunting kalimat agar jelas."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kalimat yang jelas memiliki hubungan subjek dan predikat yang dapat dikenali serta menghindari pengulangan yang tidak diperlukan. Kejelasan juga bergantung pada konteks dan pembaca."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Baca kembali siapa melakukan apa, lalu hilangkan kata ganda yang tidak menambah makna. Periksa bahwa perubahan tidak menghapus informasi penting."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Sunting “Para siswa-siswa membaca buku.”",
+          "explanation": "“Para siswa membaca buku” menghindari penanda jamak ganda dalam contoh ini."
+        },
+        "pitfalls": [
+          "Ringkas tidak selalu berarti lebih jelas; informasi yang penting tidak boleh dibuang."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-kalimat-efektif"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-tautan-mencurigakan",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Mengenali upaya phishing",
+      "summary": "Phishing adalah upaya menipu orang agar memberikan informasi atau melakukan tindakan melalui pesan yang menyamar sebagai pihak tepercaya.",
+      "theory": [
+        "Phishing adalah upaya menipu orang agar memberikan informasi atau melakukan tindakan melalui pesan yang menyamar sebagai pihak tepercaya. Pesan dapat memakai rasa mendesak dan tautan yang tampak meyakinkan.",
+        "Jangan masukkan kata sandi atau kode verifikasi melalui tautan yang meragukan. Buka layanan melalui alamat yang sudah dikenal atau aplikasi resmi, lalu konfirmasi melalui kanal yang dipercaya."
+      ],
+      "quick": [
+        "Berhenti, periksa melalui kanal terpisah, dan jangan bagikan kode."
+      ],
+      "quickCondition": "Langkah keamanan bergantung pada layanan; jika terlanjur membagikan kode, segera hubungi dukungan resmi.",
+      "conditionSpeech": "Langkah keamanan bergantung pada layanan; jika terlanjur membagikan kode, segera hubungi dukungan resmi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Berhenti, periksa melalui kanal terpisah, dan jangan bagikan kode.",
+          "why": "Jangan masukkan kata sandi atau kode verifikasi melalui tautan yang meragukan. Buka layanan melalui alamat yang sudah dikenal atau aplikasi resmi, lalu konfirmasi melalui kanal yang dipercaya.",
+          "speech": "Jangan masukkan kata sandi atau kode verifikasi melalui tautan yang meragukan. Buka layanan melalui alamat yang sudah dikenal atau aplikasi resmi, lalu konfirmasi melalui kanal yang dipercaya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengenali upaya phishing."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Phishing adalah upaya menipu orang agar memberikan informasi atau melakukan tindakan melalui pesan yang menyamar sebagai pihak tepercaya. Pesan dapat memakai rasa mendesak dan tautan yang tampak meyakinkan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Jangan masukkan kata sandi atau kode verifikasi melalui tautan yang meragukan. Buka layanan melalui alamat yang sudah dikenal atau aplikasi resmi, lalu konfirmasi melalui kanal yang dipercaya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pesan meminta kode sekali pakai untuk “memperbaiki akun”. Apa respons aman?",
+          "explanation": "Jangan berikan kode; hubungi layanan melalui kanal yang sudah kamu ketahui."
+        },
+        "pitfalls": [
+          "Tampilan resmi dan alamat pengirim saja tidak cukup menjamin pesan asli."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-tautan-mencurigakan"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-kata-sandi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Menjaga akun dengan kata sandi unik",
+      "summary": "Kata sandi yang panjang dan unik untuk setiap layanan mengurangi dampak jika satu layanan mengalami kebocoran.",
+      "theory": [
+        "Kata sandi yang panjang dan unik untuk setiap layanan mengurangi dampak jika satu layanan mengalami kebocoran. Pengelola kata sandi dapat membantu menyimpan kata sandi secara aman.",
+        "Aktifkan verifikasi tambahan jika tersedia dan simpan kode pemulihan secara aman. Jangan membagikan kata sandi atau kode masuk, termasuk kepada pihak yang mengaku sebagai dukungan."
+      ],
+      "quick": [
+        "Gunakan kata sandi unik dan verifikasi tambahan yang tersedia."
+      ],
+      "quickCondition": "Ikuti petunjuk keamanan resmi layanan dan jangan simpan rahasia pada perangkat bersama.",
+      "conditionSpeech": "Ikuti petunjuk keamanan resmi layanan dan jangan simpan rahasia pada perangkat bersama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan kata sandi unik dan verifikasi tambahan yang tersedia.",
+          "why": "Aktifkan verifikasi tambahan jika tersedia dan simpan kode pemulihan secara aman. Jangan membagikan kata sandi atau kode masuk, termasuk kepada pihak yang mengaku sebagai dukungan.",
+          "speech": "Aktifkan verifikasi tambahan jika tersedia dan simpan kode pemulihan secara aman. Jangan membagikan kata sandi atau kode masuk, termasuk kepada pihak yang mengaku sebagai dukungan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menjaga akun dengan kata sandi unik."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kata sandi yang panjang dan unik untuk setiap layanan mengurangi dampak jika satu layanan mengalami kebocoran. Pengelola kata sandi dapat membantu menyimpan kata sandi secara aman."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Aktifkan verifikasi tambahan jika tersedia dan simpan kode pemulihan secara aman. Jangan membagikan kata sandi atau kode masuk, termasuk kepada pihak yang mengaku sebagai dukungan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Mengapa memakai kata sandi berbeda untuk dua layanan?",
+          "explanation": "Jika satu kata sandi bocor, kata sandi yang berbeda mengurangi peluang penggunaan ulang pada layanan lain."
+        },
+        "pitfalls": [
+          "Tidak ada metode yang menjamin akun sepenuhnya aman; periksa juga keamanan perangkat."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-kata-sandi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-jejak-digital",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Memikirkan jejak digital",
+      "summary": "Unggahan, komentar, dan data penggunaan dapat meninggalkan jejak yang disimpan atau disalin pihak lain.",
+      "theory": [
+        "Unggahan, komentar, dan data penggunaan dapat meninggalkan jejak yang disimpan atau disalin pihak lain. Menghapus unggahan tidak selalu menghapus salinan yang sudah tersebar.",
+        "Sebelum membagikan sesuatu, pertimbangkan tujuan, audiens, dan apakah informasi itu milikmu untuk dibagikan. Gunakan pengaturan privasi dan minta bantuan orang tepercaya jika terjadi masalah."
+      ],
+      "quick": [
+        "Periksa isi, izin, dan audiens sebelum mengirim."
+      ],
+      "quickCondition": "Aturan dan risiko bergantung pada layanan dan situasi; perlindungan anak perlu perhatian khusus.",
+      "conditionSpeech": "Aturan dan risiko bergantung pada layanan dan situasi; perlindungan anak perlu perhatian khusus.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa isi, izin, dan audiens sebelum mengirim.",
+          "why": "Sebelum membagikan sesuatu, pertimbangkan tujuan, audiens, dan apakah informasi itu milikmu untuk dibagikan. Gunakan pengaturan privasi dan minta bantuan orang tepercaya jika terjadi masalah.",
+          "speech": "Sebelum membagikan sesuatu, pertimbangkan tujuan, audiens, dan apakah informasi itu milikmu untuk dibagikan. Gunakan pengaturan privasi dan minta bantuan orang tepercaya jika terjadi masalah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep memikirkan jejak digital."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Unggahan, komentar, dan data penggunaan dapat meninggalkan jejak yang disimpan atau disalin pihak lain. Menghapus unggahan tidak selalu menghapus salinan yang sudah tersebar."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Sebelum membagikan sesuatu, pertimbangkan tujuan, audiens, dan apakah informasi itu milikmu untuk dibagikan. Gunakan pengaturan privasi dan minta bantuan orang tepercaya jika terjadi masalah."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Teman mengirim foto pribadi dan tidak memberi izin membagikan. Apa tindakan tepat?",
+          "explanation": "Minta izin terlebih dahulu dan hormati jika teman menolak."
+        },
+        "pitfalls": [
+          "Pengaturan privasi membantu, tetapi tidak menjamin penerima tidak membuat salinan."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-jejak-digital"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-rekomendasi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Bagaimana umpan rekomendasi bekerja",
+      "summary": "Layanan digital dapat memilih urutan konten menggunakan sinyal seperti aktivitas dan pilihan pengguna.",
+      "theory": [
+        "Layanan digital dapat memilih urutan konten menggunakan sinyal seperti aktivitas dan pilihan pengguna. Cara tepatnya berbeda antar layanan dan dapat berubah.",
+        "Konten yang sering muncul bukan otomatis paling akurat atau mewakili semua pandangan. Cari sumber lain dan gunakan kontrol preferensi bila tersedia."
+      ],
+      "quick": [
+        "Pisahkan popularitas atau rekomendasi dari kualitas bukti."
+      ],
+      "quickCondition": "Cara kerja spesifik perlu diperiksa pada penjelasan dan pengaturan layanan masing-masing.",
+      "conditionSpeech": "Cara kerja spesifik perlu diperiksa pada penjelasan dan pengaturan layanan masing-masing.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan popularitas atau rekomendasi dari kualitas bukti.",
+          "why": "Konten yang sering muncul bukan otomatis paling akurat atau mewakili semua pandangan. Cari sumber lain dan gunakan kontrol preferensi bila tersedia.",
+          "speech": "Konten yang sering muncul bukan otomatis paling akurat atau mewakili semua pandangan. Cari sumber lain dan gunakan kontrol preferensi bila tersedia."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep bagaimana umpan rekomendasi bekerja."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Layanan digital dapat memilih urutan konten menggunakan sinyal seperti aktivitas dan pilihan pengguna. Cara tepatnya berbeda antar layanan dan dapat berubah."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Konten yang sering muncul bukan otomatis paling akurat atau mewakili semua pandangan. Cari sumber lain dan gunakan kontrol preferensi bila tersedia."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Banyak video bertopik sama muncul setelah kamu menontonnya. Apa kemungkinan?",
+          "explanation": "Sistem mungkin menggunakan aktivitas sebelumnya sebagai salah satu sinyal rekomendasi."
+        },
+        "pitfalls": [
+          "Jangan menganggap semua sistem memakai data atau aturan yang sama."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-rekomendasi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-ai-kritis",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Menggunakan AI dengan kritis",
+      "summary": "Sistem AI generatif dapat membantu menyusun ide atau menjelaskan langkah, tetapi dapat menghasilkan pernyataan yang keliru, tidak lengkap, atau sumber yang tidak ada.",
+      "theory": [
+        "Sistem AI generatif dapat membantu menyusun ide atau menjelaskan langkah, tetapi dapat menghasilkan pernyataan yang keliru, tidak lengkap, atau sumber yang tidak ada.",
+        "Periksa jawaban terhadap sumber tepercaya dan kebijakan tugas, terutama untuk informasi penting. Hindari memasukkan data pribadi atau rahasia ke layanan tanpa memahami izin dan penggunaan datanya."
+      ],
+      "quick": [
+        "Gunakan AI sebagai titik awal; verifikasi klaim dan jaga data pribadi."
+      ],
+      "quickCondition": "Kelayakan penggunaan bergantung pada tugas, layanan, dan aturan privasi yang berlaku.",
+      "conditionSpeech": "Kelayakan penggunaan bergantung pada tugas, layanan, dan aturan privasi yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan AI sebagai titik awal; verifikasi klaim dan jaga data pribadi.",
+          "why": "Periksa jawaban terhadap sumber tepercaya dan kebijakan tugas, terutama untuk informasi penting. Hindari memasukkan data pribadi atau rahasia ke layanan tanpa memahami izin dan penggunaan datanya.",
+          "speech": "Periksa jawaban terhadap sumber tepercaya dan kebijakan tugas, terutama untuk informasi penting. Hindari memasukkan data pribadi atau rahasia ke layanan tanpa memahami izin dan penggunaan datanya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menggunakan ai dengan kritis."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sistem AI generatif dapat membantu menyusun ide atau menjelaskan langkah, tetapi dapat menghasilkan pernyataan yang keliru, tidak lengkap, atau sumber yang tidak ada."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa jawaban terhadap sumber tepercaya dan kebijakan tugas, terutama untuk informasi penting. Hindari memasukkan data pribadi atau rahasia ke layanan tanpa memahami izin dan penggunaan datanya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "AI menyebut kutipan dan tautan untuk tugas. Apa langkah berikutnya?",
+          "explanation": "Buka sumber asli, periksa isi dan keberadaannya, serta catat sumber sesuai aturan tugas."
+        },
+        "pitfalls": [
+          "Jawaban yang terdengar yakin tidak menjamin benar dan AI tidak menggantikan guru atau ahli."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-ai-kritis"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-atribusi",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Menghargai karya dan sumber",
+      "summary": "Atribusi menjelaskan dari mana gagasan, kutipan, atau karya berasal.",
+      "theory": [
+        "Atribusi menjelaskan dari mana gagasan, kutipan, atau karya berasal. Hak penggunaan kembali dan aturan sitasi adalah hal terkait tetapi berbeda: mencantumkan nama tidak selalu memberi izin penggunaan.",
+        "Catat judul, penulis, tautan, dan informasi yang diminta pedoman. Sebelum menyalin gambar atau teks, periksa izin dan syarat lisensi yang berlaku."
+      ],
+      "quick": [
+        "Pisahkan pertanyaan “siapa sumbernya?” dan “bolehkah digunakan?”"
+      ],
+      "quickCondition": "Penerapan hak cipta dan pengecualian bergantung pada konteks dan aturan yang berlaku.",
+      "conditionSpeech": "Penerapan hak cipta dan pengecualian bergantung pada konteks dan aturan yang berlaku.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan pertanyaan “siapa sumbernya?” dan “bolehkah digunakan?”",
+          "why": "Catat judul, penulis, tautan, dan informasi yang diminta pedoman. Sebelum menyalin gambar atau teks, periksa izin dan syarat lisensi yang berlaku.",
+          "speech": "Catat judul, penulis, tautan, dan informasi yang diminta pedoman. Sebelum menyalin gambar atau teks, periksa izin dan syarat lisensi yang berlaku."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menghargai karya dan sumber."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Atribusi menjelaskan dari mana gagasan, kutipan, atau karya berasal. Hak penggunaan kembali dan aturan sitasi adalah hal terkait tetapi berbeda: mencantumkan nama tidak selalu memberi izin penggunaan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Catat judul, penulis, tautan, dan informasi yang diminta pedoman. Sebelum menyalin gambar atau teks, periksa izin dan syarat lisensi yang berlaku."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Bolehkah menyalin gambar hanya karena nama pembuat dicantumkan?",
+          "explanation": "Belum tentu; periksa izin atau lisensinya selain memberikan atribusi yang disyaratkan."
+        },
+        "pitfalls": [
+          "Catatan sumber bukan pengganti izin atau penilaian hak cipta."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-atribusi"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-diskusi-sopan",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Berdiskusi tanpa menyerang orang",
+      "summary": "Diskusi yang baik menilai gagasan dan alasannya, bukan merendahkan orang yang menyampaikannya.",
+      "theory": [
+        "Diskusi yang baik menilai gagasan dan alasannya, bukan merendahkan orang yang menyampaikannya. Mendengarkan membantu menemukan persamaan dan perbedaan yang sesungguhnya.",
+        "Ajukan pertanyaan, jelaskan alasan, dan akui jika bukti belum cukup. Ketika diskusi menjadi tidak aman, hentikan dan minta bantuan orang tepercaya atau gunakan fitur pelaporan."
+      ],
+      "quick": [
+        "Tanggapi alasan dan ajukan pertanyaan yang jelas."
+      ],
+      "quickCondition": "Penanganan perundungan atau ancaman memerlukan bantuan dan prosedur yang sesuai.",
+      "conditionSpeech": "Penanganan perundungan atau ancaman memerlukan bantuan dan prosedur yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanggapi alasan dan ajukan pertanyaan yang jelas.",
+          "why": "Ajukan pertanyaan, jelaskan alasan, dan akui jika bukti belum cukup. Ketika diskusi menjadi tidak aman, hentikan dan minta bantuan orang tepercaya atau gunakan fitur pelaporan.",
+          "speech": "Ajukan pertanyaan, jelaskan alasan, dan akui jika bukti belum cukup. Ketika diskusi menjadi tidak aman, hentikan dan minta bantuan orang tepercaya atau gunakan fitur pelaporan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep berdiskusi tanpa menyerang orang."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Diskusi yang baik menilai gagasan dan alasannya, bukan merendahkan orang yang menyampaikannya. Mendengarkan membantu menemukan persamaan dan perbedaan yang sesungguhnya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ajukan pertanyaan, jelaskan alasan, dan akui jika bukti belum cukup. Ketika diskusi menjadi tidak aman, hentikan dan minta bantuan orang tepercaya atau gunakan fitur pelaporan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Teman berbeda pendapat tentang jadwal kegiatan. Apa contoh tanggapan?",
+          "explanation": "“Apa alasanmu memilih Jumat? Menurutku Sabtu memberi lebih banyak waktu; mari bandingkan.”"
+        },
+        "pitfalls": [
+          "Sopan tidak berarti harus menerima informasi salah atau bertahan dalam situasi yang tidak aman."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-diskusi-sopan"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "bacaan-materi-izin-data",
+      "collection": "literacy",
+      "subject": "Warga digital",
+      "title": "Berbagi data seperlunya",
+      "summary": "Data pribadi dapat mengidentifikasi atau berkaitan dengan seseorang, misalnya nama bersama informasi lain.",
+      "theory": [
+        "Data pribadi dapat mengidentifikasi atau berkaitan dengan seseorang, misalnya nama bersama informasi lain. Mengumpulkan lebih sedikit data yang relevan dapat mengurangi risiko paparan.",
+        "Tanyakan mengapa informasi diminta, siapa yang menerimanya, dan apakah perlu untuk tujuan tersebut. Untuk anak, libatkan orang tua atau wali dan periksa aturan yang berlaku."
+      ],
+      "quick": [
+        "Periksa tujuan, kebutuhan, penerima, dan izin sebelum berbagi."
+      ],
+      "quickCondition": "Kewajiban perlindungan data dan persetujuan anak harus dinilai sesuai hukum dan situasi.",
+      "conditionSpeech": "Kewajiban perlindungan data dan persetujuan anak harus dinilai sesuai hukum dan situasi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Periksa tujuan, kebutuhan, penerima, dan izin sebelum berbagi.",
+          "why": "Tanyakan mengapa informasi diminta, siapa yang menerimanya, dan apakah perlu untuk tujuan tersebut. Untuk anak, libatkan orang tua atau wali dan periksa aturan yang berlaku.",
+          "speech": "Tanyakan mengapa informasi diminta, siapa yang menerimanya, dan apakah perlu untuk tujuan tersebut. Untuk anak, libatkan orang tua atau wali dan periksa aturan yang berlaku."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep berbagi data seperlunya."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Data pribadi dapat mengidentifikasi atau berkaitan dengan seseorang, misalnya nama bersama informasi lain. Mengumpulkan lebih sedikit data yang relevan dapat mengurangi risiko paparan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tanyakan mengapa informasi diminta, siapa yang menerimanya, dan apakah perlu untuk tujuan tersebut. Untuk anak, libatkan orang tua atau wali dan periksa aturan yang berlaku."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Formulir lomba membaca meminta kata sandi akun. Apa yang perlu dilakukan?",
+          "explanation": "Jangan berikan kata sandi; tanyakan melalui kanal resmi mengapa data itu diminta."
+        },
+        "pitfalls": [
+          "Satu panduan singkat tidak menggantikan penilaian hukum dan keamanan sesuai konteks."
+        ]
+      },
+      "practiceIds": [
+        "bacaan-soal-izin-data"
+      ],
+      "references": [
+        "unesco-mil"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-modus-tollens",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Menarik kontraposisi",
+      "summary": "Jika pernyataan P mengimplikasikan Q dalam suatu premis logis, kontraposisinya adalah jika bukan Q maka bukan P.",
+      "theory": [
+        "Jika pernyataan P mengimplikasikan Q dalam suatu premis logis, kontraposisinya adalah jika bukan Q maka bukan P. Keduanya memiliki nilai kebenaran yang sama sebagai pernyataan logika.",
+        "Tuliskan syarat dan akibat, lalu balik urutan sambil menegasikan keduanya. Jangan membalik urutan tanpa negasi; jika Q terjadi, P belum tentu terjadi."
+      ],
+      "quick": [
+        "Balik urutan dan negasikan kedua bagian."
+      ],
+      "quickCondition": "Kesimpulan berlaku bila premis implikasi dan fakta yang diberikan benar.",
+      "conditionSpeech": "Kesimpulan berlaku bila premis implikasi dan fakta yang diberikan benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Balik urutan dan negasikan kedua bagian.",
+          "why": "Tuliskan syarat dan akibat, lalu balik urutan sambil menegasikan keduanya. Jangan membalik urutan tanpa negasi; jika Q terjadi, P belum tentu terjadi.",
+          "speech": "Tuliskan syarat dan akibat, lalu balik urutan sambil menegasikan keduanya. Jangan membalik urutan tanpa negasi; jika Q terjadi, P belum tentu terjadi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menarik kontraposisi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Jika pernyataan P mengimplikasikan Q dalam suatu premis logis, kontraposisinya adalah jika bukan Q maka bukan P. Keduanya memiliki nilai kebenaran yang sama sebagai pernyataan logika."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tuliskan syarat dan akibat, lalu balik urutan sambil menegasikan keduanya. Jangan membalik urutan tanpa negasi; jika Q terjadi, P belum tentu terjadi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika kartu aktif maka lampu menyala. Lampu tidak menyala. Apa simpulannya?",
+          "explanation": "Dari kontraposisi, kartu tidak aktif, dengan asumsi premis berlaku."
+        },
+        "pitfalls": [
+          "Dari tidak P tidak otomatis mengikuti tidak Q."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-modus-tollens"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-rantai-implikasi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Rantai syarat logis",
+      "summary": "Implikasi dapat dirangkai ketika akibat pada premis pertama menjadi syarat pada premis kedua.",
+      "theory": [
+        "Implikasi dapat dirangkai ketika akibat pada premis pertama menjadi syarat pada premis kedua. Jika P mengakibatkan Q dan Q mengakibatkan R, maka P mengakibatkan R.",
+        "Tuliskan panah dengan arah yang konsisten dan cari jalur dari fakta menuju kesimpulan. Panah tidak boleh dibalik hanya karena akibatnya benar."
+      ],
+      "quick": [
+        "Sambungkan akibat yang sama dengan syarat berikutnya."
+      ],
+      "quickCondition": "Kesimpulan mengikuti bentuk premis yang diberikan, bukan hubungan lain yang tidak disebut.",
+      "conditionSpeech": "Kesimpulan mengikuti bentuk premis yang diberikan, bukan hubungan lain yang tidak disebut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Sambungkan akibat yang sama dengan syarat berikutnya.",
+          "why": "Tuliskan panah dengan arah yang konsisten dan cari jalur dari fakta menuju kesimpulan. Panah tidak boleh dibalik hanya karena akibatnya benar.",
+          "speech": "Tuliskan panah dengan arah yang konsisten dan cari jalur dari fakta menuju kesimpulan. Panah tidak boleh dibalik hanya karena akibatnya benar."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep rantai syarat logis."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Implikasi dapat dirangkai ketika akibat pada premis pertama menjadi syarat pada premis kedua. Jika P mengakibatkan Q dan Q mengakibatkan R, maka P mengakibatkan R."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tuliskan panah dengan arah yang konsisten dan cari jalur dari fakta menuju kesimpulan. Panah tidak boleh dibalik hanya karena akibatnya benar."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika hujan maka lapangan basah; jika lapangan basah maka permainan ditunda. Jika hujan, apa yang mengikuti?",
+          "explanation": "Lapangan basah dan permainan ditunda menurut dua premis tersebut."
+        },
+        "pitfalls": [
+          "Premis merupakan asumsi soal; di dunia nyata hubungan itu perlu dibuktikan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-rantai-implikasi"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-negasi-kuantor",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Menegasikan semua dan sebagian",
+      "summary": "Pernyataan “semua anggota memiliki sifat P” dibantah jika ada setidaknya satu anggota yang tidak memiliki sifat P.",
+      "theory": [
+        "Pernyataan “semua anggota memiliki sifat P” dibantah jika ada setidaknya satu anggota yang tidak memiliki sifat P. Negasinya bukan “tidak ada anggota yang memiliki P”.",
+        "Untuk menegasikan “ada anggota dengan P”, nyatakan bahwa tidak ada anggota dengan P. Perhatikan kelompok yang dibatasi dalam pernyataan awal."
+      ],
+      "quick": [
+        "Ubah semua menjadi ada yang tidak; ubah ada menjadi tidak ada."
+      ],
+      "quickCondition": "Negasi harus mempertahankan kelompok dan sifat yang sama.",
+      "conditionSpeech": "Negasi harus mempertahankan kelompok dan sifat yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah semua menjadi ada yang tidak; ubah ada menjadi tidak ada.",
+          "why": "Untuk menegasikan “ada anggota dengan P”, nyatakan bahwa tidak ada anggota dengan P. Perhatikan kelompok yang dibatasi dalam pernyataan awal.",
+          "speech": "Untuk menegasikan “ada anggota dengan P”, nyatakan bahwa tidak ada anggota dengan P. Perhatikan kelompok yang dibatasi dalam pernyataan awal."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menegasikan semua dan sebagian."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pernyataan “semua anggota memiliki sifat P” dibantah jika ada setidaknya satu anggota yang tidak memiliki sifat P. Negasinya bukan “tidak ada anggota yang memiliki P”."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk menegasikan “ada anggota dengan P”, nyatakan bahwa tidak ada anggota dengan P. Perhatikan kelompok yang dibatasi dalam pernyataan awal."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa negasi “semua buku tersedia”?",
+          "explanation": "Setidaknya satu buku tidak tersedia."
+        },
+        "pitfalls": [
+          "“Sebagian tidak” masih memungkinkan anggota lain memiliki sifat tersebut."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-negasi-kuantor"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-pilihan-atau",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Membaca pilihan atau",
+      "summary": "Dalam logika dasar, “P atau Q” sering berarti setidaknya salah satu benar dan dapat mencakup keduanya.",
+      "theory": [
+        "Dalam logika dasar, “P atau Q” sering berarti setidaknya salah satu benar dan dapat mencakup keduanya. Bahasa sehari-hari kadang memakai atau eksklusif, sehingga konteks perlu diperiksa.",
+        "Jika soal menyatakan P atau Q dan bukan P, simpulkan Q. Jangan menyimpulkan bukan Q hanya dari P kecuali soal menyatakan tepat satu pilihan."
+      ],
+      "quick": [
+        "Tentukan apakah kedua pilihan boleh terjadi bersamaan."
+      ],
+      "quickCondition": "Interpretasi atau mengikuti definisi yang dinyatakan dalam soal.",
+      "conditionSpeech": "Interpretasi atau mengikuti definisi yang dinyatakan dalam soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan apakah kedua pilihan boleh terjadi bersamaan.",
+          "why": "Jika soal menyatakan P atau Q dan bukan P, simpulkan Q. Jangan menyimpulkan bukan Q hanya dari P kecuali soal menyatakan tepat satu pilihan.",
+          "speech": "Jika soal menyatakan P atau Q dan bukan P, simpulkan Q. Jangan menyimpulkan bukan Q hanya dari P kecuali soal menyatakan tepat satu pilihan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca pilihan atau."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dalam logika dasar, “P atau Q” sering berarti setidaknya salah satu benar dan dapat mencakup keduanya. Bahasa sehari-hari kadang memakai atau eksklusif, sehingga konteks perlu diperiksa."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Jika soal menyatakan P atau Q dan bukan P, simpulkan Q. Jangan menyimpulkan bukan Q hanya dari P kecuali soal menyatakan tepat satu pilihan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Paket mencakup teh atau kopi, setidaknya satu. Jika tidak ada teh?",
+          "explanation": "Paket harus mencakup kopi sesuai informasi yang diberikan."
+        },
+        "pitfalls": [
+          "“Setidaknya satu” dan “tepat satu” adalah dua syarat berbeda."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-pilihan-atau"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-asumsi-argumen",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Mencari asumsi yang diperlukan",
+      "summary": "Asumsi menghubungkan alasan dengan kesimpulan, meskipun tidak selalu dinyatakan.",
+      "theory": [
+        "Asumsi menghubungkan alasan dengan kesimpulan, meskipun tidak selalu dinyatakan. Asumsi yang diperlukan adalah sesuatu yang harus berlaku agar argumen tertentu dapat bertahan.",
+        "Cari celah antara bukti dan klaim, lalu uji apa yang terjadi jika calon asumsi dibantah. Jika argumen runtuh, asumsi itu mungkin diperlukan."
+      ],
+      "quick": [
+        "Cari jembatan yang hilang antara alasan dan kesimpulan."
+      ],
+      "quickCondition": "Uji asumsi dalam batas argumen, bukan dengan menambahkan fakta yang tidak ada.",
+      "conditionSpeech": "Uji asumsi dalam batas argumen, bukan dengan menambahkan fakta yang tidak ada.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari jembatan yang hilang antara alasan dan kesimpulan.",
+          "why": "Cari celah antara bukti dan klaim, lalu uji apa yang terjadi jika calon asumsi dibantah. Jika argumen runtuh, asumsi itu mungkin diperlukan.",
+          "speech": "Cari celah antara bukti dan klaim, lalu uji apa yang terjadi jika calon asumsi dibantah. Jika argumen runtuh, asumsi itu mungkin diperlukan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mencari asumsi yang diperlukan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Asumsi menghubungkan alasan dengan kesimpulan, meskipun tidak selalu dinyatakan. Asumsi yang diperlukan adalah sesuatu yang harus berlaku agar argumen tertentu dapat bertahan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari celah antara bukti dan klaim, lalu uji apa yang terjadi jika calon asumsi dibantah. Jika argumen runtuh, asumsi itu mungkin diperlukan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Jalan ini tercepat karena jaraknya paling pendek.” Apa kemungkinan asumsi yang perlu diuji?",
+          "explanation": "Waktu tempuh tidak dipengaruhi faktor lain secara cukup besar untuk membuat jalan lain lebih cepat."
+        },
+        "pitfalls": [
+          "Asumsi yang diperlukan tidak harus cukup untuk membuktikan seluruh kesimpulan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-asumsi-argumen"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-memperlemah",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Memperlemah sebuah argumen",
+      "summary": "Informasi memperlemah argumen jika mengurangi dukungan alasan terhadap kesimpulan.",
+      "theory": [
+        "Informasi memperlemah argumen jika mengurangi dukungan alasan terhadap kesimpulan. Informasi itu tidak harus membuktikan kesimpulannya pasti salah.",
+        "Cari penjelasan alternatif, kelemahan data, atau situasi yang membuat hubungan yang diklaim menjadi kurang kuat. Tetap bandingkan dengan klaim yang sebenarnya."
+      ],
+      "quick": [
+        "Cari alternatif yang langsung memengaruhi hubungan alasan dan simpulan."
+      ],
+      "quickCondition": "Kekuatan pelemahan bergantung pada informasi dan asumsi yang diberikan.",
+      "conditionSpeech": "Kekuatan pelemahan bergantung pada informasi dan asumsi yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari alternatif yang langsung memengaruhi hubungan alasan dan simpulan.",
+          "why": "Cari penjelasan alternatif, kelemahan data, atau situasi yang membuat hubungan yang diklaim menjadi kurang kuat. Tetap bandingkan dengan klaim yang sebenarnya.",
+          "speech": "Cari penjelasan alternatif, kelemahan data, atau situasi yang membuat hubungan yang diklaim menjadi kurang kuat. Tetap bandingkan dengan klaim yang sebenarnya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep memperlemah sebuah argumen."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Informasi memperlemah argumen jika mengurangi dukungan alasan terhadap kesimpulan. Informasi itu tidak harus membuktikan kesimpulannya pasti salah."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari penjelasan alternatif, kelemahan data, atau situasi yang membuat hubungan yang diklaim menjadi kurang kuat. Tetap bandingkan dengan klaim yang sebenarnya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Klaim: jam belajar naik karena lampu baru. Informasi apa bisa memperlemah?",
+          "explanation": "Jadwal sekolah juga berubah pada waktu yang sama sehingga ada penjelasan lain yang perlu diperiksa."
+        },
+        "pitfalls": [
+          "Fakta yang tidak relevan tidak otomatis melemahkan argumen."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-memperlemah"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-memperkuat",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Umum",
+      "title": "Memperkuat dukungan argumen",
+      "summary": "Informasi memperkuat argumen jika membuat hubungan antara alasan dan kesimpulan lebih masuk akal.",
+      "theory": [
+        "Informasi memperkuat argumen jika membuat hubungan antara alasan dan kesimpulan lebih masuk akal. Penguatan tidak selalu menjadi bukti mutlak.",
+        "Cari data pembanding yang relevan dan mengurangi penjelasan alternatif. Periksa apakah ukuran hasil dan kelompok yang dibandingkan sesuai dengan klaim."
+      ],
+      "quick": [
+        "Cari pembanding yang langsung mengukur hasil klaim."
+      ],
+      "quickCondition": "Nilai kekuatan bukti dengan memperhatikan desain dan faktor lain.",
+      "conditionSpeech": "Nilai kekuatan bukti dengan memperhatikan desain dan faktor lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari pembanding yang langsung mengukur hasil klaim.",
+          "why": "Cari data pembanding yang relevan dan mengurangi penjelasan alternatif. Periksa apakah ukuran hasil dan kelompok yang dibandingkan sesuai dengan klaim.",
+          "speech": "Cari data pembanding yang relevan dan mengurangi penjelasan alternatif. Periksa apakah ukuran hasil dan kelompok yang dibandingkan sesuai dengan klaim."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep memperkuat dukungan argumen."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Informasi memperkuat argumen jika membuat hubungan antara alasan dan kesimpulan lebih masuk akal. Penguatan tidak selalu menjadi bukti mutlak."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari data pembanding yang relevan dan mengurangi penjelasan alternatif. Periksa apakah ukuran hasil dan kelompok yang dibandingkan sesuai dengan klaim."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Klaim: poster membantu pengunjung menemukan ruang. Data apa yang mendukung?",
+          "explanation": "Lebih sedikit pengunjung tersesat setelah poster, dibanding pembanding yang serupa, dengan cara ukur yang sama."
+        },
+        "pitfalls": [
+          "Dukungan tidak otomatis membuktikan sebab jika desain masih memiliki kelemahan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-memperkuat"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-makna-kontekstual",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Makna kata sesuai konteks",
+      "summary": "Kata dapat berubah makna menurut kalimat dan bidang pemakaiannya.",
+      "theory": [
+        "Kata dapat berubah makna menurut kalimat dan bidang pemakaiannya. Konteks membantu membedakan penggunaan harfiah dan kiasan.",
+        "Perhatikan petunjuk dalam kalimat sebelum memilih padanan. Gunakan kamus untuk memeriksa pilihan jika beberapa arti tampak mungkin."
+      ],
+      "quick": [
+        "Ganti kata dengan kandidat lalu baca ulang seluruh kalimat."
+      ],
+      "quickCondition": "Kata yang sama dapat memiliki makna berbeda pada konteks lain.",
+      "conditionSpeech": "Kata yang sama dapat memiliki makna berbeda pada konteks lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti kata dengan kandidat lalu baca ulang seluruh kalimat.",
+          "why": "Perhatikan petunjuk dalam kalimat sebelum memilih padanan. Gunakan kamus untuk memeriksa pilihan jika beberapa arti tampak mungkin.",
+          "speech": "Perhatikan petunjuk dalam kalimat sebelum memilih padanan. Gunakan kamus untuk memeriksa pilihan jika beberapa arti tampak mungkin."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep makna kata sesuai konteks."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kata dapat berubah makna menurut kalimat dan bidang pemakaiannya. Konteks membantu membedakan penggunaan harfiah dan kiasan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Perhatikan petunjuk dalam kalimat sebelum memilih padanan. Gunakan kamus untuk memeriksa pilihan jika beberapa arti tampak mungkin."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Kegiatan itu membuka jalan bagi kolaborasi.” Apa arti membuka jalan?",
+          "explanation": "Ungkapan itu berarti memberi kesempatan atau mempermudah kolaborasi."
+        },
+        "pitfalls": [
+          "Padanan harus mempertahankan makna kalimat, bukan hanya mirip bunyi."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-makna-kontekstual"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-kata-baku",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Memeriksa bentuk kata baku",
+      "summary": "Dalam tulisan formal, kata baku mengikuti bentuk yang diakui dalam rujukan bahasa yang berlaku.",
+      "theory": [
+        "Dalam tulisan formal, kata baku mengikuti bentuk yang diakui dalam rujukan bahasa yang berlaku. Bentuk sehari-hari tetap dapat dipakai sesuai situasi komunikasi.",
+        "Periksa kata yang diragukan menggunakan kamus resmi, terutama jika variasi ejaan sering muncul. Perhatikan pula imbuhan dan konteks kalimat."
+      ],
+      "quick": [
+        "Jika ragu, cek entri kamus resmi alih-alih mengandalkan bunyi."
+      ],
+      "quickCondition": "Gunakan pedoman bahasa yang berlaku pada konteks penulisan.",
+      "conditionSpeech": "Gunakan pedoman bahasa yang berlaku pada konteks penulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jika ragu, cek entri kamus resmi alih-alih mengandalkan bunyi.",
+          "why": "Periksa kata yang diragukan menggunakan kamus resmi, terutama jika variasi ejaan sering muncul. Perhatikan pula imbuhan dan konteks kalimat.",
+          "speech": "Periksa kata yang diragukan menggunakan kamus resmi, terutama jika variasi ejaan sering muncul. Perhatikan pula imbuhan dan konteks kalimat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep memeriksa bentuk kata baku."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dalam tulisan formal, kata baku mengikuti bentuk yang diakui dalam rujukan bahasa yang berlaku. Bentuk sehari-hari tetap dapat dipakai sesuai situasi komunikasi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa kata yang diragukan menggunakan kamus resmi, terutama jika variasi ejaan sering muncul. Perhatikan pula imbuhan dan konteks kalimat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dalam tulisan formal, mana yang lazim: “aktivitas” atau “aktifitas”?",
+          "explanation": "Bentuk bakunya adalah “aktivitas”; periksa kamus jika ragu."
+        },
+        "pitfalls": [
+          "Kebakuan kata berbeda dari penilaian terhadap penuturnya."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-kata-baku"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-hubungan-analogi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Membaca hubungan analogi",
+      "summary": "Analogi membandingkan hubungan antara dua pasangan, bukan hanya kesamaan kata.",
+      "theory": [
+        "Analogi membandingkan hubungan antara dua pasangan, bukan hanya kesamaan kata. Misalnya alat dan fungsi memiliki hubungan berbeda dari bahan dan hasil.",
+        "Nyatakan hubungan pasangan pertama dalam satu kalimat, lalu cari pasangan kedua dengan arah hubungan yang sama. Pastikan hubungan itu tidak terbalik."
+      ],
+      "quick": [
+        "Ucapkan “alat ini mengukur apa?” sebelum memilih pasangan."
+      ],
+      "quickCondition": "Analogi mengikuti hubungan yang paling sesuai dengan pilihan dan konteks.",
+      "conditionSpeech": "Analogi mengikuti hubungan yang paling sesuai dengan pilihan dan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ucapkan “alat ini mengukur apa?” sebelum memilih pasangan.",
+          "why": "Nyatakan hubungan pasangan pertama dalam satu kalimat, lalu cari pasangan kedua dengan arah hubungan yang sama. Pastikan hubungan itu tidak terbalik.",
+          "speech": "Nyatakan hubungan pasangan pertama dalam satu kalimat, lalu cari pasangan kedua dengan arah hubungan yang sama. Pastikan hubungan itu tidak terbalik."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca hubungan analogi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Analogi membandingkan hubungan antara dua pasangan, bukan hanya kesamaan kata. Misalnya alat dan fungsi memiliki hubungan berbeda dari bahan dan hasil."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Nyatakan hubungan pasangan pertama dalam satu kalimat, lalu cari pasangan kedua dengan arah hubungan yang sama. Pastikan hubungan itu tidak terbalik."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Termometer : suhu = timbangan : ?",
+          "explanation": "Timbangan mengukur massa, sebagaimana termometer mengukur suhu."
+        },
+        "pitfalls": [
+          "Hubungan kata harus spesifik; pasangan yang sekadar satu tema belum tentu tepat."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-hubungan-analogi"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-rujukan-frasa",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Menentukan acuan frasa",
+      "summary": "Frasa rujukan seperti “langkah tersebut” mengambil makna dari informasi sebelumnya.",
+      "theory": [
+        "Frasa rujukan seperti “langkah tersebut” mengambil makna dari informasi sebelumnya. Acuan yang tepat mempertahankan kesinambungan gagasan.",
+        "Cari tindakan atau benda yang sesuai dengan jenis rujukan. Baca ulang kalimat dengan mengganti frasa rujukan untuk menguji kecocokannya."
+      ],
+      "quick": [
+        "Temukan kata benda atau tindakan yang dirujuk dalam kalimat sebelumnya."
+      ],
+      "quickCondition": "Acuan harus cocok dengan struktur dan konteks teks.",
+      "conditionSpeech": "Acuan harus cocok dengan struktur dan konteks teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Temukan kata benda atau tindakan yang dirujuk dalam kalimat sebelumnya.",
+          "why": "Cari tindakan atau benda yang sesuai dengan jenis rujukan. Baca ulang kalimat dengan mengganti frasa rujukan untuk menguji kecocokannya.",
+          "speech": "Cari tindakan atau benda yang sesuai dengan jenis rujukan. Baca ulang kalimat dengan mengganti frasa rujukan untuk menguji kecocokannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menentukan acuan frasa."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Frasa rujukan seperti “langkah tersebut” mengambil makna dari informasi sebelumnya. Acuan yang tepat mempertahankan kesinambungan gagasan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari tindakan atau benda yang sesuai dengan jenis rujukan. Baca ulang kalimat dengan mengganti frasa rujukan untuk menguji kecocokannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Sekolah menanam pohon. Langkah tersebut mengurangi area terbuka tanpa peneduh.” Langkah apa?",
+          "explanation": "Langkah tersebut merujuk pada penanaman pohon oleh sekolah."
+        },
+        "pitfalls": [
+          "Jika beberapa tindakan muncul, periksa hubungan makna agar rujukan tidak ambigu."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-rujukan-frasa"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-kelompok-kata",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Kelas dan fungsi kata",
+      "summary": "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat.",
+      "theory": [
+        "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat. Fungsi kata membantu membaca struktur dan makna.",
+        "Tanyakan apakah kata menamai benda atau konsep, menunjukkan tindakan, atau menerangkan sifat. Periksa konteks karena satu bentuk dapat berfungsi berbeda pada susunan lain."
+      ],
+      "quick": [
+        "Temukan pelaku, tindakan, dan objek dalam kalimat."
+      ],
+      "quickCondition": "Penjelasan ini menyederhanakan analisis tata bahasa yang lebih luas.",
+      "conditionSpeech": "Penjelasan ini menyederhanakan analisis tata bahasa yang lebih luas.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Temukan pelaku, tindakan, dan objek dalam kalimat.",
+          "why": "Tanyakan apakah kata menamai benda atau konsep, menunjukkan tindakan, atau menerangkan sifat. Periksa konteks karena satu bentuk dapat berfungsi berbeda pada susunan lain.",
+          "speech": "Tanyakan apakah kata menamai benda atau konsep, menunjukkan tindakan, atau menerangkan sifat. Periksa konteks karena satu bentuk dapat berfungsi berbeda pada susunan lain."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep kelas dan fungsi kata."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat. Fungsi kata membantu membaca struktur dan makna."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tanyakan apakah kata menamai benda atau konsep, menunjukkan tindakan, atau menerangkan sifat. Periksa konteks karena satu bentuk dapat berfungsi berbeda pada susunan lain."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dalam “Mereka membaca buku”, kata mana menyatakan tindakan?",
+          "explanation": "“Membaca” adalah verba yang menyatakan tindakan dalam kalimat itu."
+        },
+        "pitfalls": [
+          "Jangan menetapkan fungsi hanya dari satu kata yang dilepaskan dari konteks."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-kelompok-kata"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-hubungan-pernyataan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Membaca hubungan umum dan khusus",
+      "summary": "Kalimat umum menyatakan gagasan yang luas, sedangkan rincian khusus dapat menjelaskan atau memberi contoh.",
+      "theory": [
+        "Kalimat umum menyatakan gagasan yang luas, sedangkan rincian khusus dapat menjelaskan atau memberi contoh. Hubungan ini membantu menentukan struktur paragraf.",
+        "Cari pernyataan payung dan periksa apakah rincian mendukungnya. Contoh khusus tidak selalu cukup untuk menetapkan kebenaran semua anggota kelompok."
+      ],
+      "quick": [
+        "Cari pernyataan payung lalu rincian yang dijelaskan."
+      ],
+      "quickCondition": "Hubungan umum-khusus ditafsirkan dari keseluruhan konteks.",
+      "conditionSpeech": "Hubungan umum-khusus ditafsirkan dari keseluruhan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari pernyataan payung lalu rincian yang dijelaskan.",
+          "why": "Cari pernyataan payung dan periksa apakah rincian mendukungnya. Contoh khusus tidak selalu cukup untuk menetapkan kebenaran semua anggota kelompok.",
+          "speech": "Cari pernyataan payung dan periksa apakah rincian mendukungnya. Contoh khusus tidak selalu cukup untuk menetapkan kebenaran semua anggota kelompok."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca hubungan umum dan khusus."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kalimat umum menyatakan gagasan yang luas, sedangkan rincian khusus dapat menjelaskan atau memberi contoh. Hubungan ini membantu menentukan struktur paragraf."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari pernyataan payung dan periksa apakah rincian mendukungnya. Contoh khusus tidak selalu cukup untuk menetapkan kebenaran semua anggota kelompok."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Buah mengandung zat gizi. Jeruk mengandung vitamin C.” Bagaimana hubungannya?",
+          "explanation": "Kalimat kedua memberikan contoh khusus terkait pernyataan pertama."
+        },
+        "pitfalls": [
+          "Contoh yang mendukung bukan bukti bahwa setiap contoh memiliki sifat yang sama."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-hubungan-pernyataan"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-struktur-kalimat",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Melengkapi unsur kalimat",
+      "summary": "Kalimat yang utuh biasanya memiliki hubungan yang jelas antara subjek dan predikat.",
+      "theory": [
+        "Kalimat yang utuh biasanya memiliki hubungan yang jelas antara subjek dan predikat. Keterangan tambahan tidak boleh membuat inti hubungan itu hilang atau kabur.",
+        "Cari siapa atau apa yang dibicarakan dan apa yang dinyatakan tentangnya. Sunting kata depan atau pengulangan yang menghalangi struktur inti."
+      ],
+      "quick": [
+        "Tandai subjek dan predikat sebelum menambah keterangan."
+      ],
+      "quickCondition": "Penilaian mengikuti ragam tulisan dan konteks yang diminta.",
+      "conditionSpeech": "Penilaian mengikuti ragam tulisan dan konteks yang diminta.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tandai subjek dan predikat sebelum menambah keterangan.",
+          "why": "Cari siapa atau apa yang dibicarakan dan apa yang dinyatakan tentangnya. Sunting kata depan atau pengulangan yang menghalangi struktur inti.",
+          "speech": "Cari siapa atau apa yang dibicarakan dan apa yang dinyatakan tentangnya. Sunting kata depan atau pengulangan yang menghalangi struktur inti."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep melengkapi unsur kalimat."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kalimat yang utuh biasanya memiliki hubungan yang jelas antara subjek dan predikat. Keterangan tambahan tidak boleh membuat inti hubungan itu hilang atau kabur."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Cari siapa atau apa yang dibicarakan dan apa yang dinyatakan tentangnya. Sunting kata depan atau pengulangan yang menghalangi struktur inti."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Mengapa “Para siswa di perpustakaan” belum menjadi kalimat lengkap dalam konteks ini?",
+          "explanation": "Ungkapan itu belum menyatakan predikat; misalnya tambahkan “membaca buku”."
+        },
+        "pitfalls": [
+          "Kalimat elipsis dalam dialog dapat bergantung pada konteks; soal tulisan formal biasanya meminta unsur lebih jelas."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-struktur-kalimat"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-urutan-paragraf",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Menyusun urutan gagasan",
+      "summary": "Paragraf yang runtut menyusun gagasan agar pembaca dapat mengikuti hubungan antarbagian.",
+      "theory": [
+        "Paragraf yang runtut menyusun gagasan agar pembaca dapat mengikuti hubungan antarbagian. Kata rujukan dan urutan waktu sering memberi petunjuk tentang kalimat sebelumnya.",
+        "Letakkan pengenalan sebelum rujukan seperti “kegiatan itu” dan pastikan urutan peristiwa masuk akal. Periksa kembali keseluruhan paragraf setelah menyusun."
+      ],
+      "quick": [
+        "Perkenalkan pelaku atau objek sebelum menggunakan kata rujukannya."
+      ],
+      "quickCondition": "Urutan terbaik mengikuti informasi yang tersedia; paragraf berbeda dapat memiliki lebih dari satu susunan.",
+      "conditionSpeech": "Urutan terbaik mengikuti informasi yang tersedia; paragraf berbeda dapat memiliki lebih dari satu susunan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Perkenalkan pelaku atau objek sebelum menggunakan kata rujukannya.",
+          "why": "Letakkan pengenalan sebelum rujukan seperti “kegiatan itu” dan pastikan urutan peristiwa masuk akal. Periksa kembali keseluruhan paragraf setelah menyusun.",
+          "speech": "Letakkan pengenalan sebelum rujukan seperti “kegiatan itu” dan pastikan urutan peristiwa masuk akal. Periksa kembali keseluruhan paragraf setelah menyusun."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menyusun urutan gagasan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Paragraf yang runtut menyusun gagasan agar pembaca dapat mengikuti hubungan antarbagian. Kata rujukan dan urutan waktu sering memberi petunjuk tentang kalimat sebelumnya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Letakkan pengenalan sebelum rujukan seperti “kegiatan itu” dan pastikan urutan peristiwa masuk akal. Periksa kembali keseluruhan paragraf setelah menyusun."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Urutkan: (1) Ia menuliskan hasilnya. (2) Nia mengamati tanaman.",
+          "explanation": "Kalimat 2 memperkenalkan Nia dan kegiatan; kalimat 1 dapat mengikuti."
+        },
+        "pitfalls": [
+          "Kata rujukan adalah petunjuk, tetapi masih perlu diuji dengan makna keseluruhan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-urutan-paragraf"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-penanda-kohesi",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Kohesi rujukan dalam paragraf",
+      "summary": "Kohesi menghubungkan bagian-bagian teks melalui rujukan, pengulangan yang perlu, atau kata penghubung.",
+      "theory": [
+        "Kohesi menghubungkan bagian-bagian teks melalui rujukan, pengulangan yang perlu, atau kata penghubung. Rujukan yang tidak jelas dapat membuat pembaca salah memahami isi.",
+        "Pastikan “ini”, “itu”, atau “mereka” mengarah pada unsur yang jelas. Jika terdapat beberapa kandidat, ulangi nama atau frasanya untuk mengurangi ambiguitas."
+      ],
+      "quick": [
+        "Ganti rujukan ambigu dengan nama atau frasa yang dimaksud."
+      ],
+      "quickCondition": "Perbaikan harus sesuai maksud penulis dan konteks.",
+      "conditionSpeech": "Perbaikan harus sesuai maksud penulis dan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti rujukan ambigu dengan nama atau frasa yang dimaksud.",
+          "why": "Pastikan “ini”, “itu”, atau “mereka” mengarah pada unsur yang jelas. Jika terdapat beberapa kandidat, ulangi nama atau frasanya untuk mengurangi ambiguitas.",
+          "speech": "Pastikan “ini”, “itu”, atau “mereka” mengarah pada unsur yang jelas. Jika terdapat beberapa kandidat, ulangi nama atau frasanya untuk mengurangi ambiguitas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep kohesi rujukan dalam paragraf."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kohesi menghubungkan bagian-bagian teks melalui rujukan, pengulangan yang perlu, atau kata penghubung. Rujukan yang tidak jelas dapat membuat pembaca salah memahami isi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pastikan “ini”, “itu”, atau “mereka” mengarah pada unsur yang jelas. Jika terdapat beberapa kandidat, ulangi nama atau frasanya untuk mengurangi ambiguitas."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Rani memberi buku kepada Mira. Ia senang.” Bagaimana memperjelas siapa yang senang?",
+          "explanation": "Sebutkan nama orang yang dimaksud, misalnya “Mira senang”, jika itu sesuai maksud penulis."
+        },
+        "pitfalls": [
+          "Jangan memilih rujukan secara yakin jika teks tidak memberi cukup petunjuk."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-penanda-kohesi"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-tanda-baca",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Tanda baca pada pemerincian",
+      "summary": "Tanda koma dapat memisahkan unsur dalam pemerincian sehingga pembaca mengenali bagian-bagiannya.",
+      "theory": [
+        "Tanda koma dapat memisahkan unsur dalam pemerincian sehingga pembaca mengenali bagian-bagiannya. Penempatan tanda baca mengikuti pedoman dan struktur kalimat.",
+        "Saat menyunting daftar, periksa bahwa setiap unsur sejajar dan dipisahkan dengan jelas. Jangan menambah koma sembarangan di antara subjek dan predikat."
+      ],
+      "quick": [
+        "Tandai unsur yang dirinci dan periksa pemisahnya."
+      ],
+      "quickCondition": "Ikuti pedoman ejaan yang berlaku untuk konteks tulisan.",
+      "conditionSpeech": "Ikuti pedoman ejaan yang berlaku untuk konteks tulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tandai unsur yang dirinci dan periksa pemisahnya.",
+          "why": "Saat menyunting daftar, periksa bahwa setiap unsur sejajar dan dipisahkan dengan jelas. Jangan menambah koma sembarangan di antara subjek dan predikat.",
+          "speech": "Saat menyunting daftar, periksa bahwa setiap unsur sejajar dan dipisahkan dengan jelas. Jangan menambah koma sembarangan di antara subjek dan predikat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep tanda baca pada pemerincian."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Tanda koma dapat memisahkan unsur dalam pemerincian sehingga pembaca mengenali bagian-bagiannya. Penempatan tanda baca mengikuti pedoman dan struktur kalimat."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Saat menyunting daftar, periksa bahwa setiap unsur sejajar dan dipisahkan dengan jelas. Jangan menambah koma sembarangan di antara subjek dan predikat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Bagaimana menulis daftar buku, pena, dan penggaris?",
+          "explanation": "Tuliskan “buku, pena, dan penggaris” sebagai tiga unsur yang jelas."
+        },
+        "pitfalls": [
+          "Pemakaian koma memiliki banyak aturan; pelajari pedoman untuk bentuk lain."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-tanda-baca"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-kalimat-tidak-relevan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Menjaga kepaduan paragraf",
+      "summary": "Paragraf padu mengembangkan satu gagasan dan menghubungkan rincian yang relevan.",
+      "theory": [
+        "Paragraf padu mengembangkan satu gagasan dan menghubungkan rincian yang relevan. Kalimat yang menyimpang dapat mengganggu alur meskipun secara terpisah benar.",
+        "Tentukan gagasan utama, lalu uji fungsi setiap kalimat terhadapnya. Jika kalimat tidak menjelaskan, memberi contoh, atau menghubungkan gagasan, pertimbangkan memindahkannya."
+      ],
+      "quick": [
+        "Tanyakan peran setiap kalimat terhadap gagasan utama."
+      ],
+      "quickCondition": "Keputusan penyuntingan tetap bergantung pada tujuan dan isi tulisan.",
+      "conditionSpeech": "Keputusan penyuntingan tetap bergantung pada tujuan dan isi tulisan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan peran setiap kalimat terhadap gagasan utama.",
+          "why": "Tentukan gagasan utama, lalu uji fungsi setiap kalimat terhadapnya. Jika kalimat tidak menjelaskan, memberi contoh, atau menghubungkan gagasan, pertimbangkan memindahkannya.",
+          "speech": "Tentukan gagasan utama, lalu uji fungsi setiap kalimat terhadapnya. Jika kalimat tidak menjelaskan, memberi contoh, atau menghubungkan gagasan, pertimbangkan memindahkannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menjaga kepaduan paragraf."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Paragraf padu mengembangkan satu gagasan dan menghubungkan rincian yang relevan. Kalimat yang menyimpang dapat mengganggu alur meskipun secara terpisah benar."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan gagasan utama, lalu uji fungsi setiap kalimat terhadapnya. Jika kalimat tidak menjelaskan, memberi contoh, atau menghubungkan gagasan, pertimbangkan memindahkannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Paragraf tentang manfaat membaca memuat kalimat tentang warna sepatu penulis tanpa hubungan. Apa yang dapat dilakukan?",
+          "explanation": "Kalimat tentang sepatu dapat dipindahkan atau dihapus jika tidak mendukung gagasan membaca."
+        },
+        "pitfalls": [
+          "Keterkaitan dinilai dari konteks paragraf, bukan dari satu kata yang sama."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-kalimat-tidak-relevan"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-simpulan-paragraf",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Menulis simpulan yang sepadan",
+      "summary": "Simpulan merangkum inti informasi dan hubungan penting, bukan memperkenalkan klaim baru.",
+      "theory": [
+        "Simpulan merangkum inti informasi dan hubungan penting, bukan memperkenalkan klaim baru. Kata-katanya harus sepadan dengan cakupan bukti.",
+        "Periksa gagasan dan rincian utama, lalu tulis ringkasan singkat. Pertahankan pembatas seperti sebagian, pada satu lokasi, atau selama periode tertentu."
+      ],
+      "quick": [
+        "Pertahankan batas kelompok, tempat, dan waktu."
+      ],
+      "quickCondition": "Simpulan hanya mengikuti isi dan data yang tersedia.",
+      "conditionSpeech": "Simpulan hanya mengikuti isi dan data yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pertahankan batas kelompok, tempat, dan waktu.",
+          "why": "Periksa gagasan dan rincian utama, lalu tulis ringkasan singkat. Pertahankan pembatas seperti sebagian, pada satu lokasi, atau selama periode tertentu.",
+          "speech": "Periksa gagasan dan rincian utama, lalu tulis ringkasan singkat. Pertahankan pembatas seperti sebagian, pada satu lokasi, atau selama periode tertentu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menulis simpulan yang sepadan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Simpulan merangkum inti informasi dan hubungan penting, bukan memperkenalkan klaim baru. Kata-katanya harus sepadan dengan cakupan bukti."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa gagasan dan rincian utama, lalu tulis ringkasan singkat. Pertahankan pembatas seperti sebagian, pada satu lokasi, atau selama periode tertentu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Data menyebut dua kelas menanam pohon di sekolah. Apa simpulan yang aman?",
+          "explanation": "Dua kelas tersebut terlibat dalam penanaman pohon di sekolah."
+        },
+        "pitfalls": [
+          "Jangan mengganti “dua kelas” menjadi “seluruh sekolah” tanpa bukti."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-simpulan-paragraf"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-rasio-satuan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Menyederhanakan rasio",
+      "summary": "Rasio membandingkan dua besaran dengan urutan dan satuan yang jelas.",
+      "theory": [
+        "Rasio membandingkan dua besaran dengan urutan dan satuan yang jelas. Untuk satuan yang sama, rasio dapat disederhanakan dengan membagi kedua bagian oleh faktor bersama bukan nol.",
+        "Ubah satuan terlebih dahulu jika diperlukan, lalu sederhanakan. Jika rasio dan jumlah total diketahui, bagi total menurut jumlah bagian rasio."
+      ],
+      "quick": [
+        "Jumlahkan bagian rasio ketika membagi total."
+      ],
+      "quickCondition": "Pembagian total berlaku jika kelompok yang disebut mencakup seluruh total.",
+      "conditionSpeech": "Pembagian total berlaku jika kelompok yang disebut mencakup seluruh total.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan bagian rasio ketika membagi total.",
+          "why": "Ubah satuan terlebih dahulu jika diperlukan, lalu sederhanakan. Jika rasio dan jumlah total diketahui, bagi total menurut jumlah bagian rasio.",
+          "speech": "Ubah satuan terlebih dahulu jika diperlukan, lalu sederhanakan. Jika rasio dan jumlah total diketahui, bagi total menurut jumlah bagian rasio."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menyederhanakan rasio."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Rasio membandingkan dua besaran dengan urutan dan satuan yang jelas. Untuk satuan yang sama, rasio dapat disederhanakan dengan membagi kedua bagian oleh faktor bersama bukan nol."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ubah satuan terlebih dahulu jika diperlukan, lalu sederhanakan. Jika rasio dan jumlah total diketahui, bagi total menurut jumlah bagian rasio."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Rasio buku merah dan biru adalah 2 : 3, total 20. Berapa buku merah?",
+          "explanation": "Ada 5 bagian; setiap bagian 4 buku, sehingga merah 2 × 4 = 8."
+        },
+        "pitfalls": [
+          "Rasio merah terhadap biru berbeda dari rasio merah terhadap total."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-rasio-satuan"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-diskon-berurutan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Diskon berturut-turut",
+      "summary": "Diskon berturut-turut diterapkan pada harga yang tersisa setelah diskon sebelumnya.",
+      "theory": [
+        "Diskon berturut-turut diterapkan pada harga yang tersisa setelah diskon sebelumnya. Persentasenya tidak dapat langsung dijumlahkan untuk memperoleh diskon total.",
+        "Kalikan harga awal dengan faktor sisa setiap tahap. Diskon 20% menyisakan 80% dari harga yang berlaku saat itu."
+      ],
+      "quick": [
+        "Kalikan faktor sisa, bukan menjumlahkan persen diskon."
+      ],
+      "quickCondition": "Asumsikan tidak ada biaya tambahan dan kedua diskon benar-benar diterapkan berurutan.",
+      "conditionSpeech": "Asumsikan tidak ada biaya tambahan dan kedua diskon benar-benar diterapkan berurutan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan faktor sisa, bukan menjumlahkan persen diskon.",
+          "why": "Kalikan harga awal dengan faktor sisa setiap tahap. Diskon 20% menyisakan 80% dari harga yang berlaku saat itu.",
+          "speech": "Kalikan harga awal dengan faktor sisa setiap tahap. Diskon 20% menyisakan 80% dari harga yang berlaku saat itu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep diskon berturut-turut."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Diskon berturut-turut diterapkan pada harga yang tersisa setelah diskon sebelumnya. Persentasenya tidak dapat langsung dijumlahkan untuk memperoleh diskon total."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Kalikan harga awal dengan faktor sisa setiap tahap. Diskon 20% menyisakan 80% dari harga yang berlaku saat itu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Harga Rp100.000 didiskon 10% lalu 20%. Berapa harga akhir?",
+          "explanation": "100.000 × 0,9 × 0,8 = Rp72.000."
+        },
+        "pitfalls": [
+          "Potongan kedua memakai harga setelah potongan pertama, bukan harga awal."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-diskon-berurutan"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-persamaan-dua",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Persamaan dua variabel",
+      "summary": "Dua persamaan dapat menentukan dua variabel bila informasi cukup dan persamaannya tidak saling bergantung secara tidak menentukan.",
+      "theory": [
+        "Dua persamaan dapat menentukan dua variabel bila informasi cukup dan persamaannya tidak saling bergantung secara tidak menentukan. Substitusi atau eliminasi membantu menyelesaikannya.",
+        "Nyatakan satu variabel dari salah satu persamaan dan masukkan ke persamaan lain. Periksa hasil pada kedua persamaan semula."
+      ],
+      "quick": [
+        "Pilih eliminasi jika koefisien satu variabel saling menghapus."
+      ],
+      "quickCondition": "Hasil harus memenuhi semua persamaan yang diberikan.",
+      "conditionSpeech": "Hasil harus memenuhi semua persamaan yang diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih eliminasi jika koefisien satu variabel saling menghapus.",
+          "why": "Nyatakan satu variabel dari salah satu persamaan dan masukkan ke persamaan lain. Periksa hasil pada kedua persamaan semula.",
+          "speech": "Nyatakan satu variabel dari salah satu persamaan dan masukkan ke persamaan lain. Periksa hasil pada kedua persamaan semula."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep persamaan dua variabel."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dua persamaan dapat menentukan dua variabel bila informasi cukup dan persamaannya tidak saling bergantung secara tidak menentukan. Substitusi atau eliminasi membantu menyelesaikannya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Nyatakan satu variabel dari salah satu persamaan dan masukkan ke persamaan lain. Periksa hasil pada kedua persamaan semula."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika x + y = 9 dan x − y = 3, berapa x dan y?",
+          "explanation": "Jumlahkan persamaan: 2x = 12, sehingga x = 6 dan y = 3."
+        },
+        "pitfalls": [
+          "Dua persamaan tidak selalu memiliki tepat satu solusi; periksa kemungkinan tidak ada atau banyak solusi."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-persamaan-dua"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-median-genap",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Median pada banyak data genap",
+      "summary": "Median adalah nilai yang membagi data terurut pada posisi tengah.",
+      "theory": [
+        "Median adalah nilai yang membagi data terurut pada posisi tengah. Jika jumlah data genap, median merupakan rata-rata dua nilai tengah.",
+        "Urutkan nilai tanpa menghapus data yang berulang, lalu tentukan posisi n/2 dan n/2 + 1. Rata-ratakan dua nilai pada posisi itu."
+      ],
+      "quick": [
+        "Urutkan, ambil dua nilai tengah, lalu rata-ratakan."
+      ],
+      "quickCondition": "Ini berlaku untuk median data tunggal yang diberikan, bukan semua tabel berkelompok.",
+      "conditionSpeech": "Ini berlaku untuk median data tunggal yang diberikan, bukan semua tabel berkelompok.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Urutkan, ambil dua nilai tengah, lalu rata-ratakan.",
+          "why": "Urutkan nilai tanpa menghapus data yang berulang, lalu tentukan posisi n/2 dan n/2 + 1. Rata-ratakan dua nilai pada posisi itu.",
+          "speech": "Urutkan nilai tanpa menghapus data yang berulang, lalu tentukan posisi n/2 dan n/2 + 1. Rata-ratakan dua nilai pada posisi itu."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep median pada banyak data genap."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Median adalah nilai yang membagi data terurut pada posisi tengah. Jika jumlah data genap, median merupakan rata-rata dua nilai tengah."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Urutkan nilai tanpa menghapus data yang berulang, lalu tentukan posisi n/2 dan n/2 + 1. Rata-ratakan dua nilai pada posisi itu."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Median dari 1, 3, 5, 7 adalah berapa?",
+          "explanation": "(3 + 5)/2 = 4."
+        },
+        "pitfalls": [
+          "Nilai median tidak harus muncul sebagai salah satu data."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-median-genap"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-peluang-komplemen",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Peluang melalui komplemen",
+      "summary": "Komplemen suatu kejadian mencakup semua hasil yang bukan kejadian tersebut.",
+      "theory": [
+        "Komplemen suatu kejadian mencakup semua hasil yang bukan kejadian tersebut. Peluang kejadian dan komplemennya berjumlah satu.",
+        "Untuk menghitung peluang “setidaknya satu”, kadang lebih mudah mencari peluang “tidak ada”, lalu mengurangkannya dari satu. Periksa apakah percobaan independen sebelum mengalikan peluang."
+      ],
+      "quick": [
+        "Hitung kebalikan dari setidaknya satu, yaitu tidak ada."
+      ],
+      "quickCondition": "Percobaan koin adil dan independen hanya asumsi pada contoh.",
+      "conditionSpeech": "Percobaan koin adil dan independen hanya asumsi pada contoh.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung kebalikan dari setidaknya satu, yaitu tidak ada.",
+          "why": "Untuk menghitung peluang “setidaknya satu”, kadang lebih mudah mencari peluang “tidak ada”, lalu mengurangkannya dari satu. Periksa apakah percobaan independen sebelum mengalikan peluang.",
+          "speech": "Untuk menghitung peluang “setidaknya satu”, kadang lebih mudah mencari peluang “tidak ada”, lalu mengurangkannya dari satu. Periksa apakah percobaan independen sebelum mengalikan peluang."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep peluang melalui komplemen."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Komplemen suatu kejadian mencakup semua hasil yang bukan kejadian tersebut. Peluang kejadian dan komplemennya berjumlah satu."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk menghitung peluang “setidaknya satu”, kadang lebih mudah mencari peluang “tidak ada”, lalu mengurangkannya dari satu. Periksa apakah percobaan independen sebelum mengalikan peluang."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua koin adil dilempar. Peluang setidaknya satu gambar?",
+          "explanation": "Peluang tidak ada gambar adalah 1/4; komplemennya 1 − 1/4 = 3/4."
+        },
+        "pitfalls": [
+          "Perkalian peluang sederhana memerlukan independensi atau peluang bersyarat yang tepat."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-peluang-komplemen"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-perbandingan-kerja",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Laju kerja dan waktu",
+      "summary": "Laju kerja menyatakan bagian pekerjaan yang selesai per satuan waktu.",
+      "theory": [
+        "Laju kerja menyatakan bagian pekerjaan yang selesai per satuan waktu. Untuk laju tetap, pekerjaan selesai sama dengan laju dikalikan waktu.",
+        "Jika beberapa orang bekerja bersamaan secara independen dengan laju tetap, laju mereka dapat dijumlahkan. Nyatakan total pekerjaan sebagai satu unit agar satuan mudah diperiksa."
+      ],
+      "quick": [
+        "Ubah waktu menjadi laju per jam sebelum menggabungkan."
+      ],
+      "quickCondition": "Asumsikan laju tetap, mulai bersama, dan pekerjaan dapat dibagi tanpa gangguan.",
+      "conditionSpeech": "Asumsikan laju tetap, mulai bersama, dan pekerjaan dapat dibagi tanpa gangguan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah waktu menjadi laju per jam sebelum menggabungkan.",
+          "why": "Jika beberapa orang bekerja bersamaan secara independen dengan laju tetap, laju mereka dapat dijumlahkan. Nyatakan total pekerjaan sebagai satu unit agar satuan mudah diperiksa.",
+          "speech": "Jika beberapa orang bekerja bersamaan secara independen dengan laju tetap, laju mereka dapat dijumlahkan. Nyatakan total pekerjaan sebagai satu unit agar satuan mudah diperiksa."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep laju kerja dan waktu."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Laju kerja menyatakan bagian pekerjaan yang selesai per satuan waktu. Untuk laju tetap, pekerjaan selesai sama dengan laju dikalikan waktu."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Jika beberapa orang bekerja bersamaan secara independen dengan laju tetap, laju mereka dapat dijumlahkan. Nyatakan total pekerjaan sebagai satu unit agar satuan mudah diperiksa."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Satu mesin menyelesaikan pekerjaan dalam 4 jam pada laju tetap. Berapa bagiannya per jam?",
+          "explanation": "Lajunya 1/4 pekerjaan per jam."
+        },
+        "pitfalls": [
+          "Penjumlahan laju tidak selalu tepat jika pekerja saling menghambat atau lajunya berubah."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-perbandingan-kerja"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-tujuan-penulis",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Mengidentifikasi tujuan penulis",
+      "summary": "Tujuan penulis adalah hal yang ingin dicapai melalui teks, misalnya menjelaskan, membandingkan, atau mengajak.",
+      "theory": [
+        "Tujuan penulis adalah hal yang ingin dicapai melalui teks, misalnya menjelaskan, membandingkan, atau mengajak. Tujuan disimpulkan dari isi dan cara penyajian.",
+        "Perhatikan pilihan kata, struktur, serta jenis informasi yang diberikan. Hindari menyimpulkan niat pribadi penulis yang tidak didukung oleh teks."
+      ],
+      "quick": [
+        "Tanyakan tindakan yang dilakukan teks terhadap pembaca: menjelaskan, membandingkan, atau mengajak?"
+      ],
+      "quickCondition": "Jawaban harus didukung oleh keseluruhan isi yang tersedia.",
+      "conditionSpeech": "Jawaban harus didukung oleh keseluruhan isi yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tanyakan tindakan yang dilakukan teks terhadap pembaca: menjelaskan, membandingkan, atau mengajak?",
+          "why": "Perhatikan pilihan kata, struktur, serta jenis informasi yang diberikan. Hindari menyimpulkan niat pribadi penulis yang tidak didukung oleh teks.",
+          "speech": "Perhatikan pilihan kata, struktur, serta jenis informasi yang diberikan. Hindari menyimpulkan niat pribadi penulis yang tidak didukung oleh teks."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengidentifikasi tujuan penulis."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Tujuan penulis adalah hal yang ingin dicapai melalui teks, misalnya menjelaskan, membandingkan, atau mengajak. Tujuan disimpulkan dari isi dan cara penyajian."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Perhatikan pilihan kata, struktur, serta jenis informasi yang diberikan. Hindari menyimpulkan niat pribadi penulis yang tidak didukung oleh teks."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Teks menjelaskan langkah membuat kompos. Apa tujuan utamanya?",
+          "explanation": "Memberi penjelasan tentang langkah membuat kompos."
+        },
+        "pitfalls": [
+          "Topik teks dan tujuan penulis berkaitan tetapi tidak selalu sama."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-tujuan-penulis"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-fakta-dan-sikap",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Membedakan data dan sikap penulis",
+      "summary": "Teks dapat menyajikan data sekaligus sikap penulis terhadap data itu.",
+      "theory": [
+        "Teks dapat menyajikan data sekaligus sikap penulis terhadap data itu. Memisahkan keduanya membantu menilai klaim tanpa kehilangan konteks.",
+        "Tandai ukuran atau laporan yang dapat diperiksa dan ungkapan evaluatif. Lalu tanyakan apakah data yang diberikan cukup mendukung penilaiannya."
+      ],
+      "quick": [
+        "Pisahkan angka atau kejadian dari penilaian tentangnya."
+      ],
+      "quickCondition": "Kecukupan bukti untuk suatu penilaian tetap perlu diperiksa.",
+      "conditionSpeech": "Kecukupan bukti untuk suatu penilaian tetap perlu diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan angka atau kejadian dari penilaian tentangnya.",
+          "why": "Tandai ukuran atau laporan yang dapat diperiksa dan ungkapan evaluatif. Lalu tanyakan apakah data yang diberikan cukup mendukung penilaiannya.",
+          "speech": "Tandai ukuran atau laporan yang dapat diperiksa dan ungkapan evaluatif. Lalu tanyakan apakah data yang diberikan cukup mendukung penilaiannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membedakan data dan sikap penulis."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Teks dapat menyajikan data sekaligus sikap penulis terhadap data itu. Memisahkan keduanya membantu menilai klaim tanpa kehilangan konteks."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tandai ukuran atau laporan yang dapat diperiksa dan ungkapan evaluatif. Lalu tanyakan apakah data yang diberikan cukup mendukung penilaiannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Kelas menanam 12 pohon; kegiatan ini sangat bermanfaat.” Mana penilaiannya?",
+          "explanation": "Ungkapan “sangat bermanfaat” adalah penilaian; jumlah 12 pohon dapat diperiksa."
+        },
+        "pitfalls": [
+          "Pernyataan yang dapat diperiksa belum tentu benar tanpa verifikasi."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-fakta-dan-sikap"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-simpulan-teks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Menarik simpulan dari dua informasi",
+      "summary": "Kesimpulan yang baik menggabungkan informasi yang dinyatakan tanpa menambahkan kepastian baru.",
+      "theory": [
+        "Kesimpulan yang baik menggabungkan informasi yang dinyatakan tanpa menambahkan kepastian baru. Setiap bagian simpulan harus memiliki dukungan dalam teks.",
+        "Tandai informasi yang relevan dan bandingkan pilihan dengan batasnya. Jika sebuah pilihan memerlukan fakta tambahan yang tidak disebut, pilihan itu belum pasti."
+      ],
+      "quick": [
+        "Uji setiap bagian simpulan terhadap informasi yang diberikan."
+      ],
+      "quickCondition": "Kesimpulan mengikuti premis soal jika premis-premis itu diasumsikan benar.",
+      "conditionSpeech": "Kesimpulan mengikuti premis soal jika premis-premis itu diasumsikan benar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Uji setiap bagian simpulan terhadap informasi yang diberikan.",
+          "why": "Tandai informasi yang relevan dan bandingkan pilihan dengan batasnya. Jika sebuah pilihan memerlukan fakta tambahan yang tidak disebut, pilihan itu belum pasti.",
+          "speech": "Tandai informasi yang relevan dan bandingkan pilihan dengan batasnya. Jika sebuah pilihan memerlukan fakta tambahan yang tidak disebut, pilihan itu belum pasti."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menarik simpulan dari dua informasi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kesimpulan yang baik menggabungkan informasi yang dinyatakan tanpa menambahkan kepastian baru. Setiap bagian simpulan harus memiliki dukungan dalam teks."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tandai informasi yang relevan dan bandingkan pilihan dengan batasnya. Jika sebuah pilihan memerlukan fakta tambahan yang tidak disebut, pilihan itu belum pasti."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Semua anggota klub hadir. Riko adalah anggota klub.” Apa simpulannya?",
+          "explanation": "Riko hadir, berdasarkan dua pernyataan tersebut."
+        },
+        "pitfalls": [
+          "Jangan menganggap informasi yang tidak disebut pasti benar atau pasti salah."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-simpulan-teks"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-bukti-relevan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Menilai relevansi bukti teks",
+      "summary": "Bukti yang relevan berkaitan langsung dengan hal yang ingin dibuktikan.",
+      "theory": [
+        "Bukti yang relevan berkaitan langsung dengan hal yang ingin dibuktikan. Bukti juga perlu cukup kuat dan diperoleh dengan cara yang dapat diperiksa.",
+        "Ubah klaim menjadi ukuran yang dapat diamati. Bandingkan data yang tersedia dengan ukuran itu, lalu pertimbangkan apakah desain dan sumbernya memadai."
+      ],
+      "quick": [
+        "Cari data yang mengukur bagian utama klaim."
+      ],
+      "quickCondition": "Mutu dan rancangan data tetap harus diperiksa.",
+      "conditionSpeech": "Mutu dan rancangan data tetap harus diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari data yang mengukur bagian utama klaim.",
+          "why": "Ubah klaim menjadi ukuran yang dapat diamati. Bandingkan data yang tersedia dengan ukuran itu, lalu pertimbangkan apakah desain dan sumbernya memadai.",
+          "speech": "Ubah klaim menjadi ukuran yang dapat diamati. Bandingkan data yang tersedia dengan ukuran itu, lalu pertimbangkan apakah desain dan sumbernya memadai."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menilai relevansi bukti teks."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Bukti yang relevan berkaitan langsung dengan hal yang ingin dibuktikan. Bukti juga perlu cukup kuat dan diperoleh dengan cara yang dapat diperiksa."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ubah klaim menjadi ukuran yang dapat diamati. Bandingkan data yang tersedia dengan ukuran itu, lalu pertimbangkan apakah desain dan sumbernya memadai."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Klaim: halte baru mengurangi waktu tunggu. Apa bukti yang relevan?",
+          "explanation": "Pengukuran waktu tunggu sebelum dan sesudah dengan metode yang sama serta pembanding jika tersedia."
+        },
+        "pitfalls": [
+          "Relevan tidak sama dengan pasti membuktikan sebab-akibat."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-bukti-relevan"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-sudut-pandang",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Mengenali sudut pandang",
+      "summary": "Sudut pandang menunjukkan posisi atau perspektif yang digunakan dalam teks.",
+      "theory": [
+        "Sudut pandang menunjukkan posisi atau perspektif yang digunakan dalam teks. Pilihan informasi dan kata dapat memberi petunjuk tentang perspektif tersebut.",
+        "Tentukan siapa yang berbicara dan apa yang ditekankan. Bandingkan dengan informasi lain sebelum menyimpulkan bahwa satu sudut pandang mewakili semua pihak."
+      ],
+      "quick": [
+        "Kenali pembicara dan kepentingan atau pengalaman yang dinyatakan."
+      ],
+      "quickCondition": "Jangan mengada-ada motif yang tidak didukung teks.",
+      "conditionSpeech": "Jangan mengada-ada motif yang tidak didukung teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kenali pembicara dan kepentingan atau pengalaman yang dinyatakan.",
+          "why": "Tentukan siapa yang berbicara dan apa yang ditekankan. Bandingkan dengan informasi lain sebelum menyimpulkan bahwa satu sudut pandang mewakili semua pihak.",
+          "speech": "Tentukan siapa yang berbicara dan apa yang ditekankan. Bandingkan dengan informasi lain sebelum menyimpulkan bahwa satu sudut pandang mewakili semua pihak."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mengenali sudut pandang."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sudut pandang menunjukkan posisi atau perspektif yang digunakan dalam teks. Pilihan informasi dan kata dapat memberi petunjuk tentang perspektif tersebut."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan siapa yang berbicara dan apa yang ditekankan. Bandingkan dengan informasi lain sebelum menyimpulkan bahwa satu sudut pandang mewakili semua pihak."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Teks dari petugas taman menekankan jadwal perawatan. Perspektif siapa yang terlihat?",
+          "explanation": "Perspektif petugas taman yang membahas pekerjaannya."
+        },
+        "pitfalls": [
+          "Perspektif tidak otomatis berarti informasi salah; lihat juga bukti dan keterbatasannya."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-sudut-pandang"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-perbandingan-teks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Membandingkan dua teks",
+      "summary": "Dua teks dapat membahas topik yang sama tetapi menyoroti aspek atau menggunakan bukti berbeda.",
+      "theory": [
+        "Dua teks dapat membahas topik yang sama tetapi menyoroti aspek atau menggunakan bukti berbeda. Perbandingan mencakup persamaan, perbedaan, dan sumber masing-masing.",
+        "Catat topik, klaim, dan bukti tiap teks sebelum membandingkan. Hindari menilai keduanya bertentangan jika sebenarnya membahas waktu atau kelompok yang berbeda."
+      ],
+      "quick": [
+        "Buat dua kolom untuk topik, klaim, dan bukti."
+      ],
+      "quickCondition": "Perbandingan bergantung pada teks lengkap yang tersedia.",
+      "conditionSpeech": "Perbandingan bergantung pada teks lengkap yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buat dua kolom untuk topik, klaim, dan bukti.",
+          "why": "Catat topik, klaim, dan bukti tiap teks sebelum membandingkan. Hindari menilai keduanya bertentangan jika sebenarnya membahas waktu atau kelompok yang berbeda.",
+          "speech": "Catat topik, klaim, dan bukti tiap teks sebelum membandingkan. Hindari menilai keduanya bertentangan jika sebenarnya membahas waktu atau kelompok yang berbeda."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membandingkan dua teks."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dua teks dapat membahas topik yang sama tetapi menyoroti aspek atau menggunakan bukti berbeda. Perbandingan mencakup persamaan, perbedaan, dan sumber masing-masing."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Catat topik, klaim, dan bukti tiap teks sebelum membandingkan. Hindari menilai keduanya bertentangan jika sebenarnya membahas waktu atau kelompok yang berbeda."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Teks A membahas manfaat bus, teks B membahas biaya bus. Apa persamaannya?",
+          "explanation": "Keduanya membahas bus, tetapi aspek yang ditekankan berbeda."
+        },
+        "pitfalls": [
+          "Topik yang sama tidak berarti kesimpulan dan bukti kedua teks sama."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-perbandingan-teks"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-main-idea",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: main idea",
+      "summary": "The main idea is the central point that connects the details in a passage.",
+      "theory": [
+        "The main idea is the central point that connects the details in a passage. It is broader than one example but should not go beyond the information provided.",
+        "Read the whole passage and identify repeated ideas and supporting details. Compare answer choices to the passage, not to assumptions about the topic."
+      ],
+      "quick": [
+        "Find the idea that covers both main details."
+      ],
+      "quickCondition": "Use only the information stated or reasonably supported in the text.",
+      "conditionSpeech": "Gunakan informasi yang dinyatakan atau didukung secara wajar oleh teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Find the idea that covers both main details.",
+          "why": "Read the whole passage and identify repeated ideas and supporting details. Compare answer choices to the passage, not to assumptions about the topic.",
+          "speech": "Baca seluruh teks, lalu cari gagasan yang menghubungkan rincian utama. Pilih jawaban yang didukung isi, tanpa menambah asumsi."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: main idea."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "The main idea is the central point that connects the details in a passage. It is broader than one example but should not go beyond the information provided."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Read the whole passage and identify repeated ideas and supporting details. Compare answer choices to the passage, not to assumptions about the topic."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“The garden provides vegetables. Students also learn to grow plants there.” What is the main idea?",
+          "explanation": "The garden provides food and learning opportunities."
+        },
+        "pitfalls": [
+          "A familiar topic is not enough; choose the idea supported by this passage."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-main-idea"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-reference-words",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: pronoun reference",
+      "summary": "Pronouns such as it, they, and them refer to people or things elsewhere in a text.",
+      "theory": [
+        "Pronouns such as it, they, and them refer to people or things elsewhere in a text. The reference should make grammatical and contextual sense.",
+        "Read the nearby sentences and replace the pronoun with a candidate. If several candidates fit, more context may be required."
+      ],
+      "quick": [
+        "Replace the pronoun and test whether the sentence makes sense."
+      ],
+      "quickCondition": "Choose a reference supported by the given context.",
+      "conditionSpeech": "Pilih rujukan yang didukung oleh konteks yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Replace the pronoun and test whether the sentence makes sense.",
+          "why": "Read the nearby sentences and replace the pronoun with a candidate. If several candidates fit, more context may be required.",
+          "speech": "Baca kalimat di sekitar kata ganti. Ganti kata itu dengan kandidat rujukan, lalu periksa apakah maknanya cocok."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: pronoun reference."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pronouns such as it, they, and them refer to people or things elsewhere in a text. The reference should make grammatical and contextual sense."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Read the nearby sentences and replace the pronoun with a candidate. If several candidates fit, more context may be required."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Alya bought a notebook. She uses it for notes.” What does it refer to?",
+          "explanation": "It refers to the notebook."
+        },
+        "pitfalls": [
+          "The nearest noun is not always the correct reference."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-reference-words"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-english-inference",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: careful inference",
+      "summary": "An inference combines clues from a passage with reasoning.",
+      "theory": [
+        "An inference combines clues from a passage with reasoning. A careful inference should be supported by the text without adding unnecessary certainty.",
+        "Look for what is stated, then consider what must or likely follows. Distinguish “possibly” from “definitely” when the passage leaves alternatives open."
+      ],
+      "quick": [
+        "Underline the clue and check whether another explanation is possible."
+      ],
+      "quickCondition": "The strength of the inference depends on the information in the passage.",
+      "conditionSpeech": "Kekuatan simpulan bergantung pada informasi dalam bacaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Underline the clue and check whether another explanation is possible.",
+          "why": "Look for what is stated, then consider what must or likely follows. Distinguish “possibly” from “definitely” when the passage leaves alternatives open.",
+          "speech": "Tandai informasi yang dinyatakan lalu simpulkan secara hati-hati. Bedakan sesuatu yang mungkin dari sesuatu yang pasti."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: careful inference."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "An inference combines clues from a passage with reasoning. A careful inference should be supported by the text without adding unnecessary certainty."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Look for what is stated, then consider what must or likely follows. Distinguish “possibly” from “definitely” when the passage leaves alternatives open."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“The sky is dark, so Leo takes an umbrella.” Is it certain that rain has started?",
+          "explanation": "No. Leo is preparing for possible rain; the passage does not say rain has started."
+        },
+        "pitfalls": [
+          "Do not infer an event merely because it is plausible."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-english-inference"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-vocabulary-context",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: vocabulary in context",
+      "summary": "A word can have different meanings in different contexts.",
+      "theory": [
+        "A word can have different meanings in different contexts. Nearby words and the overall topic help identify the intended meaning.",
+        "Substitute an answer choice into the sentence and check whether the meaning remains sensible. A dictionary can help when context is insufficient."
+      ],
+      "quick": [
+        "Test a candidate meaning in the full sentence."
+      ],
+      "quickCondition": "Context may be ambiguous; use additional information when needed.",
+      "conditionSpeech": "Konteks dapat ambigu; gunakan informasi tambahan bila diperlukan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Test a candidate meaning in the full sentence.",
+          "why": "Substitute an answer choice into the sentence and check whether the meaning remains sensible. A dictionary can help when context is insufficient.",
+          "speech": "Coba ganti kata dengan makna pilihanmu, lalu baca seluruh kalimat. Gunakan kamus jika konteks belum cukup."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: vocabulary in context."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "A word can have different meanings in different contexts. Nearby words and the overall topic help identify the intended meaning."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Substitute an answer choice into the sentence and check whether the meaning remains sensible. A dictionary can help when context is insufficient."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“The room was silent after the bell.” What does silent mean?",
+          "explanation": "It means quiet in this sentence."
+        },
+        "pitfalls": [
+          "Do not choose a translation without checking the surrounding sentence."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-vocabulary-context"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-english-purpose",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: author purpose",
+      "summary": "An author may explain a process, describe a situation, compare ideas, or persuade the reader.",
+      "theory": [
+        "An author may explain a process, describe a situation, compare ideas, or persuade the reader. The purpose should be inferred from the passage as a whole.",
+        "Notice commands, explanations, examples, and the way information is organized. Avoid assuming an intention that the text does not support."
+      ],
+      "quick": [
+        "Ask what the text is trying to do for the reader."
+      ],
+      "quickCondition": "The answer depends on the passage provided, not on the author’s imagined private motives.",
+      "conditionSpeech": "Jawaban mengikuti teks yang tersedia, bukan dugaan tentang niat pribadi penulis.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ask what the text is trying to do for the reader.",
+          "why": "Notice commands, explanations, examples, and the way information is organized. Avoid assuming an intention that the text does not support.",
+          "speech": "Perhatikan apakah teks menjelaskan, membandingkan, atau mengajak. Pilih tujuan yang paling didukung isi keseluruhan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: author purpose."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "An author may explain a process, describe a situation, compare ideas, or persuade the reader. The purpose should be inferred from the passage as a whole."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Notice commands, explanations, examples, and the way information is organized. Avoid assuming an intention that the text does not support."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Turn off the tap while brushing your teeth.” What is the purpose?",
+          "explanation": "It encourages a water-saving action."
+        },
+        "pitfalls": [
+          "A passage can have more than one effect, but choose the purpose best supported by its main content."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-english-purpose"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-english-contrast",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English reading: contrast signals",
+      "summary": "Words such as however, but, and although can signal contrast between ideas.",
+      "theory": [
+        "Words such as however, but, and although can signal contrast between ideas. The contrast helps a reader follow how a passage develops its point.",
+        "Identify the ideas on both sides of the signal. Do not replace contrast with cause or result unless the meaning supports it."
+      ],
+      "quick": [
+        "Read both sides of the contrast word."
+      ],
+      "quickCondition": "The precise relationship depends on the entire sentence.",
+      "conditionSpeech": "Hubungan tepatnya bergantung pada seluruh kalimat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Read both sides of the contrast word.",
+          "why": "Identify the ideas on both sides of the signal. Do not replace contrast with cause or result unless the meaning supports it.",
+          "speech": "Baca gagasan di kedua sisi kata penghubung. Kata but atau however dapat menandai pertentangan, bukan otomatis sebab akibat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep english reading: contrast signals."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Words such as however, but, and although can signal contrast between ideas. The contrast helps a reader follow how a passage develops its point."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Identify the ideas on both sides of the signal. Do not replace contrast with cause or result unless the meaning supports it."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“The path is short, but it is steep.” What is contrasted?",
+          "explanation": "Its short distance is contrasted with its steep slope."
+        },
+        "pitfalls": [
+          "The presence of but signals contrast, not necessarily that one fact is false."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-english-contrast"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-model-ongkir",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Membangun model biaya linear",
+      "summary": "Biaya total dapat dimodelkan sebagai biaya tetap ditambah biaya per unit dikali banyak unit, jika tarif per unit konstan pada rentang yang berlaku.",
+      "theory": [
+        "Biaya total dapat dimodelkan sebagai biaya tetap ditambah biaya per unit dikali banyak unit, jika tarif per unit konstan pada rentang yang berlaku.",
+        "Tentukan mana biaya awal dan mana yang berubah. Tulis model, masukkan nilai, dan periksa apakah satuannya sesuai dengan yang ditanyakan."
+      ],
+      "quick": [
+        "Tulis total = tetap + tarif × jumlah."
+      ],
+      "quickCondition": "Asumsikan tarif tetap dan tidak ada biaya tambahan.",
+      "conditionSpeech": "Asumsikan tarif tetap dan tidak ada biaya tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tulis total = tetap + tarif × jumlah.",
+          "why": "Tentukan mana biaya awal dan mana yang berubah. Tulis model, masukkan nilai, dan periksa apakah satuannya sesuai dengan yang ditanyakan.",
+          "speech": "Tentukan mana biaya awal dan mana yang berubah. Tulis model, masukkan nilai, dan periksa apakah satuannya sesuai dengan yang ditanyakan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membangun model biaya linear."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Biaya total dapat dimodelkan sebagai biaya tetap ditambah biaya per unit dikali banyak unit, jika tarif per unit konstan pada rentang yang berlaku."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan mana biaya awal dan mana yang berubah. Tulis model, masukkan nilai, dan periksa apakah satuannya sesuai dengan yang ditanyakan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Biaya awal Rp4.000 ditambah Rp2.000 per kilometer. Berapa biaya 3 kilometer?",
+          "explanation": "4.000 + 2.000 × 3 = Rp10.000."
+        },
+        "pitfalls": [
+          "Model linear sederhana tidak berlaku otomatis jika ada tarif bertingkat atau biaya lain."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-model-ongkir"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-skala-denah",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Skala pada denah",
+      "summary": "Skala 1 : n berarti satu satuan jarak pada denah mewakili n satuan yang sama pada keadaan sebenarnya.",
+      "theory": [
+        "Skala 1 : n berarti satu satuan jarak pada denah mewakili n satuan yang sama pada keadaan sebenarnya. Konversi satuan dilakukan setelah menghitung jarak.",
+        "Kalikan jarak denah dengan penyebut skala, lalu ubah ke satuan yang diminta. Pastikan yang dibandingkan adalah jarak lurus sesuai skala."
+      ],
+      "quick": [
+        "Kalikan panjang denah dengan skala lalu konversi satuan."
+      ],
+      "quickCondition": "Skala harus berlaku seragam dan pengukuran panjang memakai satuan yang sama.",
+      "conditionSpeech": "Skala harus berlaku seragam dan pengukuran panjang memakai satuan yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan panjang denah dengan skala lalu konversi satuan.",
+          "why": "Kalikan jarak denah dengan penyebut skala, lalu ubah ke satuan yang diminta. Pastikan yang dibandingkan adalah jarak lurus sesuai skala.",
+          "speech": "Kalikan jarak denah dengan penyebut skala, lalu ubah ke satuan yang diminta. Pastikan yang dibandingkan adalah jarak lurus sesuai skala."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep skala pada denah."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Skala 1 : n berarti satu satuan jarak pada denah mewakili n satuan yang sama pada keadaan sebenarnya. Konversi satuan dilakukan setelah menghitung jarak."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Kalikan jarak denah dengan penyebut skala, lalu ubah ke satuan yang diminta. Pastikan yang dibandingkan adalah jarak lurus sesuai skala."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pada skala 1 : 100.000, 3 cm pada peta mewakili berapa kilometer?",
+          "explanation": "3 × 100.000 cm = 300.000 cm = 3 km."
+        },
+        "pitfalls": [
+          "Jangan mengalikan skala panjang langsung untuk luas; luas menggunakan kuadrat faktor skala."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-skala-denah"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-luas-konteks",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Luas dan biaya per satuan",
+      "summary": "Luas persegi panjang adalah panjang kali lebar jika kedua ukuran memakai satuan panjang yang sama.",
+      "theory": [
+        "Luas persegi panjang adalah panjang kali lebar jika kedua ukuran memakai satuan panjang yang sama. Biaya penutup dapat dihitung dari luas kali tarif per satuan luas.",
+        "Ubah satuan sebelum mengalikan dan tambahkan bagian terpisah jika bentuk tidak berupa satu persegi panjang. Periksa apakah perlu memperhitungkan sisa bahan."
+      ],
+      "quick": [
+        "Hitung luas terlebih dahulu, lalu kalikan tarif per m²."
+      ],
+      "quickCondition": "Contoh mengabaikan celah, sisa potongan, dan biaya pemasangan.",
+      "conditionSpeech": "Contoh mengabaikan celah, sisa potongan, dan biaya pemasangan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung luas terlebih dahulu, lalu kalikan tarif per m².",
+          "why": "Ubah satuan sebelum mengalikan dan tambahkan bagian terpisah jika bentuk tidak berupa satu persegi panjang. Periksa apakah perlu memperhitungkan sisa bahan.",
+          "speech": "Ubah satuan sebelum mengalikan dan tambahkan bagian terpisah jika bentuk tidak berupa satu persegi panjang. Periksa apakah perlu memperhitungkan sisa bahan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep luas dan biaya per satuan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Luas persegi panjang adalah panjang kali lebar jika kedua ukuran memakai satuan panjang yang sama. Biaya penutup dapat dihitung dari luas kali tarif per satuan luas."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ubah satuan sebelum mengalikan dan tambahkan bagian terpisah jika bentuk tidak berupa satu persegi panjang. Periksa apakah perlu memperhitungkan sisa bahan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Lantai 2 m × 3 m memakai bahan Rp10.000 per m². Berapa biaya tanpa sisa?",
+          "explanation": "Luas 6 m², sehingga biaya 6 × Rp10.000 = Rp60.000."
+        },
+        "pitfalls": [
+          "Keliling dan luas berbeda; tarif per meter persegi menggunakan luas."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-luas-konteks"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-grafik-perubahan",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Laju perubahan pada tabel",
+      "summary": "Laju perubahan rata-rata antara dua titik adalah perubahan nilai dibagi perubahan waktu atau variabel masukan.",
+      "theory": [
+        "Laju perubahan rata-rata antara dua titik adalah perubahan nilai dibagi perubahan waktu atau variabel masukan. Satuannya adalah satuan keluaran per satuan masukan.",
+        "Kurangkan nilai akhir dan awal, lalu bagi dengan selisih waktu. Laju rata-rata tidak menjelaskan semua perubahan di antara kedua titik."
+      ],
+      "quick": [
+        "Gunakan selisih keluaran dibagi selisih masukan."
+      ],
+      "quickCondition": "Laju rata-rata tidak memastikan laju pada setiap saat konstan.",
+      "conditionSpeech": "Laju rata-rata tidak memastikan laju pada setiap saat konstan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan selisih keluaran dibagi selisih masukan.",
+          "why": "Kurangkan nilai akhir dan awal, lalu bagi dengan selisih waktu. Laju rata-rata tidak menjelaskan semua perubahan di antara kedua titik.",
+          "speech": "Kurangkan nilai akhir dan awal, lalu bagi dengan selisih waktu. Laju rata-rata tidak menjelaskan semua perubahan di antara kedua titik."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep laju perubahan pada tabel."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Laju perubahan rata-rata antara dua titik adalah perubahan nilai dibagi perubahan waktu atau variabel masukan. Satuannya adalah satuan keluaran per satuan masukan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Kurangkan nilai akhir dan awal, lalu bagi dengan selisih waktu. Laju rata-rata tidak menjelaskan semua perubahan di antara kedua titik."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Volume naik dari 10 L pada menit 1 menjadi 22 L pada menit 4. Berapa laju rata-rata?",
+          "explanation": "(22 − 10)/(4 − 1) = 4 L per menit."
+        },
+        "pitfalls": [
+          "Jangan membagi nilai akhir dengan waktu akhir ketika nilai awal tidak nol."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-grafik-perubahan"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-kapasitas",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Membaca kendala kapasitas",
+      "summary": "Masalah kapasitas memerlukan batas jumlah yang dapat ditampung atau dipakai.",
+      "theory": [
+        "Masalah kapasitas memerlukan batas jumlah yang dapat ditampung atau dipakai. Model yang masuk akal harus memenuhi semua batas dan kondisi soal.",
+        "Tulis pertidaksamaan, lalu tentukan nilai yang memenuhi. Jika jumlah orang atau barang harus bulat, periksa pembulatan ke arah yang tidak melanggar kapasitas."
+      ],
+      "quick": [
+        "Hitung kapasitas tersisa, lalu periksa satuan dan keutuhan barang."
+      ],
+      "quickCondition": "Anggap setiap barang membutuhkan kapasitas yang sama seperti dinyatakan dalam soal.",
+      "conditionSpeech": "Anggap setiap barang membutuhkan kapasitas yang sama seperti dinyatakan dalam soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung kapasitas tersisa, lalu periksa satuan dan keutuhan barang.",
+          "why": "Tulis pertidaksamaan, lalu tentukan nilai yang memenuhi. Jika jumlah orang atau barang harus bulat, periksa pembulatan ke arah yang tidak melanggar kapasitas.",
+          "speech": "Tulis pertidaksamaan, lalu tentukan nilai yang memenuhi. Jika jumlah orang atau barang harus bulat, periksa pembulatan ke arah yang tidak melanggar kapasitas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca kendala kapasitas."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Masalah kapasitas memerlukan batas jumlah yang dapat ditampung atau dipakai. Model yang masuk akal harus memenuhi semua batas dan kondisi soal."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tulis pertidaksamaan, lalu tentukan nilai yang memenuhi. Jika jumlah orang atau barang harus bulat, periksa pembulatan ke arah yang tidak melanggar kapasitas."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Bus memiliki 20 kursi dan 13 sudah terisi. Berapa kursi tersisa?",
+          "explanation": "20 − 13 = 7 kursi."
+        },
+        "pitfalls": [
+          "Pembulatan ke atas dapat melanggar batas jika yang dicari jumlah maksimum yang muat."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-kapasitas"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "snbt-baru-materi-paket-ekonomis",
+      "collection": "ptn",
+      "track": "snbt-2026",
+      "subject": "Penalaran Matematika",
+      "title": "Membandingkan harga per unit",
+      "summary": "Harga per unit diperoleh dengan membagi harga dengan jumlah barang atau ukuran.",
+      "theory": [
+        "Harga per unit diperoleh dengan membagi harga dengan jumlah barang atau ukuran. Perbandingan adil memerlukan unit dan kualitas yang sebanding.",
+        "Hitung harga per unit masing-masing paket atau samakan jumlah barang. Perhatikan kebutuhan nyata dan kemungkinan biaya tambahan sebelum memilih."
+      ],
+      "quick": [
+        "Bagi harga dengan jumlah barang dan bandingkan."
+      ],
+      "quickCondition": "Perbandingan ini mengasumsikan barang sejenis dan tidak ada biaya tambahan.",
+      "conditionSpeech": "Perbandingan ini mengasumsikan barang sejenis dan tidak ada biaya tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi harga dengan jumlah barang dan bandingkan.",
+          "why": "Hitung harga per unit masing-masing paket atau samakan jumlah barang. Perhatikan kebutuhan nyata dan kemungkinan biaya tambahan sebelum memilih.",
+          "speech": "Hitung harga per unit masing-masing paket atau samakan jumlah barang. Perhatikan kebutuhan nyata dan kemungkinan biaya tambahan sebelum memilih."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membandingkan harga per unit."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Harga per unit diperoleh dengan membagi harga dengan jumlah barang atau ukuran. Perbandingan adil memerlukan unit dan kualitas yang sebanding."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Hitung harga per unit masing-masing paket atau samakan jumlah barang. Perhatikan kebutuhan nyata dan kemungkinan biaya tambahan sebelum memilih."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Paket 4 pensil Rp12.000 dan 2 pensil Rp8.000. Mana lebih murah per pensil?",
+          "explanation": "Paket pertama Rp3.000 per pensil, kedua Rp4.000; paket pertama lebih murah per unit."
+        },
+        "pitfalls": [
+          "Lebih murah per unit tidak selalu berarti total pengeluaran lebih kecil jika barang berlebih tidak diperlukan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-baru-soal-paket-ekonomis"
+      ],
+      "references": [
+        "snbt-2026",
+        "belajar-linear",
+        "openstax-stats"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-pigeonhole",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Prinsip rumah merpati",
+      "summary": "Jika lebih banyak objek ditempatkan ke lebih sedikit kotak, setidaknya satu kotak memuat lebih dari satu objek.",
+      "theory": [
+        "Jika lebih banyak objek ditempatkan ke lebih sedikit kotak, setidaknya satu kotak memuat lebih dari satu objek. Prinsip ini menjamin keberadaan tanpa harus menunjukkan objeknya.",
+        "Tentukan objek dan kotak berdasarkan sifat yang dibandingkan. Bentuk umum menjamin sebuah kotak berisi setidaknya pembulatan ke atas dari jumlah objek dibagi jumlah kotak."
+      ],
+      "quick": [
+        "Identifikasi jumlah objek dan kategori, lalu bandingkan."
+      ],
+      "quickCondition": "Setiap objek harus masuk tepat ke salah satu kategori yang dihitung.",
+      "conditionSpeech": "Setiap objek harus masuk tepat ke salah satu kategori yang dihitung.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Identifikasi jumlah objek dan kategori, lalu bandingkan.",
+          "why": "Tentukan objek dan kotak berdasarkan sifat yang dibandingkan. Bentuk umum menjamin sebuah kotak berisi setidaknya pembulatan ke atas dari jumlah objek dibagi jumlah kotak.",
+          "speech": "Tentukan objek dan kotak berdasarkan sifat yang dibandingkan. Bentuk umum menjamin sebuah kotak berisi setidaknya pembulatan ke atas dari jumlah objek dibagi jumlah kotak."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep prinsip rumah merpati."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Jika lebih banyak objek ditempatkan ke lebih sedikit kotak, setidaknya satu kotak memuat lebih dari satu objek. Prinsip ini menjamin keberadaan tanpa harus menunjukkan objeknya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Tentukan objek dan kotak berdasarkan sifat yang dibandingkan. Bentuk umum menjamin sebuah kotak berisi setidaknya pembulatan ke atas dari jumlah objek dibagi jumlah kotak."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa yang dijamin jika 13 orang dikelompokkan menurut bulan lahir?",
+          "explanation": "Ada setidaknya dua orang dengan bulan lahir sama karena hanya ada 12 bulan."
+        },
+        "pitfalls": [
+          "Prinsip ini tidak menentukan kotak mana yang berisi lebih banyak objek."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-pigeonhole"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-euclid-fpb",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Algoritma Euclid untuk FPB",
+      "summary": "Faktor persekutuan terbesar dua bilangan bulat positif dapat dicari dengan algoritma Euclid.",
+      "theory": [
+        "Faktor persekutuan terbesar dua bilangan bulat positif dapat dicari dengan algoritma Euclid. FPB(a, b) sama dengan FPB(b, sisa pembagian a oleh b).",
+        "Ulangi pembagian sampai sisanya nol; pembagi terakhir yang bukan nol adalah FPB. Alasannya, faktor yang membagi a dan b juga membagi selisih a dikurangi kelipatan b."
+      ],
+      "quick": [
+        "Ganti pasangan dengan pembagi dan sisa sampai sisa nol."
+      ],
+      "quickCondition": "Algoritma ini memakai pembagian bilangan bulat dan pembagi bukan nol.",
+      "conditionSpeech": "Algoritma ini memakai pembagian bilangan bulat dan pembagi bukan nol.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti pasangan dengan pembagi dan sisa sampai sisa nol.",
+          "why": "Ulangi pembagian sampai sisanya nol; pembagi terakhir yang bukan nol adalah FPB. Alasannya, faktor yang membagi a dan b juga membagi selisih a dikurangi kelipatan b.",
+          "speech": "Ulangi pembagian sampai sisanya nol; pembagi terakhir yang bukan nol adalah FPB. Alasannya, faktor yang membagi a dan b juga membagi selisih a dikurangi kelipatan b."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep algoritma euclid untuk fpb."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Faktor persekutuan terbesar dua bilangan bulat positif dapat dicari dengan algoritma Euclid. FPB(a, b) sama dengan FPB(b, sisa pembagian a oleh b)."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ulangi pembagian sampai sisanya nol; pembagi terakhir yang bukan nol adalah FPB. Alasannya, faktor yang membagi a dan b juga membagi selisih a dikurangi kelipatan b."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Cari FPB 30 dan 18.",
+          "explanation": "30 = 1 × 18 + 12, 18 = 1 × 12 + 6, dan 12 = 2 × 6; FPB = 6."
+        },
+        "pitfalls": [
+          "FPB tidak sama dengan kelipatan persekutuan terkecil."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-euclid-fpb"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-paritas",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Paritas ganjil dan genap",
+      "summary": "Paritas membedakan bilangan bulat genap dan ganjil.",
+      "theory": [
+        "Paritas membedakan bilangan bulat genap dan ganjil. Jumlah dua bilangan ganjil genap, sedangkan hasil kali ganjil hanya jika kedua faktor ganjil.",
+        "Gunakan bentuk 2k untuk genap dan 2k + 1 untuk ganjil. Dalam pembuktian, periksa semua kemungkinan paritas yang relevan."
+      ],
+      "quick": [
+        "Ganti bilangan dengan bentuk 2k atau 2k + 1."
+      ],
+      "quickCondition": "Pernyataan hanya mencakup bilangan bulat seperti diberikan.",
+      "conditionSpeech": "Pernyataan hanya mencakup bilangan bulat seperti diberikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ganti bilangan dengan bentuk 2k atau 2k + 1.",
+          "why": "Gunakan bentuk 2k untuk genap dan 2k + 1 untuk ganjil. Dalam pembuktian, periksa semua kemungkinan paritas yang relevan.",
+          "speech": "Gunakan bentuk 2k untuk genap dan 2k + 1 untuk ganjil. Dalam pembuktian, periksa semua kemungkinan paritas yang relevan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep paritas ganjil dan genap."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Paritas membedakan bilangan bulat genap dan ganjil. Jumlah dua bilangan ganjil genap, sedangkan hasil kali ganjil hanya jika kedua faktor ganjil."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gunakan bentuk 2k untuk genap dan 2k + 1 untuk ganjil. Dalam pembuktian, periksa semua kemungkinan paritas yang relevan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika n ganjil, bagaimana paritas n + 5?",
+          "explanation": "Ganjil ditambah ganjil menghasilkan genap."
+        },
+        "pitfalls": [
+          "Paritas berlaku pada bilangan bulat; jangan menerapkannya sembarang pada pecahan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-paritas"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-induksi",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Kerangka induksi matematika",
+      "summary": "Induksi matematika membuktikan pernyataan untuk seluruh bilangan bulat mulai dari suatu batas melalui kasus dasar dan langkah induksi.",
+      "theory": [
+        "Induksi matematika membuktikan pernyataan untuk seluruh bilangan bulat mulai dari suatu batas melalui kasus dasar dan langkah induksi. Langkah induksi menunjukkan kebenaran pada k mengakibatkan kebenaran pada k + 1.",
+        "Buktikan kasus awal, asumsikan pernyataan untuk k dalam langkah induksi, lalu turunkan pernyataan untuk k + 1. Asumsi itu bukan kesimpulan akhir tanpa langkah penghubung."
+      ],
+      "quick": [
+        "Pisahkan kasus dasar dan implikasi dari k ke k + 1."
+      ],
+      "quickCondition": "Induksi berlaku pada domain bilangan bulat berurutan sesuai batas yang dibuktikan.",
+      "conditionSpeech": "Induksi berlaku pada domain bilangan bulat berurutan sesuai batas yang dibuktikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan kasus dasar dan implikasi dari k ke k + 1.",
+          "why": "Buktikan kasus awal, asumsikan pernyataan untuk k dalam langkah induksi, lalu turunkan pernyataan untuk k + 1. Asumsi itu bukan kesimpulan akhir tanpa langkah penghubung.",
+          "speech": "Buktikan kasus awal, asumsikan pernyataan untuk k dalam langkah induksi, lalu turunkan pernyataan untuk k + 1. Asumsi itu bukan kesimpulan akhir tanpa langkah penghubung."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep kerangka induksi matematika."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Induksi matematika membuktikan pernyataan untuk seluruh bilangan bulat mulai dari suatu batas melalui kasus dasar dan langkah induksi. Langkah induksi menunjukkan kebenaran pada k mengakibatkan kebenaran pada k + 1."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Buktikan kasus awal, asumsikan pernyataan untuk k dalam langkah induksi, lalu turunkan pernyataan untuk k + 1. Asumsi itu bukan kesimpulan akhir tanpa langkah penghubung."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Untuk membuktikan 1 + … + n = n(n + 1)/2 mulai n = 1, apa kasus dasarnya?",
+          "explanation": "Untuk n = 1, kedua ruas bernilai 1; setelah itu masih perlu langkah induksi."
+        },
+        "pitfalls": [
+          "Memeriksa beberapa nilai awal saja tidak membuktikan semua bilangan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-induksi"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-kombinasi-komplemen",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Menghitung dengan komplemen",
+      "summary": "Pencacahan komplemen menghitung semua kemungkinan lalu mengurangi kemungkinan yang tidak memenuhi syarat.",
+      "theory": [
+        "Pencacahan komplemen menghitung semua kemungkinan lalu mengurangi kemungkinan yang tidak memenuhi syarat. Teknik ini berguna ketika kasus yang dilarang lebih mudah dihitung.",
+        "Pastikan ruang semesta terdefinisi dan setiap hasil dihitung sekali. Untuk pilihan biner dengan panjang n, jumlah semua urutan adalah 2ⁿ jika setiap posisi bebas."
+      ],
+      "quick": [
+        "Hitung total dan kurangi semua kasus yang tidak memenuhi."
+      ],
+      "quickCondition": "Setiap posisi independen dan dua simbol tersedia pada contoh.",
+      "conditionSpeech": "Setiap posisi independen dan dua simbol tersedia pada contoh.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung total dan kurangi semua kasus yang tidak memenuhi.",
+          "why": "Pastikan ruang semesta terdefinisi dan setiap hasil dihitung sekali. Untuk pilihan biner dengan panjang n, jumlah semua urutan adalah 2ⁿ jika setiap posisi bebas.",
+          "speech": "Pastikan ruang semesta terdefinisi dan setiap hasil dihitung sekali. Untuk pilihan biner dengan panjang n, jumlah semua urutan adalah 2ⁿ jika setiap posisi bebas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menghitung dengan komplemen."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pencacahan komplemen menghitung semua kemungkinan lalu mengurangi kemungkinan yang tidak memenuhi syarat. Teknik ini berguna ketika kasus yang dilarang lebih mudah dihitung."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pastikan ruang semesta terdefinisi dan setiap hasil dihitung sekali. Untuk pilihan biner dengan panjang n, jumlah semua urutan adalah 2ⁿ jika setiap posisi bebas."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Berapa urutan dua simbol A atau B yang memuat setidaknya satu A?",
+          "explanation": "Ada 4 urutan seluruhnya dan satu tanpa A, yaitu BB; hasilnya 3."
+        },
+        "pitfalls": [
+          "Teknik ini tidak boleh mengurangi kasus yang tumpang tindih dua kali tanpa koreksi."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-kombinasi-komplemen"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-momentum",
+      "collection": "osn",
+      "subject": "Fisika",
+      "title": "Momentum dan tumbukan",
+      "summary": "Momentum linear adalah hasil kali massa dan kecepatan, sehingga memiliki arah.",
+      "theory": [
+        "Momentum linear adalah hasil kali massa dan kecepatan, sehingga memiliki arah. Pada sistem tertutup dengan impuls eksternal diabaikan, momentum total terjaga.",
+        "Pilih arah positif dan tulis momentum sebelum serta sesudah. Energi kinetik tidak selalu terjaga pada tumbukan tidak lenting."
+      ],
+      "quick": [
+        "Samakan momentum total sebelum dan sesudah dengan tanda arah."
+      ],
+      "quickCondition": "Impuls eksternal pada sistem diabaikan selama tumbukan.",
+      "conditionSpeech": "Impuls eksternal pada sistem diabaikan selama tumbukan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Samakan momentum total sebelum dan sesudah dengan tanda arah.",
+          "why": "Pilih arah positif dan tulis momentum sebelum serta sesudah. Energi kinetik tidak selalu terjaga pada tumbukan tidak lenting.",
+          "speech": "Pilih arah positif dan tulis momentum sebelum serta sesudah. Energi kinetik tidak selalu terjaga pada tumbukan tidak lenting."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep momentum dan tumbukan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Momentum linear adalah hasil kali massa dan kecepatan, sehingga memiliki arah. Pada sistem tertutup dengan impuls eksternal diabaikan, momentum total terjaga."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pilih arah positif dan tulis momentum sebelum serta sesudah. Energi kinetik tidak selalu terjaga pada tumbukan tidak lenting."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Benda 2 kg bergerak 3 m/s menumbuk benda identik diam dan keduanya menyatu. Berapa kecepatannya?",
+          "explanation": "Momentum awal 6 kg m/s; massa gabungan 4 kg, jadi kecepatan 1,5 m/s."
+        },
+        "pitfalls": [
+          "Momentum dan energi kinetik memiliki hukum kekekalan yang berbeda saat tumbukan tidak lenting."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-momentum"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-physics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-proyektil",
+      "collection": "osn",
+      "subject": "Fisika",
+      "title": "Komponen gerak parabola",
+      "summary": "Tanpa hambatan udara dan dengan gravitasi konstan, gerak horizontal memiliki kecepatan tetap sementara komponen vertikal berubah akibat gravitasi.",
+      "theory": [
+        "Tanpa hambatan udara dan dengan gravitasi konstan, gerak horizontal memiliki kecepatan tetap sementara komponen vertikal berubah akibat gravitasi.",
+        "Uraikan kecepatan awal ke komponen horizontal dan vertikal. Untuk lintasan yang kembali ke ketinggian awal, waktu total dua kali waktu menuju puncak."
+      ],
+      "quick": [
+        "Pisahkan sumbu dan gunakan vᵧ = v₀ᵧ − gt."
+      ],
+      "quickCondition": "Hambatan udara diabaikan dan gravitasi konstan; asumsi tinggi harus diperiksa.",
+      "conditionSpeech": "Hambatan udara diabaikan dan gravitasi konstan; asumsi tinggi harus diperiksa.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pisahkan sumbu dan gunakan vᵧ = v₀ᵧ − gt.",
+          "why": "Uraikan kecepatan awal ke komponen horizontal dan vertikal. Untuk lintasan yang kembali ke ketinggian awal, waktu total dua kali waktu menuju puncak.",
+          "speech": "Uraikan kecepatan awal ke komponen horizontal dan vertikal. Untuk lintasan yang kembali ke ketinggian awal, waktu total dua kali waktu menuju puncak."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep komponen gerak parabola."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Tanpa hambatan udara dan dengan gravitasi konstan, gerak horizontal memiliki kecepatan tetap sementara komponen vertikal berubah akibat gravitasi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Uraikan kecepatan awal ke komponen horizontal dan vertikal. Untuk lintasan yang kembali ke ketinggian awal, waktu total dua kali waktu menuju puncak."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Benda dilempar vertikal ke atas dengan 20 m/s; g = 10 m/s². Kapan mencapai puncak?",
+          "explanation": "Di puncak kecepatan vertikal nol, sehingga t = 20/10 = 2 s."
+        },
+        "pitfalls": [
+          "Waktu total dua kali waktu naik hanya bila titik awal dan akhir sama tinggi."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-proyektil"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-physics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-hambatan-seri",
+      "collection": "osn",
+      "subject": "Fisika",
+      "title": "Hambatan listrik seri",
+      "summary": "Dalam rangkaian seri ideal, arus yang sama melewati setiap hambatan.",
+      "theory": [
+        "Dalam rangkaian seri ideal, arus yang sama melewati setiap hambatan. Hambatan ekuivalen adalah jumlah semua hambatan seri.",
+        "Jumlahkan hambatan, gunakan hukum Ohm untuk arus total, lalu hitung tegangan pada masing-masing hambatan. Jumlah penurunan tegangan sama dengan tegangan sumber ideal."
+      ],
+      "quick": [
+        "Jumlahkan R seri sebelum menggunakan I = V/R."
+      ],
+      "quickCondition": "Komponen ideal dengan nilai hambatan konstan dan sumber tegangan sesuai soal.",
+      "conditionSpeech": "Komponen ideal dengan nilai hambatan konstan dan sumber tegangan sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan R seri sebelum menggunakan I = V/R.",
+          "why": "Jumlahkan hambatan, gunakan hukum Ohm untuk arus total, lalu hitung tegangan pada masing-masing hambatan. Jumlah penurunan tegangan sama dengan tegangan sumber ideal.",
+          "speech": "Jumlahkan hambatan, gunakan hukum Ohm untuk arus total, lalu hitung tegangan pada masing-masing hambatan. Jumlah penurunan tegangan sama dengan tegangan sumber ideal."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep hambatan listrik seri."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dalam rangkaian seri ideal, arus yang sama melewati setiap hambatan. Hambatan ekuivalen adalah jumlah semua hambatan seri."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Jumlahkan hambatan, gunakan hukum Ohm untuk arus total, lalu hitung tegangan pada masing-masing hambatan. Jumlah penurunan tegangan sama dengan tegangan sumber ideal."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Hambatan 2 Ω dan 4 Ω dipasang seri pada 12 V. Berapa arusnya?",
+          "explanation": "R total = 6 Ω dan I = 12/6 = 2 A."
+        },
+        "pitfalls": [
+          "Pada rangkaian paralel, penjumlahan langsung hambatan tidak berlaku."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-hambatan-seri"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-physics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-archimedes",
+      "collection": "osn",
+      "subject": "Fisika",
+      "title": "Gaya apung dan volume tercelup",
+      "summary": "Gaya apung pada benda dalam fluida sama dengan berat fluida yang dipindahkan.",
+      "theory": [
+        "Gaya apung pada benda dalam fluida sama dengan berat fluida yang dipindahkan. Besarnya bergantung pada massa jenis fluida, percepatan gravitasi, dan volume fluida yang dipindahkan.",
+        "Gunakan F apung = ρgV tercelup. Untuk benda terapung diam, gaya apung menyeimbangkan berat benda; volume tercelup tidak selalu sama dengan volume total."
+      ],
+      "quick": [
+        "Hitung berat fluida yang dipindahkan."
+      ],
+      "quickCondition": "Fluida dianggap bermassa jenis seragam dan kondisi sesuai model hidrostatik.",
+      "conditionSpeech": "Fluida dianggap bermassa jenis seragam dan kondisi sesuai model hidrostatik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung berat fluida yang dipindahkan.",
+          "why": "Gunakan F apung = ρgV tercelup. Untuk benda terapung diam, gaya apung menyeimbangkan berat benda; volume tercelup tidak selalu sama dengan volume total.",
+          "speech": "Gunakan F apung = ρgV tercelup. Untuk benda terapung diam, gaya apung menyeimbangkan berat benda; volume tercelup tidak selalu sama dengan volume total."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep gaya apung dan volume tercelup."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Gaya apung pada benda dalam fluida sama dengan berat fluida yang dipindahkan. Besarnya bergantung pada massa jenis fluida, percepatan gravitasi, dan volume fluida yang dipindahkan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gunakan F apung = ρgV tercelup. Untuk benda terapung diam, gaya apung menyeimbangkan berat benda; volume tercelup tidak selalu sama dengan volume total."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Benda memindahkan 0,001 m³ air dengan ρ = 1.000 kg/m³ dan g = 10 m/s². Gaya apung?",
+          "explanation": "F = 1.000 × 10 × 0,001 = 10 N."
+        },
+        "pitfalls": [
+          "Jangan menggunakan volume total benda jika hanya sebagian tercelup."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-archimedes"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-physics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-gas-ideal",
+      "collection": "osn",
+      "subject": "Kimia",
+      "title": "Gas ideal pada suhu tetap",
+      "summary": "Untuk sejumlah gas ideal pada suhu tetap, tekanan kali volume konstan.",
+      "theory": [
+        "Untuk sejumlah gas ideal pada suhu tetap, tekanan kali volume konstan. Hubungan ini merupakan kasus khusus dari persamaan gas ideal PV = nRT.",
+        "Samakan P₁V₁ dan P₂V₂ jika jumlah mol dan suhu tetap. Perhatikan satuan tekanan dan volume yang konsisten."
+      ],
+      "quick": [
+        "Gunakan P₁V₁ = P₂V₂ setelah memeriksa suhu dan mol."
+      ],
+      "quickCondition": "Gas ideal, jumlah mol tetap, dan suhu mutlak tetap.",
+      "conditionSpeech": "Gas ideal, jumlah mol tetap, dan suhu mutlak tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan P₁V₁ = P₂V₂ setelah memeriksa suhu dan mol.",
+          "why": "Samakan P₁V₁ dan P₂V₂ jika jumlah mol dan suhu tetap. Perhatikan satuan tekanan dan volume yang konsisten.",
+          "speech": "Samakan P₁V₁ dan P₂V₂ jika jumlah mol dan suhu tetap. Perhatikan satuan tekanan dan volume yang konsisten."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep gas ideal pada suhu tetap."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Untuk sejumlah gas ideal pada suhu tetap, tekanan kali volume konstan. Hubungan ini merupakan kasus khusus dari persamaan gas ideal PV = nRT."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Samakan P₁V₁ dan P₂V₂ jika jumlah mol dan suhu tetap. Perhatikan satuan tekanan dan volume yang konsisten."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Gas pada 2 atm dan 3 L dikompresi menjadi 1 L pada suhu tetap. Berapa tekanannya?",
+          "explanation": "P₂ = 2 × 3/1 = 6 atm."
+        },
+        "pitfalls": [
+          "Hubungan berbanding terbalik ini tidak berlaku begitu saja jika suhu atau jumlah gas berubah."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-gas-ideal"
+      ],
+      "references": [
+        "osn-2026",
+        "chem-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-ph-kuat",
+      "collection": "osn",
+      "subject": "Kimia",
+      "title": "pH asam kuat sederhana",
+      "summary": "pH didefinisikan sebagai −log₁₀ aktivitas ion hidrogen; pada latihan larutan encer ideal, konsentrasi H⁺ sering dipakai sebagai pendekatan.",
+      "theory": [
+        "pH didefinisikan sebagai −log₁₀ aktivitas ion hidrogen; pada latihan larutan encer ideal, konsentrasi H⁺ sering dipakai sebagai pendekatan.",
+        "Untuk asam kuat monoprotik yang terdisosiasi sempurna dan cukup encer sesuai asumsi soal, konsentrasi H⁺ mendekati konsentrasi asam. Ubah pangkat sepuluh menjadi nilai pH."
+      ],
+      "quick": [
+        "Jika [H⁺] = 10⁻ⁿ M dalam pendekatan ideal, pH ≈ n."
+      ],
+      "quickCondition": "Asam kuat monoprotik, disosiasi sempurna, larutan ideal, dan kontribusi air diabaikan.",
+      "conditionSpeech": "Asam kuat monoprotik, disosiasi sempurna, larutan ideal, dan kontribusi air diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jika [H⁺] = 10⁻ⁿ M dalam pendekatan ideal, pH ≈ n.",
+          "why": "Untuk asam kuat monoprotik yang terdisosiasi sempurna dan cukup encer sesuai asumsi soal, konsentrasi H⁺ mendekati konsentrasi asam. Ubah pangkat sepuluh menjadi nilai pH.",
+          "speech": "Untuk asam kuat monoprotik yang terdisosiasi sempurna dan cukup encer sesuai asumsi soal, konsentrasi H⁺ mendekati konsentrasi asam. Ubah pangkat sepuluh menjadi nilai pH."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep ph asam kuat sederhana."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "pH didefinisikan sebagai −log₁₀ aktivitas ion hidrogen; pada latihan larutan encer ideal, konsentrasi H⁺ sering dipakai sebagai pendekatan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk asam kuat monoprotik yang terdisosiasi sempurna dan cukup encer sesuai asumsi soal, konsentrasi H⁺ mendekati konsentrasi asam. Ubah pangkat sepuluh menjadi nilai pH."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Larutan HCl 10⁻³ M dengan pendekatan ideal memiliki pH berapa?",
+          "explanation": "Konsentrasi H⁺ sekitar 10⁻³ M sehingga pH sekitar 3."
+        },
+        "pitfalls": [
+          "Jangan memakai pendekatan ini sembarang untuk asam lemah atau larutan sangat encer."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-ph-kuat"
+      ],
+      "references": [
+        "osn-2026",
+        "chem-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-kesetimbangan",
+      "collection": "osn",
+      "subject": "Kimia",
+      "title": "Pergeseran kesetimbangan kimia",
+      "summary": "Pada kesetimbangan dinamis, laju reaksi maju dan balik sama meskipun reaksi tetap berlangsung.",
+      "theory": [
+        "Pada kesetimbangan dinamis, laju reaksi maju dan balik sama meskipun reaksi tetap berlangsung. Perubahan kondisi dapat menggeser komposisi kesetimbangan.",
+        "Untuk perubahan konsentrasi, sistem ideal cenderung bergeser ke arah yang mengurangi gangguan. Konstanta kesetimbangan tertentu berubah dengan suhu, bukan sekadar penambahan pereaksi pada suhu tetap."
+      ],
+      "quick": [
+        "Identifikasi gangguan dan arah yang menguranginya."
+      ],
+      "quickCondition": "Prediksi sederhana ini mengasumsikan sistem mencapai kesetimbangan baru pada kondisi yang dijelaskan.",
+      "conditionSpeech": "Prediksi sederhana ini mengasumsikan sistem mencapai kesetimbangan baru pada kondisi yang dijelaskan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Identifikasi gangguan dan arah yang menguranginya.",
+          "why": "Untuk perubahan konsentrasi, sistem ideal cenderung bergeser ke arah yang mengurangi gangguan. Konstanta kesetimbangan tertentu berubah dengan suhu, bukan sekadar penambahan pereaksi pada suhu tetap.",
+          "speech": "Untuk perubahan konsentrasi, sistem ideal cenderung bergeser ke arah yang mengurangi gangguan. Konstanta kesetimbangan tertentu berubah dengan suhu, bukan sekadar penambahan pereaksi pada suhu tetap."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep pergeseran kesetimbangan kimia."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Pada kesetimbangan dinamis, laju reaksi maju dan balik sama meskipun reaksi tetap berlangsung. Perubahan kondisi dapat menggeser komposisi kesetimbangan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk perubahan konsentrasi, sistem ideal cenderung bergeser ke arah yang mengurangi gangguan. Konstanta kesetimbangan tertentu berubah dengan suhu, bukan sekadar penambahan pereaksi pada suhu tetap."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Untuk A ⇌ B pada suhu tetap, apa kecenderungan setelah A ditambah?",
+          "explanation": "Reaksi bersih bergeser ke arah pembentukan B sampai kesetimbangan baru tercapai."
+        },
+        "pitfalls": [
+          "Jangan menyatakan semua perubahan menyebabkan konstanta K berubah."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-kesetimbangan"
+      ],
+      "references": [
+        "osn-2026",
+        "chem-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-enzim",
+      "collection": "osn",
+      "subject": "Biologi",
+      "title": "Enzim dan laju reaksi",
+      "summary": "Enzim adalah katalis biologis yang mempercepat reaksi dengan menurunkan energi aktivasi.",
+      "theory": [
+        "Enzim adalah katalis biologis yang mempercepat reaksi dengan menurunkan energi aktivasi. Enzim tidak mengubah posisi kesetimbangan akhir reaksi.",
+        "Laju dipengaruhi antara lain suhu, pH, dan konsentrasi substrat. Kondisi ekstrem dapat mengubah struktur enzim dan menurunkan aktivitasnya."
+      ],
+      "quick": [
+        "Bedakan laju mencapai kesetimbangan dari letak kesetimbangan."
+      ],
+      "quickCondition": "Perilaku enzim bergantung pada jenis dan kondisi percobaan.",
+      "conditionSpeech": "Perilaku enzim bergantung pada jenis dan kondisi percobaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bedakan laju mencapai kesetimbangan dari letak kesetimbangan.",
+          "why": "Laju dipengaruhi antara lain suhu, pH, dan konsentrasi substrat. Kondisi ekstrem dapat mengubah struktur enzim dan menurunkan aktivitasnya.",
+          "speech": "Laju dipengaruhi antara lain suhu, pH, dan konsentrasi substrat. Kondisi ekstrem dapat mengubah struktur enzim dan menurunkan aktivitasnya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep enzim dan laju reaksi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Enzim adalah katalis biologis yang mempercepat reaksi dengan menurunkan energi aktivasi. Enzim tidak mengubah posisi kesetimbangan akhir reaksi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Laju dipengaruhi antara lain suhu, pH, dan konsentrasi substrat. Kondisi ekstrem dapat mengubah struktur enzim dan menurunkan aktivitasnya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa yang terjadi pada energi aktivasi ketika enzim bekerja?",
+          "explanation": "Energi aktivasi jalur reaksi yang dikatalisis lebih rendah."
+        },
+        "pitfalls": [
+          "Menaikkan suhu tidak selalu menaikkan aktivitas enzim tanpa batas."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-enzim"
+      ],
+      "references": [
+        "osn-2026",
+        "bio-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-hardy-weinberg",
+      "collection": "osn",
+      "subject": "Biologi",
+      "title": "Frekuensi alel dan Hardy–Weinberg",
+      "summary": "Dalam model Hardy–Weinberg untuk dua alel, frekuensi alel p dan q berjumlah 1, sedangkan frekuensi genotipe ideal adalah p², 2pq, dan q².",
+      "theory": [
+        "Dalam model Hardy–Weinberg untuk dua alel, frekuensi alel p dan q berjumlah 1, sedangkan frekuensi genotipe ideal adalah p², 2pq, dan q².",
+        "Gunakan informasi yang benar-benar diberikan: jika q diketahui, hitung p = 1 − q. Nilai model memerlukan asumsi seperti perkawinan acak dan tidak ada seleksi pada lokus tersebut."
+      ],
+      "quick": [
+        "Hitung p terlebih dahulu, lalu gunakan 2pq."
+      ],
+      "quickCondition": "Asumsi model Hardy–Weinberg untuk dua alel dipenuhi.",
+      "conditionSpeech": "Asumsi model Hardy–Weinberg untuk dua alel dipenuhi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung p terlebih dahulu, lalu gunakan 2pq.",
+          "why": "Gunakan informasi yang benar-benar diberikan: jika q diketahui, hitung p = 1 − q. Nilai model memerlukan asumsi seperti perkawinan acak dan tidak ada seleksi pada lokus tersebut.",
+          "speech": "Gunakan informasi yang benar-benar diberikan: jika q diketahui, hitung p = 1 − q. Nilai model memerlukan asumsi seperti perkawinan acak dan tidak ada seleksi pada lokus tersebut."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep frekuensi alel dan hardy–weinberg."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dalam model Hardy–Weinberg untuk dua alel, frekuensi alel p dan q berjumlah 1, sedangkan frekuensi genotipe ideal adalah p², 2pq, dan q²."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gunakan informasi yang benar-benar diberikan: jika q diketahui, hitung p = 1 − q. Nilai model memerlukan asumsi seperti perkawinan acak dan tidak ada seleksi pada lokus tersebut."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika q = 0,2, berapa frekuensi heterozigot ideal?",
+          "explanation": "p = 0,8 dan 2pq = 2 × 0,8 × 0,2 = 0,32."
+        },
+        "pitfalls": [
+          "Model ideal tidak menjamin setiap populasi nyata berada dalam kesetimbangan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-hardy-weinberg"
+      ],
+      "references": [
+        "osn-2026",
+        "bio-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-osmosis",
+      "collection": "osn",
+      "subject": "Biologi",
+      "title": "Osmosis dan arah perpindahan air",
+      "summary": "Osmosis adalah perpindahan bersih air melalui membran yang selektif terhadap zat terlarut, dipengaruhi perbedaan potensial air.",
+      "theory": [
+        "Osmosis adalah perpindahan bersih air melalui membran yang selektif terhadap zat terlarut, dipengaruhi perbedaan potensial air. Dalam model sederhana, air bergerak menuju larutan dengan konsentrasi zat terlarut efektif lebih tinggi.",
+        "Perhatikan jenis membran dan apakah zat terlarut dapat melintasinya. Kondisi sel nyata juga dipengaruhi tekanan, jenis zat, dan lingkungan."
+      ],
+      "quick": [
+        "Bandingkan konsentrasi efektif pada kedua sisi, bukan jumlah total saja."
+      ],
+      "quickCondition": "Arah awal ini mengasumsikan tekanan awal sama dan zat terlarut tidak melintasi membran; perubahan tekanan kemudian dapat memengaruhi aliran.",
+      "conditionSpeech": "Arah awal ini mengasumsikan tekanan awal sama dan zat terlarut tidak melintasi membran; perubahan tekanan kemudian dapat memengaruhi aliran.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan konsentrasi efektif pada kedua sisi, bukan jumlah total saja.",
+          "why": "Perhatikan jenis membran dan apakah zat terlarut dapat melintasinya. Kondisi sel nyata juga dipengaruhi tekanan, jenis zat, dan lingkungan.",
+          "speech": "Perhatikan jenis membran dan apakah zat terlarut dapat melintasinya. Kondisi sel nyata juga dipengaruhi tekanan, jenis zat, dan lingkungan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep osmosis dan arah perpindahan air."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Osmosis adalah perpindahan bersih air melalui membran yang selektif terhadap zat terlarut, dipengaruhi perbedaan potensial air. Dalam model sederhana, air bergerak menuju larutan dengan konsentrasi zat terlarut efektif lebih tinggi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Perhatikan jenis membran dan apakah zat terlarut dapat melintasinya. Kondisi sel nyata juga dipengaruhi tekanan, jenis zat, dan lingkungan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua larutan dipisahkan membran yang dapat dilalui air tetapi tidak zat terlarut. Mana arah bersih air?",
+          "explanation": "Dalam model sederhana, air bergerak ke sisi dengan konsentrasi zat terlarut efektif lebih tinggi."
+        },
+        "pitfalls": [
+          "Jangan menentukan arah hanya dari jumlah zat tanpa mengetahui volume dan sifat membran."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-osmosis"
+      ],
+      "references": [
+        "osn-2026",
+        "bio-open"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-biner",
+      "collection": "osn",
+      "subject": "Informatika",
+      "title": "Representasi bilangan biner",
+      "summary": "Sistem biner memakai digit 0 dan 1 dengan nilai tempat berpangkat dua.",
+      "theory": [
+        "Sistem biner memakai digit 0 dan 1 dengan nilai tempat berpangkat dua. Digit paling kanan bernilai 2⁰, lalu 2¹, 2², dan seterusnya.",
+        "Untuk mengubah biner ke desimal, jumlahkan nilai tempat dengan digit satu. Nol di depan tidak mengubah nilai bilangan."
+      ],
+      "quick": [
+        "Jumlahkan pangkat dua pada posisi yang bernilai satu."
+      ],
+      "quickCondition": "Ini untuk bilangan biner tak bertanda tanpa bagian pecahan.",
+      "conditionSpeech": "Ini untuk bilangan biner tak bertanda tanpa bagian pecahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan pangkat dua pada posisi yang bernilai satu.",
+          "why": "Untuk mengubah biner ke desimal, jumlahkan nilai tempat dengan digit satu. Nol di depan tidak mengubah nilai bilangan.",
+          "speech": "Untuk mengubah biner ke desimal, jumlahkan nilai tempat dengan digit satu. Nol di depan tidak mengubah nilai bilangan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep representasi bilangan biner."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Sistem biner memakai digit 0 dan 1 dengan nilai tempat berpangkat dua. Digit paling kanan bernilai 2⁰, lalu 2¹, 2², dan seterusnya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Untuk mengubah biner ke desimal, jumlahkan nilai tempat dengan digit satu. Nol di depan tidak mengubah nilai bilangan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Berapa nilai desimal 101₂?",
+          "explanation": "1 × 4 + 0 × 2 + 1 × 1 = 5."
+        },
+        "pitfalls": [
+          "Representasi bilangan bertanda atau pecahan memerlukan aturan tambahan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-biner"
+      ],
+      "references": [
+        "osn-2026",
+        "toki-silabus"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-stack",
+      "collection": "osn",
+      "subject": "Informatika",
+      "title": "Struktur data stack",
+      "summary": "Stack menyimpan elemen dengan aturan last in, first out: elemen terakhir yang dimasukkan dikeluarkan lebih dahulu.",
+      "theory": [
+        "Stack menyimpan elemen dengan aturan last in, first out: elemen terakhir yang dimasukkan dikeluarkan lebih dahulu. Operasi dasar biasa disebut push dan pop.",
+        "Lacak isi stack setelah setiap operasi dan tandai bagian puncaknya. Pastikan pop hanya dilakukan jika elemen tersedia dalam model sederhana."
+      ],
+      "quick": [
+        "Tulis perubahan dari bawah ke puncak setelah tiap operasi."
+      ],
+      "quickCondition": "Asumsikan stack awal kosong dan semua operasi pop valid.",
+      "conditionSpeech": "Asumsikan stack awal kosong dan semua operasi pop valid.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tulis perubahan dari bawah ke puncak setelah tiap operasi.",
+          "why": "Lacak isi stack setelah setiap operasi dan tandai bagian puncaknya. Pastikan pop hanya dilakukan jika elemen tersedia dalam model sederhana.",
+          "speech": "Lacak isi stack setelah setiap operasi dan tandai bagian puncaknya. Pastikan pop hanya dilakukan jika elemen tersedia dalam model sederhana."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep struktur data stack."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Stack menyimpan elemen dengan aturan last in, first out: elemen terakhir yang dimasukkan dikeluarkan lebih dahulu. Operasi dasar biasa disebut push dan pop."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Lacak isi stack setelah setiap operasi dan tandai bagian puncaknya. Pastikan pop hanya dilakukan jika elemen tersedia dalam model sederhana."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Push A, push B, lalu pop. Elemen apa yang keluar?",
+          "explanation": "B keluar karena dimasukkan terakhir."
+        },
+        "pitfalls": [
+          "Stack berbeda dari antrean FIFO yang mengeluarkan elemen paling awal."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-stack"
+      ],
+      "references": [
+        "osn-2026",
+        "toki-silabus"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-kompleksitas-loop",
+      "collection": "osn",
+      "subject": "Informatika",
+      "title": "Menghitung iterasi loop",
+      "summary": "Kompleksitas waktu menggambarkan pertumbuhan kebutuhan operasi terhadap ukuran masukan.",
+      "theory": [
+        "Kompleksitas waktu menggambarkan pertumbuhan kebutuhan operasi terhadap ukuran masukan. Jumlah iterasi dapat dihitung dari struktur loop dan batasnya.",
+        "Loop yang memeriksa n elemen sekali melakukan n pemeriksaan. Dua loop bersarang masing-masing n kali melakukan n² pemeriksaan jika operasi di dalamnya dijalankan setiap pasangan."
+      ],
+      "quick": [
+        "Hitung operasi pada satu putaran lalu kalikan jumlah putaran."
+      ],
+      "quickCondition": "Hitungan ini mengasumsikan batas loop tetap dan tanpa penghentian dini.",
+      "conditionSpeech": "Hitungan ini mengasumsikan batas loop tetap dan tanpa penghentian dini.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung operasi pada satu putaran lalu kalikan jumlah putaran.",
+          "why": "Loop yang memeriksa n elemen sekali melakukan n pemeriksaan. Dua loop bersarang masing-masing n kali melakukan n² pemeriksaan jika operasi di dalamnya dijalankan setiap pasangan.",
+          "speech": "Loop yang memeriksa n elemen sekali melakukan n pemeriksaan. Dua loop bersarang masing-masing n kali melakukan n² pemeriksaan jika operasi di dalamnya dijalankan setiap pasangan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep menghitung iterasi loop."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kompleksitas waktu menggambarkan pertumbuhan kebutuhan operasi terhadap ukuran masukan. Jumlah iterasi dapat dihitung dari struktur loop dan batasnya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Loop yang memeriksa n elemen sekali melakukan n pemeriksaan. Dua loop bersarang masing-masing n kali melakukan n² pemeriksaan jika operasi di dalamnya dijalankan setiap pasangan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Loop luar berjalan 3 kali dan loop dalam 4 kali untuk setiap putaran. Berapa operasi di dalam?",
+          "explanation": "3 × 4 = 12 operasi."
+        },
+        "pitfalls": [
+          "Notasi O menyatakan batas pertumbuhan, bukan waktu tepat pada semua mesin."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-kompleksitas-loop"
+      ],
+      "references": [
+        "osn-2026",
+        "toki-silabus"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-fase-bulan",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "title": "Fase bulan dan posisi relatif",
+      "summary": "Fase bulan yang terlihat bergantung pada posisi relatif Matahari, Bumi, dan Bulan.",
+      "theory": [
+        "Fase bulan yang terlihat bergantung pada posisi relatif Matahari, Bumi, dan Bulan. Kita melihat bagian yang berbeda dari separuh Bulan yang disinari Matahari.",
+        "Pada bulan baru, arah Bulan dari Bumi mendekati arah Matahari; pada bulan purnama arahnya berlawanan. Fase biasa bukan disebabkan bayangan Bumi; bayangan itu terkait gerhana bulan."
+      ],
+      "quick": [
+        "Bayangkan posisi pengamat di Bumi dan bagian Bulan yang diterangi."
+      ],
+      "quickCondition": "Penjelasan sederhana mengabaikan rincian kemiringan dan jarak sudut.",
+      "conditionSpeech": "Penjelasan sederhana mengabaikan rincian kemiringan dan jarak sudut.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bayangkan posisi pengamat di Bumi dan bagian Bulan yang diterangi.",
+          "why": "Pada bulan baru, arah Bulan dari Bumi mendekati arah Matahari; pada bulan purnama arahnya berlawanan. Fase biasa bukan disebabkan bayangan Bumi; bayangan itu terkait gerhana bulan.",
+          "speech": "Pada bulan baru, arah Bulan dari Bumi mendekati arah Matahari; pada bulan purnama arahnya berlawanan. Fase biasa bukan disebabkan bayangan Bumi; bayangan itu terkait gerhana bulan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep fase bulan dan posisi relatif."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Fase bulan yang terlihat bergantung pada posisi relatif Matahari, Bumi, dan Bulan. Kita melihat bagian yang berbeda dari separuh Bulan yang disinari Matahari."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Pada bulan baru, arah Bulan dari Bumi mendekati arah Matahari; pada bulan purnama arahnya berlawanan. Fase biasa bukan disebabkan bayangan Bumi; bayangan itu terkait gerhana bulan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa kondisi arah saat bulan purnama?",
+          "explanation": "Dari Bumi, Bulan berada kira-kira berlawanan arah dengan Matahari."
+        },
+        "pitfalls": [
+          "Tidak setiap bulan purnama terjadi gerhana karena bidang orbit Bulan miring terhadap bidang orbit Bumi."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-fase-bulan"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-astronomy"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-paralaks",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "title": "Paralaks bintang",
+      "summary": "Paralaks adalah perubahan posisi tampak objek terhadap latar belakang ketika posisi pengamat berubah.",
+      "theory": [
+        "Paralaks adalah perubahan posisi tampak objek terhadap latar belakang ketika posisi pengamat berubah. Untuk bintang dekat, paralaks tahunan adalah setengah pergeseran sudut tampak antara posisi Bumi yang berseberangan dalam orbitnya.",
+        "Dalam definisi astronomi yang lazim, jarak dalam parsek adalah 1 dibagi paralaks dalam detik busur. Paralaks yang lebih kecil menunjukkan jarak lebih besar dengan asumsi pengukuran andal."
+      ],
+      "quick": [
+        "Bagi 1 dengan paralaks dalam detik busur."
+      ],
+      "quickCondition": "Gunakan paralaks tahunan (setengah pergeseran sudut total), dalam detik busur, dan jarak dalam parsek.",
+      "conditionSpeech": "Gunakan paralaks tahunan (setengah pergeseran sudut total), dalam detik busur, dan jarak dalam parsek.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 1 dengan paralaks dalam detik busur.",
+          "why": "Dalam definisi astronomi yang lazim, jarak dalam parsek adalah 1 dibagi paralaks dalam detik busur. Paralaks yang lebih kecil menunjukkan jarak lebih besar dengan asumsi pengukuran andal.",
+          "speech": "Dalam definisi astronomi yang lazim, jarak dalam parsek adalah 1 dibagi paralaks dalam detik busur. Paralaks yang lebih kecil menunjukkan jarak lebih besar dengan asumsi pengukuran andal."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep paralaks bintang."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Paralaks adalah perubahan posisi tampak objek terhadap latar belakang ketika posisi pengamat berubah. Untuk bintang dekat, paralaks tahunan adalah setengah pergeseran sudut tampak antara posisi Bumi yang berseberangan dalam orbitnya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Dalam definisi astronomi yang lazim, jarak dalam parsek adalah 1 dibagi paralaks dalam detik busur. Paralaks yang lebih kecil menunjukkan jarak lebih besar dengan asumsi pengukuran andal."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika paralaks bintang 0,5 detik busur, berapa jaraknya?",
+          "explanation": "d = 1/0,5 = 2 parsek."
+        },
+        "pitfalls": [
+          "Kesalahan pengukuran penting terutama untuk paralaks yang sangat kecil; hubungan sederhana memerlukan paralaks positif yang andal."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-paralaks"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-astronomy"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-magnitudo",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "title": "Magnitudo dan kecerlangan",
+      "summary": "Skala magnitudo astronomi bersifat terbalik: objek dengan magnitudo tampak lebih kecil terlihat lebih terang.",
+      "theory": [
+        "Skala magnitudo astronomi bersifat terbalik: objek dengan magnitudo tampak lebih kecil terlihat lebih terang. Selisih 5 magnitudo setara faktor 100 dalam fluks tampak.",
+        "Bandingkan magnitudo tampak untuk kecerlangan yang diterima pengamat. Magnitudo mutlak berkaitan dengan kecerlangan pada jarak acuan dan tidak sama dengan magnitudo tampak."
+      ],
+      "quick": [
+        "Nilai magnitudo lebih kecil berarti fluks tampak lebih besar."
+      ],
+      "quickCondition": "Bandingkan dalam pita pengamatan yang sama dan gunakan definisi magnitudo yang sesuai.",
+      "conditionSpeech": "Bandingkan dalam pita pengamatan yang sama dan gunakan definisi magnitudo yang sesuai.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Nilai magnitudo lebih kecil berarti fluks tampak lebih besar.",
+          "why": "Bandingkan magnitudo tampak untuk kecerlangan yang diterima pengamat. Magnitudo mutlak berkaitan dengan kecerlangan pada jarak acuan dan tidak sama dengan magnitudo tampak.",
+          "speech": "Bandingkan magnitudo tampak untuk kecerlangan yang diterima pengamat. Magnitudo mutlak berkaitan dengan kecerlangan pada jarak acuan dan tidak sama dengan magnitudo tampak."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep magnitudo dan kecerlangan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Skala magnitudo astronomi bersifat terbalik: objek dengan magnitudo tampak lebih kecil terlihat lebih terang. Selisih 5 magnitudo setara faktor 100 dalam fluks tampak."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Bandingkan magnitudo tampak untuk kecerlangan yang diterima pengamat. Magnitudo mutlak berkaitan dengan kecerlangan pada jarak acuan dan tidak sama dengan magnitudo tampak."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Bintang A bermagnitudo tampak 1 dan B 6. Berapa perbandingan fluks A terhadap B?",
+          "explanation": "Selisih 5 magnitudo berarti A 100 kali lebih terang dalam fluks tampak."
+        },
+        "pitfalls": [
+          "Magnitudo tampak dipengaruhi jarak dan penyerapan; tidak langsung menunjukkan luminositas intrinsik."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-magnitudo"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-astronomy"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-keunggulan-komparatif",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "title": "Keunggulan komparatif",
+      "summary": "Keunggulan komparatif ditentukan oleh biaya peluang yang lebih rendah dalam menghasilkan suatu barang, bukan semata-mata jumlah produksi terbesar.",
+      "theory": [
+        "Keunggulan komparatif ditentukan oleh biaya peluang yang lebih rendah dalam menghasilkan suatu barang, bukan semata-mata jumlah produksi terbesar.",
+        "Hitung berapa banyak barang lain yang dikorbankan untuk satu unit barang. Bandingkan biaya peluang antar pelaku dalam satuan yang sama."
+      ],
+      "quick": [
+        "Bandingkan barang alternatif yang dikorbankan untuk satu unit."
+      ],
+      "quickCondition": "Asumsikan sumber daya dan batas produksi sesuai data sederhana soal.",
+      "conditionSpeech": "Asumsikan sumber daya dan batas produksi sesuai data sederhana soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan barang alternatif yang dikorbankan untuk satu unit.",
+          "why": "Hitung berapa banyak barang lain yang dikorbankan untuk satu unit barang. Bandingkan biaya peluang antar pelaku dalam satuan yang sama.",
+          "speech": "Hitung berapa banyak barang lain yang dikorbankan untuk satu unit barang. Bandingkan biaya peluang antar pelaku dalam satuan yang sama."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep keunggulan komparatif."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Keunggulan komparatif ditentukan oleh biaya peluang yang lebih rendah dalam menghasilkan suatu barang, bukan semata-mata jumlah produksi terbesar."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Hitung berapa banyak barang lain yang dikorbankan untuk satu unit barang. Bandingkan biaya peluang antar pelaku dalam satuan yang sama."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "A dapat membuat 4 roti atau 2 kue; B 3 roti atau 3 kue. Siapa lebih rendah biaya peluang untuk satu kue?",
+          "explanation": "A mengorbankan 2 roti per kue; B mengorbankan 1 roti per kue, jadi B."
+        },
+        "pitfalls": [
+          "Keunggulan absolut dan komparatif dapat dimiliki pelaku yang berbeda."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-keunggulan-komparatif"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-economics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-eksternalitas",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "title": "Dampak eksternal kegiatan ekonomi",
+      "summary": "Eksternalitas terjadi ketika kegiatan produksi atau konsumsi memengaruhi pihak lain dan dampak itu tidak sepenuhnya tercermin dalam transaksi.",
+      "theory": [
+        "Eksternalitas terjadi ketika kegiatan produksi atau konsumsi memengaruhi pihak lain dan dampak itu tidak sepenuhnya tercermin dalam transaksi. Dampaknya dapat merugikan atau menguntungkan.",
+        "Identifikasi pelaku, pihak yang terdampak, dan biaya atau manfaat yang tidak ditanggung langsung dalam harga. Kebijakan perlu mempertimbangkan data, distribusi dampak, dan pelaksanaannya."
+      ],
+      "quick": [
+        "Cari dampak kepada pihak di luar transaksi."
+      ],
+      "quickCondition": "Penilaian kebijakan nyata memerlukan data dan analisis lebih lengkap.",
+      "conditionSpeech": "Penilaian kebijakan nyata memerlukan data dan analisis lebih lengkap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari dampak kepada pihak di luar transaksi.",
+          "why": "Identifikasi pelaku, pihak yang terdampak, dan biaya atau manfaat yang tidak ditanggung langsung dalam harga. Kebijakan perlu mempertimbangkan data, distribusi dampak, dan pelaksanaannya.",
+          "speech": "Identifikasi pelaku, pihak yang terdampak, dan biaya atau manfaat yang tidak ditanggung langsung dalam harga. Kebijakan perlu mempertimbangkan data, distribusi dampak, dan pelaksanaannya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep dampak eksternal kegiatan ekonomi."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Eksternalitas terjadi ketika kegiatan produksi atau konsumsi memengaruhi pihak lain dan dampak itu tidak sepenuhnya tercermin dalam transaksi. Dampaknya dapat merugikan atau menguntungkan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Identifikasi pelaku, pihak yang terdampak, dan biaya atau manfaat yang tidak ditanggung langsung dalam harga. Kebijakan perlu mempertimbangkan data, distribusi dampak, dan pelaksanaannya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Kebun lebah membantu penyerbukan kebun tetangga tanpa pembayaran. Apa dampaknya?",
+          "explanation": "Manfaat penyerbukan bagi tetangga adalah contoh eksternalitas positif."
+        },
+        "pitfalls": [
+          "Tidak semua dampak kepada pihak lain otomatis dapat diukur hanya dari harga pasar."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-eksternalitas"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-economics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-biaya-marginal",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "title": "Biaya marginal",
+      "summary": "Biaya marginal adalah tambahan biaya total akibat menambah satu unit output, atau perubahan biaya dibagi perubahan output untuk interval yang digunakan.",
+      "theory": [
+        "Biaya marginal adalah tambahan biaya total akibat menambah satu unit output, atau perubahan biaya dibagi perubahan output untuk interval yang digunakan.",
+        "Bandingkan biaya total sebelum dan sesudah perubahan produksi. Biaya rata-rata dan biaya marginal menjawab pertanyaan berbeda."
+      ],
+      "quick": [
+        "Kurangkan biaya total sesudah dengan sebelum."
+      ],
+      "quickCondition": "Untuk lebih dari satu unit, hasil pembagian adalah biaya tambahan rata-rata per unit dalam interval.",
+      "conditionSpeech": "Untuk lebih dari satu unit, hasil pembagian adalah biaya tambahan rata-rata per unit dalam interval.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangkan biaya total sesudah dengan sebelum.",
+          "why": "Bandingkan biaya total sebelum dan sesudah perubahan produksi. Biaya rata-rata dan biaya marginal menjawab pertanyaan berbeda.",
+          "speech": "Bandingkan biaya total sebelum dan sesudah perubahan produksi. Biaya rata-rata dan biaya marginal menjawab pertanyaan berbeda."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep biaya marginal."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Biaya marginal adalah tambahan biaya total akibat menambah satu unit output, atau perubahan biaya dibagi perubahan output untuk interval yang digunakan."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Bandingkan biaya total sebelum dan sesudah perubahan produksi. Biaya rata-rata dan biaya marginal menjawab pertanyaan berbeda."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Biaya total naik dari Rp50.000 menjadi Rp58.000 saat produksi naik satu unit. Berapa biaya marginal?",
+          "explanation": "Tambahan biaya untuk unit tersebut adalah Rp8.000."
+        },
+        "pitfalls": [
+          "Biaya marginal tidak harus sama dengan biaya rata-rata."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-biaya-marginal"
+      ],
+      "references": [
+        "osn-2026",
+        "openstax-economics"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-garis-kontur",
+      "collection": "osn",
+      "subject": "Geografi",
+      "title": "Membaca garis kontur",
+      "summary": "Garis kontur menghubungkan titik dengan ketinggian sama pada peta.",
+      "theory": [
+        "Garis kontur menghubungkan titik dengan ketinggian sama pada peta. Pada skala dan interval kontur yang sama, garis lebih rapat menunjukkan lereng lebih curam.",
+        "Periksa nilai ketinggian dan intervalnya sebelum menafsirkan arah kenaikan. Jarak horizontal pada peta harus dikonversi menurut skala jika menghitung kemiringan."
+      ],
+      "quick": [
+        "Untuk peta yang sama, kontur rapat menandakan perubahan tinggi lebih cepat."
+      ],
+      "quickCondition": "Perbandingan menggunakan interval kontur dan skala yang sama.",
+      "conditionSpeech": "Perbandingan menggunakan interval kontur dan skala yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Untuk peta yang sama, kontur rapat menandakan perubahan tinggi lebih cepat.",
+          "why": "Periksa nilai ketinggian dan intervalnya sebelum menafsirkan arah kenaikan. Jarak horizontal pada peta harus dikonversi menurut skala jika menghitung kemiringan.",
+          "speech": "Periksa nilai ketinggian dan intervalnya sebelum menafsirkan arah kenaikan. Jarak horizontal pada peta harus dikonversi menurut skala jika menghitung kemiringan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep membaca garis kontur."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Garis kontur menghubungkan titik dengan ketinggian sama pada peta. Pada skala dan interval kontur yang sama, garis lebih rapat menunjukkan lereng lebih curam."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa nilai ketinggian dan intervalnya sebelum menafsirkan arah kenaikan. Jarak horizontal pada peta harus dikonversi menurut skala jika menghitung kemiringan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua lokasi pada peta sama memiliki jarak kontur berbeda. Mana cenderung lebih curam?",
+          "explanation": "Lokasi dengan kontur lebih rapat, jika interval dan skala sama."
+        },
+        "pitfalls": [
+          "Jangan membandingkan kerapatan kontur pada peta berbeda tanpa memeriksa skala dan interval."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-garis-kontur"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-kepadatan",
+      "collection": "osn",
+      "subject": "Geografi",
+      "title": "Kepadatan penduduk",
+      "summary": "Kepadatan penduduk aritmetis membagi jumlah penduduk dengan luas wilayah.",
+      "theory": [
+        "Kepadatan penduduk aritmetis membagi jumlah penduduk dengan luas wilayah. Hasilnya merupakan rata-rata dan tidak menunjukkan persebaran penduduk di dalam wilayah.",
+        "Samakan satuan luas dan waktu data, kemudian bagi penduduk dengan luas. Bandingkan dengan informasi kondisi permukiman untuk memahami variasi setempat."
+      ],
+      "quick": [
+        "Bagi jumlah penduduk dengan luas wilayah."
+      ],
+      "quickCondition": "Ukuran ini memakai luas total dan mengasumsikan data penduduk serta wilayah sebanding.",
+      "conditionSpeech": "Ukuran ini memakai luas total dan mengasumsikan data penduduk serta wilayah sebanding.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi jumlah penduduk dengan luas wilayah.",
+          "why": "Samakan satuan luas dan waktu data, kemudian bagi penduduk dengan luas. Bandingkan dengan informasi kondisi permukiman untuk memahami variasi setempat.",
+          "speech": "Samakan satuan luas dan waktu data, kemudian bagi penduduk dengan luas. Bandingkan dengan informasi kondisi permukiman untuk memahami variasi setempat."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep kepadatan penduduk."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Kepadatan penduduk aritmetis membagi jumlah penduduk dengan luas wilayah. Hasilnya merupakan rata-rata dan tidak menunjukkan persebaran penduduk di dalam wilayah."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Samakan satuan luas dan waktu data, kemudian bagi penduduk dengan luas. Bandingkan dengan informasi kondisi permukiman untuk memahami variasi setempat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Wilayah 50 km² berpenduduk 5.000 orang. Berapa kepadatannya?",
+          "explanation": "5.000/50 = 100 orang per km²."
+        },
+        "pitfalls": [
+          "Kepadatan rata-rata tidak berarti setiap kilometer persegi ditempati jumlah orang yang sama."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-kepadatan"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-resolusi-citra",
+      "collection": "osn",
+      "subject": "Geografi",
+      "title": "Resolusi spasial citra",
+      "summary": "Resolusi spasial menggambarkan ukuran wilayah permukaan yang diwakili satu piksel citra.",
+      "theory": [
+        "Resolusi spasial menggambarkan ukuran wilayah permukaan yang diwakili satu piksel citra. Piksel lebih kecil umumnya memungkinkan pembedaan rincian spasial yang lebih halus.",
+        "Bandingkan resolusi dalam satuan yang sama dan pertimbangkan kualitas lain, seperti waktu perekaman dan tutupan awan. Rincian yang dapat dikenali juga bergantung pada kontras dan sensor."
+      ],
+      "quick": [
+        "Bandingkan ukuran permukaan per piksel: lebih kecil berarti lebih rinci secara spasial."
+      ],
+      "quickCondition": "Perbandingan mengasumsikan ukuran piksel dinyatakan dengan satuan dan definisi yang sama.",
+      "conditionSpeech": "Perbandingan mengasumsikan ukuran piksel dinyatakan dengan satuan dan definisi yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan ukuran permukaan per piksel: lebih kecil berarti lebih rinci secara spasial.",
+          "why": "Bandingkan resolusi dalam satuan yang sama dan pertimbangkan kualitas lain, seperti waktu perekaman dan tutupan awan. Rincian yang dapat dikenali juga bergantung pada kontras dan sensor.",
+          "speech": "Bandingkan resolusi dalam satuan yang sama dan pertimbangkan kualitas lain, seperti waktu perekaman dan tutupan awan. Rincian yang dapat dikenali juga bergantung pada kontras dan sensor."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep resolusi spasial citra."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Resolusi spasial menggambarkan ukuran wilayah permukaan yang diwakili satu piksel citra. Piksel lebih kecil umumnya memungkinkan pembedaan rincian spasial yang lebih halus."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Bandingkan resolusi dalam satuan yang sama dan pertimbangkan kualitas lain, seperti waktu perekaman dan tutupan awan. Rincian yang dapat dikenali juga bergantung pada kontras dan sensor."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Citra A memiliki piksel 10 m dan B 30 m. Mana memiliki resolusi spasial lebih halus?",
+          "explanation": "A mewakili area lebih kecil per piksel sehingga resolusi spasialnya lebih halus."
+        },
+        "pitfalls": [
+          "Resolusi spasial lebih halus saja tidak menjamin citra paling sesuai untuk setiap tujuan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-resolusi-citra"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-stratigrafi",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "title": "Urutan relatif lapisan batuan",
+      "summary": "Dalam urutan lapisan sedimen yang belum terganggu, lapisan lebih bawah umumnya lebih tua daripada lapisan di atasnya.",
+      "theory": [
+        "Dalam urutan lapisan sedimen yang belum terganggu, lapisan lebih bawah umumnya lebih tua daripada lapisan di atasnya. Ini dikenal sebagai prinsip superposisi.",
+        "Periksa apakah lapisan terlipat, terbalik, atau terpotong struktur lain sebelum menerapkan prinsip. Urutan relatif tidak memberikan umur numerik dalam tahun."
+      ],
+      "quick": [
+        "Tentukan apakah urutan lapisan masih belum terganggu."
+      ],
+      "quickCondition": "Prinsip sederhana berlaku untuk lapisan sedimen dalam urutan normal yang tidak terbalik.",
+      "conditionSpeech": "Prinsip sederhana berlaku untuk lapisan sedimen dalam urutan normal yang tidak terbalik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan apakah urutan lapisan masih belum terganggu.",
+          "why": "Periksa apakah lapisan terlipat, terbalik, atau terpotong struktur lain sebelum menerapkan prinsip. Urutan relatif tidak memberikan umur numerik dalam tahun.",
+          "speech": "Periksa apakah lapisan terlipat, terbalik, atau terpotong struktur lain sebelum menerapkan prinsip. Urutan relatif tidak memberikan umur numerik dalam tahun."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep urutan relatif lapisan batuan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Dalam urutan lapisan sedimen yang belum terganggu, lapisan lebih bawah umumnya lebih tua daripada lapisan di atasnya. Ini dikenal sebagai prinsip superposisi."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Periksa apakah lapisan terlipat, terbalik, atau terpotong struktur lain sebelum menerapkan prinsip. Urutan relatif tidak memberikan umur numerik dalam tahun."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pada tiga lapisan sedimen mendatar yang tidak terganggu, mana paling tua?",
+          "explanation": "Lapisan paling bawah menurut prinsip superposisi."
+        },
+        "pitfalls": [
+          "Aktivitas geologi dapat mengubah orientasi awal lapisan."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-stratigrafi"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-mineral-batuan",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "title": "Mineral dan batuan",
+      "summary": "Mineral adalah padatan alami anorganik dengan komposisi kimia dan struktur tertentu dalam definisi geologi dasar.",
+      "theory": [
+        "Mineral adalah padatan alami anorganik dengan komposisi kimia dan struktur tertentu dalam definisi geologi dasar. Batuan adalah agregat mineral atau bahan geologi lain.",
+        "Gunakan beberapa sifat seperti kekerasan, kilap, belahan, dan warna untuk mengidentifikasi mineral. Satu sifat saja sering tidak cukup karena beberapa mineral tampak mirip."
+      ],
+      "quick": [
+        "Gabungkan beberapa sifat, bukan hanya warna."
+      ],
+      "quickCondition": "Definisi dan pengujian sederhana tidak mencakup seluruh kasus khusus mineralogi.",
+      "conditionSpeech": "Definisi dan pengujian sederhana tidak mencakup seluruh kasus khusus mineralogi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gabungkan beberapa sifat, bukan hanya warna.",
+          "why": "Gunakan beberapa sifat seperti kekerasan, kilap, belahan, dan warna untuk mengidentifikasi mineral. Satu sifat saja sering tidak cukup karena beberapa mineral tampak mirip.",
+          "speech": "Gunakan beberapa sifat seperti kekerasan, kilap, belahan, dan warna untuk mengidentifikasi mineral. Satu sifat saja sering tidak cukup karena beberapa mineral tampak mirip."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep mineral dan batuan."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Mineral adalah padatan alami anorganik dengan komposisi kimia dan struktur tertentu dalam definisi geologi dasar. Batuan adalah agregat mineral atau bahan geologi lain."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Gunakan beberapa sifat seperti kekerasan, kilap, belahan, dan warna untuk mengidentifikasi mineral. Satu sifat saja sering tidak cukup karena beberapa mineral tampak mirip."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Mengapa warna saja tidak cukup untuk mengenali mineral?",
+          "explanation": "Mineral berbeda dapat memiliki warna mirip dan satu mineral dapat memiliki variasi warna."
+        },
+        "pitfalls": [
+          "Pengujian mineral harus aman dan sesuai arahan laboratorium."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-mineral-batuan"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
+    },
+    {
+      "id": "osn-baru-materi-air-tanah",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "title": "Akuifer dan air tanah",
+      "summary": "Akuifer adalah lapisan geologi yang dapat menyimpan dan meneruskan air dalam jumlah yang berguna.",
+      "theory": [
+        "Akuifer adalah lapisan geologi yang dapat menyimpan dan meneruskan air dalam jumlah yang berguna. Porositas berkaitan dengan ruang pori, sedangkan permeabilitas berkaitan dengan kemampuan fluida melewatinya.",
+        "Ruang pori yang banyak belum menjamin air mudah mengalir jika pori tidak terhubung. Kondisi pengisian ulang, pengambilan, dan pencemaran memengaruhi pengelolaan air tanah."
+      ],
+      "quick": [
+        "Bedakan ruang penyimpanan dari kemudahan aliran."
+      ],
+      "quickCondition": "Kondisi akuifer nyata memerlukan pengukuran geologi dan hidrologi setempat.",
+      "conditionSpeech": "Kondisi akuifer nyata memerlukan pengukuran geologi dan hidrologi setempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bedakan ruang penyimpanan dari kemudahan aliran.",
+          "why": "Ruang pori yang banyak belum menjamin air mudah mengalir jika pori tidak terhubung. Kondisi pengisian ulang, pengambilan, dan pencemaran memengaruhi pengelolaan air tanah.",
+          "speech": "Ruang pori yang banyak belum menjamin air mudah mengalir jika pori tidak terhubung. Kondisi pengisian ulang, pengambilan, dan pencemaran memengaruhi pengelolaan air tanah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "lesson": {
+        "goals": [
+          "Menjelaskan dan menerapkan konsep akuifer dan air tanah."
+        ],
+        "sections": [
+          {
+            "title": "Pahami gagasannya",
+            "paragraphs": [
+              "Akuifer adalah lapisan geologi yang dapat menyimpan dan meneruskan air dalam jumlah yang berguna. Porositas berkaitan dengan ruang pori, sedangkan permeabilitas berkaitan dengan kemampuan fluida melewatinya."
+            ]
+          },
+          {
+            "title": "Terapkan dan periksa",
+            "paragraphs": [
+              "Ruang pori yang banyak belum menjamin air mudah mengalir jika pori tidak terhubung. Kondisi pengisian ulang, pengambilan, dan pencemaran memengaruhi pengelolaan air tanah."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Batuan memiliki pori banyak tetapi porinya tidak terhubung. Apakah air pasti mudah mengalir?",
+          "explanation": "Tidak; konektivitas pori memengaruhi permeabilitas."
+        },
+        "pitfalls": [
+          "Air tanah dan akuifer tidak selalu berupa sungai bawah tanah terbuka."
+        ]
+      },
+      "practiceIds": [
+        "osn-baru-soal-air-tanah"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "generation": {
+        "set": "original-library-v1"
+      }
     }
   ],
   "references": [
@@ -28672,6 +44221,42 @@
       "title": "OpenStax · Elastisitas harga permintaan",
       "url": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply",
       "note": "Bacaan eksternal berbahasa Inggris; periksa lisensi sebelum menggunakan ulang isi."
+    },
+    {
+      "id": "unesco-mil",
+      "title": "UNESCO IITE · Literasi media dan informasi",
+      "url": "https://iite.unesco.org/mil/",
+      "note": "Bacaan lanjutan umum berbahasa Inggris; bukan penilaian atau persetujuan UNESCO terhadap materi CerdasKu."
+    },
+    {
+      "id": "openlearn-learning",
+      "title": "OpenLearn · Learning how to learn",
+      "url": "https://www.open.edu/openlearn/education-development/learning-how-learn/content-section-0?intro=1",
+      "note": "Bacaan lanjutan umum tentang belajar; berbahasa Inggris dan dapat memerlukan internet."
+    },
+    {
+      "id": "openstax-stats",
+      "title": "OpenStax · Introductory Statistics 2e",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+      "note": "Rujukan umum statistik berbahasa Inggris; contoh CerdasKu ditulis sendiri dan belum ditinjau guru."
+    },
+    {
+      "id": "openstax-physics",
+      "title": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/books/college-physics-2e/pages/1-introduction-to-science-and-the-realm-of-physics-physical-quantities-and-units",
+      "note": "Bacaan lanjutan umum fisika berbahasa Inggris; pilih bab yang sesuai dengan topik."
+    },
+    {
+      "id": "openstax-astronomy",
+      "title": "OpenStax · Astronomy 2e",
+      "url": "https://openstax.org/books/astronomy-2e/pages/1-introduction",
+      "note": "Bacaan lanjutan umum astronomi berbahasa Inggris; pilih bab yang sesuai dengan topik."
+    },
+    {
+      "id": "openstax-economics",
+      "title": "OpenStax · Principles of Economics 3e",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/1-introduction",
+      "note": "Bacaan lanjutan umum ekonomi berbahasa Inggris; pilih bab yang sesuai dengan topik."
     }
   ],
   "curricula": [

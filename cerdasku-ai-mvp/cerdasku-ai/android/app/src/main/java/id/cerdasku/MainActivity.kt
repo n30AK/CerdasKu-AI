@@ -85,6 +85,7 @@ import id.cerdasku.ui.AppNavigation
 import id.cerdasku.ui.AppNavigationState
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
+import id.cerdasku.ui.TrickLibraryScreen
 import id.cerdasku.ui.HumanAudioController
 import id.cerdasku.ui.NaraMemoryStore
 import id.cerdasku.ui.NaraScreen
@@ -151,6 +152,15 @@ private fun CerdasKuApp() {
     }
     LaunchedEffect(selectedTab) { audio.stop() }
     val question = sampleQuestions[questionIndex % sampleQuestions.size]
+    var requestedLesson by remember { mutableStateOf<Pair<String, String>?>(null) }
+    val openLibraryLesson: (String, String) -> Unit = { collection, id ->
+        val route = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; "osn" -> "OSN"; "literacy" -> "Baca"; else -> null }
+        if (route != null) {
+            requestedLesson = collection to id
+            activeTrick = null
+            navigate(route)
+        }
+    }
     val selectCatalogQuestion: (QuestionTrick) -> Unit = { activeTrick = it }
     val clearCatalogQuestion: () -> Unit = { activeTrick = null }
     val openCatalogTrick: (QuestionTrick) -> Unit = { context ->
@@ -229,7 +239,7 @@ private fun CerdasKuApp() {
                             onTrick = { navigate("Trik") },
                             onTutor = { activeTrick = null; navigate("Nara") },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session, requestedMaterialId = requestedLesson?.takeIf { it.first == "sma" }?.second, onRequestedMaterialConsumed = { requestedLesson = null })
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -252,14 +262,16 @@ private fun CerdasKuApp() {
                             onTrick = { activeTrick = question.asTrick(); navigate("Trik") },
                             audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session, requestedMaterialId = requestedLesson?.takeIf { it.first == "ptn" }?.second, onRequestedMaterialConsumed = { requestedLesson = null })
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session, requestedMaterialId = requestedLesson?.takeIf { it.first == "osn" }?.second, onRequestedMaterialConsumed = { requestedLesson = null })
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { navigate(activeTrick?.origin ?: "Latihan") },
+                            onBrowse = { activeTrick = null },
+                            onOpenLesson = openLibraryLesson,
                             audio = audio,
                         )
-                        "Baca" -> LiteracyScreen(onPractice = { openShortPractice(3) })
+                        "Baca" -> ExamCatalogScreen(collection = "literacy", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session, onFeaturedPractice = { openShortPractice(3) }, requestedMaterialId = requestedLesson?.takeIf { it.first == "literacy" }?.second, onRequestedMaterialConsumed = { requestedLesson = null })
                         "Nara" -> NaraScreen(
                             scope = progressScope, context = if (previousScope == progressScope) activeTrick else null,
                             progress = session, audio = audio, store = naraStore,
@@ -642,7 +654,11 @@ private fun QuizScreen(
 }
 
 @Composable
-private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: HumanAudioController) {
+private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, onBrowse: () -> Unit, onOpenLesson: (String, String) -> Unit, audio: HumanAudioController) {
+    if (context == null) {
+        TrickLibraryScreen(onOpenLesson = onOpenLesson, onPractice = onBack)
+        return
+    }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
@@ -655,69 +671,16 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: Huma
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    if (context == null) {
-                        Text("Belum ada soal aktif. Pilih soal dari latihan untuk melihat trik yang sesuai.", color = Ink, fontSize = 13.sp, lineHeight = 20.sp)
-                    } else {
-                        Text("${context.subject} · ${context.topic}", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.height(9.dp))
-                        Text(context.prompt, color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 21.sp)
-                        ComparisonView(context.asComparison(), audio)
-                    }
-                    TextButton(onClick = onBack) { Text(if (context == null) "Pilih soal latihan" else "Kembali ke soal", color = Purple) }
+                    Text("${context.subject} · ${context.topic}", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(9.dp))
+                    Text(context.prompt, color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 21.sp)
+                    TextButton(onClick = onBack) { Text("Kembali ke soal", color = Purple) }
+                    TextButton(onClick = onBrowse) { Text("Jelajahi semua trik", color = Purple) }
+                    ComparisonView(context.asComparison(), audio)
                 }
             }
         }
         item { Spacer(Modifier.height(8.dp)) }
-    }
-}
-
-@Composable
-private fun LiteracyScreen(onPractice: () -> Unit) {
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item {
-            Column(Modifier.padding(top = 8.dp)) {
-                Text("BACA SINGKAT · PAHAM LEBIH DALAM", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp)
-                Text("Ruang literasi", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold)
-                Text("Baca ringkasan, lalu uji pemahamanmu.", color = Muted, fontSize = 12.sp)
-            }
-        }
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAE8)), shape = RoundedCornerShape(20.dp)) {
-                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text("PILIHAN HARI INI · 4 MENIT", color = Color(0xFF846A28), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    Text("Jangan mudah percaya judul: cara membaca informasi secara kritis", color = Ink, fontSize = 17.sp, fontWeight = FontWeight.Bold, lineHeight = 23.sp)
-                    Text("Bedakan klaim, bukti, dan opini. Tanyakan siapa penulisnya, kapan diterbitkan, data apa yang dipakai, dan apakah sumber tepercaya lain mengonfirmasi. Hubungan antara dua hal belum otomatis membuktikan sebab-akibat.", color = Muted, fontSize = 13.sp, lineHeight = 20.sp)
-                    Button(onClick = onPractice, colors = ButtonDefaults.buttonColors(containerColor = Navy, contentColor = Color.White)) {
-                        Text("Uji pemahaman", fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
-        item {
-            Text("Jelajahi bacaan", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
-        }
-        item {
-            ReadingSummary("STRATEGI BELAJAR", "Belajar efektif dalam sesi 10 menit",
-                "Pilih satu tujuan, coba soal tanpa melihat pembahasan, periksa alasan, lalu catat satu kesalahan untuk ditinjau kembali.")
-        }
-        item {
-            ReadingSummary("BIOLOGI", "Ekosistem: hubungan dalam jaring kehidupan",
-                "Kenali produsen, konsumen, dan pengurai; satu perubahan dapat memengaruhi banyak bagian ekosistem.")
-        }
-        item {
-            Text("Ringkasan ini adalah konten contoh dan masih perlu ditinjau guru. Materi produksi perlu sumber dan lisensi yang sesuai.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(bottom = 18.dp))
-        }
-    }
-}
-
-@Composable
-private fun ReadingSummary(category: String, title: String, summary: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(20.dp)) {
-        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(category, color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            Text(title, color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text(summary, color = Muted, fontSize = 13.sp, lineHeight = 20.sp)
-        }
     }
 }
 

@@ -271,3 +271,23 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .reading-expansion summary { color: #574bc6; cursor: pointer; font-size: 11px; font-weight: 800; padding: 7px 0; }
 .reading-expansion p { color: #43516b; font-size: 12px; line-height: 1.65; }
 .reading-expansion small { color: #718098; font-size: 10px; }
+
+/* Access to the editorial pilot and paginated, searchable learning libraries. */
+.admin-nav-link { display:flex; align-items:center; gap:7px; min-height:44px; margin:12px 3px 0; padding:9px 11px; border:1px solid #526078; border-radius:11px; color:#fff1bb; font-size:12px; font-weight:750; text-decoration:none; }
+.admin-nav-link small { margin-left:auto; color:#c3ccda; font-size:9px; font-weight:500; }
+.admin-nav-link:hover { background:#ffffff12; }
+.admin-mobile-link { text-decoration:none; border-top:1px solid #e8e7df; margin-top:5px; color:#514691; }
+.studio-link { color:#514691; font-size:12px; font-weight:800; }
+.practice-bank-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 18px; color:#626a78; font-size:12px; }
+.trick-library { margin-top:30px; scroll-margin-top:90px; }
+.trick-filter { display:flex; flex-wrap:wrap; align-items:end; gap:10px; padding:14px; margin:14px 0; }
+.trick-filter label { display:grid; gap:5px; color:#626a78; font-size:11px; font-weight:700; flex:1 1 190px; }
+.trick-filter input, .trick-filter select { width:100%; min-height:42px; border:1px solid #d9dbe4; border-radius:10px; background:#fff; color:#202637; padding:8px 10px; font-size:13px; }
+.trick-filter button { min-height:42px; }
+.trick-library-card { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.trick-library-card h3,.trick-library-card p { margin:0; }
+.trick-library-card p { color:#414c5d; font-size:13px; line-height:1.6; }
+.trick-library-card .trick-limit { color:#735e23; }
+.trick-library-card small { color:#69717e; font-size:11px; }
+.trick-library-card button { margin-top:auto; }
+@media(max-width:520px) { .trick-filter button { width:100%; }.practice-bank-links button { flex:1 1 auto; } }

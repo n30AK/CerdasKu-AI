@@ -9,7 +9,7 @@
 - API menolak tanpa Auth, membatasi request secara **per proses**, menghindari redirect kredensial, menambahkan `no-store` untuk API dan CSP parsial saat demo dilayani backend. CSP masih mengizinkan inline script; tidak mencegah semua XSS. Jangan mengekspos server pengembangan sebagai produksi.
 - Pilihan **Keluar & hapus data lokal** menghapus cache progres dan memori Nara untuk akun aktif di perangkat tersebut setelah konfirmasi. Antrean yang belum terkirim dapat hilang. Ini **tidak** menghapus akun/data cloud, data tamu atau data perangkat lain; tab web lain dapat menyimpan ulang cache. Kegagalan hapus/pencabutan sesi ditampilkan.
 - Studio editorial memiliki simulasi browser dan pilot SQLite satu server opsional dengan peran yang diprovisikan operator, draf, review independen, keputusan penerbit, riwayat dan tugas berkala. Hanya materi pilot terbit yang masuk feed Baca web; soal, Android dan katalog bawaan belum terhubung. Diagram pengguna fiktif dan sertifikat hanya CONTOH / BELUM DITERBITKAN. Belum ada penerbitan sertifikat, analitik nyata atau pembayaran. Lihat `admin-dashboard/README.md`.
-- Katalog masih 504 soal dan 30 materi contoh orisinal **draf**. UMPTN historis, SNBT 2026 dan OSN tetap berbeda; bukan arsip soal resmi atau silabus lengkap. TTS adalah suara sintetis perangkat, bukan rekaman manusia.
+- Katalog berisi 627 soal dan 153 materi pendek contoh orisinal **draf**, termasuk 50 bacaan, 50 SNBT dan 50 OSN. Dari soal tersebut 384 adalah variasi angka lama; 123 materi baru masing-masing memiliki satu soal orisinal. UMPTN historis, SNBT 2026 dan OSN tetap berbeda; bukan arsip soal resmi atau silabus lengkap. TTS adalah suara sintetis perangkat, bukan rekaman manusia.
 
 ## Wajib sebelum pilot dengan pelajar sungguhan
 

@@ -11,19 +11,20 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 ### Pengalaman siswa
 - **Beranda dan panduan awal** dengan identitas CerdasKu, kartu jalur belajar, latihan, progres tamu, serta akun opsional.
 - **Misi 10 menit** dengan target kecil, XP, streak, lencana, dan refleksi tanpa menghukum siswa yang terlewat.
-- **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
+- **Latihan pilihan siswa** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah. Penyesuaian kesulitan otomatis masih rencana.
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
 - **Dua cara berdampingan**: langkah umum dan cepat disorot, lalu hubungan, alasan, dan batas berlaku ditampilkan; semua pemetaan contoh masih memerlukan review guru.
 - **Nara, tutor interaktif**: ilustrasi burung hantu, pilihan format yang dapat berubah, suara sintetis pilihan perangkat, pertanyaan mengingat, dan memori lokal yang bisa dihapus. Respons lokal terbatas; AI daring web memerlukan konfigurasi dan persetujuan.
 - **Literasi dan suara**: penjelasan asal trik dapat dibacakan dengan text-to-speech (TTS) bahasa Indonesia dari browser/perangkat; tidak perlu menyiapkan rekaman. Ketersediaan suara bergantung pada perangkat.
-- **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
+- **Pengulangan berjeda di web**: jadwal contoh berdasarkan jawaban; Android belum menampilkan jadwal ini.
 - **Bank kelas X–XII**: masing-masing 90 contoh soal, filter kelas/mapel, dan tiga materi matematika (satu per kelas).
-- **PTN & SNBT**: 114 contoh soal, termasuk 21 contoh untuk tujuh subtes SNBT 2026 dan 93 latihan mapel umum, serta tujuh materi SNBT. Peta UMPTN bersifat historis; arsip soal resmi per tahun belum tersedia.
-- **OSN**: 120 contoh latihan pengantar–menengah dan 20 materi pada sembilan bidang. Peta hanya ringkasan; praktikum, pemrograman dan uraian belum disimulasikan.
-- **Alur materi**: buka peta atau gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Seluruh 504 soal dan 30 materi adalah contoh orisinal draf yang perlu review guru; 384 soal merupakan variasi angka dari 64 konsep.
+- **PTN & SNBT**: 157 soal contoh, terdiri dari 64 contoh pada tujuh subtes SNBT 2026 dan 93 latihan mapel umum, serta 50 materi SNBT ringkas. Peta UMPTN bersifat historis; arsip soal resmi belum tersedia.
+- **OSN**: 150 contoh latihan pengantar–menengah dan 50 materi ringkas pada sembilan bidang. Peta hanya ringkasan; praktikum, pemrograman dan uraian belum disimulasikan.
+- **Baca**: 50 bacaan ringkas dengan konsep, contoh, batas, dan masing-masing satu soal terkait, tersedia di web dan Android. Pencarian dan kategori membantu menjelajahi; materi Studio terbit merupakan feed web terpisah.
+- **Alur materi**: gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Katalog memiliki 627 soal dan 153 materi contoh orisinal **draf**, belum ditinjau guru; 384 soal lama merupakan variasi angka dari 64 konsep. Ada 123 materi baru yang ditulis per topik, masing-masing dengan satu latihan baru.
 
 ### Pengalaman guru/admin
-Studio menyediakan draf materi/soal, review independen, keputusan penerbit yang berbeda, riwayat versi, sumber/hak pakai, dan jadwal pemeriksaan. AI hanya asisten draf. Diagram pengguna sepenuhnya simulasi dan tidak membaca data siswa; sertifikat hanya contoh belum diterbitkan. Pilot satu server belum memiliki isolasi sekolah atau keamanan enterprise.
+Tautan **Studio admin** tersedia pada sidebar web (di ponsel: **Lainnya**). Saat dilayani backend tautannya menuju `/studio/`; saat membuka berkas demo langsung, tautan membuka simulasi lokal. Studio menyediakan draf materi/soal, review independen, keputusan penerbit yang berbeda, riwayat versi, sumber/hak pakai, dan jadwal pemeriksaan. AI hanya asisten draf. Diagram pengguna sepenuhnya simulasi dan tidak membaca data siswa; sertifikat hanya contoh belum diterbitkan. Pilot satu server belum memiliki isolasi sekolah atau keamanan enterprise.
 
 ## Status peluncuran
 
