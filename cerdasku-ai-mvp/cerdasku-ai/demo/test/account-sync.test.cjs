@@ -1,0 +1,164 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const P = require('../progress.js');
+const { createClient, SESSION_KEY, PREFIX } = require('../account-sync.js');
+
+const A = '11111111-1111-4111-8111-111111111111';
+const B = '22222222-2222-4222-8222-222222222222';
+const config = { url:'https://example.supabase.co', publishableKey:'sb_publishable_test' };
+class Storage {
+  constructor() { this.map = new Map(); }
+  get length() { return this.map.size; }
+  key(index) { return [...this.map.keys()][index] ?? null; }
+  getItem(key) { return this.map.has(key) ? this.map.get(key) : null; }
+  setItem(key, value) { this.map.set(key, String(value)); }
+  removeItem(key) { this.map.delete(key); }
+}
+const response = (status, data) => ({ ok:status >= 200 && status < 300, status, text:async () => data == null ? '' : JSON.stringify(data) });
+function server() {
+  const db = new Map(), requests = [];
+  let online = true, beforePost = null;
+  const session = id => ({ access_token:`access-${id}`, refresh_token:`refresh-${id}`, expires_in:3600, user:{id,email:id === A ? 'a@example.test' : 'b@example.test'} });
+  async function fetch(url, options = {}) {
+    if (!online) throw new Error('network offline');
+    const u = new URL(url); const body = options.body ? JSON.parse(options.body) : null;
+    requests.push({ path:u.pathname, search:u.search, method:options.method, body, headers:options.headers });
+    if (u.pathname.endsWith('/signup')) return response(200, { user:{ id:A } }); // email confirmation
+    if (u.pathname.endsWith('/token')) {
+      const id = u.searchParams.get('grant_type') === 'refresh_token' ? body.refresh_token.replace('refresh-','') : body.email.startsWith('a@') ? A : B;
+      return response(200, session(id));
+    }
+    if (u.pathname.endsWith('/logout')) return response(204, null);
+    const id = options.headers.Authorization.replace('Bearer access-','');
+    if (![A,B].includes(id)) return response(401, { msg:'secret server details' });
+    if (options.method === 'POST') {
+      if (beforePost) await beforePost();
+      for (const row of body) {
+        if (row.user_id !== id) return response(403, {});
+        const k = `${id}:${row.event_id}`;
+        if (!db.has(k)) db.set(k, structuredClone(row));
+      }
+      return response(201, null);
+    }
+    const requested = (u.searchParams.get('user_id') || '').replace('eq.','');
+    const after = (u.searchParams.get('event_id') || '').replace('gt.','');
+    const rows = [...db.values()].filter(row => row.user_id === id && row.user_id === requested && row.event_id > after)
+      .sort((a,b) => a.event_id.localeCompare(b.event_id)).slice(0, Number(u.searchParams.get('limit')));
+    return response(200, rows);
+  }
+  return { db, requests, fetch, offline() { online=false; }, online() { online=true; }, gatePost(fn) { beforePost=fn; } };
+}
+function client(s, storage = new Storage(), sessionStorage = new Storage(), changes = []) {
+  const c = createClient({ progress:P, questionIds:['q-one','q-two'], storage, sessionStorage, config, fetch:s.fetch, crypto,
+    now:() => Date.parse('2026-12-05T10:00:00Z'), onChange:view => changes.push(view) });
+  return { c, storage, sessionStorage, changes };
+}
+const stat = c => P.summary(c.view().progress, '2026-12-05');
+
+test('guest is never silently imported, explicit one-time import is idempotent and keeps legacy uncertainty', async () => {
+  const s = server(), { c, storage } = client(s);
+  const guest = P.recordAttempt(P.empty(), 'q-one', true, '2026-12-05').progress;
+  guest.questions['q-two'] = { attempts:0, correct:0, firstCorrect:true, lastAttempt:null, nextReview:null };
+  guest.importedLegacy = true;
+  P.save(storage, guest);
+  await c.signIn('a@example.test','pass');
+  assert.equal(stat(c).attempts, 0); assert.equal(s.db.size, 0); assert.equal(c.view().canImport, true);
+  assert.equal(c.importGuest(guest), true);
+  await c.sync(); await c.sync();
+  assert.equal(s.db.size, 1); assert.equal(stat(c).attempts, 1); assert.equal(stat(c).xp, 20);
+  assert.equal(c.view().progress.questions['q-two'].lastAttempt, null);
+  assert.throws(() => c.importGuest(guest), /sekali/);
+  assert.deepEqual(P.load(storage,['q-one','q-two']), guest, 'guest snapshot is never deleted');
+  const row = [...s.db.values()][0];
+  assert.equal(row.event_id, A); assert.equal(row.kind, 'import'); assert.equal(row.payload.version, 2);
+});
+
+test('offline queue survives logout and relogin, remains account-scoped, and retries do not duplicate events', async () => {
+  const s = server(), { c, storage, sessionStorage } = client(s);
+  await c.signIn('a@example.test','pass');
+  s.offline(); c.record('q-one', false, '2026-12-05'); c.record('q-one', true, '2026-12-05');
+  await c.sync(); assert.equal(c.view().pending, 2); assert.match(c.view().status, /Koneksi/);
+  assert.equal(await c.signOut(), false);
+  assert.equal(c.view().signedIn, false); assert.equal(sessionStorage.getItem(SESSION_KEY), null);
+  s.online(); await c.signIn('b@example.test','pass');
+  assert.equal(stat(c).attempts, 0, 'another account must never see A cache');
+  c.record('q-two', true, '2026-12-05'); await c.sync(); await c.signOut();
+  await c.signIn('a@example.test','pass'); await c.sync(); await c.sync();
+  assert.deepEqual({attempts:stat(c).attempts, correct:stat(c).correct, xp:stat(c).xp}, {attempts:2,correct:1,xp:10});
+  assert.equal(c.view().pending, 0); assert.equal(s.db.size, 3);
+  assert.ok([...storage.map.keys()].filter(k => k.startsWith(PREFIX)).every(k => !k.includes('pass')));
+  const logout = s.requests.find(r => r.path.endsWith('/logout'));
+  assert.equal(logout.search, '?scope=local', 'logout must not revoke other devices');
+  for (const row of s.db.values()) assert.deepEqual(Object.keys(row).sort(), ['correct','day','event_id','kind','occurred_at','payload','question_id','user_id'].sort());
+});
+
+test('two offline devices merge by immutable event ID, not by overwriting totals', async () => {
+  const s=server(), one=client(s).c, two=client(s).c;
+  await one.signIn('a@example.test','pass'); await two.signIn('a@example.test','pass');
+  s.offline(); one.record('q-one', true, '2026-12-05'); two.record('q-one', false, '2026-12-05');
+  s.online(); await Promise.all([one.sync(),two.sync()]); await one.sync(); await two.sync();
+  for (const c of [one,two]) assert.deepEqual({attempts:stat(c).attempts, correct:stat(c).correct, xp:stat(c).xp}, {attempts:2,correct:1,xp:10});
+  assert.equal(s.db.size,2);
+});
+
+test('an answer recorded while upload is in flight triggers another sync, rather than getting lost', async () => {
+  const s=server(), {c}=client(s); await c.signIn('a@example.test','pass');
+  let release, entered;
+  const blocked = new Promise(resolve => { release=resolve; });
+  const reached = new Promise(resolve => { entered=resolve; });
+  s.gatePost(async () => { s.gatePost(null); entered(); await blocked; });
+  c.record('q-one',true,'2026-12-05'); const first = c.sync(); await reached;
+  c.record('q-two',false,'2026-12-05'); c.sync(); release(); await first;
+  await new Promise(resolve => setTimeout(resolve, 10));
+  if (c.view().syncing) await c.sync();
+  assert.equal(s.db.size,2); assert.equal(c.view().pending,0);
+});
+
+test('refreshes session without retaining password; pagination and server errors are handled', async () => {
+  const s=server(), store=new Storage(), ss=new Storage(), {c}=client(s,store,ss);
+  const old={access_token:'old',refresh_token:`refresh-${A}`,expires_at:1,user:{id:A,email:'a@example.test'}};
+  ss.setItem(SESSION_KEY, JSON.stringify(old));
+  const restored=client(s,store,ss).c;
+  for (let i=0;i<510;i++) {
+    const id = `00000000-0000-4000-8000-${String(i).padStart(12,'0')}`;
+    s.db.set(`${A}:${id}`, {user_id:A,event_id:id,kind:'attempt',question_id:'q-one',correct:i%2===0,day:'2026-12-05',occurred_at:'2026-12-05T10:00:00.000Z',payload:null});
+  }
+  await restored.sync();
+  assert.equal(stat(restored).attempts,510); assert.equal(s.requests.filter(r => r.path.endsWith('catalog_practice_events') && r.method==='GET').length,6);
+  assert.ok(s.requests.some(r => r.path.endsWith('/token') && r.body.refresh_token));
+  assert.doesNotMatch([...store.map.values()].join(' '), /refresh-|access-|password/);
+  const signUp = await c.signUp('a@example.test','strong-password');
+  assert.equal(signUp.signedIn,false); assert.equal(c.view().signedIn,false);
+});
+
+test('parallel login or signup requests cannot silently switch accounts', async () => {
+  const s = server();
+  const originalFetch = s.fetch;
+  let release, entered;
+  const blocked = new Promise(resolve => { release = resolve; });
+  const reached = new Promise(resolve => { entered = resolve; });
+  s.fetch = async (url, options) => {
+    if (new URL(url).pathname.endsWith('/token')) { entered(); await blocked; }
+    return originalFetch(url, options);
+  };
+  const { c } = client(s);
+  const first = c.signIn('a@example.test', 'pass');
+  await reached;
+  await assert.rejects(c.signIn('b@example.test', 'pass'), /sebelumnya masih berlangsung/);
+  await assert.rejects(c.signUp('b@example.test', 'pass'), /sebelumnya masih berlangsung/);
+  release();
+  await first;
+  assert.equal(c.view().userId, A);
+  assert.equal(s.requests.filter(request => request.path.endsWith('/token')).length, 1);
+});
+
+test('a failed local write stays in memory, warns, and can still be uploaded', async () => {
+  const s=server(), storage=new Storage(), {c}=client(s,storage);
+  await c.signIn('a@example.test','pass');
+  storage.setItem=() => { throw new Error('quota'); };
+  const result=c.record('q-one',true,'2026-12-05');
+  assert.equal(result.saved,false); assert.equal(c.view().durable,false); assert.equal(stat(c).attempts,1);
+  await c.sync(); assert.equal(s.db.size,1); assert.equal(c.view().pending,0);
+});

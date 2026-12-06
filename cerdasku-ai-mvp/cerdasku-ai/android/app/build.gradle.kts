@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -12,6 +13,17 @@ val localProperties = Properties().apply {
 }
 fun escaped(value: String): String = value.replace("\\", "\\\\").replace("\"", "\\\"")
 
+
+// This value is public in the APK. Reject the common secret-key formats even
+// when accidentally supplied through local.properties; RLS protects data.
+val publicProjectKey = localProperties.getProperty("SUPABASE_ANON_KEY", "sb_publishable_FjkgZ9lcl6BVGARlNKjOHw_Adx3rREZ")
+val jwtPayload = runCatching {
+    String(Base64.getUrlDecoder().decode(publicProjectKey.split('.').getOrNull(1) ?: ""), Charsets.UTF_8)
+}.getOrDefault("")
+require(!publicProjectKey.startsWith("sb_secret_") && !Regex("\"role\"\\s*:\\s*\"service_role\"").containsMatchIn(jwtPayload)) {
+    "SUPABASE_ANON_KEY must be a public publishable/anon key, never a service-role or secret key."
+}
+
 android {
     namespace = "id.cerdasku"
     compileSdk = 35
@@ -22,8 +34,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "SUPABASE_URL", "\"${escaped(localProperties.getProperty("SUPABASE_URL", ""))}\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(localProperties.getProperty("SUPABASE_ANON_KEY", ""))}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${escaped(localProperties.getProperty("SUPABASE_URL", "https://fjofliedfngkipqotbhn.supabase.co"))}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(publicProjectKey)}\"")
     }
 
     // Bundle the same catalogue and recording manifest used by the offline web demo.
@@ -44,6 +56,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.foundation:foundation")

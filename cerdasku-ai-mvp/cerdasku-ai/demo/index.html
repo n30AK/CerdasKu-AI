@@ -27,6 +27,7 @@
   <symbol id="icon-read" viewBox="0 0 24 24"><path d="M4 5c3-1 6-.5 8 1v14c-2-1.5-5-2-8-1zM20 5c-3-1-6-.5-8 1v14c2-1.5 5-2 8-1z"/></symbol>
   <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 13h5"/></symbol>
   <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 17v-4M11 17V7M16 17v-7M21 17V4"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></symbol>
   <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .8-1.7 1.2-1.7 2.7M12 17h.01"/></symbol>
 </svg>
@@ -44,10 +45,11 @@
       <button data-view="literacy"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-read"></use></svg>Literasi</button>
       <button data-view="tutor"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg>AI Tutor</button>
       <button data-view="progress"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>Progresku</button>
+      <button data-view="account"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Akun &amp; sinkronisasi</button>
     </nav>
     <div class="side-bottom">
       <div class="coach-card"><div class="coach-top"><div class="coach-avatar">N</div><div><strong>Belajar bareng Nara</strong><div class="coach-subtitle">TUTOR · MODE DEMO</div></div></div><p>Butuh teman berpikir? Mulai dari soal yang sedang kamu pelajari.</p><button class="tiny-link" onclick="setView('tutor')">Buka tutor <span aria-hidden="true">↗</span></button></div>
-      <div class="side-profile"><div class="profile-avatar">C</div><div><strong>Pelajar CerdasKu</strong><small>Demo lokal · tanpa akun</small></div></div>
+      <div class="side-profile"><div class="profile-avatar">C</div><div><strong id="profileName">Pelajar CerdasKu</strong><small id="profileStatus">Mode tamu · perangkat ini</small></div></div>
     </div>
   </aside>
   <div class="main">
@@ -67,6 +69,8 @@
 <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi belajar"></nav>
 <div class="toast" id="toast"></div>
 <script src="progress.js"></script>
+<script src="supabase-config.js"></script>
+<script src="account-sync.js"></script>
 <script src="exam-bank.js"></script>
 <script src="human-audio.js"></script>
 <script src="comparison-ui.js"></script>
@@ -78,7 +82,7 @@ const questions=[
  {id:'biology-genetics',subject:'BIOLOGI',topic:'Genetika · Level 1',question:'Pada persilangan Aa × Aa dengan dominansi penuh, rasio fenotip dominan : resesif adalah …',options:['1 : 1','2 : 1','3 : 1','9 : 3 : 3 : 1'],answer:2,explanation:'Kemungkinan genotipe AA, Aa, Aa, aa menghasilkan tiga fenotip dominan dan satu resesif.',trick:'Buat kotak Punnett 2 × 2, lalu hitung fenotip. Rasio 3 : 1 berlaku untuk asumsi dominansi penuh.'},
  {id:'literacy-evidence',subject:'LITERASI',topic:'Membaca kritis · Level 1',question:'Sebuah artikel menyebut, “Siswa yang tidur cukup memiliki nilai lebih tinggi.” Apa yang perlu diperiksa sebelum menyimpulkan tidur menyebabkan nilai meningkat?',options:['Warna halaman artikel','Apakah ada bukti dan faktor lain yang dikendalikan','Jumlah komentar pembaca','Panjang judulnya'],answer:1,explanation:'Hubungan dua hal belum otomatis membuktikan sebab-akibat. Periksa desain penelitian, bukti, dan faktor lain.',trick:'Pisahkan klaim, bukti, dan opini. Tanyakan: siapa penulisnya, datanya dari mana, dan apa penjelasan alternatifnya?'}
 ];
-const navItems=[['home','home','Beranda'],['practice','pencil','Latihan'],['sma','books','Kelas'],['ptn','campus','UMPTN'],['osn','award','OSN'],['tricks','spark','Trik'],['literacy','read','Baca'],['tutor','chat','Tutor'],['progress','chart','Progres']];
+const navItems=[['home','home','Beranda'],['practice','pencil','Latihan'],['sma','books','Kelas'],['ptn','campus','UMPTN'],['osn','award','OSN'],['tricks','spark','Trik'],['literacy','read','Baca'],['tutor','chat','Tutor'],['progress','chart','Progres'],['account','user','Akun']];
 const progress = window.CerdasKuProgress;
 const practiceIds = questions.map(q => q.id);
 const catalogQuestions = window.CerdasKuExamBank.questions;
@@ -93,7 +97,7 @@ function guideWasDismissed() {
 }
 const state = {
   view: 'home', index: 0, selected: -1, checked: false, reviewMode: false, reviewBankId: null,
-  guideVisible: !guideWasDismissed(),
+  guideVisible: !guideWasDismissed(), accountMode: 'signin',
   xpEarned: 0, reviewDate: null, storageAvailable: !!storage,
   activeQuestion: null,
   progress: progress.load(storage, questionIds, practiceIds),
@@ -101,16 +105,69 @@ const state = {
   catalogAnswers: Object.create(null),
   chat: [{role:'ai',text:'Hai! Aku Nara 🦉 Mau belajar apa hari ini? Kirim soal atau bilang bagian mana yang bikin bingung. Kita pecahkan bareng, pelan-pelan.'}]
 };
+// Keep the guest snapshot independently of the active account. If browser storage
+// is blocked or full, it must survive login/logout for the lifetime of this tab.
+let guestProgress = state.progress, guestStorageAvailable = state.storageAvailable;
+let accountView = null;
+function accountChanged(info) {
+  const hadAccount = accountView?.signedIn;
+  accountView = info;
+  if (info.signedIn) {
+    state.progress = info.progress;
+    state.storageAvailable = info.durable;
+  } else if (hadAccount) {
+    state.progress = guestProgress;
+    state.storageAvailable = guestStorageAvailable;
+  }
+  if (hadAccount !== undefined && hadAccount !== info.signedIn) {
+    // Choices belong to the previous view of progress, not the new identity.
+    state.catalogAnswers = Object.create(null);
+    state.selected = -1; state.checked = false; state.activeQuestion = null;
+    state.reviewMode = false; state.reviewBankId = null;
+    state.xpEarned = 0; state.reviewDate = null;
+  }
+  if (document.getElementById('view')?.children.length) {
+    if (['account','progress'].includes(state.view)) render(); else syncNav();
+  }
+}
+let sessionStore;
+try { sessionStore = window.sessionStorage; } catch (_) { sessionStore = null; }
+const account = window.CerdasKuAccount.createClient({ progress, questionIds, storage, sessionStorage: sessionStore,
+  config: window.CerdasKuSupabaseConfig, fetch: (...args) => window.fetch(...args), crypto: window.crypto,
+  onChange: accountChanged });
+accountView = account.view();
+if (accountView.signedIn) { state.progress = accountView.progress; state.storageAvailable = accountView.durable; }
+let syncTimer;
+function scheduleAccountSync() {
+  if (!accountView.signedIn) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => account.sync(), 500);
+}
+function recordPracticeAttempt(id, correct) {
+  if (!accountView.signedIn) return progress.recordAttempt(state.progress, id, correct, todayKey());
+  const result = account.record(id, correct, todayKey());
+  state.storageAvailable = result.saved;
+  scheduleAccountSync();
+  return result;
+}
+window.addEventListener('online', () => { if (accountView.signedIn) account.sync(); });
 function todayKey() { return progress.dateKey(new Date()); }
 function stats() { return progress.summary(state.progress, todayKey()); }
 function queue() { return progress.reviewQueue(state.progress, questionIds, todayKey()); }
 function saveProgress() {
-  state.storageAvailable = progress.save(storage, state.progress);
+  if (!accountView.signedIn) {
+    guestProgress = state.progress;
+    guestStorageAvailable = progress.save(storage, guestProgress);
+    state.storageAvailable = guestStorageAvailable;
+  }
   return state.storageAvailable;
 }
 function storageMessage() {
+  if (accountView.signedIn) return accountView.durable
+    ? `Progres contoh tersimpan untuk akun ini; ${accountView.pending} perubahan menunggu sinkronisasi.`
+    : 'Penyimpanan browser tidak tersedia; progres hanya di memori sampai tersinkron.';
   return state.storageAvailable
-    ? 'Progres latihan tersimpan hanya di browser perangkat ini; bukan data Supabase.'
+    ? 'Progres tamu tersimpan hanya di browser perangkat ini; bukan data Supabase.'
     : 'Penyimpanan browser tidak tersedia. Progres hanya bertahan selama halaman terbuka.';
 }
 function formatDate(key) {
@@ -142,11 +199,13 @@ function syncNav() {
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
-  const labels = {home:'Beranda', practice:'Latihan singkat', sma:'Kelas X–XII', ptn:'UMPTN & PTN', osn:'Olimpiade OSN', tricks:'Trik cepat', literacy:'Literasi', tutor:'AI Tutor', progress:'Progresku'};
+  const labels = {home:'Beranda', practice:'Latihan singkat', sma:'Kelas X–XII', ptn:'UMPTN & PTN', osn:'Olimpiade OSN', tricks:'Trik cepat', literacy:'Literasi', tutor:'AI Tutor', progress:'Progresku', account:'Akun & sinkronisasi'};
   const totals = stats();
   document.getElementById('crumbName').textContent = labels[state.view] || 'Beranda';
   document.getElementById('xpCount').textContent = totals.xp;
   document.getElementById('streakCount').textContent = totals.streak;
+  document.getElementById('profileName').textContent = accountView.signedIn ? (accountView.email || 'Akun CerdasKu') : 'Pelajar CerdasKu';
+  document.getElementById('profileStatus').textContent = accountView.signedIn ? 'Akun · progres contoh' : 'Mode tamu · perangkat ini';
   const primary = ['home','practice','sma','tutor'];
   const more = navItems.filter(([id]) => !primary.includes(id));
   const makeButton = ([id, icon, label], cls = '') => `<button type="button" data-view="${id}" class="${cls} ${state.view===id?'active':''}" ${state.view===id?'aria-current="page"':''} onclick="setView('${id}')">${navIcon(icon)}<span>${label}</span></button>`;
@@ -352,7 +411,9 @@ function selectAnswer(index) {
 function checkAnswer() {
   const q = currentPracticeQuestion();
   if (state.checked || state.selected < 0 || state.selected >= q.options.length) return;
-  const result = progress.recordAttempt(state.progress, q.id, state.selected === q.answer, todayKey());
+  let result;
+  try { result = recordPracticeAttempt(q.id, state.selected === q.answer); }
+  catch (error) { toast(error.message); return; }
   state.progress = result.progress;
   state.xpEarned = result.xpEarned;
   state.reviewDate = result.nextReview;
@@ -419,13 +480,25 @@ function renderProgress() {
   const due = scheduled.filter(item => item.due);
   const maxDay = Math.max(1, ...totals.days.map(day => day.attempts));
   const subjectColors = ['#6558e8','#16a0b9','#69ae73','#ed8b62'];
-  return `<div class="page-head"><div><div class="eyebrow">SETIAP USAHA ADA ARTINYA</div><h1>Progres belajarmu</h1><p>Lihat usahamu dan pilih langkah berikutnya.</p></div><button class="btn-outline" onclick="resetProgress()">Hapus progres demo</button></div>
-  <div class="progress-top"><div class="soft-card progress-card"><span class="label">XP terkumpul</span><b>✦ ${totals.xp}</b><small>10 XP untuk jawaban benar pertama per soal</small></div><div class="soft-card progress-card"><span class="label">Hari aktif beruntun</span><b>🔥 ${totals.streak} hari</b><small>Istirahat juga bagian dari belajar</small></div><div class="soft-card progress-card"><span class="label">Akurasi latihan lokal</span><b>${totals.accuracy === null ? '—' : totals.accuracy + '%'}</b><small>${totals.correct} benar dari ${totals.attempts} jawaban</small></div></div>
+  const tracks = [
+    {id:'practice', label:'Latihan singkat', items:questions},
+    {id:'sma', label:'Kelas X–XII', items:catalogQuestions.filter(q => q.collection === 'sma')},
+    {id:'ptn', label:'UMPTN & PTN', items:catalogQuestions.filter(q => q.collection === 'ptn')},
+    {id:'osn', label:'Olimpiade OSN', items:catalogQuestions.filter(q => q.collection === 'osn')},
+  ];
+  return `<div class="page-head"><div><div class="eyebrow">SETIAP USAHA ADA ARTINYA</div><h1>Progres belajarmu</h1><p>Lihat usahamu dan pilih langkah berikutnya.</p></div>${accountView.signedIn ? '' : `<button class="btn-outline" onclick="resetProgress()">Hapus progres tamu</button>`}</div>
+  <div class="progress-scope"><div><b>${accountView.signedIn ? 'Progres akun' : 'Progres tamu'}</b><span>${accountView.signedIn ? esc(accountView.status) : 'Tersimpan di browser ini; akun bersifat opsional.'}</span></div><button class="btn-outline" onclick="setView('account')">${accountView.signedIn ? 'Kelola sinkronisasi' : 'Kenali akun'}</button></div>
+  <div class="progress-top"><div class="soft-card progress-card"><span class="label">XP terkumpul</span><b>✦ ${totals.xp}</b><small>10 XP untuk jawaban benar pertama per soal</small></div><div class="soft-card progress-card"><span class="label">Hari aktif beruntun</span><b>🔥 ${totals.streak} hari</b><small>Istirahat juga bagian dari belajar</small></div><div class="soft-card progress-card"><span class="label">${accountView.signedIn ? 'Akurasi latihan akun' : 'Akurasi latihan lokal'}</span><b>${totals.accuracy === null ? '—' : totals.accuracy + '%'}</b><small>${totals.correct} benar dari ${totals.attempts} jawaban</small></div></div>
   <div class="progress-columns"><div class="soft-card chart-card"><h3>Aktivitas latihan</h3><p>Jumlah jawaban dalam 7 hari terakhir</p><div class="bars">${totals.days.map(day => `<div class="bar-wrap" title="${formatDate(day.date)}: ${day.attempts} jawaban" aria-label="${formatDate(day.date)}: ${day.attempts} jawaban"><span class="bar-count">${day.attempts}</span><div class="bar ${day.date===todayKey()?'active':''}" style="height:${day.attempts ? Math.max(5, Math.round(day.attempts/maxDay*80)) : 0}%"></div><span class="bar-day">${shortDay(day.date)}</span></div>`).join('')}</div></div>
-  <div class="soft-card chart-card"><h3>Akurasi per soal latihan singkat</h3><p>Berdasarkan jawaban di browser ini, bukan pengukuran penguasaan.</p>${questions.map((q,i) => {
+  <div class="soft-card chart-card"><h3>Akurasi per soal latihan singkat</h3><p>${accountView.signedIn ? 'Berdasarkan latihan contoh pada akun ini' : 'Berdasarkan jawaban di browser ini'}, bukan pengukuran penguasaan.</p>${questions.map((q,i) => {
     const accuracy = questionAccuracy(q.id);
     return `<div class="mastery-row"><div class="mastery-head"><b>${q.subject}</b><span>${accuracy === null ? 'Belum dicoba' : accuracy+'%'}</span></div><div class="mastery-progress"><i style="width:${accuracy || 0}%;background:${subjectColors[i]}"></i></div></div>`;
   }).join('')}</div></div>
+  <section class="progress-tracks" aria-labelledby="trackHeading"><div class="section-head"><div><span class="section-kicker">LANGKAH SELANJUTNYA</span><h2 id="trackHeading">Jelajahi progres per jalur</h2></div></div><p>Jumlah soal unik yang pernah dicoba, bukan ukuran penguasaan.</p><div class="progress-track-grid">${tracks.map(track => {
+    const count = track.items.filter(q => state.progress.questions[q.id]?.attempts > 0).length;
+    const percent = track.items.length ? Math.round(count / track.items.length * 100) : 0;
+    return `<button class="soft-card progress-track" onclick="setView('${track.id}')"><span>${esc(track.label)}</span><b>${count} <small>/ ${track.items.length} soal</small></b><div class="progress-track-meter" role="progressbar" aria-label="${esc(track.label)}: ${count} dari ${track.items.length} soal dicoba" aria-valuemin="0" aria-valuemax="${track.items.length}" aria-valuenow="${count}"><i style="width:${percent}%"></i></div><small>Buka jalur <span aria-hidden="true">→</span></small></button>`;
+  }).join('')}</div></section>
   <section class="soft-card review-card review-section"><h3>🔁 Jadwal pengulangan</h3><p>Jawaban yang belum tepat diulang mulai besok; jawaban benar dijadwalkan 3 hari kemudian. Jadwal fleksibel dan tidak menghukum jika terlewat.</p>
   ${scheduled.length ? `<div class="review-list">${scheduled.map(item => {
     const q = questions.find(row => row.id === item.id) || catalogQuestions.find(row => row.id === item.id);
@@ -434,13 +507,14 @@ function renderProgress() {
   }).join('')}</div>` : '<p class="review-empty">Jawab soal pertama untuk membuat jadwal pengulangan.</p>'}
   ${due.length ? `<button class="btn-primary" onclick="startReview()">Ulangi ${due.length} soal →</button>` : ''}</section>
   ${state.progress.importedLegacy ? '<div class="demo-note">Progres lama diimpor: XP dari soal yang benar dipertahankan, tetapi tanggal dan riwayat yang dulu tidak tercatat tidak dapat dipulihkan. Angka contoh awal tidak dihitung.</div>' : ''}
-  <div class="demo-note">${storageMessage()} Data ini hanya contoh dan tidak disinkronkan antarperangkat.</div>`;
+  <div class="demo-note">${storageMessage()} Ini latihan contoh, bukan nilai resmi. <button class="tiny-link" onclick="setView('account')">Akun &amp; sinkronisasi →</button></div>`;
 }
 function resetProgress() {
+  if (accountView.signedIn) { toast('Keluar dulu untuk menghapus progres tamu. Progres akun tidak dihapus.'); return; }
   if (!window.confirm('Hapus progres latihan lokal di browser ini? Tindakan ini tidak bisa dibatalkan.')) return;
   const result = progress.reset(storage);
-  state.progress = result.progress;
-  state.storageAvailable = result.saved;
+  state.progress = guestProgress = result.progress;
+  state.storageAvailable = guestStorageAvailable = result.saved;
   state.index = 0;
   state.selected = -1;
   state.checked = false;
@@ -455,13 +529,22 @@ function resetProgress() {
 }
 function setCatalogFilter(collection, key, value) {
   const filters = state.catalogFilters[collection];
-  if (!filters || !['subject','year','grade'].includes(key)) return;
+  if (!filters || !['subject','year','grade','status'].includes(key)) return;
+  if (key === 'status' && !['all','new','tried','due'].includes(value)) return;
   if (key === 'grade' && (collection !== 'sma' || !['all','X','XI','XII'].includes(value))) return;
   filters[key] = String(value);
   if (key === 'grade') filters.subject = 'all';
   state.activeQuestion = null;
   filters.page = 1;
   render();
+  document.querySelector(`[data-bank-filter="${key}"]`)?.focus({preventScroll:true});
+}
+function clearCatalogFilters(collection) {
+  const filters = state.catalogFilters[collection];
+  if (!filters) return;
+  Object.assign(filters, {subject:'all', year:'all', status:'all', query:'', page:1}, collection === 'sma' ? {grade:'all'} : {});
+  state.activeQuestion = null; render();
+  document.querySelector('.bank-search input')?.focus({preventScroll:true});
 }
 function setCatalogQuery(collection, value) {
   if (!state.catalogFilters[collection]) return;
@@ -469,11 +552,12 @@ function setCatalogQuery(collection, value) {
   state.activeQuestion = null;
   state.catalogFilters[collection].page = 1;
   render();
+  document.querySelector('.bank-search input')?.focus({preventScroll:true});
 }
 function setCatalogPage(collection, page) {
   const filters = state.catalogFilters[collection];
   if (!filters || !Number.isInteger(page)) return;
-  const count = window.CerdasKuCatalogUI.filterQuestions(collection, filters).length;
+  const count = window.CerdasKuCatalogUI.filterQuestions(collection, filters, state.progress).length;
   filters.page = Math.max(1, Math.min(Math.max(1, Math.ceil(count / window.CerdasKuCatalogUI.pageSize)), page));
   state.activeQuestion = null;
   render();
@@ -492,6 +576,13 @@ function focusCatalogButton(id, action, option) {
 function handleCatalogAction(event) {
   const button = event.target.closest('button[data-bank-action]');
   if (!button || button.disabled) return;
+  if (button.dataset.bankAction === 'subject' && state.view === 'osn') {
+    const subject = button.dataset.subject;
+    if (!window.CerdasKuCatalogUI.subjects('osn').includes(subject)) return;
+    Object.assign(state.catalogFilters.osn, {subject, year:'all', status:'all', query:'', page:1});
+    render(); document.getElementById('bankQuestions')?.scrollIntoView?.({block:'start'});
+    document.getElementById('bankQuestions')?.focus({preventScroll:true}); return;
+  }
   const q = window.CerdasKuExamBank.questions.find(item => item.id === button.dataset.questionId && item.collection === state.view);
   if (!q) return;
   const current = state.catalogAnswers[q.id] || {selected:-1,checked:false};
@@ -507,7 +598,9 @@ function handleCatalogAction(event) {
     }
     case 'check': {
       if (current.checked || current.selected < 0 || current.selected >= q.options.length) return;
-      const result = progress.recordAttempt(state.progress, q.id, current.selected === q.answer.charCodeAt(0) - 65, todayKey());
+      let result;
+      try { result = recordPracticeAttempt(q.id, current.selected === q.answer.charCodeAt(0) - 65); }
+      catch (error) { toast(error.message); return; }
       state.progress = result.progress;
       state.catalogAnswers[q.id] = {selected:current.selected,checked:true,xpEarned:result.xpEarned,reviewDate:result.nextReview};
       const saved = saveProgress();
@@ -527,10 +620,61 @@ function handleCatalogAction(event) {
     case 'tutor': setActiveCatalogQuestion(q); setView('tutor'); break;
   }
 }
-function renderSma() { return window.CerdasKuCatalogUI.render('sma', state.catalogFilters.sma, state.catalogAnswers); }
-function renderPtn() { return window.CerdasKuCatalogUI.render('ptn', state.catalogFilters.ptn, state.catalogAnswers); }
-function renderOsn() { return window.CerdasKuCatalogUI.render('osn', state.catalogFilters.osn, state.catalogAnswers); }
-function render(){window.CerdasKuComparison.stopAll();syncNav();const view=document.getElementById('view');const renderer={home:renderHome,practice:renderPractice,sma:renderSma,ptn:renderPtn,osn:renderOsn,tricks:renderTricks,literacy:renderLiteracy,tutor:renderTutor,progress:renderProgress}[state.view]||renderHome;view.innerHTML=renderer();if(state.view==='tutor'){document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');const text=input.value.trim();if(!text)return;state.chat.push({role:'user',text});state.chat.push({role:'ai',text:tutorReply(text)});render();const box=document.getElementById('chatMessages');box.scrollTop=box.scrollHeight})}document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>setView(b.dataset.view))}
+function renderAccount() {
+  const info = accountView;
+  const guestTotals = progress.summary(guestProgress, todayKey());
+  const status = `<p class="account-status" id="accountStatus" role="status">${esc(info.status)}</p>`;
+  const intro = `<div class="page-head"><div><div class="eyebrow">AKUN OPSIONAL</div><h1>Akun &amp; sinkronisasi</h1><p>Belajar sebagai tamu tetap bisa. Akun menyelaraskan progres contoh, bukan nilai resmi.</p></div></div>`;
+  if (!info.signedIn) {
+    const signup = state.accountMode === 'signup';
+    return `${intro}<div class="account-layout"><section class="soft-card account-card"><span class="account-icon" aria-hidden="true">✦</span><h2>${signup ? 'Buat akun belajar' : 'Selamat datang kembali'}</h2><p>${signup ? 'Daftar dengan email; verifikasi mungkin diperlukan sebelum masuk.' : 'Masuk dengan email dan kata sandi Supabase.'}</p>
+      <form id="accountForm" onsubmit="submitAccount(event)"><label for="accountEmail">Email</label><input id="accountEmail" name="email" type="email" autocomplete="email" required maxlength="254"><label for="accountPassword">Kata sandi</label><input id="accountPassword" name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" maxlength="128"><button type="submit" class="btn-primary">${signup ? 'Daftar dengan email' : 'Masuk'}</button></form>${status}
+      <button class="inline-link account-switch" type="button" onclick="switchAccountMode()">${signup ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button>
+      <p class="account-small">Verifikasi email mengikuti konfigurasi Supabase. Saat ini alamat pengalihan proyek masih localhost dan SMTP khusus belum disiapkan; setelah mengeklik tautan verifikasi, kembali ke aplikasi untuk masuk. Admin perlu menyiapkan domain dan email untuk penggunaan umum.</p></section>
+      <aside class="soft-card account-benefits"><span class="eyebrow">KENDALI DI TANGANMU</span><h2>Belajar sesuai kebutuhan</h2><ul><li><b>Mode tamu tetap ada</b><span>${guestTotals.attempts} jawaban di perangkat ini, tidak otomatis dikirim ke akun.</span></li><li><b>Impor atas pilihanmu</b><span>Setelah masuk dan sinkronisasi awal, kamu dapat mengimpor progres tamu satu kali.</span></li><li><b>Privasi progres</b><span>Hanya ID soal, hasil benar/salah, tanggal dan ringkasan impor yang diselaraskan; bukan pilihan jawaban atau percakapan tutor.</span></li></ul><p class="account-small">Sesi login disimpan sampai tab ditutup. Jangan gunakan perangkat bersama tanpa keluar dari akun.</p></aside></div>`;
+  }
+  const guestInfo = guestTotals.attempts || guestTotals.xp
+    ? `${guestTotals.attempts} jawaban · ${guestTotals.xp} XP tamu tersedia di browser ini.` : 'Belum ada progres tamu di browser ini.';
+  return `${intro}<div class="account-layout"><section class="soft-card account-card"><span class="account-icon" aria-hidden="true">✓</span><h2>Akun terhubung</h2><p class="account-email">${esc(info.email || 'Akun CerdasKu')}</p>${status}<div class="sync-metrics"><div><b>${stats().attempts}</b><span>jawaban akun</span></div><div><b>${info.pending}</b><span>menunggu sinkron</span></div></div><div class="account-actions"><button type="button" class="btn-primary" onclick="syncAccount()" ${info.syncing ? 'disabled' : ''}>${info.syncing ? 'Menyelaraskan…' : 'Sinkronkan sekarang'}</button><button type="button" class="btn-outline" onclick="signOutAccount()">Keluar akun</button></div><p class="account-small">Saat offline, latihan disimpan di perangkat dan dikirim ketika sinkronisasi berhasil. Masuk kembali dengan akun yang sama untuk mengakses antrean setelah tab ditutup.</p></section>
+  <aside class="soft-card account-benefits"><span class="eyebrow">PROGRES TAMU</span><h2>Gabungkan jika kamu mau</h2><p>${esc(guestInfo)}</p><p>Impor hanya sekali per akun. Data tamu tetap ada di browser; impor tidak menghapusnya. Sinkronisasi awal harus selesai sebelum impor.</p><button type="button" class="btn-outline" onclick="importGuestProgress()" ${!info.canImport || (!guestTotals.attempts && !guestTotals.xp) ? 'disabled' : ''}>${info.imported ? 'Progres tamu sudah diimpor' : 'Impor progres tamu'}</button><p class="account-small">Progres contoh dinilai pada perangkat dan dapat dimodifikasi; XP dan akurasi ini berbeda dari penilaian server. Data akun tidak dihapus dengan tombol hapus tamu.</p></aside></div>`;
+}
+function switchAccountMode() { state.accountMode = state.accountMode === 'signup' ? 'signin' : 'signup'; render(); document.getElementById('accountEmail')?.focus(); }
+async function submitAccount(event) {
+  event.preventDefault();
+  const form = event.currentTarget, email = form.elements.email.value.trim(), password = form.elements.password.value;
+  const button = form.querySelector('button[type="submit"]'), status = document.getElementById('accountStatus');
+  button.disabled = true; status.textContent = state.accountMode === 'signup' ? 'Mendaftarkan akun…' : 'Memeriksa akun…';
+  try {
+    if (state.accountMode === 'signup') {
+      const result = await account.signUp(email, password);
+      if (!result.signedIn) {
+        form.elements.password.value = '';
+        status.textContent = 'Jika pendaftaran diterima, periksa email untuk verifikasi lalu kembali dan masuk. Pengiriman email bergantung pada konfigurasi proyek.';
+      }
+    } else await account.signIn(email, password);
+  } catch (error) {
+    form.elements.password.value = '';
+    status.textContent = error.message || 'Permintaan akun gagal.';
+  } finally { button.disabled = false; }
+}
+async function syncAccount() { await account.sync(); }
+async function importGuestProgress() {
+  if (!window.confirm('Impor ringkasan progres tamu ke akun ini? Impor hanya dapat dilakukan sekali per akun; data tamu asli tetap ada.')) return;
+  try { account.importGuest(guestProgress); await account.sync(); }
+  catch (error) { toast(error.message); }
+}
+async function signOutAccount() {
+  const cacheNote = accountView.durable
+    ? 'Perubahan tetap tersimpan di browser untuk akun ini; masuk kembali untuk mencoba lagi.'
+    : 'Perubahan mungkin hanya tersimpan di memori tab ini. Jangan tutup tab; masuk kembali untuk mencoba lagi.';
+  if (accountView.pending && !window.confirm(`${accountView.pending} perubahan belum tersinkron. ${cacheNote} Lanjutkan?`)) return;
+  const revoked = await account.signOut();
+  toast(revoked ? 'Akun telah keluar di perangkat ini.' : 'Keluar lokal berhasil, tetapi sesi server belum berhasil dicabut.');
+}
+function renderSma() { return window.CerdasKuCatalogUI.render('sma', state.catalogFilters.sma, state.catalogAnswers, state.progress); }
+function renderPtn() { return window.CerdasKuCatalogUI.render('ptn', state.catalogFilters.ptn, state.catalogAnswers, state.progress); }
+function renderOsn() { return window.CerdasKuCatalogUI.render('osn', state.catalogFilters.osn, state.catalogAnswers, state.progress); }
+function render(){window.CerdasKuComparison.stopAll();syncNav();const view=document.getElementById('view');const renderer={home:renderHome,practice:renderPractice,sma:renderSma,ptn:renderPtn,osn:renderOsn,tricks:renderTricks,literacy:renderLiteracy,tutor:renderTutor,progress:renderProgress,account:renderAccount}[state.view]||renderHome;view.innerHTML=renderer();if(state.view==='tutor'){document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');const text=input.value.trim();if(!text)return;state.chat.push({role:'user',text});state.chat.push({role:'ai',text:tutorReply(text)});render();const box=document.getElementById('chatMessages');box.scrollTop=box.scrollHeight})}document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>setView(b.dataset.view))}
 const viewElement = document.getElementById('view');
 viewElement.addEventListener('click', handleCatalogAction);
 viewElement.addEventListener('click', window.CerdasKuComparison.handleClick);
@@ -542,6 +686,7 @@ viewElement.addEventListener('loadedmetadata', window.CerdasKuComparison.syncAud
 viewElement.addEventListener('error', window.CerdasKuComparison.audioError, true);
 viewElement.addEventListener('toggle', window.CerdasKuComparison.closeDetails, true);
 render();
+if (accountView.signedIn) account.sync();
 </script>
 </body>
 </html>

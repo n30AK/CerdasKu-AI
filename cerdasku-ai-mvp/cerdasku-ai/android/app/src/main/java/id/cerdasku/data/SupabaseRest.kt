@@ -8,6 +8,7 @@ import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.UUID
 
 /** Minimal Supabase Auth + PostgREST wrapper for the MVP. Never use a service-role key here. */
 object SupabaseRest {
@@ -36,7 +37,8 @@ object SupabaseRest {
         method: String,
         path: String,
         accessToken: String? = null,
-        body: JSONObject? = null,
+        body: Any? = null,
+        prefer: String? = null,
     ): String = withContext(Dispatchers.IO) {
         check(isConfigured) { "Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di local.properties." }
         val connection = (URL("$baseUrl$path").openConnection() as HttpURLConnection).apply {
@@ -46,6 +48,7 @@ object SupabaseRest {
             setRequestProperty("apikey", anonKey)
             setRequestProperty("Authorization", "Bearer ${accessToken?.takeIf { it.isNotBlank() } ?: anonKey}")
             setRequestProperty("Accept", "application/json")
+            if (prefer != null) setRequestProperty("Prefer", prefer)
             if (body != null) {
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -84,6 +87,50 @@ object SupabaseRest {
         val response = request("POST", "/auth/v1/token?grant_type=password", body = body)
         return JSONObject(response).optString("access_token").takeIf { it.isNotBlank() }
             ?: throw IOException("Login berhasil tetapi access token tidak ditemukan.")
+    }
+
+    /** Tokens are held in memory only; the account ViewModel survives rotation but not process death. */
+    data class AuthSession(val userId: String, val email: String, val accessToken: String, val refreshToken: String, val expiresAtMillis: Long)
+
+    private fun parseSession(json: JSONObject): AuthSession {
+        val user = json.getJSONObject("user")
+        val id = UUID.fromString(user.getString("id")).toString()
+        val access = json.getString("access_token")
+        val refresh = json.getString("refresh_token")
+        require(access.isNotBlank() && refresh.isNotBlank()) { "Sesi akun tidak lengkap." }
+        val seconds = json.optLong("expires_at", 0L)
+        val expiry = if (seconds > 0) seconds * 1000 else System.currentTimeMillis() + json.optLong("expires_in", 3600L) * 1000
+        return AuthSession(id, user.optString("email"), access, refresh, expiry)
+    }
+
+    suspend fun signInSession(email: String, password: String): AuthSession = parseSession(JSONObject(request(
+        "POST", "/auth/v1/token?grant_type=password", body = JSONObject().put("email", email.trim()).put("password", password)
+    )))
+
+    /** Null means signup requires email confirmation; it is not a logged-in session. */
+    suspend fun signUpSession(email: String, password: String): AuthSession? {
+        val json = JSONObject(request("POST", "/auth/v1/signup", body = JSONObject().put("email", email.trim()).put("password", password)))
+        return if (json.optString("access_token").isNotBlank() && json.optString("refresh_token").isNotBlank()) parseSession(json) else null
+    }
+
+    suspend fun refreshSession(session: AuthSession): AuthSession {
+        val next = parseSession(JSONObject(request("POST", "/auth/v1/token?grant_type=refresh_token", body = JSONObject().put("refresh_token", session.refreshToken))))
+        require(next.userId == session.userId) { "Sesi akun berubah. Masuk kembali." }
+        return next
+    }
+
+    suspend fun signOutSession(accessToken: String) { request("POST", "/auth/v1/logout?scope=local", accessToken) }
+
+    suspend fun fetchCatalogEvents(userId: String, accessToken: String, after: String?): JSONArray {
+        val id = UUID.fromString(userId).toString()
+        val cursor = after?.let { "&event_id=gt.${UUID.fromString(it)}" }.orEmpty()
+        val path = "/rest/v1/catalog_practice_events?select=user_id,event_id,kind,question_id,correct,day,occurred_at,payload&user_id=eq.$id&order=event_id.asc&limit=250$cursor"
+        return JSONArray(request("GET", path, accessToken))
+    }
+
+    suspend fun postCatalogEvents(accessToken: String, events: JSONArray) {
+        request("POST", "/rest/v1/catalog_practice_events?on_conflict=user_id,event_id", accessToken, events,
+            prefer = "resolution=ignore-duplicates,return=minimal")
     }
 
     suspend fun fetchSubjects(accessToken: String): List<Subject> {

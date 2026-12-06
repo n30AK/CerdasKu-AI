@@ -1,25 +1,21 @@
 # CerdasKu AI — Supabase
 
-Project: `CerdasKu AI` (`fjofliedfngkipqotbhn`, `ap-northeast-1`).
+Connected project: **CerdasKu AI** (`fjofliedfngkipqotbhn`, `ap-northeast-1`). The existing initial schema and example seed are followed by student practice RPC/streak migrations and `20261206015029_catalog_practice_sync`. All seven remote migration versions have corresponding files under `migrations/`. For a fresh project apply those files **once in order**. `schema.sql` and `seed.sql` are readable snapshots of the initial migrations, not a current all-in-one schema; don't apply them in addition to the versioned initial migrations.
 
-## Deployment status
+## Example-catalogue sync
 
-The connected Supabase project has been provisioned from this workspace on 5 Dec 2026:
+`catalog_practice_events` is separate from server-graded `attempts`, `topic_progress` and `profiles.xp`. It stores user ID, immutable event ID, question slug, correct/incorrect, local date and client timestamp; optional one-time guest imports contain aggregate counts and activity. Chosen options, tutor messages and passwords are not stored. The client evaluates the offline catalogue and can modify its results: these events and derived XP/accuracy are **not authoritative grades**.
 
-- Migration `20261205130623_cerdasku_initial_schema` — database tables, RLS, auth profile trigger, safe question/answer RPCs, and grants.
-- Migration `20261205130645_cerdasku_seed_learning_content` — 8 subjects, 16 topics, 7 example tricks, 4 example questions, and 8 badges.
+RLS is enabled. Authenticated users can `SELECT` and `INSERT` only rows whose `user_id` is their own `auth.uid()`; anon has no access and clients cannot update or delete rows. A primary key on `(user_id,event_id)` plus `ON CONFLICT DO NOTHING` makes retry idempotent. Attempt IDs are random UUIDs; an import uses the user's UUID as its event ID, permitting at most one import per account. Concurrent imports choose the first received; local guest data is not deleted. Events are merged across devices; client clocks affect ordering and review dates. Deleting an auth user cascades to their event data, but the prototype has no self-service account deletion UI: establish deletion, retention, support and backup policies before production.
 
-Verified live row counts: **8 subjects · 16 topics · 7 tricks · 4 questions · 8 badges**. The project had no existing `public` tables before deployment. Keep `schema.sql` / `seed.sql` and `migrations/` in sync when changing the database. Run the seed migration only once; it is not a general-purpose repeatable seed.
+The migration was deployed to the connected project. A rolled-back SQL test using synthetic, transaction-local auth users checked owner read, duplicate insertion, denial of cross-user reads/writes, and left no test events behind. This tests database policies, **not** the complete browser/Android signup and HTTP flow. Use isolated real test accounts, exercise tokens, expiration, cross-device/offline behavior and all privileged roles before collecting real student data.
 
-## Files
+## Auth and deployment
 
-- `schema.sql` — readable initial schema and RLS definition.
-- `seed.sql` — readable example content. Example material is a starting point, not a complete or officially reviewed curriculum.
-- `migrations/` — versioned SQL equivalents corresponding to the remote migration history. Check migration status before deploying subsequent schema changes.
+The project currently has email auth enabled, email confirmation required, `site_url` set to `http://localhost:3000`, and no custom SMTP configured. Configure a real HTTPS site URL, allowed redirects and SMTP before using signup generally; test actual delivery, confirmation, sign-in and recovery. A verification link may currently redirect to localhost after confirmation, requiring the user to return to the app. The sandbox cannot verify email delivery or real-user login end-to-end.
 
-## Important security/operations notes
+The web `demo/supabase-config.js` and Android build defaults contain only the project's **publishable** key, which is public by design. The service-role/secret key and LLM keys must never be placed in browser code, APKs, Git or logs. The web stores tokens in tab-scoped `sessionStorage`; Android keeps them in memory only. Both retain a separate local event cache per account. Logging out while offline may remove the local session without revoking the server session. Use HTTPS, harden against XSS, monitor abuse and rate limits, and test production session/recovery behavior.
 
-- Create staff accounts, then grant `guru`/`admin` roles only through a trusted SQL editor or backend. Do not expose role assignment in signup UI.
-- The Android client should call `get_question_for_student` for the prompt and `submit_answer` to grade server-side. Never expose `correct_answer` through an ordinary student `SELECT`.
-- Service-role keys and model API keys belong only in trusted backend secret storage, never in Android, browser JavaScript, or Git.
-- Before real student data is collected, review RLS with student/guru/admin test accounts, school-level access boundaries, data retention, backup, privacy, and legal requirements.
+## Server-graded flow and remaining safeguards
+
+The original safe RPCs (`get_practice_questions_for_student`, `get_question_for_student`, `submit_answer`) omit the answer key before grading and record server-assessed attempts separately; the offline catalogue UI does not use them. Staff roles must be granted only by a trusted operator, never through signup. Review the existing staff access and school-level boundaries, RLS, data retention, backups, deletion, privacy, consent and protections for minors before real deployment. The AI API scaffold and admin dashboard are not secured or connected production services.

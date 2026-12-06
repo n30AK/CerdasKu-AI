@@ -45,6 +45,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +53,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -66,11 +68,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.cerdasku.data.DemoQuestion
 import id.cerdasku.data.SessionProgress
+import id.cerdasku.data.PracticeAccountViewModel
 import id.cerdasku.data.sampleQuestions
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
 import id.cerdasku.ui.HumanAudioController
 import id.cerdasku.ui.QuestionTrick
+import id.cerdasku.ui.PracticeAccountScreen
 import id.cerdasku.ui.rememberHumanAudioController
 
 private val Ink = Color(0xFF202637)
@@ -99,12 +103,26 @@ private fun CerdasKuApp() {
     var questionIndex by rememberSaveable { mutableIntStateOf(0) }
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     var checked by rememberSaveable { mutableStateOf(false) }
-    var session by rememberSaveable(stateSaver = SessionProgressSaver) { mutableStateOf(SessionProgress()) }
-    val recordAttempt: (String, Boolean) -> Unit = { id, correct -> session = session.record(id, correct) }
-    // If the process is recreated, a missing context is safer than showing an unrelated trick.
+    var guestSession by rememberSaveable(stateSaver = SessionProgressSaver) { mutableStateOf(SessionProgress()) }
+    val accountModel: PracticeAccountViewModel = viewModel()
+    val account = accountModel.state
+    val session = if (account.signedIn) account.progress else guestSession
+    val recordAttempt: (String, Boolean) -> Unit = { id, correct ->
+        if (accountModel.state.signedIn) accountModel.record(id, correct) else guestSession = guestSession.record(id, correct)
+    }
+    // Never carry a guest's or another account's selected answers into a new identity.
+    // A fresh tab holder also drops the previous identity's saved catalogue selections.
     var activeTrick by remember { mutableStateOf<QuestionTrick?>(null) }
-    val tabState = rememberSaveableStateHolder()
+    val progressScope = account.userId ?: "guest"
+    var previousScope by rememberSaveable { mutableStateOf(progressScope) }
+    val tabState = key(progressScope) { rememberSaveableStateHolder() }
     val audio = rememberHumanAudioController()
+    LaunchedEffect(progressScope) {
+        if (previousScope != progressScope) {
+            picked = -1; checked = false; activeTrick = null
+            previousScope = progressScope
+        }
+    }
     LaunchedEffect(selectedTab) { audio.stop() }
     val question = sampleQuestions[questionIndex % sampleQuestions.size]
     val selectCatalogQuestion: (QuestionTrick) -> Unit = { activeTrick = it }
@@ -125,7 +143,7 @@ private fun CerdasKuApp() {
                 NavigationBar(containerColor = Color.White) {
                     listOf("Beranda" to "⌂", "Latihan" to "✎", "UMPTN" to "▧", "OSN" to "◇", "Trik" to "✦", "Progres" to "↗").forEach { (label, icon) ->
                         NavigationBarItem(
-                            selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan"),
+                            selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan") || (selectedTab == "Akun" && label == "Progres"),
                             onClick = { if (label != "Trik") activeTrick = null; selectedTab = label },
                             icon = { Text(icon, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
                             label = { Text(label, fontSize = 10.sp) },
@@ -151,6 +169,7 @@ private fun CerdasKuApp() {
                     when (selectedTab) {
                         "Beranda" -> HomeScreen(
                             progress = session,
+                            signedIn = account.signedIn,
                             guideVisible = guideVisible,
                             guideRequested = guideRequested,
                             onGuideShown = { guideRequested = false },
@@ -165,7 +184,7 @@ private fun CerdasKuApp() {
                             },
                             onTrick = { selectedTab = "Trik" },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -188,14 +207,20 @@ private fun CerdasKuApp() {
                             onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
                             audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
                             audio = audio,
                         )
-                        else -> ProgressScreen(progress = session)
+                        "Akun" -> PracticeAccountScreen(
+                            account = account, guest = guestSession,
+                            onAuthenticate = accountModel::authenticate, onSync = accountModel::sync,
+                            onImport = { accountModel.importGuest(guestSession) }, onSignOut = accountModel::signOut,
+                            onBack = { selectedTab = "Progres" },
+                        )
+                        else -> ProgressScreen(progress = session, signedIn = account.signedIn, onAccount = { selectedTab = "Akun" })
                     }
                 }
             }
@@ -232,6 +257,7 @@ private fun TopBar(xp: Int, onGuide: () -> Unit) {
 @Composable
 private fun HomeScreen(
     progress: SessionProgress,
+    signedIn: Boolean,
     guideVisible: Boolean,
     guideRequested: Boolean,
     onGuideShown: () -> Unit,
@@ -288,8 +314,8 @@ private fun HomeScreen(
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                StatCard("${progress.xp}", "XP sesi", "✦", Modifier.weight(1f))
-                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi sesi", "◎", Modifier.weight(1f))
+                StatCard("${progress.xp}", "XP contoh", "✦", Modifier.weight(1f))
+                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi", "◎", Modifier.weight(1f))
                 StatCard("${progress.attempts}", "Jawaban", "✓", Modifier.weight(1f))
             }
         }
@@ -332,7 +358,7 @@ private fun HomeScreen(
                 Column(Modifier.weight(1f)) {
                     Text("LATIHAN SINGKAT", color = Color(0xFF846A28), fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp)
                     Text("Lanjutkan belajar", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("Akurasi untuk soal contoh sesi ini.", color = Muted, fontSize = 11.sp)
+                    Text("Akurasi untuk soal contoh yang tercatat.", color = Muted, fontSize = 11.sp)
                 }
                 TextButton(onClick = { onOpenCatalog("Latihan") }) { Text("Semua →", color = Purple, fontSize = 12.sp) }
             }
@@ -354,7 +380,7 @@ private fun HomeScreen(
                 }
             }
         }
-        item { Text("Progres hanya untuk sesi demo dan belum disinkronkan.", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(bottom = 8.dp)) }
+        item { Text(if (signedIn) "Progres contoh akun dapat disinkronkan; bukan nilai resmi." else "Progres tamu hanya untuk sesi ini. Akun bersifat opsional.", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(bottom = 8.dp)) }
     }
 }
 
@@ -405,7 +431,7 @@ private fun SubjectCard(icon: String, title: String, subtitle: String, accuracy:
             Column(Modifier.weight(1f)) {
                 Text(title, color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Text(subtitle, color = Muted, fontSize = 11.sp)
-                Text("Akurasi soal contoh sesi ini", color = Muted, fontSize = 9.sp)
+                Text("Akurasi soal contoh", color = Muted, fontSize = 9.sp)
                 Spacer(Modifier.height(7.dp))
                 LinearProgressIndicator(progress = { (accuracy ?: 0) / 100f }, modifier = Modifier.fillMaxWidth().height(5.dp), color = Color(0xFFE6B631), trackColor = Pale)
             }
@@ -518,7 +544,7 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: Huma
 }
 
 @Composable
-private fun ProgressScreen(progress: SessionProgress) {
+private fun ProgressScreen(progress: SessionProgress, signedIn: Boolean, onAccount: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
@@ -531,7 +557,7 @@ private fun ProgressScreen(progress: SessionProgress) {
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    Text("Hasil sesi demo", color = Ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(if (signedIn) "Hasil latihan akun" else "Hasil sesi tamu", color = Ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Spacer(Modifier.height(10.dp))
                     Text("${progress.correct} benar dari ${progress.attempts} jawaban", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Text("Termasuk latihan singkat dan bank soal. Akurasi bukan ukuran penguasaan.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
@@ -540,8 +566,8 @@ private fun ProgressScreen(progress: SessionProgress) {
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("${progress.xp}", "XP sesi", "⭐", Modifier.weight(1f))
-                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi sesi", "🎯", Modifier.weight(1f))
+                StatCard("${progress.xp}", "XP contoh", "⭐", Modifier.weight(1f))
+                StatCard(progress.accuracy()?.let { "$it%" } ?: "—", "Akurasi", "🎯", Modifier.weight(1f))
             }
         }
         item {
@@ -549,7 +575,8 @@ private fun ProgressScreen(progress: SessionProgress) {
                 Column(Modifier.padding(17.dp)) {
                     Text("✨ Catatan untukmu", color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Spacer(Modifier.height(6.dp))
-                    Text("XP diberikan sekali untuk jawaban benar pertama per soal. Hasil hanya untuk sesi demo dan dapat hilang saat aplikasi ditutup; belum tersinkron ke Supabase. Riwayat harian dan jadwal ulang Android belum tersedia. Soal masih draf dan perlu ditinjau guru.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                    Text(if (signedIn) "XP contoh diberikan sekali untuk jawaban benar pertama. Hasil dapat disinkronkan, tetapi bukan nilai resmi. Riwayat harian dan jadwal ulang belum ditampilkan di Android. Soal perlu ditinjau guru." else "XP contoh diberikan sekali untuk jawaban benar pertama. Progres tamu hanya untuk sesi ini dan dapat hilang saat aplikasi ditutup. Soal perlu ditinjau guru.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                    TextButton(onClick = onAccount) { Text(if (signedIn) "Kelola akun dan sinkronisasi →" else "Masuk atau buat akun (opsional) →", color = Purple) }
                 }
             }
         }

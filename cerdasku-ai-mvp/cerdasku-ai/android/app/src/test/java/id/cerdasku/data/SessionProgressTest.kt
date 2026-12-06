@@ -45,4 +45,21 @@ class SessionProgressTest {
         assertFalse(restored.questions.containsKey("bad-count"))
         assertEquals(restored, restored.record("not valid!", true))
     }
+
+    @Test
+    fun mergePreservesFirstCorrectFromImportedLegacyWithoutInventingAttempts() {
+        val legacy = SessionProgress.restoreRows(listOf("old-question|0|0|1", "bank-question|2|1|1"))
+        val local = SessionProgress().record("bank-question", false).record("new-question", true)
+        val combined = legacy.merge(local)
+        assertEquals(4L, combined.attempts)
+        assertEquals(2L, combined.correct)
+        assertEquals(30, combined.xp)
+        assertEquals(null, combined.accuracy("old-question"))
+        assertTrue(combined.questions.getValue("old-question").firstCorrect)
+        assertEquals(combined, SessionProgress.restoreRows(combined.saveRows()))
+        val repeated = combined.record("old-question", true)
+        assertEquals(30, repeated.xp)
+        assertEquals(1L, repeated.questions.getValue("old-question").attempts.toLong())
+    }
+
 }

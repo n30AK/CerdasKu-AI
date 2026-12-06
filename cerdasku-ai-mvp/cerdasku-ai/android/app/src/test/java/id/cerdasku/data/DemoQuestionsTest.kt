@@ -7,6 +7,13 @@ import org.junit.Test
 
 class DemoQuestionsTest {
     @Test
+    fun shortPracticeCoversEveryHomeCardAndSharedWebQuestion() {
+        assertEquals(listOf("math-quadratic", "physics-fall", "biology-genetics", "literacy-evidence"), sampleQuestions.map { it.id })
+        assertEquals("Literasi", sampleQuestions[3].subject)
+        assertEquals("Apakah ada bukti dan faktor lain yang dikendalikan", sampleQuestions[3].options[sampleQuestions[3].correct])
+    }
+
+    @Test
     fun physicsTrickKeepsTheExactProblemAndNeverUsesAlgebra() {
         val physics = sampleQuestions.single { it.subject == "Fisika" }
         val context = physics.asTrick()
