@@ -12,6 +12,17 @@ val localProperties = Properties().apply {
 }
 fun escaped(value: String): String = value.replace("\\", "\\\\").replace("\"", "\\\"")
 
+
+// This value is public in the APK. Reject the common secret-key formats even
+// when accidentally supplied through local.properties; RLS protects data.
+val publicProjectKey = localProperties.getProperty("SUPABASE_ANON_KEY", "sb_publishable_FjkgZ9lcl6BVGARlNKjOHw_Adx3rREZ")
+val jwtPayload = runCatching {
+    String(java.util.Base64.getUrlDecoder().decode(publicProjectKey.split('.').getOrNull(1) ?: ""), Charsets.UTF_8)
+}.getOrDefault("")
+require(!publicProjectKey.startsWith("sb_secret_") && !Regex("\"role\"\\s*:\\s*\"service_role\"").containsMatchIn(jwtPayload)) {
+    "SUPABASE_ANON_KEY must be a public publishable/anon key, never a service-role or secret key."
+}
+
 android {
     namespace = "id.cerdasku"
     compileSdk = 35
@@ -23,7 +34,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         buildConfigField("String", "SUPABASE_URL", "\"${escaped(localProperties.getProperty("SUPABASE_URL", "https://fjofliedfngkipqotbhn.supabase.co"))}\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(localProperties.getProperty("SUPABASE_ANON_KEY", "sb_publishable_FjkgZ9lcl6BVGARlNKjOHw_Adx3rREZ"))}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(publicProjectKey)}\"")
     }
 
     // Bundle the same catalogue and recording manifest used by the offline web demo.

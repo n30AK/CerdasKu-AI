@@ -1,37 +1,35 @@
 # Android MVP — CerdasKu AI
 
-Android Studio project using Kotlin + Jetpack Compose. The initial screens are a local demo so the experience can be explored before Supabase is configured. `data/SupabaseRest.kt` contains a small REST/Auth client for the Supabase schema and safe question RPCs.
+Android Studio project using Kotlin and Jetpack Compose. The offline example catalogue is bundled from `../content/exam-bank.json`; its 465 questions and 10 OSN materials are original drafts requiring teacher review, not an official exam archive. The original CerdasKu interface uses its own illustration, not Justinmind/TrackTV artwork or code.
 
 ## Run
 
-1. Open the `android/` directory in Android Studio (JDK 17, Android SDK 35).
-2. Create `android/local.properties` (do not commit it) with:
-   ```properties
-   sdk.dir=/path/to/your/Android/Sdk
-   SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-   SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
-   ```
-3. Sync Gradle and run the `app` configuration on an emulator/device.
+Open `android/` in Android Studio with JDK 17 and Android SDK 35. The build defaults to the connected CerdasKu Supabase project and its **public publishable** key. An alternative project can be specified in untracked `android/local.properties`:
 
-The original CerdasKu visual system uses a warm header, course cards, session progress, and an optional three-step guide. The guide can be dismissed and reopened with the question-mark button; its visibility survives activity recreation but is not a permanent preference. The home cards link to the existing local catalogues and four short-practice examples. The illustration in `app/src/main/res/drawable/jelajah_belajar.jpg` was generated for this project and matches the web copy; no Justinmind/TrackTV artwork, code, or branding is bundled. This is still a local demo, without a working login, account, AI tutor, or sync flow on Android.
+```properties
+sdk.dir=/path/to/Android/Sdk
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY=YOUR_PUBLIC_PUBLISHABLE_OR_ANON_KEY
+```
 
-The **Latihan**, **UMPTN**, and **OSN** tabs read the offline shared catalogue at `../content/exam-bank.json` (bundled as an Android asset at build time). The catalogue offers grade/subject filters and answer checking for 90 examples per school grade, 93 PTN examples, and 102 OSN examples. It includes 384 numerical variants of 64 concepts plus individually written examples; it is not a complete curriculum or official historical archive. All content remains an original draft that needs teacher review. General and quick solutions appear side by side with play/pause, manual stepping, explicitly authored how/why links, and applicability conditions; the trick screen carries the exact selected question. With system animations disabled, steps remain manual. Missing mappings are not invented. See `../demo/README.md` for sourcing and updating the catalogue.
+Never put a secret or service-role key in an APK. Gradle rejects the common `sb_secret_` and legacy `service_role` key formats; this is not a substitute for a secret scan and RLS. The publishable key is deliberately public.
 
-Android progress counts actual attempts from both short practice and catalogue questions during the demo session. The first correct answer for each question earns 10 XP once; accuracy is correct answers divided by attempts, not a mastery estimate. Counts may survive activity recreation but can be lost when the app closes; selected answers are not stored in this progress record. Android does not yet have persistent history, streaks, review scheduling, or synchronization to Supabase. The web demo separately stores local progress and review dates in its browser. Because the answer keys are drafts, these numbers are prototype feedback rather than official assessment.
+## Account, offline practice and privacy
 
-The comparison screen offers **Indonesian text-to-speech** for the authored connection between the two methods; no human recording is needed. The worked `x² − 7x + 10` example, six related variants and the short quadratic sample contain detailed derivations; other items clearly say when only a short connection is available. The written explanation and narration are drafts that require teacher review. The device must have a working TTS engine and Indonesian voice data installed/enabled; otherwise the app shows a status and retains the text. Pronunciation, offline availability, and any network processing depend on the selected device TTS engine. For the detailed examples, mathematical expressions are also written in spoken words.
+**Progres → Akun** offers optional Supabase email signup and password login. Guest practice stays separate in the current Android session and is never uploaded automatically. Once initial account sync succeeds, a learner can explicitly import the guest summary once; that summary has no fabricated historical dates. Account attempts are persisted as separate UUID events in app-private preferences and synchronized with the same RLS-protected Supabase table as web. Duplicate retries are ignored, and independent device events are combined rather than overwriting counts. First-correct XP is calculated from the combined example history.
 
-Playback is opt-in and provides pause, resume and stop. Android's TTS API has no native pause, so resuming repeats the current section from its beginning. Highlights advance on utterance-start callbacks, not estimated timings; when system animation is disabled, follow the text manually. Manual stage changes, navigation, audio focus loss and app backgrounding pause or stop speech. Test actual audio and pronunciation on Android devices; the JVM unit tests and APK build do not emulate an installed TTS voice.
+The event includes user ID, question ID, correct/incorrect, local date and timestamp; it does **not** include the chosen option. A guest import contains counts/first-correct flags. App backup is disabled. Cache is separated by account and retained after logout so offline work can be retried after logging back into the same account. Tokens are in memory only (survive activity rotation via ViewModel, not process death); the learner must sign in again after the app is closed. Online attempts, network reconnection, or the manual button trigger sync. If local persistence fails, the UI warns that pending work exists only in memory. Logging out offline can leave the server session unrevoked. On a shared device, sign out and understand that the app-private progress cache remains. The prototype does not yet provide self-service cloud-data deletion; an operator must delete the auth account/data, and a production release needs a user-facing deletion and retention policy.
 
-Optional user-selected or bundled recordings remain separate from TTS. The `../content/human-audio.json` manifest is empty; no recording is required. A selected document stays temporary and the app does not upload it, although its document provider may synchronize it. Future licensed recordings require review, rights, transcript and valid timing cues. The existing MediaPlayer and uncompressed asset checks apply only to those optional recordings; TTS is not represented as human audio. See `../demo/README.md` for details.
+The connected project currently uses `localhost` as its auth site URL and has no custom SMTP configured. Email delivery and confirmation redirects must be configured and tested before public signup works reliably; after following an existing confirmation link, return to the app and sign in. No real-account end-to-end signup has been verified in this sandbox.
 
-The anon key is a public project key, not a secret; security must come from RLS and server-side functions. Never put the Supabase `service_role` key or an LLM API key in Android. The current Compose demo uses local sample questions; wire a signed-in user's access token into `SupabaseRest.fetchSubjects`, `getQuestion`, and `submitAnswer` when implementing the login/session flow. Store refresh tokens with Android Keystore-backed encrypted storage in production.
+The catalogue is assessed **on the device** and its synchronized event data, XP and accuracy are self-reported and modifiable. They are not official grades, not `profiles.xp`, and do not use the server-graded `submit_answer` RPC. The separate server-graded question/RPC interface in `SupabaseRest.kt` is not wired to these offline example screens. Do not use example progress for grading or selection. Android currently displays total counts/accuracy but not the web's daily chart or review schedule; web/Android dates come from their respective device clocks. Tutors and the admin dashboard remain prototypes, not connected AI or an admin service.
 
-## Supabase data flow
+## Two solutions and Indonesian speech
 
-- Auth: `signUp` creates a `profiles` row through the `on_auth_user_created` database trigger.
-- Question prompt: call RPC `get_question_for_student`; it deliberately omits the answer and explanation.
-- Submit: call RPC `submit_answer`; it grades on the server, records the attempt, updates mastery, and awards first-correct XP. Do not insert attempts or trust a client-side answer key.
-- AI: call your secured backend API with the Supabase access token. LLM credentials stay on the server.
+General and quick solutions remain side by side with authored links, conditions and direct Android `TextToSpeech`; no human recording is required. The detailed quadratic example and variants, 36 further examples across six concepts, three OSN materials, and the short quadratic sample contain written derivations and spoken wording. Other entries identify their shorter relationships as summaries. All content and narration still require teacher review.
 
-`SupabaseRest.kt` uses Android's built-in `HttpURLConnection`; move networking behind a repository/ViewModel and add robust token refresh, retry, telemetry, and offline caching before release.
+An enabled Indonesian TTS engine and voice data are required. Missing engines/voices produce a visible fallback while text remains available. Playback is opt-in with pause/resume/stop. Android TTS has no native pause, so resuming repeats the current section. Highlighting follows utterance-start callbacks; with reduced animation use manual steps. Speech stops or pauses on navigation, backgrounding or audio-focus loss. Pronunciation, voice downloads, offline behavior, and any network processing depend on the installed engine. Optional audio files remain separate, and the bundled human-recording manifest is empty.
+
+## Tests and release limitations
+
+See [`TESTING.md`](TESTING.md) for the reproducible device/emulator and Indonesian-voice checklist. CI runs JVM unit tests, builds a debug APK and checks shared assets; those checks do **not** establish that Android ran on a device or that sound was heard. The current sandbox has no Android device/emulator or installed Indonesian voice. Test actual signup and cross-device synchronization with properly configured Supabase and test accounts; review RLS, access boundaries, XSS, retention, backups, privacy, and protection of minors before production. See `../supabase/README.md` and `../demo/README.md`.

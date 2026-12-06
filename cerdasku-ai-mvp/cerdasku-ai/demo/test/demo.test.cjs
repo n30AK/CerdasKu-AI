@@ -1224,3 +1224,18 @@ test('account UI uses real auth calls, keeps guest separate, and imports only on
   assert.ok(doc.querySelector('#accountForm')); assert.equal(doc.querySelector('#xpCount').textContent,'10');
   await new Promise(r=>setTimeout(r,20)); // allow the logout request and its feedback to settle
 });
+
+test('new detailed linear derivation uses its authored Indonesian TTS and keeps both methods visible', async t => {
+  const synth=fakeSpeech(); const dom=await openDemo(t,{setupSpeech:window=>synth.install(window)});
+  click(dom,'#sideNav [data-view="sma"]');
+  const form=dom.window.document.querySelector('.bank-search'); form.elements.query.value='Jika 2x + 2 = 8';
+  form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  const card=dom.window.document.querySelector('.bank-question'); assert.ok(card);
+  card.querySelector('summary').click();
+  const comparison=card.querySelector('.comparison'); assert.equal(comparison.querySelectorAll('.compare-panel').length,2);
+  assert.match(comparison.querySelector('.compare-derivation').textContent,/langkah demi langkah/i);
+  speechButton(comparison,'play').click();
+  assert.match(synth.utterances[0].text,/Kurangi b dari kedua ruas/i);
+  synth.utterances[0].onstart(); synth.utterances[0].onend();
+  assert.match(synth.utterances[1].text,/Bagi kedua ruas dengan a yang tidak nol/i);
+});

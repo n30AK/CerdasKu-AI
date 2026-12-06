@@ -9,7 +9,7 @@
 CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat: **coba soal → temukan miskonsepsi → lihat penjelasan visual/teks/suara → ulangi dengan soal serupa → rayakan progres**. Arah produk: sekitar **70% latihan dan 30% penjelasan**, dengan tingkat kesulitan yang menyesuaikan penguasaan siswa.
 
 ### Pengalaman siswa
-- **Beranda dan panduan awal** dengan identitas CerdasKu, kartu jalur belajar, latihan, serta progres lokal; tidak ada login palsu.
+- **Beranda dan panduan awal** dengan identitas CerdasKu, kartu jalur belajar, latihan, progres tamu, serta akun opsional.
 - **Misi 10 menit** dengan target kecil, XP, streak, lencana, dan refleksi tanpa menghukum siswa yang terlewat.
 - **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
@@ -59,7 +59,7 @@ cerdasku-ai/
 
 - Buka `demo/index.html` untuk menjelajahi pengalaman siswa.
 - Buka `admin-dashboard/index.html` untuk melihat dashboard admin.
-- Keduanya mandiri tanpa instalasi. Demo siswa mencatat percobaan latihan dan bank soal beserta jadwal pengulangan di browser lokal, bukan di Supabase. Android mencatat progres sementara selama sesi, tetapi belum memiliki jadwal ulang atau penyimpanan permanen. Detailnya ada di `demo/README.md` dan `android/README.md`.
+- Mode tamu dapat dicoba tanpa akun. Web menyimpan progres tamu di browser; Android menyimpannya hanya selama sesi. Masuk ke akun opsional untuk menyelaraskan progres contoh web/Android; impor tamu harus dipilih secara eksplisit. Detailnya ada di `demo/README.md` dan `android/README.md`.
 
 ### Tes demo siswa
 
@@ -69,20 +69,20 @@ npm ci
 npm test
 ```
 
-Tes memerlukan Node.js 18+; membuka demo tidak memerlukan Node.js. Tes web mencakup progres, perbandingan dan simulasi callback TTS. CI juga membangun Android dan menjalankan unit test, tetapi bukan uji suara pada perangkat atau uji Supabase.
+Tes memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server simulasi, perbandingan dan callback TTS simulasi. CI membangun Android dan menjalankan unit test, tetapi bukan uji suara pada perangkat. Kebijakan RLS proyek juga diuji terpisah dalam transaksi yang dibatalkan; login email end-to-end masih perlu diuji.
 
 ## Setup dasar
 
 ### 1) Supabase
-1. Buat project baru di Supabase.
-2. Jalankan `supabase/schema.sql` lewat SQL Editor, kemudian `supabase/seed.sql`.
-3. Daftarkan akun admin, lalu naikkan rolenya hanya melalui SQL Editor/backend tepercaya, misalnya `update public.profiles set role = 'admin' where email = 'admin@domainanda.id';`. Untuk guru, gunakan role `guru`. **Jangan menerima role admin dari form publik.**
-4. Lihat `android/README.md` untuk mengisi `local.properties`.
+1. Untuk proyek baru, jalankan seluruh `supabase/migrations/` secara berurutan sekali; jangan menjalankan `schema.sql`/`seed.sql` lagi di samping migrasi awal.
+2. Konfigurasikan URL situs dan SMTP Supabase untuk verifikasi email, lalu uji dengan akun terpisah sebelum digunakan siswa.
+3. Naikkan role guru/admin hanya melalui SQL Editor/backend tepercaya; **jangan menerima role dari form publik**.
+4. Lihat `supabase/README.md` dan `android/README.md` untuk keamanan serta konfigurasi klien.
 
-**Project yang diberikan sudah dipasangi dua migration dan data contoh** (lihat `supabase/README.md` dan `supabase/migrations/`). Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
+**Project yang diberikan sudah dipasangi migrasi dan data contoh** (lihat `supabase/README.md` dan `supabase/migrations/`). Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
 
 ### 2) Android
-Buka folder `android/` di Android Studio (JDK 17, Android SDK 35), isi `android/local.properties`, lalu jalankan aplikasi. Tampilan saat ini memakai soal lokal; koneksi data tersedia sebagai wrapper REST awal, sedangkan alur sesi/login dan token refresh masih perlu dibangun.
+Buka folder `android/` di Android Studio (JDK 17, Android SDK 35) lalu jalankan aplikasi. Akun opsional menyinkronkan progres katalog contoh; sesi login disimpan hanya di memori. Android belum menampilkan jadwal ulang atau riwayat harian. Lihat panduan pengujian perangkat di `android/TESTING.md`.
 
 ### 3) Multi-Agent API
 ```bash

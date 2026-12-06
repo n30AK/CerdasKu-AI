@@ -1,0 +1,29 @@
+# Android and Indonesian voice test plan
+
+## What has and has not been tested
+
+The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and inspects the bundled catalogue/audio assets. Web tests simulate TTS callbacks and network failures; a live database RLS check uses rolled-back synthetic users. **These are not device, audible-voice, or real signup tests.** No Android device/emulator or Indonesian TTS voice is available in the current sandbox. Record device model, OS version, TTS engine/version, Indonesian voice, connection mode, build commit, date and results when the following checks are actually performed.
+
+## Build and install
+
+1. Install JDK 17, Android SDK 35 and Gradle 8.9, or open the project in Android Studio. Set `sdk.dir` in `local.properties`.
+2. In `android/`, run `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`.
+3. Start an Android emulator or attach a device with debugging enabled. Confirm `adb devices` lists it as `device`, then install `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+4. Before signup tests, configure a real HTTPS site URL, permitted redirects, and SMTP for the Supabase project. Use two separate test accounts and test data only. Never put passwords/tokens in shell history, logs, screenshots or bug reports.
+
+## Checklist
+
+| Area | Steps and expected result |
+|---|---|
+| Navigation/layout | Try 320 dp and a larger phone, rotation, large font and TalkBack. Open all banks, filters, a material, two-column comparison, Progres and Akun. No clipped controls; accessible names and selected filters are clear. |
+| Guest | Answer a short question and a bank question. Counts and XP reflect actual attempts; no data is uploaded before login. Kill/reopen: guest session is not promised to persist. |
+| Account separation | Log into account A, answer, sync, log out, then log into account B. B must not see A's cache or events; A's guest history is not imported automatically. |
+| Explicit import | After initial sync, import guest data once, confirm it remains in the guest session and appears once in A. Repeat login/retry and verify no duplication; imported Android guest counts have no invented dates. |
+| Offline/retry | While signed in, disable network, answer twice, confirm pending status; restore network and/or press sync. Re-login A and verify both events appear exactly once. Sign out while offline and note server revocation may not have succeeded. |
+| Cross-device | Sign into A on web and Android, answer independently while offline, then sync both twice. Verify totals merge, XP is once per question, and web review dates follow recorded device dates. Test different clocks/time zones and document differences. |
+| TTS available | Install/enable an Indonesian voice in Android TTS settings. Open a detailed linear, quadratic or OSN material and tap Dengarkan. **Listen** for Indonesian pronunciation, formula clarity, answer and conditions; check start/pause/resume/stop and manual step highlights. |
+| TTS unavailable | Disable/remove Indonesian voice or use an engine without it. A clear status is shown, no unrelated language is presented as Indonesian, and text remains readable. Install a voice and retry. |
+| Lifecycle/audio | During playback, navigate, background/foreground, rotate and start other media. Check no overlapping speech; Android resume repeats the current segment. Test with animations disabled and headphones/speaker. |
+| Safety | Confirm password is not retained in preferences or logs; account tokens are memory-only. Note device-side progress is modifiable and must not be treated as a grade. |
+
+For each finding include exact steps and expected/actual behavior; never claim a pass for unperformed audible or device tests. Teacher review of all educational content is separate from software testing.
