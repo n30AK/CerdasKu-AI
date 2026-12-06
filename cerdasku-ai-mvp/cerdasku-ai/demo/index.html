@@ -714,7 +714,8 @@ function handleCatalogAction(event) {
     state.catalogLessons[state.view] = material.id;
     state.activeQuestion = null;
     render();
-    document.getElementById('lessonHeading')?.scrollIntoView?.({block:'start'});
+    // Keep the return control visible below the sticky header, but announce the lesson heading.
+    document.querySelector('.lesson-back')?.scrollIntoView?.({block:'start'});
     document.getElementById('lessonHeading')?.focus({preventScroll:true});
     return;
   }

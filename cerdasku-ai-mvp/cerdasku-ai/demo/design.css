@@ -248,7 +248,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .catalog-jump { display:flex; flex-wrap:wrap; gap:16px; margin:14px 2px; }.catalog-jump a { color:#514691; font-size:12px; font-weight:800; }
 .material-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.material-card { display:flex; flex-direction:column; align-items:flex-start; }.material-card .bank-summary { flex:1; }.material-card button { margin-top:4px; }
 .lesson-back { padding:10px 0; color:#514691; font-size:12px; font-weight:800; }.lesson-head { margin:8px 0 18px; }.lesson-head p.bank-source { margin-top:10px; }
-#lessonHeading, #lessonPractice, #bankMaterials { scroll-margin-top:90px; }
+.lesson-back, #lessonHeading, #lessonPractice, #bankMaterials { scroll-margin-top:90px; }
+.material-card button[data-bank-action="material"] { scroll-margin-top:90px; scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom)); }
 .lesson-content h2,.lesson-references h2 { font-size:18px; margin:8px 0 10px; }.lesson-content h3 { font-size:15px; margin:0 0 8px; }
 .lesson-content p, .lesson-content li { color:#414c5d; font-size:13px; line-height:1.7; }.lesson-content ul { margin:8px 0; padding-left:20px; }.lesson-kicker { color:#8a6b16; font-size:10px; letter-spacing:.8px; font-weight:900; }
 .lesson-section { padding:20px 0 2px; border-top:1px solid #eeedf0; margin-top:18px; }.lesson-section p { margin:7px 0; }

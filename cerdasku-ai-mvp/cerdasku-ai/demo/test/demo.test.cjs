@@ -1498,3 +1498,24 @@ test('English literacy comparison narrates Indonesian explanations and translate
   reviewSynth.utterances.at(-1).onend();
   assert.match(reviewSynth.utterances.at(-1).text, /B, penyaring baru/);
 });
+
+test('opening and returning from a lesson scrolls the actionable controls clear of fixed navigation', async t => {
+  const dom = await openDemo(t);
+  const doc = dom.window.document;
+  const scrolls = [];
+  dom.window.Element.prototype.scrollIntoView = function(options) { scrolls.push({ element:this, options }); };
+  click(dom, '#sideNav [data-view="osn"]');
+  click(dom, '[data-material-id="osn-materi-geometri"]');
+  const back = doc.querySelector('.lesson-back');
+  assert.equal(scrolls.at(-1).element, back);
+  assert.equal(scrolls.at(-1).options.block, 'start');
+  assert.equal(doc.activeElement.id, 'lessonHeading');
+  assert.equal(dom.window.getComputedStyle(back).getPropertyValue('scroll-margin-top'), '90px');
+  click(dom, '.lesson-back');
+  const opener = doc.querySelector('[data-material-id="osn-materi-geometri"]');
+  assert.equal(scrolls.at(-1).element, opener);
+  assert.equal(scrolls.at(-1).options.block, 'nearest');
+  assert.equal(doc.activeElement, opener);
+  assert.equal(dom.window.getComputedStyle(opener).getPropertyValue('scroll-margin-top'), '90px');
+  assert.match(dom.window.getComputedStyle(opener).getPropertyValue('scroll-margin-bottom'), /90px.*safe-area-inset-bottom/);
+});
