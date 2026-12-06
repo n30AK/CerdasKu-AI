@@ -28,7 +28,7 @@ Tautan **Studio admin** tersedia pada sidebar web (di ponsel: **Lainnya**), dan 
 
 ## Status peluncuran
 
-Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Penguatan akun/API dan penghapusan cache lokal tetap merupakan batas prototipe, bukan persetujuan rilis. Lihat [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) untuk gerbang keamanan, akun, privasi anak, review guru, perangkat dan distribusi. Pemulihan kata sandi memerlukan deployment callback HTTPS, pengaturan Auth/SMTP dan uji email nyata; penghapusan akun cloud mandiri belum tersedia.
+Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Penguatan akun/API dan penghapusan cache lokal tetap merupakan batas prototipe, bukan persetujuan rilis. Lihat [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) untuk urutan prioritas dan gerbang keamanan, akun, privasi anak, review guru, perangkat dan distribusi. Callback pemulihan telah terbit di GitHub Pages dan Site URL diatur, tetapi SMTP khusus dan uji email nyata masih diperlukan; penghapusan akun cloud mandiri belum tersedia. Migrasi pembatasan akses siswa baru tersedia lokal dan **belum diterapkan** pada database terhubung.
 
 ## Struktur workspace
 
@@ -36,7 +36,7 @@ Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Pengu
 cerdasku-ai/
 ├── README.md
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
-│   ├── index.html / design.css   # shell, panduan, navigasi dan identitas visual
+│   ├── index.html / app.js / design.css   # shell, navigasi, aksi dan identitas visual
 │   ├── assets/                    # ilustrasi orisinal buatan AI
 │   ├── progress.js
 │   ├── tutor-memory.js / tutor-speech.js / tutor-ui.js # memori lokal, suara, UI Nara
@@ -77,7 +77,7 @@ npm ci
 npm test
 ```
 
-Tes memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server simulasi, perbandingan dan callback TTS simulasi. CI membangun Android, menjalankan unit test dan menguji navigasi pada emulator; ini bukan uji perangkat fisik, TalkBack, atau suara nyata. Kebijakan RLS proyek juga diuji terpisah dalam transaksi yang dibatalkan; login email end-to-end masih perlu diuji.
+Tes web memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server simulasi, perbandingan dan callback TTS simulasi. Workflow yang diperbarui menambahkan pengujian isolasi SQL di PGlite (Node 22) dengan data fiktif; CI juga membangun Android, menjalankan unit test dan menguji navigasi pada emulator. Ini bukan uji Supabase HTTP nyata, perangkat fisik, TalkBack, atau suara nyata. Login email end-to-end masih perlu diuji.
 
 ## Setup dasar
 
@@ -87,7 +87,7 @@ Tes memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server
 3. Naikkan role guru/admin hanya melalui SQL Editor/backend tepercaya; **jangan menerima role dari form publik**.
 4. Lihat `supabase/README.md` dan `android/README.md` untuk keamanan serta konfigurasi klien.
 
-**Project yang diberikan sudah dipasangi migrasi dan data contoh** (lihat `supabase/README.md` dan `supabase/migrations/`). Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
+**Project yang diberikan sudah dipasangi tujuh migrasi awal dan data contoh**; migrasi pembatasan akses terbaru belum diterapkan (lihat `supabase/README.md` dan `supabase/migrations/`). Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
 
 ### 2) Android
 Buka folder `android/` di Android Studio (JDK 17, Android SDK 35) lalu jalankan aplikasi. Akun opsional menyinkronkan progres katalog contoh; sesi login disimpan hanya di memori. Android belum menampilkan jadwal ulang atau riwayat harian. Lihat panduan pengujian perangkat di `android/TESTING.md`.
@@ -109,7 +109,7 @@ Buka `http://localhost:8000/demo/`, masuk akun, dan aktifkan AI daring setelah m
 
 ### 4) GitHub
 
-CI menjalankan tes web, tes API dan build Android pada pull request; lihat `.github/workflows/demo-tests.yml` untuk rinciannya.
+Workflow pull request mencakup tes web, browser, API, build Android dan tes emulator; perubahan lokal menambahkan isolasi SQL simulasi. Lihat `.github/workflows/demo-tests.yml` untuk rinciannya. Gerbang metadata katalog untuk rilis dijalankan terpisah dan saat ini sengaja gagal karena konten masih draf.
 
 ## Rancangan multi-agent
 

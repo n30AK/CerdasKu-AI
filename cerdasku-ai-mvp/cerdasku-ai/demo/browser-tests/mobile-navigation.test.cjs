@@ -78,7 +78,17 @@ test('Jelajahi menu remains usable by touch on portrait and short landscape scre
         assert.equal(await page.$eval('#mobileMenu', node => node.hidden), true);
         assert.equal(await page.$eval('#mobileMore', node => node.classList.contains('active')), true);
         if (id === 'literacy') {
-          await page.tap('.literacy-spot .btn-primary');
+          // The featured action may start below the viewport or underneath the
+          // fixed bottom nav. Scroll as a user would, then verify the real hit.
+          const action = '.literacy-spot .btn-primary';
+          await page.$eval(action, node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+          const hittable = await page.$eval(action, node => {
+            const rect = node.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            return hit === node || node.contains(hit);
+          });
+          assert.ok(hittable, 'featured practice action must not be covered after scrolling');
+          await page.tap(action);
           assert.match(await page.$eval('#view', node => node.textContent), /Siswa yang tidur cukup/);
         }
       }

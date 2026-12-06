@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js', 'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js', 'studio-feed.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js', 'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js', 'studio-feed.js', 'app.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -79,8 +79,44 @@ function savedProgress(dom) {
   return JSON.parse(dom.window.localStorage.getItem(P.STORAGE_KEY));
 }
 
+test('student shell and rendered views do not depend on inline script or handler attributes', async t => {
+  const dom = await openDemo(t), doc = dom.window.document;
+  const csp = doc.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+  const scriptPolicy = csp.split(';').map(value => value.trim()).find(value => value.startsWith('script-src '));
+  assert.equal(scriptPolicy, "script-src 'self'");
+  for (const script of doc.querySelectorAll('script')) {
+    assert.ok(script.getAttribute('src'), 'all script tags use same-origin files');
+    assert.equal(new URL(script.getAttribute('src'), doc.location.href).origin, doc.location.origin);
+    assert.equal(script.textContent.trim(), '', 'no script body may rely on unsafe-inline');
+  }
+  const assertNoHandlers = () => {
+    for (const element of doc.querySelectorAll('*')) {
+      for (const attribute of element.attributes) {
+        assert.doesNotMatch(attribute.name, /^on/i, `inline handler on ${element.tagName}`);
+      }
+    }
+  };
+  assertNoHandlers();
+  for (const button of [...doc.querySelectorAll('#sideNav button[data-view]')]) {
+    button.click();
+    assertNoHandlers();
+  }
+});
+
+test('prototype notice remains visible across navigation and account signup is labeled for testing', async t => {
+  const dom = await openDemo(t), doc = dom.window.document;
+  const notice = doc.querySelector('.prototype-notice');
+  assert.equal(notice.getAttribute('role'), 'note');
+  assert.match(notice.textContent, /Belum untuk siswa sungguhan/);
+  click(dom, '#sideNav [data-view="account"]');
+  assert.equal(doc.querySelector('.prototype-notice'), notice);
+  assert.match(doc.querySelector('#view').textContent, /akun uji tim, bukan akun atau data siswa sungguhan/);
+  click(dom, '[data-action="switch-account-mode"]');
+  assert.match(doc.querySelector('#view').textContent, /akun uji tim/);
+});
+
 test('short-practice question IDs stay shared across web and Android', () => {
-  const shortList = html.match(/const questions\s*=\s*\[([\s\S]*?)\];/);
+  const shortList = scripts['app.js'].toString('utf8').match(/const questions\s*=\s*\[([\s\S]*?)\];/);
   assert.ok(shortList, 'web short-practice list exists');
   const webIds = [...shortList[1].matchAll(/\bid:'([a-z0-9-]+)'/g)].map(match => match[1]);
   const kotlin = fs.readFileSync(path.join(__dirname, '../../android/app/src/main/java/id/cerdasku/data/DemoQuestions.kt'), 'utf8');
@@ -1572,12 +1608,12 @@ test('logout with local deletion confirms scope, clears only this account, and l
   for (let i=0;i<20 && doc.querySelector('.account-actions .btn-primary')?.disabled;i++) await new Promise(r=>setTimeout(r,5));
   let warning = '';
   dom.window.confirm = message => { warning = message; return false; };
-  click(dom, '[onclick="signOutAccount(true)"]');
+  click(dom, '[data-action="sign-out-clear"]');
   assert.match(warning, /akan hilang jika belum terkirim/);
   assert.match(warning, /cloud.*tidak dihapus/);
-  assert.ok(doc.querySelector('[onclick="signOutAccount(true)"]'), 'cancel keeps the session');
+  assert.ok(doc.querySelector('[data-action="sign-out-clear"]'), 'cancel keeps the session');
   dom.window.confirm = () => true;
-  click(dom, '[onclick="signOutAccount(true)"]');
+  click(dom, '[data-action="sign-out-clear"]');
   for (let i=0;i<20 && !doc.querySelector('#accountForm');i++) await new Promise(r=>setTimeout(r,5));
   assert.equal(dom.window.localStorage.getItem(key(id)), null);
   assert.equal(dom.window.localStorage.getItem(`cerdasku-nara-v1:account:${id}`), null);

@@ -62,6 +62,22 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
 
+  database-security:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cerdasku-ai-mvp/cerdasku-ai/supabase/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cerdasku-ai-mvp/cerdasku-ai/supabase/tests/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Exercise migrations and RLS on disposable PostgreSQL
+        run: npm test
+
   ai-api:
     runs-on: ubuntu-latest
     defaults:

@@ -94,11 +94,11 @@ class SecurityHeadersMiddleware:
                 if path.startswith("/api/"):
                     headers["Cache-Control"] = "private, no-store"
                 if path == "/demo" or path.startswith("/demo/"):
-                    # Inline handlers still exist, so this CSP is partial defense,
-                    # not protection against every XSS. No frame-ancestors rule:
-                    # the local preview intentionally embeds the demo in an iframe.
+                    # Scripts and handlers live in same-origin files, but inline
+                    # styles remain. This is defense in depth, not an XSS audit.
+                    # The local preview intentionally embeds the demo in an iframe.
                     headers["Content-Security-Policy"] = (
-                        "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+                        "default-src 'self'; script-src 'self'; "
                         "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
                         "media-src 'self' blob:; connect-src 'self' https://*.supabase.co; "
                         "object-src 'none'; base-uri 'none'; form-action 'self'"

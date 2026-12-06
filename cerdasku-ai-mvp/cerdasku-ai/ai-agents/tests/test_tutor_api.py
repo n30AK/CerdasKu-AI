@@ -83,7 +83,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.client.post("/api/ask", json={"question": "halo"})).status_code, 401)
 
     async def test_private_response_headers_and_public_static_allowlist(self):
-        for url in ("/demo/", "/demo/index.html", "/demo/design.css", "/demo/manifest.webmanifest", "/demo/assets/icons/icon-96.png"):
+        for url in ("/demo/", "/demo/index.html", "/demo/app.js", "/demo/design.css", "/demo/manifest.webmanifest", "/demo/assets/icons/icon-96.png"):
             response = await self.client.get(url)
             self.assertEqual(response.status_code, 200, url)
             self.assertEqual(response.headers["x-content-type-options"], "nosniff")
@@ -91,6 +91,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             csp = response.headers["content-security-policy"]
             self.assertIn("object-src 'none'", csp)
             self.assertIn("connect-src 'self' https://*.supabase.co", csp)
+            script_directive = next(part for part in csp.split(';') if part.strip().startswith('script-src '))
+            self.assertEqual(script_directive.strip(), "script-src 'self'")
             self.assertNotIn("frame-ancestors", csp, "local preview must remain embeddable")
         for url in ("/demo/test/demo.test.cjs", "/demo/scripts/generate-bank.cjs", "/demo/package-lock.json",
                     "/demo/node_modules/jsdom/package.json", "/demo/.env", "/demo/assets/.env.png"):
