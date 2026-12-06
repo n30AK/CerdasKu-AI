@@ -291,3 +291,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .trick-library-card small { color:#69717e; font-size:11px; }
 .trick-library-card button { margin-top:auto; }
 @media(max-width:520px) { .trick-filter button { width:100%; }.practice-bank-links button { flex:1 1 auto; } }
+
+/* Make the expanded reading catalogue reachable before the featured card. */
+.reading-jump { display:inline-flex; margin-top:12px; min-height:42px; align-items:center; text-decoration:none; }

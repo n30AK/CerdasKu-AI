@@ -323,8 +323,9 @@ fun ExamCatalogScreen(
                 item.lesson.sections.flatMap { listOf(it.title) + it.paragraphs }).any { it.contains(search, ignoreCase = true) })
     }
     val curricula = catalog.curricula.filter { it.collection == collection }
-    // Header, notice, curriculum cards, search, filters, material title, then cards/empty state.
-    val questionHeadingIndex = 2 + curricula.size + 2 + 1 + maxOf(1, filteredMaterials.size) + if (reading && onFeaturedPractice != null) 1 else 0
+    // Header, optional feature, notice, curriculum cards, search and filters precede the material heading.
+    val materialHeadingIndex = 2 + curricula.size + 2 + if (reading && onFeaturedPractice != null) 1 else 0
+    val questionHeadingIndex = materialHeadingIndex + 1 + maxOf(1, filteredMaterials.size)
     val hasLicensed = allQuestions.any { it.source.kind == "licensed" }
 
     LazyColumn(
@@ -337,6 +338,9 @@ fun ExamCatalogScreen(
                 Text(if (reading) "BACA SINGKAT · PAHAM LEBIH DALAM" else if (school) "BELAJAR BERDASARKAN KELAS" else if (osn) "OLIMPIADE SAINS NASIONAL" else "PERSIAPAN SELEKSI MASUK PTN", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
                 Text(if (reading) "Ruang literasi" else if (school) "Materi & latihan kelas X, XI & XII" else if (osn) "Materi & soal OSN" else "Persiapan PTN: SNBT & mapel", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                 Text(if (reading) "${catalog.materials.count { it.collection == "literacy" }} bacaan contoh · cari topik, baca konsep, lalu coba latihan." else "Pelajari konsep, coba soal terkait, lalu buka pembahasan dan strategi.", color = CatalogMuted, fontSize = 12.sp)
+                if (reading) TextButton(onClick = { scope.launch { listState.animateScrollToItem(materialHeadingIndex) } }) {
+                    Text("Jelajahi bacaan ↓", color = CatalogPurple, fontWeight = FontWeight.Bold)
+                }
             }
         }
         if (reading && onFeaturedPractice != null) item(key = "literacy-featured") {

@@ -78,6 +78,8 @@ class ExploreNavigationTest {
     fun readingLibrarySearchOpensAnAnswerableLinkedQuestionAndItsTrick() {
         openMenu()
         choose("Baca")
+        compose.onNodeWithText("Jelajahi bacaan ↓").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Jelajahi bacaan").assertIsDisplayed()
         compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("catalog-search"))
         compose.onNodeWithTag("catalog-search").performTextInput("kata sandi unik")
         compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("material-bacaan-materi-kata-sandi"))

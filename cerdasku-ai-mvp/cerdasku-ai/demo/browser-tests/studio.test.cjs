@@ -237,6 +237,8 @@ test('reading, linked practice, searchable tricks and Studio access work on desk
       assert.match(await page.$eval('#bankMaterials', node=>node.textContent), /50 bacaan/);
       assert.equal(await page.$$eval('.material-card', nodes=>nodes.length), 12);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true, `reading ${JSON.stringify(viewport)}`);
+      await page.click('.reading-jump');
+      await page.waitForFunction(() => { const r = document.querySelector('#bankMaterials').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
       await page.click('.bank-search input');
       await page.type('.bank-search input', 'kata sandi unik');
       await page.click('.bank-search button');
