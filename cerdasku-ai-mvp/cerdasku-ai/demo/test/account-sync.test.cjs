@@ -133,6 +133,27 @@ test('refreshes session without retaining password; pagination and server errors
   assert.equal(signUp.signedIn,false); assert.equal(c.view().signedIn,false);
 });
 
+test('parallel login or signup requests cannot silently switch accounts', async () => {
+  const s = server();
+  const originalFetch = s.fetch;
+  let release, entered;
+  const blocked = new Promise(resolve => { release = resolve; });
+  const reached = new Promise(resolve => { entered = resolve; });
+  s.fetch = async (url, options) => {
+    if (new URL(url).pathname.endsWith('/token')) { entered(); await blocked; }
+    return originalFetch(url, options);
+  };
+  const { c } = client(s);
+  const first = c.signIn('a@example.test', 'pass');
+  await reached;
+  await assert.rejects(c.signIn('b@example.test', 'pass'), /sebelumnya masih berlangsung/);
+  await assert.rejects(c.signUp('b@example.test', 'pass'), /sebelumnya masih berlangsung/);
+  release();
+  await first;
+  assert.equal(c.view().userId, A);
+  assert.equal(s.requests.filter(request => request.path.endsWith('/token')).length, 1);
+});
+
 test('a failed local write stays in memory, warns, and can still be uploaded', async () => {
   const s=server(), storage=new Storage(), {c}=client(s,storage);
   await c.signIn('a@example.test','pass');

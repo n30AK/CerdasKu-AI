@@ -62,7 +62,11 @@ fun PracticeAccountScreen(
     )
     if (confirmLogout) AlertDialog(
         onDismissRequest = { confirmLogout = false }, title = { Text("Keluar dari akun?") },
-        text = { Text("${account.pending} perubahan menunggu sinkronisasi. Cache tetap tersimpan terpisah di perangkat untuk akun ini; masuk kembali untuk mencoba lagi.") },
+        text = {
+            val cacheNote = if (account.durable) "Cache tetap tersimpan terpisah di perangkat untuk akun ini; masuk kembali untuk mencoba lagi."
+                else "Perubahan mungkin hanya tersimpan di memori aplikasi. Jangan tutup aplikasi; masuk kembali untuk mencoba lagi."
+            Text("${account.pending} perubahan menunggu sinkronisasi. $cacheNote")
+        },
         confirmButton = { TextButton(onClick = { confirmLogout = false; onSignOut() }) { Text("Keluar") } },
         dismissButton = { TextButton(onClick = { confirmLogout = false }) { Text("Batal") } },
     )

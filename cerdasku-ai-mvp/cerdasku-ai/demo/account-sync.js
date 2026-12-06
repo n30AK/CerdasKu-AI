@@ -20,7 +20,7 @@
     const memory = new Map();
     const validConfig = /^https:\/\/[^/]+$/.test(config?.url || '') &&
       /^sb_publishable_[A-Za-z0-9_-]+$/.test(config?.publishableKey || '');
-    let session = null, inFlight = null, pulled = false, resyncRequested = false, status = 'Mode tamu di perangkat ini.';
+    let session = null, inFlight = null, pulled = false, resyncRequested = false, authenticating = false, status = 'Mode tamu di perangkat ini.';
     let durable = !!storage;
 
     function key(userId, id) { return `${PREFIX}${userId.toLowerCase()}:${id.toLowerCase()}`; }
@@ -187,22 +187,32 @@
 
     async function signIn(email, password) {
       if (session) throw new Error('Keluar dari akun saat ini sebelum masuk akun lain.');
-      const data = await request('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email.trim(), password } });
-      session = parseSession(data); pulled = false; saveSession();
+      if (authenticating) throw new Error('Permintaan akun sebelumnya masih berlangsung.');
+      authenticating = true;
+      try {
+        const data = await request('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email.trim(), password } });
+        session = parseSession(data); pulled = false; saveSession();
+      } finally { authenticating = false; }
       setStatus('Berhasil masuk. Menyelaraskan progres…');
       await sync();
       return view();
     }
     async function signUp(email, password) {
       if (session) throw new Error('Keluar dari akun saat ini sebelum mendaftar akun lain.');
-      const data = await request('/auth/v1/signup', { method: 'POST', body: { email: email.trim(), password } });
-      if (data?.access_token && data?.refresh_token) {
-        session = parseSession(data); pulled = false; saveSession();
+      if (authenticating) throw new Error('Permintaan akun sebelumnya masih berlangsung.');
+      let signedIn = false;
+      authenticating = true;
+      try {
+        const data = await request('/auth/v1/signup', { method: 'POST', body: { email: email.trim(), password } });
+        if (data?.access_token && data?.refresh_token) {
+          session = parseSession(data); pulled = false; saveSession(); signedIn = true;
+        }
+      } finally { authenticating = false; }
+      if (signedIn) {
         setStatus('Akun dibuat. Menyelaraskan progres…');
         await sync();
-        return { signedIn: true };
       }
-      return { signedIn: false };
+      return { signedIn };
     }
     async function signOut() {
       const previous = session;

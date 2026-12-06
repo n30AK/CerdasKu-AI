@@ -97,3 +97,10 @@ jobs:
                   assert apk.getinfo(f'assets/{name}').compress_type == ZIP_STORED, f'{name} must support openFd'
           print(f"APK contains the shared catalogue, manifest, silent test fixture, and {len(manifest['recordings'])} uncompressed narration files.")
           PY
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: cerdasku-android-debug
+          path: cerdasku-ai-mvp/cerdasku-ai/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

@@ -105,6 +105,9 @@ const state = {
   catalogAnswers: Object.create(null),
   chat: [{role:'ai',text:'Hai! Aku Nara 🦉 Mau belajar apa hari ini? Kirim soal atau bilang bagian mana yang bikin bingung. Kita pecahkan bareng, pelan-pelan.'}]
 };
+// Keep the guest snapshot independently of the active account. If browser storage
+// is blocked or full, it must survive login/logout for the lifetime of this tab.
+let guestProgress = state.progress, guestStorageAvailable = state.storageAvailable;
 let accountView = null;
 function accountChanged(info) {
   const hadAccount = accountView?.signedIn;
@@ -113,11 +116,15 @@ function accountChanged(info) {
     state.progress = info.progress;
     state.storageAvailable = info.durable;
   } else if (hadAccount) {
-    state.progress = progress.load(storage, questionIds, practiceIds);
-    state.storageAvailable = !!storage;
+    state.progress = guestProgress;
+    state.storageAvailable = guestStorageAvailable;
+  }
+  if (hadAccount !== undefined && hadAccount !== info.signedIn) {
+    // Choices belong to the previous view of progress, not the new identity.
     state.catalogAnswers = Object.create(null);
     state.selected = -1; state.checked = false; state.activeQuestion = null;
     state.reviewMode = false; state.reviewBankId = null;
+    state.xpEarned = 0; state.reviewDate = null;
   }
   if (document.getElementById('view')?.children.length) {
     if (['account','progress'].includes(state.view)) render(); else syncNav();
@@ -148,7 +155,11 @@ function todayKey() { return progress.dateKey(new Date()); }
 function stats() { return progress.summary(state.progress, todayKey()); }
 function queue() { return progress.reviewQueue(state.progress, questionIds, todayKey()); }
 function saveProgress() {
-  if (!accountView.signedIn) state.storageAvailable = progress.save(storage, state.progress);
+  if (!accountView.signedIn) {
+    guestProgress = state.progress;
+    guestStorageAvailable = progress.save(storage, guestProgress);
+    state.storageAvailable = guestStorageAvailable;
+  }
   return state.storageAvailable;
 }
 function storageMessage() {
@@ -502,8 +513,8 @@ function resetProgress() {
   if (accountView.signedIn) { toast('Keluar dulu untuk menghapus progres tamu. Progres akun tidak dihapus.'); return; }
   if (!window.confirm('Hapus progres latihan lokal di browser ini? Tindakan ini tidak bisa dibatalkan.')) return;
   const result = progress.reset(storage);
-  state.progress = result.progress;
-  state.storageAvailable = result.saved;
+  state.progress = guestProgress = result.progress;
+  state.storageAvailable = guestStorageAvailable = result.saved;
   state.index = 0;
   state.selected = -1;
   state.checked = false;
@@ -611,8 +622,7 @@ function handleCatalogAction(event) {
 }
 function renderAccount() {
   const info = accountView;
-  const guest = progress.load(storage, questionIds, practiceIds);
-  const guestTotals = progress.summary(guest, todayKey());
+  const guestTotals = progress.summary(guestProgress, todayKey());
   const status = `<p class="account-status" id="accountStatus" role="status">${esc(info.status)}</p>`;
   const intro = `<div class="page-head"><div><div class="eyebrow">AKUN OPSIONAL</div><h1>Akun &amp; sinkronisasi</h1><p>Belajar sebagai tamu tetap bisa. Akun menyelaraskan progres contoh, bukan nilai resmi.</p></div></div>`;
   if (!info.signedIn) {
@@ -650,11 +660,14 @@ async function submitAccount(event) {
 async function syncAccount() { await account.sync(); }
 async function importGuestProgress() {
   if (!window.confirm('Impor ringkasan progres tamu ke akun ini? Impor hanya dapat dilakukan sekali per akun; data tamu asli tetap ada.')) return;
-  try { account.importGuest(progress.load(storage, questionIds, practiceIds)); await account.sync(); }
+  try { account.importGuest(guestProgress); await account.sync(); }
   catch (error) { toast(error.message); }
 }
 async function signOutAccount() {
-  if (accountView.pending && !window.confirm(`${accountView.pending} perubahan belum tersinkron. Keluar tetap menyimpannya di browser untuk akun ini; masuk kembali untuk mencoba lagi. Lanjutkan?`)) return;
+  const cacheNote = accountView.durable
+    ? 'Perubahan tetap tersimpan di browser untuk akun ini; masuk kembali untuk mencoba lagi.'
+    : 'Perubahan mungkin hanya tersimpan di memori tab ini. Jangan tutup tab; masuk kembali untuk mencoba lagi.';
+  if (accountView.pending && !window.confirm(`${accountView.pending} perubahan belum tersinkron. ${cacheNote} Lanjutkan?`)) return;
   const revoked = await account.signOut();
   toast(revoked ? 'Akun telah keluar di perangkat ini.' : 'Keluar lokal berhasil, tetapi sesi server belum berhasil dicabut.');
 }

@@ -21,6 +21,7 @@ import java.util.UUID
 /** Account event cache contains no tokens or selected answers. Backup is disabled in the manifest. */
 data class PracticeAccountState(
     val signedIn: Boolean = false,
+    val userId: String? = null,
     val email: String = "",
     val progress: SessionProgress = SessionProgress(),
     val pending: Int = 0,
@@ -140,7 +141,7 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         val list = entries(active.userId)
         val imported = list.any { it.row.optString("kind") == "import" }
         state = PracticeAccountState(
-            signedIn = true, email = active.email, progress = aggregate(list), pending = list.count { !it.synced },
+            signedIn = true, userId = active.userId, email = active.email, progress = aggregate(list), pending = list.count { !it.synced },
             imported = imported, canImport = pulled && !imported, durable = durable,
             busy = busy, syncing = syncing, status = message,
         )

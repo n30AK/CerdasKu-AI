@@ -45,6 +45,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -109,10 +110,19 @@ private fun CerdasKuApp() {
     val recordAttempt: (String, Boolean) -> Unit = { id, correct ->
         if (accountModel.state.signedIn) accountModel.record(id, correct) else guestSession = guestSession.record(id, correct)
     }
-    // If the process is recreated, a missing context is safer than showing an unrelated trick.
+    // Never carry a guest's or another account's selected answers into a new identity.
+    // A fresh tab holder also drops the previous identity's saved catalogue selections.
     var activeTrick by remember { mutableStateOf<QuestionTrick?>(null) }
-    val tabState = rememberSaveableStateHolder()
+    val progressScope = account.userId ?: "guest"
+    var previousScope by rememberSaveable { mutableStateOf(progressScope) }
+    val tabState = key(progressScope) { rememberSaveableStateHolder() }
     val audio = rememberHumanAudioController()
+    LaunchedEffect(progressScope) {
+        if (previousScope != progressScope) {
+            picked = -1; checked = false; activeTrick = null
+            previousScope = progressScope
+        }
+    }
     LaunchedEffect(selectedTab) { audio.stop() }
     val question = sampleQuestions[questionIndex % sampleQuestions.size]
     val selectCatalogQuestion: (QuestionTrick) -> Unit = { activeTrick = it }

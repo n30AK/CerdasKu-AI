@@ -7,8 +7,8 @@ The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and ins
 ## Build and install
 
 1. Install JDK 17, Android SDK 35 and Gradle 8.9, or open the project in Android Studio. Set `sdk.dir` in `local.properties`.
-2. In `android/`, run `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`.
-3. Start an Android emulator or attach a device with debugging enabled. Confirm `adb devices` lists it as `device`, then install `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+2. In `android/`, run `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`. Alternatively, download the `cerdasku-android-debug` artifact from a successful GitHub Actions run (retained for seven days). This is a debug build, not a signed release.
+3. Start an Android emulator or attach a device with debugging enabled. Confirm `adb devices` lists it as `device`, then install `adb install -r app/build/outputs/apk/debug/app-debug.apk` (or the extracted artifact path).
 4. Before signup tests, configure a real HTTPS site URL, permitted redirects, and SMTP for the Supabase project. Use two separate test accounts and test data only. Never put passwords/tokens in shell history, logs, screenshots or bug reports.
 
 ## Checklist
@@ -17,7 +17,7 @@ The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and ins
 |---|---|
 | Navigation/layout | Try 320 dp and a larger phone, rotation, large font and TalkBack. Open all banks, filters, a material, two-column comparison, Progres and Akun. No clipped controls; accessible names and selected filters are clear. |
 | Guest | Answer a short question and a bank question. Counts and XP reflect actual attempts; no data is uploaded before login. Kill/reopen: guest session is not promised to persist. |
-| Account separation | Log into account A, answer, sync, log out, then log into account B. B must not see A's cache or events; A's guest history is not imported automatically. |
+| Account separation | Answer as guest, then log into A; the guest's selected/checked answers must not appear as A's. Answer as A, sync, log out, and log into B. B must not see A's selections, cache or events; guest history is not imported automatically. |
 | Explicit import | After initial sync, import guest data once, confirm it remains in the guest session and appears once in A. Repeat login/retry and verify no duplication; imported Android guest counts have no invented dates. |
 | Offline/retry | While signed in, disable network, answer twice, confirm pending status; restore network and/or press sync. Re-login A and verify both events appear exactly once. Sign out while offline and note server revocation may not have succeeded. |
 | Cross-device | Sign into A on web and Android, answer independently while offline, then sync both twice. Verify totals merge, XP is once per question, and web review dates follow recorded device dates. Test different clocks/time zones and document differences. |

@@ -1235,6 +1235,39 @@ test('account UI uses real auth calls, keeps guest separate, and imports only on
   await new Promise(r=>setTimeout(r,20)); // allow the logout request and its feedback to settle
 });
 
+test('guest practice held only in memory survives sign-in, explicit import, and sign-out in the same tab', async t => {
+  const id = 'a1000000-0000-4000-8000-000000000002', rows = new Map();
+  const res = (status, data) => ({ ok:status >= 200 && status < 300, status, text:async () => data == null ? '' : JSON.stringify(data) });
+  const fetch = async (url, options = {}) => {
+    const path = new URL(url);
+    if (path.pathname.endsWith('/token')) return res(200, { access_token:'test-token', refresh_token:'test-refresh', expires_in:3600, user:{ id, email:'learner@example.test' } });
+    if (path.pathname.endsWith('/logout')) return res(204, null);
+    if (options.method === 'POST') { for (const row of JSON.parse(options.body)) if (!rows.has(row.event_id)) rows.set(row.event_id, row); return res(201, null); }
+    return res(200, [...rows.values()].sort((a,b) => a.event_id.localeCompare(b.event_id)));
+  };
+  const dom = await openDemo(t, { blockedStorage:true, setupFetch:fetch });
+  const doc = dom.window.document;
+  click(dom, '#sideNav [data-view="practice"]'); click(dom, '.option:nth-child(2)'); click(dom, '.quiz-actions .btn-primary');
+  assert.equal(doc.querySelector('#xpCount').textContent, '10');
+  click(dom, '#sideNav [data-view="account"]');
+  assert.match(doc.querySelector('.account-benefits').textContent, /1 jawaban/);
+  doc.querySelector('#accountEmail').value = 'learner@example.test'; doc.querySelector('#accountPassword').value = 'test-password';
+  doc.querySelector('#accountForm').dispatchEvent(new dom.window.Event('submit', { bubbles:true, cancelable:true }));
+  for (let i = 0; i < 30 && !doc.querySelector('.account-benefits button:not([disabled])'); i++) await new Promise(r => setTimeout(r, 5));
+  assert.match(doc.querySelector('.account-benefits').textContent, /1 jawaban/);
+  assert.equal(rows.size, 0, 'guest history is not silently imported');
+  click(dom, '#sideNav [data-view="practice"]');
+  assert.equal(doc.querySelector('.quiz-card .option:nth-child(2)').disabled, false, 'a guest answer is not shown as the account answer');
+  click(dom, '#sideNav [data-view="account"]'); click(dom, '.account-benefits button');
+  for (let i = 0; i < 30 && rows.size === 0; i++) await new Promise(r => setTimeout(r, 5));
+  assert.equal(rows.size, 1);
+  assert.equal([...rows.values()][0].payload.questions['math-quadratic'].correct, 1);
+  click(dom, '.account-actions .btn-outline');
+  for (let i = 0; i < 30 && !doc.querySelector('#accountForm'); i++) await new Promise(r => setTimeout(r, 5));
+  assert.equal(doc.querySelector('#xpCount').textContent, '10', 'guest progress returns after logout');
+  await new Promise(r => setTimeout(r, 20));
+});
+
 test('new detailed linear derivation uses its authored Indonesian TTS and keeps both methods visible', async t => {
   const synth=fakeSpeech(); const dom=await openDemo(t,{setupSpeech:window=>synth.install(window)});
   click(dom,'#sideNav [data-view="sma"]');
