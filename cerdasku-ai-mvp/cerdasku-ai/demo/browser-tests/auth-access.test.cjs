@@ -87,3 +87,27 @@ test('recovery page honors its CSP, clears secrets from the URL and updates only
     assert.deepEqual(errors,[]);
   } finally { if (browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 });
+
+test('static callback refuses framed recovery before contacting Auth',async()=>{
+  const server=await serve(); let browser;
+  try {
+    browser=await browserStart();
+    const page=await browser.newPage(), calls=[];
+    await page.setRequestInterception(true);
+    page.on('request',request=>{
+      if (request.url().startsWith('https://fjofliedfngkipqotbhn.supabase.co/auth/v1/')) {
+        calls.push(request.url()); request.abort();
+      } else request.continue();
+    });
+    const origin=`http://127.0.0.1:${server.address().port}`;
+    await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
+    await page.evaluate(src=>{
+      const frame=document.createElement('iframe'); frame.src=src; document.body.appendChild(frame);
+    },`${origin}${prefix}demo/auth-callback.html#access_token=head.payload.signature&type=recovery`);
+    await page.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.querySelector('#title')?.textContent.includes('Buka tautan di browser'));
+    assert.deepEqual(calls,[]);
+    const frame=page.frames().find(f=>f.url().includes('auth-callback.html'));
+    assert.ok(frame); assert.equal(await frame.$eval('#recoveryForm',f=>f.hidden),true);
+    assert.equal(await frame.evaluate(()=>location.hash),'');
+  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});

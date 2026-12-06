@@ -11,14 +11,23 @@
 
   // Erase the fragment before making any requests, and never persist tokens or
   // passwords. Query parameters are not used by this implicit-flow callback.
-  const fragment = new URLSearchParams(location.hash.slice(1));
+  let fragment = new URLSearchParams(location.hash.slice(1));
   const accessValues = fragment.getAll('access_token');
   const types = fragment.getAll('type');
   const receivedError = fragment.has('error') || fragment.has('error_code');
+  // The refresh token is never used; release the parsed fragment immediately.
+  fragment = null;
   try { history.replaceState(null, '', location.pathname); }
   catch (_) {
     title.textContent = 'Tautan tidak dapat dibuka dengan aman';
     status.textContent = 'Buka tautan dari email di browser biasa, bukan pratinjau atau aplikasi lain.';
+    return;
+  }
+  // Static hosts may not offer a frame-ancestors header. Refuse to process a
+  // token inside a frame as an additional, best-effort clickjacking safeguard.
+  if (window.top !== window.self) {
+    title.textContent = 'Buka tautan di browser';
+    status.textContent = 'Halaman akun tidak dapat digunakan di dalam bingkai aplikasi lain.';
     return;
   }
 
