@@ -8,6 +8,8 @@ import id.cerdasku.ui.audioDurationMatches
 import id.cerdasku.ui.stageAtPosition
 import id.cerdasku.ui.stageForCue
 import id.cerdasku.ui.stages
+import id.cerdasku.ui.hasDetailedExplanation
+import id.cerdasku.ui.speechSegments
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -86,10 +88,47 @@ class SolutionComparisonTest {
     }
 
     @Test
+    fun authoredSpeechIsSequencedAgainstTheActualLinkedStagesAndCondition() {
+        val math = sampleQuestions.single { it.id == "math-quadratic" }.asTrick().asComparison()
+        assertTrue(math.hasDetailedExplanation())
+        val segments = math.speechSegments()
+        assertEquals(4, segments.size)
+        assertEquals(listOf(4, 5, 6, 7), segments.map { it.stageIndex })
+        assertTrue(segments[0].text.contains("dikurangi dua"))
+        assertTrue(segments[1].text.contains("negatif b dibagi a"))
+        assertTrue(segments[2].text.contains("akar-akarnya adalah dua dan tiga"))
+        assertTrue(segments.last().text.contains("Batas berlaku"))
+        assertTrue(segments.last().text.contains("2 dan 3"))
+        val withSpokenCondition = math.copy(conditionSpeech = "Koefisien utama a harus tidak nol.")
+        assertTrue(withSpokenCondition.speechSegments().last().text.contains("a harus tidak nol"))
+        assertTrue(withSpokenCondition.speechSegments().last().text.contains("2 dan 3"))
+        segments.dropLast(1).forEach { assertTrue(math.stages()[it.stageIndex].linked) }
+
+        val physics = sampleQuestions.single { it.id == "physics-fall" }.asTrick().asComparison()
+        assertFalse(physics.hasDetailedExplanation())
+        assertTrue(physics.speechSegments()[0].text.contains("Menyusun ulang"))
+        assertEquals(physics.stages().lastIndex, physics.speechSegments().last().stageIndex)
+    }
+
+    @Test
+    fun malformedOrUnwrittenSpeechDoesNotPretendToBeACompleteDerivation() {
+        val math = sampleQuestions.single { it.id == "math-quadratic" }.asTrick().asComparison()
+        val missingSpeech = math.copy(links = math.links.mapIndexed { index, link -> if (index == 0) link.copy(speech = null) else link })
+        assertFalse(missingSpeech.hasDetailedExplanation())
+        assertTrue(missingSpeech.speechSegments()[0].text.contains(missingSpeech.links[0].why))
+        val invalid = math.copy(links = listOf(ComparisonLink(listOf(99), listOf(0), "How", "Why", "Speech")))
+        assertFalse(invalid.hasDetailedExplanation())
+        assertTrue(invalid.speechSegments().isEmpty())
+        val absent = math.copy(links = emptyList())
+        assertTrue(absent.speechSegments().isEmpty())
+    }
+
+    @Test
     fun changingQuestionsCarriesTheCorrectComparisonAndRecordingKey() {
         val math = sampleQuestions.single { it.subject == "Matematika" }.asTrick().asComparison()
         val biology = sampleQuestions.single { it.subject == "Biologi" }.asTrick().asComparison()
-        assertTrue(math.stages().single { it.linked }.body.contains("faktor"))
+        assertEquals(3, math.stages().count { it.linked })
+        assertTrue(math.stages().first { it.linked }.body.contains("faktor"))
         assertTrue(biology.stages().single { it.linked }.body.contains("Punnett"))
         assertFalse(biology.stages().single { it.linked }.body.contains("faktorisasi"))
         assertTrue(math.id != biology.id)

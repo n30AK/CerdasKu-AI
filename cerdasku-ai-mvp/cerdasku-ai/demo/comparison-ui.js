@@ -1,4 +1,4 @@
-/* Relationships and timed cues are authored for the exact item; never synthesize speech. */
+/* Relationships, spoken scripts and optional recording cues belong to the exact item. */
 (function (root) {
   'use strict';
 
@@ -11,6 +11,28 @@
   const audioPath = /^human-audio\/[a-z0-9][a-z0-9._-]{0,100}\.(?:mp3|wav|ogg|m4a|aac|flac)$/i;
   const recordingKey = (id, side) => JSON.stringify([id, side]);
   const reducedMotion = () => !!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let speechSession = null;
+
+  // Do not silently substitute an English voice for an unavailable Indonesian one.
+  function speechSupported() {
+    return typeof root.SpeechSynthesisUtterance === 'function' && !!root.speechSynthesis &&
+      ['getVoices', 'speak', 'pause', 'resume', 'cancel'].every(key => typeof root.speechSynthesis[key] === 'function');
+  }
+  function indonesianVoice() {
+    if (!speechSupported()) return null;
+    try {
+      const voices = root.speechSynthesis.getVoices().filter(voice => /^(id|in)(-|$)/i.test(voice.lang || ''));
+      return voices.find(voice => voice.localService) || voices[0] || null;
+    } catch (_) { return null; }
+  }
+  function initialSpeechStatus(links) {
+    if (!links.length) return 'Hubungan khusus belum tersedia, jadi belum ada narasi asal trik untuk dibacakan.';
+    if (!speechSupported()) return 'Browser ini belum mendukung text-to-speech. Penjelasan teks tetap tersedia.';
+    if (!indonesianVoice()) return 'Suara Bahasa Indonesia belum tersedia. Aktifkan atau pasang suara Indonesia di perangkat/browser, lalu coba lagi.';
+    return 'Siap dibacakan dengan suara sintetis Bahasa Indonesia.';
+  }
+  const spokenLink = link => typeof link.speech === 'string' && link.speech.trim() && link.speech.length <= 2000
+    ? link.speech.trim() : `${link.how} ${link.why}`;
 
   function validLinks(item, general, quick) {
     const validIndices = (list, steps) => Array.isArray(list) && list.length > 0
@@ -81,21 +103,36 @@
     return `<div class="compare-audio"><div class="compare-audio-top"><label class="compare-upload">Pilih rekaman ${label}<input type="file" accept="audio/*" data-human-audio="${side}" data-question-id="${esc(item.id)}" aria-label="Pilih rekaman manusia untuk cara ${label}"></label><button type="button" class="compare-remove" data-audio-remove="${side}" data-question-id="${esc(item.id)}" ${local ? '' : 'hidden'}>Hapus pilihan</button></div><small class="compare-audio-status" aria-live="polite">${esc(status)}</small><audio data-human-player="${side}" data-source="${source}" data-bundled-src="${esc(bundleSrc)}" data-cues="${esc(JSON.stringify(bundle?.cues || []))}" data-duration-ms="${bundle?.durationMs || ''}" aria-label="Rekaman cara ${label}" controls preload="none" ${src ? `src="${esc(src)}"` : 'hidden'}></audio><small class="compare-sync-note">${esc(syncNote)}</small>${bundle ? `<details class="compare-transcript" ${local ? 'hidden' : ''}><summary>Transkrip dan kredit</summary><p>${esc(bundle.transcript)}</p><small>Narator: ${esc(bundle.narrator)} · Lisensi: ${esc(bundle.license)}</small></details>` : ''}</div>`;
   }
 
+  function explanationHtml(links, detailed) {
+    if (!links.length) return `<section class="compare-derivation"><h4>Asal trik belum tersedia</h4><p>Belum ada hubungan khusus yang ditulis untuk soal atau materi ini. Bandingkan kedua cara dan tanyakan kepada guru.</p></section>`;
+    return `<section class="compare-derivation"><h4>${detailed ? 'Asal trik, langkah demi langkah' : 'Ringkasan hubungan kedua cara'}</h4><p>${detailed ? 'Ikuti alasan dari langkah umum hingga cara cepat.' : 'Uraian mendalam untuk soal ini belum ditulis; berikut hubungan singkat yang tersedia.'}</p><ol>${links.map(link => `<li class="compare-derivation-step"><b>Bagaimana:</b> ${esc(link.how)} <b>Mengapa:</b> ${esc(link.why)}</li>`).join('')}</ol></section>`;
+  }
+
+  function speechHtml(links, condition, detailed, answer) {
+    const disabled = !links.length || !speechSupported();
+    return `<section class="compare-tts" aria-label="Penjelasan suara sintetis"><div class="compare-tts-heading"><span aria-hidden="true">🔊</span><div><h4>Dengarkan asal trik · TTS</h4><p>${!links.length ? 'Narasi belum tersedia karena hubungan khusus belum ditulis.' : detailed ? 'Narasi mengikuti penurunan yang ditulis untuk soal ini.' : 'Narasi membacakan ringkasan hubungan yang tersedia, bukan penurunan lengkap.'}</p></div></div><div class="compare-tts-controls"><button type="button" data-tts-action="play" ${disabled ? 'disabled' : ''}>▶ Dengarkan</button><button type="button" data-tts-action="pause" disabled>Ⅱ Jeda</button><button type="button" data-tts-action="stop" disabled>■ Hentikan</button></div><p class="compare-tts-status" role="status" aria-live="polite">${esc(initialSpeechStatus(links))}</p><small>Suara bergantung pada browser/perangkat; pembacaan simbol dapat berbeda. Teks tetap dapat dibaca tanpa suara.</small>${links.length ? `<details class="compare-tts-transcript"><summary>Teks narasi</summary><ol>${links.map(link => `<li>${esc(spokenLink(link))}</li>`).join('')}</ol><p>Batas berlaku: ${esc(condition)}${answer ? ` Kunci untuk diperiksa: ${esc(answer)}.` : ''}</p></details>` : ''}</section>`;
+  }
+
   function render(item, { generalTitle = 'Penyelesaian teori umum', quickTitle = 'Trik penyelesaian cepat', scope = 'soal' } = {}) {
     const general = Array.isArray(item.general) ? item.general : [];
     const quick = Array.isArray(item.quick) ? item.quick : [];
     const links = validLinks(item, general, quick);
     const answer = item.answerText || '';
+    const conditionSpeech = typeof item.conditionSpeech === 'string' && item.conditionSpeech.trim() && item.conditionSpeech.length <= 2000
+      ? item.conditionSpeech.trim() : item.quickCondition;
     const stageCount = 1 + general.length + quick.length + Math.max(1, links.length) + 1;
     const motionOff = reducedMotion();
     const hasBundle = ['general', 'quick'].some(side => bundledRecording(item, side, general, quick, links));
-    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
+    const detailed = item.comparisonDepth === 'detailed' && links.length >= 2 &&
+      links.length === item.comparison?.length && links.every(link => typeof link.speech === 'string' && link.speech.trim() && link.speech.length <= 2000);
+    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-speech-condition="${esc(conditionSpeech)}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
       <div class="compare-heading"><div><span class="compare-kicker">PAHAMI DUA CARA</span><h3>Bandingkan langkahnya</h3><p>Langkah kiri dan kanan berasal dari ${scope === 'materi' ? 'materi' : 'soal'} yang sama.</p></div><span class="compare-count">1 / ${stageCount}</span></div>
       <div class="compare-grid"><section class="compare-panel compare-general"><div class="compare-panel-label">01 · CARA UMUM</div><h4>${esc(generalTitle)}</h4>${stepsHtml(general)}</section><section class="compare-panel compare-quick"><div class="compare-panel-label">02 · CARA CEPAT</div><h4>${esc(quickTitle)}</h4>${stepsHtml(quick)}<p class="compare-condition"><b>Batas berlaku:</b> <span class="compare-condition-text">${esc(item.quickCondition)}</span></p></section></div>
       <div class="compare-link"><svg viewBox="0 0 320 54" aria-hidden="true"><path class="compare-arrow" d="M12 27 H125 M195 27 H308 M116 19 L125 27 L116 35 M204 19 L195 27 L204 35"/><circle class="compare-ring" cx="160" cy="27" r="23"/><path class="compare-symbol" d="M150 27 H170 M150 27 L155 22 M150 27 L155 32 M170 27 L165 22 M170 27 L165 32"/></svg><span>${answer ? `Kunci untuk diperiksa: <b class="compare-answer">${esc(answer)}</b>` : 'Hubungkan konsep dan batas berlaku'}</span></div>
+      ${speechHtml(links, conditionSpeech, detailed, answer)}${explanationHtml(links, detailed)}
       <div class="compare-caption" role="status" aria-live="polite"><strong class="compare-stage-title">Mulai dari ${scope === 'materi' ? 'materi' : 'soal'}</strong><span class="compare-stage-body">Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya.</span></div>
       <div class="compare-controls"><button type="button" data-compare-action="previous" aria-label="Langkah sebelumnya" disabled>← Kembali</button><button type="button" class="compare-play" data-compare-action="play" ${motionOff ? 'disabled' : ''}>▶ Putar animasi</button><button type="button" data-compare-action="next" aria-label="Langkah berikutnya">Lanjut →</button></div><p class="compare-motion-note">${motionOff ? 'Gerak dikurangi aktif. Gunakan Kembali dan Lanjut untuk mengikuti langkah.' : 'Putar, jeda, atau pindah langkah secara manual.'}</p>
-      <div class="compare-recordings"><div class="compare-recordings-heading"><span aria-hidden="true">🎧</span><div><h4>Rekaman suara manusia</h4><p>${hasBundle ? 'Dengarkan rekaman bawaan atau pilih rekaman manusia sendiri untuk tiap cara.' : 'Belum ada rekaman bawaan. Pilih rekaman manusia untuk setiap cara; tidak ada suara sintetis pengganti.'}</p></div></div>${audioHtml(item, 'general', general, quick, links)}${audioHtml(item, 'quick', general, quick, links)}<small>Berkas pilihan tetap di perangkat selama halaman terbuka dan tidak diunggah. Penanda waktu hanya tersedia untuk rekaman bawaan yang memilikinya.</small></div>
+      <details class="compare-recordings"><summary>Rekaman tambahan (opsional)</summary><div class="compare-recordings-content"><div class="compare-recordings-heading"><span aria-hidden="true">🎧</span><div><h4>Rekaman yang disediakan sendiri</h4><p>${hasBundle ? 'Dengarkan rekaman bawaan atau pilih berkas sendiri untuk tiap cara.' : 'Belum ada rekaman bawaan. TTS di atas tidak memerlukan rekaman.'}</p></div></div>${audioHtml(item, 'general', general, quick, links)}${audioHtml(item, 'quick', general, quick, links)}<small>Berkas pilihan tetap di perangkat selama halaman terbuka dan tidak diunggah. Penanda waktu hanya tersedia untuk rekaman bawaan yang memilikinya.</small></div></details>
       <small class="compare-footnote">Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.</small></section>`;
   }
 
@@ -109,7 +146,7 @@
     if (links.length) links.forEach((link, index) => stages.push({
       title: `Hubungan kedua cara · ${index + 1}/${links.length}`,
       body: `Bagaimana: ${link.how} Mengapa: ${link.why}`,
-      general: link.general, quick: link.quick, linked: true,
+      general: link.general, quick: link.quick, linked: true, linkIndex: index,
     }));
     else stages.push({ title: 'Hubungan langkah belum tersedia', body: 'Belum ada pemetaan khusus untuk soal atau materi ini. Bandingkan langkah dan tanyakan kepada guru.', general: [], quick: [] });
     const condition = el.querySelector('.compare-condition-text').textContent.trim();
@@ -128,6 +165,7 @@
     el.querySelector('.compare-general').classList.toggle('compare-panel-active', stage.general.length > 0);
     el.querySelector('.compare-quick').classList.toggle('compare-panel-active', stage.quick.length > 0);
     el.querySelector('.compare-link').classList.toggle('compare-link-active', !!stage.linked);
+    el.querySelectorAll('.compare-derivation-step').forEach((step, i) => step.classList.toggle('compare-derivation-active', stage.linkIndex === i));
     el.querySelector('.compare-stage-title').textContent = stage.title;
     el.querySelector('.compare-stage-body').textContent = stage.body;
     el.querySelector('.compare-count').textContent = `${selected + 1} / ${stages.length}`;
@@ -145,7 +183,114 @@
     if (el.isConnected) update(el, Number(el.dataset.stage) || 0);
   }
 
+  function setSpeechControls(el, status) {
+    if (!el?.isConnected) return;
+    const active = speechSession?.el === el;
+    const play = el.querySelector('[data-tts-action="play"]');
+    const pause = el.querySelector('[data-tts-action="pause"]');
+    const stopButton = el.querySelector('[data-tts-action="stop"]');
+    if (!play || !pause || !stopButton) return;
+    const { links } = stageInfo(el);
+    play.disabled = !links.length || !speechSupported() || (active && !speechSession.paused);
+    play.textContent = active && speechSession.paused ? '▶ Lanjutkan' : '▶ Dengarkan';
+    pause.disabled = !active || speechSession.paused;
+    stopButton.disabled = !active;
+    if (status !== undefined) el.querySelector('.compare-tts-status').textContent = status;
+  }
+
+  function stopSpeech(status = 'Narasi dihentikan.') {
+    const previous = speechSession;
+    if (!previous) return;
+    // Clear the identity before cancel: engines may dispatch delayed end/error callbacks.
+    speechSession = null;
+    try { root.speechSynthesis.cancel(); } catch (_) { /* already stopped */ }
+    setSpeechControls(previous.el, status);
+  }
+
+  function speakSegment(session) {
+    if (speechSession !== session) return;
+    if (!session.el.isConnected) { stopSpeech(); return; }
+    if (session.index >= session.segments.length) {
+      speechSession = null;
+      setSpeechControls(session.el, 'Narasi selesai.');
+      return;
+    }
+    const segment = session.segments[session.index];
+    let utterance;
+    try { utterance = new root.SpeechSynthesisUtterance(segment.text); }
+    catch (_) { stopSpeech('Narasi gagal disiapkan. Periksa pengaturan suara perangkat.'); return; }
+    session.utterance = utterance;
+    session.started = false;
+    utterance.lang = session.voice.lang;
+    utterance.voice = session.voice;
+    utterance.rate = 0.95;
+    const isCurrent = () => speechSession === session && session.utterance === utterance;
+    utterance.onstart = () => {
+      if (!isCurrent()) return;
+      session.started = true;
+      if (!session.paused) {
+        setSpeechControls(session.el, `Sedang dibacakan · bagian ${session.index + 1} dari ${session.segments.length}.`);
+        if (!reducedMotion()) update(session.el, segment.stage);
+      }
+    };
+    utterance.onend = () => {
+      if (!isCurrent()) return;
+      session.utterance = null;
+      session.index += 1;
+      speakSegment(session);
+    };
+    utterance.onerror = () => {
+      if (!isCurrent()) return;
+      stopSpeech('Narasi gagal diputar. Periksa suara Bahasa Indonesia dan pengaturan audio perangkat.');
+    };
+    try { root.speechSynthesis.speak(utterance); }
+    catch (_) { stopSpeech('Narasi gagal diputar. Periksa suara Bahasa Indonesia dan pengaturan audio perangkat.'); }
+  }
+
+  function handleSpeechClick(button) {
+    const el = button.closest('.comparison');
+    if (!el || button.disabled) return;
+    const action = button.dataset.ttsAction;
+    if (action === 'stop') { if (speechSession?.el === el) stopSpeech(); return; }
+    if (action === 'pause') {
+      if (speechSession?.el !== el || speechSession.paused) return;
+      const session = speechSession;
+      try {
+        root.speechSynthesis.pause();
+        if (speechSession !== session) return;
+        session.paused = true;
+        setSpeechControls(el, 'Narasi dijeda. Tekan Lanjutkan untuk melanjutkan.');
+      } catch (_) { if (speechSession === session) stopSpeech('Narasi tidak dapat dijeda pada browser ini.'); }
+      return;
+    }
+    if (action !== 'play') return;
+    if (speechSession?.el === el && speechSession.paused) {
+      const session = speechSession;
+      try {
+        root.speechSynthesis.resume();
+        if (speechSession !== session) return;
+        session.paused = false;
+        if (session.started && !reducedMotion()) update(el, session.segments[session.index].stage);
+        setSpeechControls(el, `Sedang dibacakan · bagian ${session.index + 1} dari ${session.segments.length}.`);
+      } catch (_) { if (speechSession === session) stopSpeech('Narasi tidak dapat dilanjutkan pada browser ini.'); }
+      return;
+    }
+    stopAll();
+    const { links, general, quick, stages } = stageInfo(el);
+    const voice = indonesianVoice();
+    if (!links.length || !voice) { setSpeechControls(el, initialSpeechStatus(links)); return; }
+    const firstLinkStage = 1 + general.length + quick.length;
+    const segments = links.map((link, index) => ({ text: spokenLink(link), stage: firstLinkStage + index }));
+    const condition = el.dataset.speechCondition || el.querySelector('.compare-condition-text').textContent.trim();
+    const answer = el.querySelector('.compare-answer')?.textContent.trim();
+    segments.push({ text: `Batas berlaku: ${condition}${answer ? ` Kunci untuk diperiksa: ${answer}.` : ''}`, stage: stages.length - 1 });
+    speechSession = { el, voice, segments, index: 0, paused: false, utterance: null };
+    setSpeechControls(el, 'Menyiapkan narasi…');
+    speakSegment(speechSession);
+  }
+
   function pauseForManual(el) {
+    if (speechSession?.el === el) stopSpeech('Narasi dihentikan saat berpindah langkah.');
     delete el.dataset.followSide;
     el.querySelectorAll('audio[data-human-player]').forEach(audio => { if (!audio.paused) audio.pause(); });
   }
@@ -184,6 +329,8 @@
   }
 
   function handleClick(event) {
+    const speechButton = event.target.closest('button[data-tts-action]');
+    if (speechButton) { handleSpeechClick(speechButton); return; }
     const remove = event.target.closest('button[data-audio-remove]');
     if (remove) { clearRecording(remove); return; }
     const button = event.target.closest('button[data-compare-action]');
@@ -283,6 +430,7 @@
   function pauseOtherAudio(event) {
     const audio = event.target;
     if (!audio.matches?.('audio[data-human-player]')) return;
+    stopSpeech('Narasi dihentikan karena rekaman diputar.');
     root.document.querySelectorAll('audio[data-human-player]').forEach(other => {
       if (other === audio) return;
       const comparison = other.closest('.comparison');
@@ -308,9 +456,13 @@
     const details = event.target;
     if (details.tagName !== 'DETAILS' || details.open) return;
     details.querySelectorAll('.comparison').forEach(el => { stop(el); pauseForManual(el); });
+    if (details.classList.contains('compare-recordings')) {
+      details.querySelectorAll('audio[data-human-player]').forEach(audio => { if (!audio.paused) audio.pause(); });
+    }
   }
 
   function stopAll() {
+    stopSpeech();
     for (const el of [...timers.keys()]) stop(el);
     root.document.querySelectorAll('.comparison').forEach(pauseForManual);
   }
@@ -321,6 +473,14 @@
     recordings.clear();
   }
 
+  if (speechSupported() && typeof root.speechSynthesis.addEventListener === 'function') {
+    root.speechSynthesis.addEventListener('voiceschanged', () => {
+      root.document.querySelectorAll('.comparison').forEach(el => {
+        if (speechSession?.el !== el) setSpeechControls(el, initialSpeechStatus(stageInfo(el).links));
+      });
+    });
+  }
+  root.document.addEventListener('visibilitychange', () => { if (root.document.hidden) stopAll(); });
   root.addEventListener('pagehide', event => { if (event.persisted) stopAll(); else dispose(); });
   root.CerdasKuComparison = { render, handleClick, handleChange, pauseOtherAudio, syncAudio, audioError, closeDetails, stopAll, dispose };
 })(window);

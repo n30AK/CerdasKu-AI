@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { preserveReview } = require('./review-preservation.cjs');
-const { templateComparison, curatedComparison } = require('./comparison-explanations.cjs');
+const { templateComparison, curatedComparison, rootSquaresComparison } = require('./comparison-explanations.cjs');
 const file = path.resolve(__dirname, '../../content/exam-bank.json');
 const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
 const generated = [];
@@ -14,7 +14,12 @@ const source = { kind: 'original', exam: null, year: null, name: 'Contoh orisina
 function add(collection, grade, template, subject, topic, build) {
   for (let n = 1; n <= 6; n++) {
     const { prompt, value, general, quick, quickCondition } = build(n);
-    const comparison = templateComparison(template, general, quick);
+    if (template === 'ptn-root-squares' && (general.length !== 2 || quick.length !== 1)) {
+      throw new Error(`${template}: review the detailed derivation after changing steps`);
+    }
+    const comparison = template === 'ptn-root-squares'
+      ? rootSquaresComparison(n, n + 1)
+      : templateComparison(template, general, quick);
     if (!Number.isSafeInteger(value)) throw new Error(`${template}: expected an integer answer`);
     // Rotate plausible neighbouring numeric distractors so the key is not fixed.
     const candidates = [value, value - 1, value + 1, value + 2];
@@ -24,7 +29,11 @@ function add(collection, grade, template, subject, topic, build) {
       id: `latihan-${collection}-${grade ? grade.toLowerCase() + '-' : ''}${template}-${n}`,
       collection, ...(grade ? { grade } : {}), subject, topic, prompt,
       options: choices.map(String), answer: String.fromCharCode(65 + choices.indexOf(value)),
-      general, quick, quickCondition, ...(comparison ? { comparison } : {}), source: { ...source },
+      general, quick, quickCondition, ...(comparison ? { comparison } : {}),
+      ...(template === 'ptn-root-squares' ? {
+        comparisonDepth: 'detailed',
+        conditionSpeech: 'Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.',
+      } : {}), source: { ...source },
       generation: { set: 'original-variants-v1', template, variant: n },
     });
   }
@@ -285,7 +294,7 @@ add('ptn', null, 'ptn-root-squares', 'Matematika', 'Akar persamaan kuadrat', n =
   const a=n,b=n+1,s=a+b,p=a*b,value=a*a+b*b;
   return { prompt:`Akar x² − ${s}x + ${p} = 0 adalah x₁ dan x₂. Nilai x₁² + x₂² adalah …`, value,
     general:[`Faktorkan sebagai (x − ${a})(x − ${b}) = 0, sehingga akarnya ${a} dan ${b}.`, `x₁² + x₂² = ${a}² + ${b}² = ${value}.`],
-    quick:[`Jumlah akar ${s} dan hasil kali ${p}; x₁² + x₂² = ${s}² − 2 × ${p} = ${value}.`], quickCondition:'Hubungan jumlah dan hasil kali akar dipakai dengan tanda koefisien yang benar.' };
+    quick:[`Jumlah akar ${s} dan hasil kali ${p}; x₁² + x₂² = ${s}² − 2 × ${p} = ${value}.`], quickCondition:'Untuk ax² + bx + c = 0, a ≠ 0; gunakan tanda koefisien yang benar. Kedua akar pada contoh ini real.' };
 });
 add('ptn', null, 'ptn-combination', 'Matematika', 'Kombinasi', n => {
   const size=n+4,value=size*(size-1)/2;

@@ -68,7 +68,9 @@ private data class CatalogQuestion(
     val general: List<String>,
     val quick: List<String>,
     val quickCondition: String,
+    val conditionSpeech: String?,
     val links: List<ComparisonLink>,
+    val comparisonDepth: String,
     val source: CatalogSource,
 )
 
@@ -81,7 +83,9 @@ private data class CatalogMaterial(
     val theory: List<String>,
     val quick: List<String>,
     val quickCondition: String,
+    val conditionSpeech: String?,
     val links: List<ComparisonLink>,
+    val comparisonDepth: String,
     val source: CatalogSource,
 )
 
@@ -93,12 +97,13 @@ private fun JSONObject.optionalText(key: String): String? = if (!has(key) || isN
 
 private fun JSONObject.comparisonLinks(): List<ComparisonLink> {
     val rows = optJSONArray("comparison") ?: return emptyList()
-    return (0 until rows.length()).mapNotNull { index ->
-        runCatching {
+    // A malformed row must not turn an incomplete derivation into a claimed detailed one.
+    return runCatching {
+        (0 until rows.length()).map { index ->
             val link = rows.getJSONObject(index)
-            ComparisonLink(link.getJSONArray("general").intList(), link.getJSONArray("quick").intList(), link.getString("how"), link.getString("why"))
-        }.getOrNull()
-    }
+            ComparisonLink(link.getJSONArray("general").intList(), link.getJSONArray("quick").intList(), link.getString("how"), link.getString("why"), link.optionalText("speech"))
+        }
+    }.getOrDefault(emptyList())
 }
 
 private fun JSONObject.catalogSource(): CatalogSource {
@@ -129,8 +134,8 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
             subject = row.getString("subject"), topic = row.getString("topic"),
             prompt = row.getString("prompt"), options = row.getJSONArray("options").stringList(),
             answer = row.getString("answer"), general = row.getJSONArray("general").stringList(),
-            quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"),
-            links = row.comparisonLinks(), source = row.catalogSource(),
+            quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"), conditionSpeech = row.optionalText("conditionSpeech"),
+            links = row.comparisonLinks(), comparisonDepth = row.optionalText("comparisonDepth") ?: "summary", source = row.catalogSource(),
         )
     }
     val materialRows = root.getJSONArray("materials")
@@ -140,8 +145,8 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
             id = row.getString("id"), collection = row.getString("collection"),
             subject = row.getString("subject"), title = row.getString("title"),
             summary = row.getString("summary"), theory = row.getJSONArray("theory").stringList(),
-            quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"),
-            links = row.comparisonLinks(), source = row.catalogSource(),
+            quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"), conditionSpeech = row.optionalText("conditionSpeech"),
+            links = row.comparisonLinks(), comparisonDepth = row.optionalText("comparisonDepth") ?: "summary", source = row.catalogSource(),
         )
     }
     return ExamCatalog(questions, materials)
@@ -287,7 +292,8 @@ private fun CatalogSourceInfo(source: CatalogSource) {
 private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
     subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,
     origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; else -> "OSN" },
-    id = id, general = general, answerText = "$answer. ${options.getOrNull(answer.firstOrNull()?.minus('A') ?: -1).orEmpty()}", links = links,
+    id = id, general = general, answerText = "$answer. ${options.getOrNull(answer.firstOrNull()?.minus('A') ?: -1).orEmpty()}",
+    links = links, comparisonDepth = comparisonDepth, conditionSpeech = conditionSpeech,
 )
 
 @Composable
@@ -362,6 +368,7 @@ private fun CatalogMaterialCard(item: CatalogMaterial, audio: HumanAudioControll
                 ComparisonView(SolutionComparison(
                     id = item.id, general = item.theory, quick = item.quick, condition = item.quickCondition, links = item.links,
                     generalTitle = "Landasan teori", quickTitle = "Strategi ringkas", scope = "materi",
+                    comparisonDepth = item.comparisonDepth, conditionSpeech = item.conditionSpeech,
                 ), audio)
             }
         }

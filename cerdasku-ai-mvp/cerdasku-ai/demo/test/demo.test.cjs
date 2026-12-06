@@ -21,7 +21,7 @@ class DemoResources extends ResourceLoader {
   }
 }
 
-async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false } = {}) {
+async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false, setupSpeech = null } = {}) {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error));
@@ -39,6 +39,7 @@ async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedSt
       window.scrollTo = () => {};
       window.confirm = () => true;
       window.matchMedia = query => ({ matches: reduceMotion && query.includes('prefers-reduced-motion'), media: query });
+      if (setupSpeech) setupSpeech(window);
       if (blockedStorage) {
         Object.defineProperty(window, 'localStorage', {
           configurable: true,
@@ -865,4 +866,224 @@ test('earlier bank reviews can lead into later short reviews, and first-correct 
   click(again, '[data-question-id="osn-modulo"][data-bank-action="check"]');
   assert.equal(again.window.document.querySelector('#xpCount').textContent, '20');
   assert.match(again.window.document.querySelector('[data-question-id="osn-modulo"]').closest('.bank-question').textContent, /XP.*sudah diperoleh/);
+});
+
+// Platform callbacks are simulated; this verifies the contract, not the sound of a real voice.
+function fakeSpeech(voices = [{ lang: 'id-ID', name: 'Suara uji', localService: true }]) {
+  const listeners = {};
+  const synth = {
+    voices, utterances: [], pauses: 0, resumes: 0, cancels: 0, throwOnSpeak: false,
+    getVoices() { return this.voices; },
+    speak(utterance) {
+      if (this.throwOnSpeak) throw new Error('test engine failure');
+      this.utterances.push(utterance);
+    },
+    pause() { this.pauses++; },
+    resume() { this.resumes++; },
+    cancel() { this.cancels++; },
+    addEventListener(name, handler) { listeners[name] = handler; },
+    voicesChanged() { listeners.voiceschanged?.(); },
+    install(window) {
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+    },
+  };
+  return synth;
+}
+
+function comparisonFor(dom, id = 'ptn-kuadrat') {
+  const el = dom.window.document.querySelector(`.comparison[data-compare-id="${id}"]`);
+  assert.ok(el, `comparison ${id}`);
+  const details = el.closest('details.bank-detail');
+  if (details) details.open = true;
+  return el;
+}
+const speechButton = (el, action) => el.querySelector(`[data-tts-action="${action}"]`);
+
+test('quadratic TTS speaks the authored derivation in order, follows callbacks and supports pause/resume/stop', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  const el = comparisonFor(dom);
+  assert.equal(el.querySelectorAll('.compare-grid > .compare-panel').length, 2);
+  const derivation = el.querySelector('.compare-derivation');
+  assert.equal(derivation.querySelectorAll('li').length, 5);
+  assert.match(derivation.textContent, /\(x − 2\)\(x − 5\).*x² − 7x \+ 10/);
+  assert.match(derivation.textContent, /−b\/a.*c\/a/);
+  assert.match(derivation.textContent, /7² − 2 × 10 = 49 − 20 = 29/);
+  assert.match(el.querySelector('.compare-tts-transcript').textContent, /jumlah akar adalah negatif b dibagi a/i);
+
+  speechButton(el, 'play').click();
+  assert.equal(synth.utterances.length, 1);
+  assert.equal(synth.utterances[0].lang, 'id-ID');
+  assert.match(synth.utterances[0].text, /dikurangi 2.*dikurangi 5/);
+  assert.equal(el.dataset.stage, '0', 'highlight changes only on the voice start callback');
+  synth.utterances[0].onstart();
+  assert.equal(el.dataset.stage, '5');
+  assert.equal(el.querySelectorAll('.compare-panel-active').length, 2);
+  assert.ok(derivation.querySelector('li').classList.contains('compare-derivation-active'));
+  synth.utterances[0].onend();
+  assert.equal(synth.utterances.length, 2);
+  synth.utterances[0].onend();
+  assert.equal(synth.utterances.length, 2, 'a stale completion cannot queue a duplicate');
+  synth.utterances[1].onstart();
+  assert.equal(el.dataset.stage, '6');
+  assert.match(synth.utterances[1].text, /koefisien utama a tidak nol/);
+  speechButton(el, 'pause').click();
+  assert.equal(synth.pauses, 1);
+  assert.match(el.querySelector('.compare-tts-status').textContent, /dijeda/);
+  speechButton(el, 'play').click();
+  assert.equal(synth.resumes, 1);
+  assert.match(el.querySelector('.compare-tts-status').textContent, /bagian 2 dari 6/);
+  synth.utterances[1].onend();
+  for (let i = 2; i < 6; i++) {
+    assert.ok(synth.utterances[i], `segment ${i}`);
+    synth.utterances[i].onstart();
+    if (i === 5) {
+      assert.match(synth.utterances[i].text, /Batas berlaku/);
+      assert.match(synth.utterances[i].text, /C\. 29/);
+      assert.match(el.querySelector('.compare-stage-title').textContent, /batas berlaku/i);
+    }
+    synth.utterances[i].onend();
+  }
+  assert.match(el.querySelector('.compare-tts-status').textContent, /selesai/);
+  assert.equal(speechButton(el, 'stop').disabled, true);
+
+  speechButton(el, 'play').click();
+  const old = synth.utterances.at(-1);
+  old.onstart();
+  speechButton(el, 'stop').click();
+  const stageAfterStop = el.dataset.stage;
+  const count = synth.utterances.length;
+  old.onend(); old.onerror(); old.onstart();
+  assert.equal(synth.utterances.length, count);
+  assert.equal(el.dataset.stage, stageAfterStop);
+  assert.match(el.querySelector('.compare-tts-status').textContent, /dihentikan/);
+});
+
+test('TTS is honest about unavailable voices, asynchronous installation, errors and summary-only content', async t => {
+  const unsupported = await openDemo(t);
+  click(unsupported, '#sideNav [data-view="ptn"]');
+  const withoutApi = comparisonFor(unsupported);
+  assert.match(withoutApi.querySelector('.compare-tts-status').textContent, /belum mendukung/);
+  assert.equal(speechButton(withoutApi, 'play').disabled, true);
+  assert.match(withoutApi.querySelector('.compare-derivation').textContent, /−b\/a/);
+
+  const synth = fakeSpeech([{ lang: 'en-US', localService: true }]);
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  const el = comparisonFor(dom);
+  assert.match(el.querySelector('.compare-tts-status').textContent, /Bahasa Indonesia belum tersedia/);
+  speechButton(el, 'play').click();
+  assert.equal(synth.utterances.length, 0, 'never use an unrelated language voice');
+  synth.voices.push({ lang: 'id-ID', name: 'Terpasang', localService: true });
+  synth.voicesChanged();
+  assert.match(el.querySelector('.compare-tts-status').textContent, /Siap dibacakan/);
+  synth.throwOnSpeak = true;
+  speechButton(el, 'play').click();
+  assert.match(el.querySelector('.compare-tts-status').textContent, /gagal diputar/);
+  synth.throwOnSpeak = false;
+  speechButton(el, 'play').click();
+  synth.utterances.at(-1).onerror();
+  assert.match(el.querySelector('.compare-tts-status').textContent, /gagal diputar/);
+
+  const summary = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
+  assert.match(summary.querySelector('.compare-derivation').textContent, /uraian mendalam.*belum ditulis/i);
+  assert.match(summary.querySelector('.compare-tts').textContent, /bukan penurunan lengkap/);
+  speechButton(summary, 'play').click();
+  assert.match(synth.utterances.at(-1).text, /cara cepat/i);
+  assert.doesNotMatch(synth.utterances.at(-1).text, /x kuadrat dikurangi 7/);
+});
+
+test('TTS stops on manual navigation, another card, recording playback and hidden page; stale callbacks are ignored', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  let el = comparisonFor(dom);
+  speechButton(el, 'play').click();
+  const first = synth.utterances.at(-1); first.onstart();
+  const second = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
+  speechButton(second, 'play').click();
+  const secondUtterance = synth.utterances.at(-1); secondUtterance.onstart();
+  const afterSwitch = synth.utterances.length;
+  first.onend(); first.onerror();
+  assert.equal(synth.utterances.length, afterSwitch);
+  assert.match(second.querySelector('.compare-tts-status').textContent, /Sedang/);
+  second.querySelector('[data-compare-action="next"]').click();
+  assert.match(second.querySelector('.compare-tts-status').textContent, /dihentikan/);
+  secondUtterance.onend();
+  assert.equal(synth.utterances.length, afterSwitch);
+
+  speechButton(el, 'play').click();
+  const beforeRecording = synth.cancels;
+  el.querySelector('audio').dispatchEvent(new dom.window.Event('play'));
+  assert.equal(synth.cancels, beforeRecording + 1);
+  assert.match(el.querySelector('.compare-tts-status').textContent, /rekaman diputar/);
+  speechButton(el, 'play').click();
+  const beforeHidden = synth.cancels;
+  Object.defineProperty(dom.window.document, 'hidden', { value: true, configurable: true });
+  dom.window.document.dispatchEvent(new dom.window.Event('visibilitychange'));
+  assert.equal(synth.cancels, beforeHidden + 1);
+
+  Object.defineProperty(dom.window.document, 'hidden', { value: false, configurable: true });
+  speechButton(el, 'play').click();
+  const beforeNavigation = synth.cancels;
+  click(dom, '#sideNav [data-view="home"]');
+  assert.equal(synth.cancels, beforeNavigation + 1);
+});
+
+test('reduced motion keeps TTS audible but does not automatically change highlighted stages', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { reduceMotion: true, setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  const el = comparisonFor(dom);
+  speechButton(el, 'play').click();
+  synth.utterances[0].onstart(); synth.utterances[0].onend(); synth.utterances[1].onstart();
+  assert.equal(el.dataset.stage, '0');
+  assert.equal(el.querySelectorAll('.compare-step-active').length, 0);
+  el.querySelector('[data-compare-action="next"]').click();
+  assert.equal(el.dataset.stage, '1');
+  assert.match(el.querySelector('.compare-tts-status').textContent, /dihentikan/);
+});
+
+test('a missing relationship has no generated narrative; detailed speech text is escaped', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  const [first, second] = dom.window.CerdasKuExamBank.questions;
+  first.comparison[0].speech = '<img src=x onerror=alert(1)> & teks';
+  second.comparison = [{ general: [999], quick: [0], how: 'salah', why: 'salah' }];
+  click(dom, '#sideNav [data-view="ptn"]');
+  const a = comparisonFor(dom);
+  assert.equal(a.querySelector('.compare-tts-transcript img'), null);
+  assert.match(a.querySelector('.compare-tts-transcript').textContent, /<img src=x/);
+  speechButton(a, 'play').click();
+  assert.equal(synth.utterances[0].text, '<img src=x onerror=alert(1)> & teks');
+  const b = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
+  assert.match(b.querySelector('.compare-derivation').textContent, /belum tersedia/);
+  assert.equal(speechButton(b, 'play').disabled, true);
+});
+
+test('the exact detailed script survives bank trick and scheduled review contexts', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  click(dom, '#sideNav [data-view="ptn"]');
+  click(dom, '[data-bank-action="trick"][data-question-id="ptn-kuadrat"]');
+  let el = comparisonFor(dom);
+  assert.match(el.querySelector('.compare-derivation h4').textContent, /langkah demi langkah/);
+  assert.match(el.querySelector('.compare-tts-transcript').textContent, /koefisien utama a harus tidak nol/);
+  speechButton(el, 'play').click();
+  assert.match(synth.utterances.at(-1).text, /dikurangi 2.*dikurangi 5/);
+
+  const progress = P.recordAttempt(P.empty(), 'ptn-kuadrat', false, '2026-12-05').progress;
+  const review = await openDemo(t, {
+    setupSpeech: window => fakeSpeech().install(window),
+    saved: { [P.STORAGE_KEY]: JSON.stringify(progress) }, now: timestamp(2026, 12, 6),
+  });
+  clickButton(review, 'Mulai pengulangan');
+  click(review, '.option:nth-child(3)');
+  click(review, '.quiz-actions .btn-primary');
+  el = comparisonFor(review);
+  assert.match(el.querySelector('.compare-derivation h4').textContent, /langkah demi langkah/);
+  assert.match(el.querySelector('.compare-tts-transcript').textContent, /koefisien utama a harus tidak nol/);
+  assert.match(el.querySelector('.compare-derivation').textContent, /49 − 20 = 29/);
 });

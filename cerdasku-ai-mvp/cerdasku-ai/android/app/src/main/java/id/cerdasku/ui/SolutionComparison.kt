@@ -6,6 +6,7 @@ data class ComparisonLink(
     val quick: List<Int>,
     val how: String,
     val why: String,
+    val speech: String? = null,
 )
 
 data class SolutionComparison(
@@ -18,6 +19,8 @@ data class SolutionComparison(
     val generalTitle: String = "Penyelesaian teori umum",
     val quickTitle: String = "Trik penyelesaian cepat",
     val scope: String = "soal",
+    val comparisonDepth: String = "summary",
+    val conditionSpeech: String? = null,
 )
 
 data class ComparisonStage(
@@ -34,6 +37,27 @@ fun SolutionComparison.validLinks(): List<ComparisonLink> = links.filter { link 
         link.general.all { it in general.indices } &&
         link.quick.isNotEmpty() && link.quick.distinct().size == link.quick.size &&
         link.quick.all { it in quick.indices } && link.how.isNotBlank() && link.why.isNotBlank()
+}
+
+/** Detail is an explicit editorial claim, not inferred from the number of steps. */
+fun SolutionComparison.hasDetailedExplanation(): Boolean = comparisonDepth == "detailed" &&
+    links.size >= 2 && validLinks().size == links.size &&
+    links.all { link -> link.speech?.let { it.isNotBlank() && it.length <= 2000 } == true }
+
+data class SpeechSegment(val text: String, val stageIndex: Int)
+
+/** Only read authored relationships; never fabricate a derivation from step order. */
+fun SolutionComparison.speechSegments(): List<SpeechSegment> {
+    val valid = validLinks()
+    if (valid.isEmpty()) return emptyList()
+    val firstLink = 1 + general.size + quick.size
+    val segments = valid.mapIndexed { index, link ->
+        val authored = link.speech?.takeIf { it.isNotBlank() && it.length <= 2000 }
+        SpeechSegment(authored ?: "${link.how} ${link.why}", firstLink + index)
+    }
+    val spokenCondition = conditionSpeech?.takeIf { it.isNotBlank() && it.length <= 2000 } ?: condition
+    val answer = answerText?.let { " Kunci untuk diperiksa: $it." }.orEmpty()
+    return segments + SpeechSegment("Batas berlaku: $spokenCondition$answer", stages().lastIndex)
 }
 
 fun SolutionComparison.stages(): List<ComparisonStage> {

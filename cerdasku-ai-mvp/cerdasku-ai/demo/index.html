@@ -144,7 +144,7 @@ function activePracticeQuestion() {
   if (bank) {
     const correctIndex = bank.answer.charCodeAt(0) - 65;
     return { id:bank.id, subject:bank.subject, topic:bank.topic, prompt:bank.prompt, general:bank.general,
-      quick:bank.quick, quickCondition:bank.quickCondition, comparison:bank.comparison,
+      quick:bank.quick, quickCondition:bank.quickCondition, conditionSpeech:bank.conditionSpeech, comparison:bank.comparison, comparisonDepth:bank.comparisonDepth,
       answerText:`${bank.answer}. ${bank.options[correctIndex]}`, origin:'practice' };
   }
   const q = questions[state.index];
@@ -159,6 +159,11 @@ function activePracticeQuestion() {
       general: ['Faktorkan x² − 5x + 6 menjadi (x − 2)(x − 3) = 0.', 'Setiap faktor sama dengan nol; akar-akarnya 2 dan 3.'],
       how: 'Cara cepat mencari pasangan faktor yang diperlukan untuk faktorisasi di sisi umum.',
       why: 'Mengalikan (x − 2)(x − 3) menghasilkan x² − (2 + 3)x + 2 × 3; jumlah dan hasil kali pasangan menentukan koefisiennya.',
+      links: [
+        { general:[0], quick:[0], how:'Kembangkan faktor yang sama seperti pada cara umum.', why:'(x − 2)(x − 3) = x² − 3x − 2x + 6 = x² − (2 + 3)x + 2 × 3 = x² − 5x + 6.', speech:'Mulai dari faktor x dikurangi dua, dikali x dikurangi tiga. Kalikan setiap suku. Hasilnya x kuadrat dikurangi tiga x dikurangi dua x ditambah enam, atau x kuadrat dikurangi lima x ditambah enam. Angka lima berasal dari jumlah dua dan tiga, sedangkan enam berasal dari hasil kalinya.' },
+        { general:[0], quick:[0], how:'Generalisasi pengembangan untuk ax² + bx + c dengan a ≠ 0 dan akar x₁, x₂.', why:'a(x − x₁)(x − x₂) = ax² − a(x₁ + x₂)x + ax₁x₂. Pencocokan koefisien memberi −a(x₁ + x₂) = b dan ax₁x₂ = c, jadi jumlah akar −b/a dan hasil kalinya c/a.', speech:'Untuk koefisien utama a tidak nol, bentuk faktor umumnya adalah a kali x dikurangi x satu, kali x dikurangi x dua. Jika dikembangkan, diperoleh a x kuadrat, dikurangi a kali jumlah kedua akar kali x, ditambah a kali hasil kali kedua akar. Samakan dengan a x kuadrat ditambah b x ditambah c. Karena a tidak nol, jumlah akar adalah negatif b dibagi a dan hasil kali akar adalah c dibagi a.' },
+        { general:[1], quick:[0], how:'Gunakan jumlah dan hasil kali itu untuk memilih pasangan dan kembali ke faktor.', why:'Di soal ini a = 1, b = −5, c = 6, maka jumlah = 5 dan hasil kali = 6. Pasangan 2 dan 3 memenuhi keduanya; faktor bernilai nol memberi akar 2 dan 3.', speech:'Di soal ini a sama dengan satu, b negatif lima, dan c enam. Jadi jumlah akar lima dan hasil kali akar enam. Pasangan dua dan tiga memenuhi keduanya. Karena x dikurangi dua atau x dikurangi tiga sama dengan nol, akar-akarnya adalah dua dan tiga.' },
+      ],
     },
     'physics-fall': {
       general: ['Dari keadaan diam gunakan h = ½gt².', '45 = 5t², sehingga t² = 9 dan waktu positif t = 3 s.'],
@@ -179,7 +184,8 @@ function activePracticeQuestion() {
   const explanation = explanations[q.id];
   return { id:q.id, subject:q.subject, topic:q.topic, prompt:q.question, general:explanation.general,
     quick:[q.trick], quickCondition:conditions[q.id], answerText:q.options[q.answer],
-    comparison:[{general:[0,1],quick:[0],how:explanation.how,why:explanation.why}], origin:'practice' };
+    comparison:explanation.links || [{general:[0,1],quick:[0],how:explanation.how,why:explanation.why}],
+    comparisonDepth:explanation.links ? 'detailed' : 'summary', origin:'practice' };
 }
 function activatePracticeQuestion() { state.activeQuestion = activePracticeQuestion(); }
 function openPracticeTrick() { activatePracticeQuestion(); setView('tricks'); }
@@ -379,7 +385,7 @@ function setCatalogPage(collection, page) {
 function setActiveCatalogQuestion(q) {
   const correctIndex = q.answer.charCodeAt(0) - 65;
   state.activeQuestion = { id:q.id, subject:q.subject, topic:q.topic, prompt:q.prompt, general:q.general, quick:q.quick,
-    quickCondition:q.quickCondition, comparison:q.comparison, answerText:`${q.answer}. ${q.options[correctIndex]}`, origin:q.collection };
+    quickCondition:q.quickCondition, conditionSpeech:q.conditionSpeech, comparison:q.comparison, comparisonDepth:q.comparisonDepth, answerText:`${q.answer}. ${q.options[correctIndex]}`, origin:q.collection };
 }
 function focusCatalogButton(id, action, option) {
   const button = [...document.querySelectorAll('button[data-bank-action]')].find(item =>
