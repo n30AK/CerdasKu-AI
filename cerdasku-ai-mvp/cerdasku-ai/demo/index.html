@@ -895,6 +895,11 @@ function render(options = {}) {
   syncNav();
   const view = document.getElementById('view');
   const scope = `${state.view}:${state.catalogLessons[state.view] || ''}`;
+  // The public Studio feed is independent of filters/progress. Keep the same
+  // node while the reading list re-renders so it is not refetched, collapsed,
+  // or inserted above the catalogue after a user has begun navigating it.
+  const existingStudio = state.view === 'literacy' && view.dataset.renderScope === scope
+    ? view.querySelector('#studioMaterials') : null;
   const openDetails = !options.discardDetails && view.dataset.renderScope === scope
     ? new Set([...view.querySelectorAll('details[data-preserve-open][open]')].map(el => el.dataset.preserveOpen)) : new Set();
   if (options.closeDetails) openDetails.delete(options.closeDetails);
@@ -902,7 +907,11 @@ function render(options = {}) {
   view.innerHTML = renderer();
   view.dataset.renderScope = scope;
   view.querySelectorAll('details[data-preserve-open]').forEach(el => { if (openDetails.has(el.dataset.preserveOpen)) el.open = true; });
-  if (state.view === 'literacy') window.CerdasKuStudioFeed.load(document.getElementById('studioMaterials'));
+  if (state.view === 'literacy') {
+    const newStudio = view.querySelector('#studioMaterials');
+    if (existingStudio && newStudio) newStudio.replaceWith(existingStudio);
+    else if (newStudio) window.CerdasKuStudioFeed.load(newStudio);
+  }
   if (state.view === 'tutor') document.getElementById('chatForm').addEventListener('submit', e => { e.preventDefault(); sendTutorMessage(document.getElementById('chatInput').value); });
   document.querySelectorAll('#sideNav button').forEach(b => b.onclick = () => setView(b.dataset.view));
 }
