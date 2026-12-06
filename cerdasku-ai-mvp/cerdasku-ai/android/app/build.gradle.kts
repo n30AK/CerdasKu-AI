@@ -32,8 +32,8 @@ android {
         applicationId = "id.cerdasku"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "SUPABASE_URL", "\"${escaped(localProperties.getProperty("SUPABASE_URL", "https://fjofliedfngkipqotbhn.supabase.co"))}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${escaped(publicProjectKey)}\"")

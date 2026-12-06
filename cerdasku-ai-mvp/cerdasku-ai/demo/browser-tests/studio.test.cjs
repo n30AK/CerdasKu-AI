@@ -219,6 +219,11 @@ test('server-mode login and draft requests use verified-role API contract withou
     await page.goto(`${origin}/studio/`,{waitUntil:'networkidle0'});
     await page.click('#accountButton');
     await page.type('#staffEmail','editor@example.test'); await page.type('#staffPassword','test-password');
+    await page.click('#loginForm [data-action="toggle-password"]');
+    assert.equal(await page.$eval('#staffPassword',node=>node.type),'text');
+    assert.equal(await page.$eval('#loginForm [data-action="toggle-password"]',node=>node.getAttribute('aria-pressed')),'true');
+    await page.click('#loginForm [data-action="toggle-password"]');
+    assert.equal(await page.$eval('#staffPassword',node=>node.type),'password');
     await page.click('#loginForm button[type="submit"]');
     await page.waitForFunction(()=>document.querySelector('#environmentLabel').textContent.includes('Server pilot'));
     assert.match(await page.$eval('#modeBanner',node=>node.textContent),/Peran: Editor/);

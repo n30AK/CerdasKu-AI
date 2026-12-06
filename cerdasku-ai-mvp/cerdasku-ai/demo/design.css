@@ -171,7 +171,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 #accountForm { display:grid; gap:8px; margin:22px 0 12px; }
 #accountForm label { color:#364052; font-size:12px; font-weight:750; }
 #accountForm input { width:100%; min-height:46px; border:1px solid #cfd3da; border-radius:10px; padding:10px 12px; background:#fff; color:#202637; }
-#accountForm button { margin-top:8px; }
+#accountForm button[type="submit"] { margin-top:8px; }
+.password-field { display:flex; align-items:stretch; gap:6px; }
+.password-field input { min-width:0; flex:1; }
+.password-toggle { min-height:46px; padding:8px 10px; border:1px solid #cfd3da; border-radius:10px; background:#fff; color:#514691; font-weight:700; cursor:pointer; }
+.password-toggle:focus-visible { outline:3px solid #8b7bd8; outline-offset:2px; }
+.account-links { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; }
+.account-links button { min-height:40px; text-align:left; }
 .account-status { min-height:20px; padding:10px 12px; border-radius:9px; background:#f4f3eb; color:#394254 !important; }
 .account-email { overflow-wrap:anywhere; font-weight:700; }
 .account-small { font-size:11px !important; color:#69717e; }

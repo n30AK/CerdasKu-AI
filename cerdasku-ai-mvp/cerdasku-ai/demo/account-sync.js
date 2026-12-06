@@ -205,10 +205,27 @@
       } catch (_) { throw new Error('Koneksi tidak tersedia. Progres yang tersimpan di perangkat tetap aman.'); }
       const text = await response.text();
       if (!response.ok) {
-        const error = new Error(response.status === 401 || response.status === 403
-          ? 'Sesi atau kredensial ditolak. Periksa akun atau masuk kembali.'
-          : response.status === 429 ? 'Terlalu banyak permintaan. Coba lagi nanti.'
-            : 'Permintaan akun gagal. Periksa koneksi atau konfigurasi Supabase.');
+        // Never display arbitrary server messages, which may contain sensitive
+        // diagnostics. Translate only documented Auth codes and HTTP status.
+        let code = '';
+        try {
+          const data = JSON.parse(text);
+          code = typeof data.error_code === 'string' ? data.error_code : typeof data.code === 'string' ? data.code : '';
+        } catch (_) { /* generic failure */ }
+        const messages = {
+          email_not_confirmed: 'Email belum diverifikasi. Buka tautan verifikasi atau minta kirim ulang.',
+          invalid_credentials: 'Email atau kata sandi tidak cocok. Periksa kembali atau gunakan lupa kata sandi.',
+          email_address_invalid: 'Alamat email tidak diterima. Periksa kembali penulisannya.',
+          email_address_not_authorized: 'Email belum dapat dikirim ke alamat ini. Pengelola perlu mengatur layanan email aplikasi.',
+          weak_password: 'Kata sandi belum memenuhi persyaratan server. Coba kata sandi yang lebih kuat.',
+          over_email_send_rate_limit: 'Batas pengiriman email tercapai. Tunggu beberapa saat sebelum mencoba lagi.',
+          over_request_rate_limit: 'Terlalu banyak permintaan. Tunggu beberapa saat sebelum mencoba lagi.',
+        };
+        const message = path.startsWith('/auth/v1/') && messages[code] ? messages[code]
+          : response.status === 429 ? 'Terlalu banyak permintaan. Tunggu beberapa saat sebelum mencoba lagi.'
+          : response.status === 401 || response.status === 403 ? 'Sesi atau kredensial ditolak. Periksa akun atau masuk kembali.'
+          : 'Permintaan akun gagal. Periksa koneksi atau konfigurasi layanan email.';
+        const error = new Error(message);
         error.status = response.status;
         throw error;
       }
@@ -268,6 +285,22 @@
       }
       return { signedIn };
     }
+    // Both email requests intentionally use the Auth project's configured Site
+    // URL. The email link opens the dedicated HTTPS callback; passwords and
+    // tokens are never put in our redirect URL or local storage.
+    async function sendAccountEmail(email, action) {
+      if (session) throw new Error('Keluar dari akun saat ini terlebih dahulu.');
+      if (authenticating) throw new Error('Permintaan akun sebelumnya masih berlangsung.');
+      authenticating = true;
+      try {
+        const path = action === 'recover' ? '/auth/v1/recover' : '/auth/v1/resend';
+        const body = action === 'recover' ? { email: email.trim() } : { type: 'signup', email: email.trim() };
+        await request(path, { method: 'POST', body });
+      } finally { authenticating = false; }
+    }
+    function recoverPassword(email) { return sendAccountEmail(email, 'recover'); }
+    function resendConfirmation(email) { return sendAccountEmail(email, 'resend'); }
+
     function clearAccountCache(userId) {
       const prefix = `${PREFIX}${userId.toLowerCase()}:`;
       for (const k of [...memory.keys()]) if (k.startsWith(prefix)) memory.delete(k);
@@ -399,7 +432,7 @@
       notify();
       return saved;
     }
-    return { view, signIn, signUp, signOut, sync, record, importGuest, derive, tutorToken };
+    return { view, signIn, signUp, recoverPassword, resendConfirmation, signOut, sync, record, importGuest, derive, tutorToken };
   }
   return { createClient, SESSION_KEY, PREFIX };
 });

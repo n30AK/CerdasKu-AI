@@ -4,8 +4,11 @@
 
   const data = root.CerdasKuExamBank || { questions: [], materials: [], references: [], curricula: [] };
   const pageSize = 12;
-  // A standalone file has no /studio/ server route; keep the simulation reachable.
-  const studioHref = () => root.location?.protocol === 'file:' ? '../admin-dashboard/index.html' : '/studio/';
+  // The FastAPI preview mounts /demo/ and /studio/ at the origin root. A
+  // standalone file or static site (e.g. GitHub Pages under a repository
+  // prefix) instead has the dashboard as a sibling directory.
+  const studioHref = () => root.location?.protocol !== 'file:' && /^\/demo\/?(?:index\.html)?$/.test(root.location?.pathname || '')
+    ? '/studio/' : '../admin-dashboard/index.html';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);

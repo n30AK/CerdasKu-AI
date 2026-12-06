@@ -384,7 +384,7 @@
     if (!serverStatus.configured) {
       openDialog(dialogHead('Server pilot belum dikonfigurasi', 'Simulasi tetap dapat digunakan tanpa akun.') + `<div class="notice">Untuk mengaktifkan alur server, operator harus mengonfigurasi Supabase Auth, lokasi database privat, origin, serta memberikan peran ke akun uji secara terpisah. Lihat admin-dashboard/README.md. Jangan gunakan data siswa nyata.</div><button class="button secondary" type="button" data-action="close-dialog">Kembali ke simulasi</button>`); return;
     }
-    openDialog(dialogHead('Masuk ke server pilot', 'Gunakan akun staf uji yang perannya telah diberikan oleh operator.') + `<div class="notice">Ini prototipe satu server, belum aman untuk data siswa nyata. Token disimpan hanya di memori tab dan hilang saat halaman ditutup; sesi dapat kedaluwarsa.</div><form id="loginForm"><div class="form-grid"><div class="field full"><label for="staffEmail">Email akun staf uji</label><input id="staffEmail" name="email" type="email" autocomplete="username" required maxlength="254"></div><div class="field full"><label for="staffPassword">Kata sandi</label><input id="staffPassword" name="password" type="password" autocomplete="current-password" required maxlength="128"></div></div><div class="form-actions"><button type="submit" class="button">Masuk server</button><button type="button" class="button secondary" data-action="close-dialog">Batal</button></div><p class="form-status" id="modalError" role="alert"></p></form>`);
+    openDialog(dialogHead('Masuk ke server pilot', 'Gunakan akun staf uji yang perannya telah diberikan oleh operator.') + `<div class="notice">Ini prototipe satu server, belum aman untuk data siswa nyata. Token disimpan hanya di memori tab dan hilang saat halaman ditutup; sesi dapat kedaluwarsa.</div><form id="loginForm"><div class="form-grid"><div class="field full"><label for="staffEmail">Email akun staf uji</label><input id="staffEmail" name="email" type="email" autocomplete="username" required maxlength="254"></div><div class="field full"><label for="staffPassword">Kata sandi</label><div class="staff-password"><input id="staffPassword" name="password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="button secondary" data-action="toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false">Tampilkan</button></div><small>Lupa kata sandi? Buka ruang belajar, lalu pilih Akun → Lupa kata sandi.</small></div></div><div class="form-actions"><button type="submit" class="button">Masuk server</button><button type="button" class="button secondary" data-action="close-dialog">Batal</button></div><p class="form-status" id="modalError" role="alert"></p></form>`);
   }
   function supabaseConfig() {
     const cfg = window.CerdasKuSupabaseConfig || {};
@@ -430,6 +430,13 @@
     if (target.dataset.filter) { filter = target.dataset.filter; render(); return; }
     const action = target.dataset.action, id = target.dataset.id, item = id && findItem(id);
     if (!action) return;
+    if (action === 'toggle-password') {
+      const input = $('#staffPassword'); if (!input) return;
+      const showing = input.type === 'password'; input.type = showing ? 'text' : 'password';
+      target.textContent = showing ? 'Sembunyikan' : 'Tampilkan';
+      target.setAttribute('aria-label', showing ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      target.setAttribute('aria-pressed', String(showing)); return;
+    }
     if (action === 'close-dialog') { closeDialog(); return; }
     if (action === 'detail') { openDetail(id); return; }
     if (action === 'create') { editorDialog(); return; }

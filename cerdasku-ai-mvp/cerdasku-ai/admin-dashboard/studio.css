@@ -181,6 +181,9 @@ td strong { color: var(--ink); }
 .field input, .field select, .field textarea { width: 100%; min-width: 0; border: 1px solid #dce0e9; border-radius: 9px; background: #fff; color: var(--ink); padding: 10px 11px; font-size: 13px; line-height: 1.5; }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #9ba4b4; }
+.staff-password { display:flex; gap:7px; align-items:stretch; }
+.staff-password input { flex:1; }
+.staff-password button { flex:none; min-height:44px; }
 .field small { color: #758095; font-size: 11px; line-height: 1.5; }
 .fieldset { border: 1px solid #e7e9f1; border-radius: 11px; padding: 14px; margin: 0; }
 .fieldset legend { color: #39455e; font-size: 12px; font-weight: 750; padding: 0 5px; }

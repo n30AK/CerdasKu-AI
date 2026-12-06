@@ -17,7 +17,7 @@
 
 - [ ] Pilih domain HTTPS dan hosting tetap. Atur `site_url` dan allowlist redirect yang tepat di Auth; jangan memakai localhost, wildcard luas, atau domain yang belum dikendalikan.
 - [ ] Siapkan dan verifikasi SMTP/transaksional, alamat pengirim, domain, dan pengiriman email. Admin memasukkan rahasia langsung di dashboard penyedia; jangan taruh kredensial dalam Git, APK atau chat.
-- [ ] Implementasikan dan uji **pemulihan kata sandi** yang aman pada web dan Android; saat ini belum tersedia. Uji signup, verifikasi, login, kedaluwarsa, refresh/rotasi, logout online/offline, akun yang belum terverifikasi, dan akun berbeda di dua perangkat dengan akun uji terpisah.
+- [ ] Deploy halaman callback pemulihan, konfigurasikan Site URL HTTPS dan SMTP lalu uji **pemulihan kata sandi** end-to-end pada web dan Android. Form dan callback saat ini baru diuji dengan Auth tiruan; tautan nyata dan pengiriman email belum diverifikasi. Uji signup, verifikasi, kirim ulang, login, kedaluwarsa, refresh/rotasi, logout online/offline, akun belum terverifikasi, dan akun berbeda di dua perangkat.
 - [ ] Terapkan kebijakan sandi dan perlindungan signup/rate di **server**, bukan hanya validasi form. Saat pemeriksaan proyek, signup email aktif, minimum sandi Auth 6 karakter dan CAPTCHA tidak aktif; minimum 8 di UI dapat dilewati lewat API. Tinjau pencegahan abuse dan pembatasan email, serta putuskan apakah signup perlu ditutup sampai pilot siap.
 - [ ] Verifikasi alur impor tamu, antrean offline, tab/perangkat bersamaan, konflik dan kegagalan penyimpanan; pastikan pengguna memahami bahwa progres contoh dapat dimodifikasi dan bukan nilai resmi.
 
