@@ -1,6 +1,12 @@
 # Demo siswa — latihan lokal
 
-Buka `index.html` di browser bersama `progress.js`, `exam-bank.js`, `human-audio.js`, `catalog-ui.js`, `comparison-ui.js`, dan `comparison.css` di folder yang sama. Tidak diperlukan server, akun, atau API key untuk mencoba demo. Untuk rekaman bawaan yang nantinya ditambahkan, folder `../content/human-audio/` harus ikut tersedia pada lokasi relatif yang sama. Soal dan penilaian adalah contoh lokal; ini **bukan** integrasi Supabase atau AI yang berjalan langsung.
+Buka `index.html` di browser bersama `progress.js`, `exam-bank.js`, `human-audio.js`, `catalog-ui.js`, `comparison-ui.js`, `comparison.css`, `design.css`, dan folder `assets/` di lokasi yang sama. Tidak diperlukan server, akun, atau API key untuk mencoba demo. Untuk rekaman bawaan yang nantinya ditambahkan, folder `../content/human-audio/` harus ikut tersedia pada lokasi relatif yang sama. Soal dan penilaian adalah contoh lokal; ini **bukan** integrasi Supabase atau AI yang berjalan langsung.
+
+## Tampilan dan panduan awal
+
+Beranda dan navigasi menggunakan identitas CerdasKu sendiri: header hangat, daftar latihan dengan ilustrasi geometris, indikator akurasi per soal contoh, kartu jalur, serta ringkasan progres nyata. Susunan kartu, filter, dan indikator terinspirasi pola UX umum; kode, logo, gambar, font, dan aset Justinmind/TrackTV tidak disalin. `assets/jelajah-belajar.jpg` adalah ilustrasi orisinal yang dibuat dengan AI untuk proyek ini; salinannya digunakan sebagai resource Android. Jika diganti, perbarui kedua berkas dan pastikan hak penggunaan aset pengganti.
+
+Panduan tiga langkah dapat ditutup dan dibuka lagi lewat tombol **Panduan** di header. Penutupan disimpan dengan kunci `cerdasku-guide-dismissed-v1` di browser dan terpisah dari progres latihan; bila penyimpanan diblokir, pilihan hanya bertahan selama halaman terbuka. Pada layar kecil, menu **Lainnya** memuat UMPTN, OSN, Trik, Baca, dan Progres. Panduan tidak memerlukan atau membuat akun. Tidak ada formulir login/OTP palsu; autentikasi dan sinkronisasi masih belum diimplementasikan pada demo.
 
 ## Bank kelas X–XII, UMPTN/PTN, dan OSN
 

@@ -107,7 +107,7 @@
     const title = school ? 'Latihan kelas X, XI & XII' : osn ? 'Materi & soal OSN' : 'Bank soal UMPTN & PTN';
     const eyebrow = school ? 'LATIHAN BERDASARKAN KELAS' : osn ? 'OLIMPIADE SAINS NASIONAL' : 'PERSIAPAN SELEKSI MASUK PTN';
     return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>Pilih jawaban, periksa, dan pelajari dua cara penyelesaian beserta batas berlakunya.</p></div></div>
-    <div class="bank-notice"><strong>📚 Sumber dan status materi</strong><p>${escape(notice)}</p></div>
+    <div class="bank-notice"><strong>Sumber dan status materi</strong><p>${escape(notice)}</p></div>
     ${filtersHtml(collection, filters)}
     ${osn ? `<div class="section-head bank-heading"><h2>Materi OSN</h2><span>${materials.length} materi</span></div><div class="bank-list">${materials.length ? materials.map(materialHtml).join('') : '<p class="bank-empty">Tidak ada materi yang cocok dengan pencarian atau mapel ini.</p>'}</div>` : ''}
     <div class="section-head bank-heading"><h2>${osn ? 'Soal latihan OSN' : 'Kumpulan soal'}</h2><span aria-live="polite">${questions.length} soal</span></div><div class="bank-list">${visible.length ? visible.map(q => questionHtml(q, answers)).join('') : '<p class="bank-empty">Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.</p>'}</div>${pagination}

@@ -34,15 +34,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val CatalogInk = Color(0xFF17223B)
-private val CatalogMuted = Color(0xFF758099)
-private val CatalogPurple = Color(0xFF6558E8)
+private val CatalogInk = Color(0xFF202637)
+private val CatalogMuted = Color(0xFF69717E)
+private val CatalogPurple = Color(0xFF514691)
 
 private data class CatalogSource(
     val kind: String,
@@ -214,7 +216,7 @@ fun ExamCatalogScreen(
                 "Arsip soal resmi per tahun belum tersedia. Ini contoh orisinal, bukan soal UMPTN/OSN asli; semuanya draf dan perlu ditinjau guru."
             }
             Text(notice, color = CatalogInk, fontSize = 11.sp, lineHeight = 17.sp,
-                modifier = Modifier.fillMaxWidth().background(Color(0xFFEDEBFF), RoundedCornerShape(16.dp)).padding(14.dp))
+                modifier = Modifier.fillMaxWidth().background(Color(0xFFFFFAE8), RoundedCornerShape(16.dp)).padding(14.dp))
         }
         item {
             OutlinedTextField(
@@ -250,11 +252,16 @@ fun ExamCatalogScreen(
 }
 
 @Composable
-private fun CatalogFilterRow(options: List<String>, selected: String, onSelect: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+private fun CatalogFilterRow(options: List<String>, current: String, onSelect: (String) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         options.forEach { option ->
-            TextButton(onClick = { onSelect(option) }) {
-                Text(option, color = if (selected == option) CatalogPurple else CatalogMuted, fontWeight = if (selected == option) FontWeight.Bold else FontWeight.Normal, fontSize = 11.sp)
+            val active = current == option
+            TextButton(
+                onClick = { onSelect(option) },
+                modifier = Modifier.background(if (active) Color(0xFFFFEAA7) else Color.Transparent, RoundedCornerShape(14.dp))
+                    .semantics { selected = active },
+            ) {
+                Text(option, color = if (active) CatalogInk else CatalogMuted, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal, fontSize = 11.sp)
             }
         }
     }
@@ -334,7 +341,7 @@ private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioControll
                     else { checked = true; expanded = true; onAttempt(item.id, selected == answerIndex) }
                     onContext(item.asTrick())
                 },
-            ) { Text(if (checked) "Coba lagi" else "Periksa jawaban", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+            ) { Text(if (checked) "Coba lagi" else "Periksa jawaban", color = if (selected >= 0) CatalogPurple else CatalogMuted, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
             TextButton(onClick = { onTrick(item.asTrick()) }) { Text("Lihat trik untuk soal ini", color = CatalogPurple, fontSize = 11.sp) }
             if (checked) {
                 Text(if (selected == answerIndex) "Tepat!" else "Belum tepat.", color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
