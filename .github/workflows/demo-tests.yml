@@ -186,8 +186,22 @@ jobs:
             adb shell wm size 320x640
             adb shell wm density 160
             adb shell settings put system font_scale 1.3
-            cd cerdasku-ai-mvp/cerdasku-ai/android && gradle :app:connectedDebugAndroidTest --no-daemon
-      - name: Show instrumented test failures
+            cd cerdasku-ai-mvp/cerdasku-ai/android
+            bash -c 'set -o pipefail; gradle :app:connectedDebugAndroidTest --no-daemon 2>&1 | tee "$RUNNER_TEMP/android-ui.log"'
+      - name: Annotate instrumented test failures
         if: failure()
         run: |
-          find cerdasku-ai-mvp/cerdasku-ai/android/app/build/outputs/androidTest-results -name '*.xml' -exec cat {} \; 2>/dev/null || true
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          def annotate(title, text):
+              text = text[-45000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print(f'::error title={title}::{text}')
+          log = Path(os.environ['RUNNER_TEMP']) / 'android-ui.log'
+          if log.exists():
+              lines = log.read_text(encoding='utf8', errors='replace').splitlines()
+              interesting = [line for line in lines if re.search(r'(^e: |^error:| FAILED|^\* What went wrong:|^Execution failed|tests completed|^Caused by:|^FAILURE:|^BUILD FAILED)', line)]
+              annotate('Android UI build and test errors', '\n'.join(interesting[-40:] + lines[-100:]))
+          for report in Path('cerdasku-ai-mvp/cerdasku-ai/android/app/build/outputs/androidTest-results').rglob('*.xml'):
+              annotate('Android UI test report', report.read_text(encoding='utf8', errors='replace'))
+          PY
