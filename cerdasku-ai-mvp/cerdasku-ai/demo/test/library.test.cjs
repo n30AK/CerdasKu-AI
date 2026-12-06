@@ -52,6 +52,11 @@ test('50 distinct readings, 50 SNBT lessons and 50 OSN lessons contain real teac
   }
   const positions = new Set(addedQuestions.map(q => q.answer));
   assert.deepEqual([...positions].sort(), ['A','B','C','D']);
+  for (const q of addedQuestions) {
+    // The generator rotates options, so explanations must not assume an answer's position.
+    const explanations = [...q.general, ...q.quick, ...q.comparison.flatMap(c => [c.how, c.why, c.speech])];
+    for (const text of explanations) assert.doesNotMatch(text, /\b(?:pilihan|opsi|jawaban)\s+(?:pertama|kedua|ketiga|keempat|terakhir|[a-d]\b)/i, q.id);
+  }
 });
 
 test('new calculation keys agree with independently evaluated results', () => {
@@ -128,6 +133,22 @@ test('critical-reading, safety, science, logic and language keys retain their in
   for (const m of bank.materials.filter(m => m.generation?.set === 'original-library-v1' && m.subject === 'Literasi Bahasa Inggris')) {
     assert.match(m.comparison[0].speech, /\b(teks|kata|kalimat|informasi)\b/i, m.id);
   }
+});
+
+test('language examples avoid ambiguous fragments and explanations identify the actual answer', () => {
+  const grammar = bank.materials.find(m => m.id === 'snbt-baru-materi-struktur-kalimat');
+  // A locative phrase may serve as the predicate: do not claim a simple
+  // sentence like ‘Para siswa di perpustakaan’ is necessarily incomplete.
+  assert.match(grammar.lesson.example.prompt, /siswa yang membaca/i);
+  assert.match(grammar.lesson.example.explanation, /predikat utama/i);
+  assert.equal(answer('snbt-baru-soal-struktur-kalimat'), 'Siswa membaca buku di perpustakaan.');
+  assert.ok(byId.get('snbt-baru-soal-struktur-kalimat').options.includes('Para siswa yang membaca di perpustakaan.'));
+  const wordClass = byId.get('snbt-baru-soal-kelompok-kata');
+  assert.equal(answer(wordClass.id), 'menulis');
+  assert.ok(wordClass.options.every(option => wordClass.prompt.toLocaleLowerCase('id-ID').includes(option.toLocaleLowerCase('id-ID'))));
+  const concise = byId.get('bacaan-soal-kalimat-efektif');
+  assert.equal(answer(concise.id), 'Para peserta masuk ke aula.');
+  assert.ok(concise.general[0].includes(answer(concise.id).replace(/\.$/, '')));
 });
 
 test('regeneration preserves a real review only when teaching content is unchanged', () => {

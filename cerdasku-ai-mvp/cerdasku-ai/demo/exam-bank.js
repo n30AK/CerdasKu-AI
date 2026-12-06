@@ -4837,7 +4837,7 @@
       ],
       "answer": "C",
       "general": [
-        "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat."
+        "Kalimat “Para peserta masuk ke aula” tidak mengulang penanda jamak atau keterangan tempat."
       ],
       "quick": [
         "Hilangkan pengulangan yang tidak menambah makna."
@@ -4863,8 +4863,8 @@
             0
           ],
           "how": "Hilangkan pengulangan yang tidak menambah makna.",
-          "why": "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat.",
-          "speech": "Pilihan pertama tidak mengulang penanda jamak atau keterangan tempat."
+          "why": "Kalimat “Para peserta masuk ke aula” tidak mengulang penanda jamak atau keterangan tempat.",
+          "speech": "Kalimat “Para peserta masuk ke aula” tidak mengulang penanda jamak atau keterangan tempat."
         }
       ],
       "comparisonDepth": "summary",
@@ -5820,12 +5820,12 @@
       "track": "snbt-2026",
       "subject": "Pengetahuan dan Pemahaman Umum",
       "topic": "Kelas dan fungsi kata",
-      "prompt": "Dalam kalimat “Siswa menulis ringkasan”, kata yang menyatakan tindakan adalah …",
+      "prompt": "Dalam kalimat “Siswa rajin menulis ringkasan”, kata yang menyatakan tindakan adalah …",
       "options": [
         "menulis",
         "siswa",
         "ringkasan",
-        "yang"
+        "rajin"
       ],
       "answer": "A",
       "general": [
@@ -5923,8 +5923,8 @@
       "prompt": "Kalimat yang memiliki subjek dan predikat jelas adalah …",
       "options": [
         "Siswa membaca buku di perpustakaan.",
-        "Di perpustakaan para siswa.",
-        "Karena siswa di perpustakaan.",
+        "Para siswa yang membaca di perpustakaan.",
+        "Karena siswa membaca di perpustakaan.",
         "Yang di perpustakaan."
       ],
       "answer": "A",
@@ -39335,9 +39335,9 @@
       "track": "snbt-2026",
       "subject": "Pengetahuan dan Pemahaman Umum",
       "title": "Kelas dan fungsi kata",
-      "summary": "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat.",
+      "summary": "Kata dapat digolongkan ke dalam kelas seperti nomina, verba, dan adjektiva.",
       "theory": [
-        "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat. Fungsi kata membantu membaca struktur dan makna.",
+        "Kata dapat digolongkan ke dalam kelas seperti nomina, verba, dan adjektiva. Bentuk dan konteks penggunaannya membantu menentukan peran kata dalam kalimat dan makna yang disampaikan.",
         "Tanyakan apakah kata menamai benda atau konsep, menunjukkan tindakan, atau menerangkan sifat. Periksa konteks karena satu bentuk dapat berfungsi berbeda pada susunan lain."
       ],
       "quick": [
@@ -39378,7 +39378,7 @@
           {
             "title": "Pahami gagasannya",
             "paragraphs": [
-              "Kata dapat berfungsi sebagai nomina, verba, atau kelas lain bergantung pada bentuk dan penggunaan dalam kalimat. Fungsi kata membantu membaca struktur dan makna."
+              "Kata dapat digolongkan ke dalam kelas seperti nomina, verba, dan adjektiva. Bentuk dan konteks penggunaannya membantu menentukan peran kata dalam kalimat dan makna yang disampaikan."
             ]
           },
           {
@@ -39545,8 +39545,8 @@
           }
         ],
         "example": {
-          "prompt": "Mengapa “Para siswa di perpustakaan” belum menjadi kalimat lengkap dalam konteks ini?",
-          "explanation": "Ungkapan itu belum menyatakan predikat; misalnya tambahkan “membaca buku”."
+          "prompt": "Mengapa “Para siswa yang membaca di perpustakaan” belum menjadi kalimat lengkap sebagai pernyataan formal?",
+          "explanation": "Frasa itu belum memiliki predikat utama; misalnya ubah menjadi “Para siswa membaca di perpustakaan”."
         },
         "pitfalls": [
           "Kalimat elipsis dalam dialog dapat bergantung pada konteks; soal tulisan formal biasanya meminta unsur lebih jelas."
