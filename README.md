@@ -2,7 +2,7 @@
 
 **Dari Siswa Biasa Jadi Siswa Berprestasi** — ruang belajar SMA/sederajat yang menggabungkan latihan terarah, trik yang menjelaskan alasan, literasi ringkas, dan AI tutor yang suportif.
 
-> **Status: MVP prototype.** Web dan Android dapat mencoba Nara dalam mode contoh lokal. AI generatif web bersifat opsional dan memerlukan akun, backend satu origin, serta model yang dikonfigurasi; belum diuji dengan penyedia nyata. API kini memiliki gerbang Auth dan batas dasar per proses, tetapi belum siap produksi. Dashboard admin masih demo lokal. Tidak ada jaminan prestasi.
+> **Status: MVP prototype.** Web dan Android dapat mencoba Nara dalam mode contoh lokal. AI generatif web bersifat opsional dan memerlukan akun, backend satu origin, serta model yang dikonfigurasi; belum diuji dengan penyedia nyata. API kini memiliki gerbang Auth dan batas dasar per proses, tetapi belum siap produksi. Studio admin memiliki simulasi lokal dan pilot editorial server opsional yang belum siap produksi; diagram pengguna dan sertifikat hanya contoh. Tidak ada jaminan prestasi.
 
 Tampilan siswa menggunakan identitas CerdasKu orisinal, logo burung hantu 3D pilihan, dan pola kartu/progres umum, dengan panduan awal opsional dan navigasi seluler. Ilustrasi beranda dibuat untuk proyek ini; aset atau kode Justinmind/TrackTV tidak disalin. Akun email Supabase dan sinkronisasi progres latihan contoh tersedia secara opsional; mode tamu tetap terpisah. Verifikasi email memerlukan penyiapan domain/SMTP sebelum penggunaan umum.
 
@@ -24,7 +24,7 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Alur materi**: buka peta atau gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Seluruh 504 soal dan 30 materi adalah contoh orisinal draf yang perlu review guru; 384 soal merupakan variasi angka dari 64 konsep.
 
 ### Pengalaman guru/admin
-Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.
+Studio menyediakan draf materi/soal, review independen, keputusan penerbit yang berbeda, riwayat versi, sumber/hak pakai, dan jadwal pemeriksaan. AI hanya asisten draf. Diagram pengguna sepenuhnya simulasi dan tidak membaca data siswa; sertifikat hanya contoh belum diterbitkan. Pilot satu server belum memiliki isolasi sekolah atau keamanan enterprise.
 
 ## Struktur workspace
 
@@ -41,7 +41,7 @@ cerdasku-ai/
 │   └── test/                       # tes logika dan interaksi demo
 ├── content/exam-bank.json          # sumber bersama web dan Android
 ├── content/human-audio.json        # manifest rekaman bersama (saat ini kosong)
-├── admin-dashboard/index.html      # prototype admin: analitik dan CRUD demo lokal
+├── admin-dashboard/                # Studio simulasi + pilot editorial; lihat README
 ├── android/                        # project Kotlin + Jetpack Compose
 │   ├── README.md
 │   └── app/src/main/java/id/cerdasku/
@@ -52,6 +52,7 @@ cerdasku-ai/
 │   └── seed.sql                    # topik, trik, soal, lencana contoh
 ├── ai-agents/
 │   ├── agents.py / security.py     # API dan batas dasar + spesialis + RAG lokal
+│   ├── studio.py / studio_api.py   # alur editorial pilot, mati secara default
 │   ├── requirements.txt
 │   └── .env.example
 └── knowledge-base/knowledge-base.md # konten demo dan kebijakan kurasi
@@ -60,7 +61,7 @@ cerdasku-ai/
 ## Coba sekarang
 
 - Buka `cerdasku-ai-mvp/cerdasku-ai/demo/index.html` untuk menjelajahi pengalaman siswa.
-- Buka `cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/index.html` untuk melihat dashboard admin.
+- Buka `cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/index.html` untuk mencoba Studio dalam **simulasi lokal**. Untuk pilot server opsional dengan akun uji dan langkah editor → peninjau → penerbit, lihat [`admin-dashboard/README.md`](cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/README.md).
 - Mode tamu dapat dicoba tanpa akun. Web menyimpan progres tamu di browser; Android menyimpannya hanya selama sesi. Masuk ke akun opsional untuk menyelaraskan progres contoh web/Android; impor tamu harus dipilih secara eksplisit. Detailnya ada di `cerdasku-ai-mvp/cerdasku-ai/demo/README.md` dan `cerdasku-ai-mvp/cerdasku-ai/android/README.md`.
 
 ### Tes demo siswa
@@ -71,7 +72,7 @@ npm ci
 npm test
 ```
 
-Tes memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server simulasi, perbandingan dan callback TTS simulasi. CI membangun Android dan menjalankan unit test, tetapi bukan uji suara pada perangkat. Kebijakan RLS proyek juga diuji terpisah dalam transaksi yang dibatalkan; login email end-to-end masih perlu diuji.
+Tes memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan server simulasi, perbandingan dan callback TTS simulasi. CI membangun Android, menjalankan unit test dan menguji navigasi pada emulator; ini bukan uji perangkat fisik, TalkBack, atau suara nyata. Kebijakan RLS proyek juga diuji terpisah dalam transaksi yang dibatalkan; login email end-to-end masih perlu diuji.
 
 ## Setup dasar
 

@@ -8,6 +8,7 @@
 - Akun opsional dan sinkronisasi event contoh diuji dengan server simulasi. Pemeriksaan metadata RLS/grant read-only di `supabase/tests/read_only_security_checks.sql` lulus pada proyek terhubung; tes SQL sintetis sebelumnya memakai rollback. Ini **bukan** bukti login, alur HTTP RLS semua peran, atau sinkronisasi lintas perangkat nyata.
 - API menolak tanpa Auth, membatasi request secara **per proses**, menghindari redirect kredensial, menambahkan `no-store` untuk API dan CSP parsial saat demo dilayani backend. CSP masih mengizinkan inline script; tidak mencegah semua XSS. Jangan mengekspos server pengembangan sebagai produksi.
 - Pilihan **Keluar & hapus data lokal** menghapus cache progres dan memori Nara untuk akun aktif di perangkat tersebut setelah konfirmasi. Antrean yang belum terkirim dapat hilang. Ini **tidak** menghapus akun/data cloud, data tamu atau data perangkat lain; tab web lain dapat menyimpan ulang cache. Kegagalan hapus/pencabutan sesi ditampilkan.
+- Studio editorial memiliki simulasi browser dan pilot SQLite satu server opsional dengan peran yang diprovisikan operator, draf, review independen, keputusan penerbit, riwayat dan tugas berkala. Hanya materi pilot terbit yang masuk feed Baca web; soal, Android dan katalog bawaan belum terhubung. Diagram pengguna fiktif dan sertifikat hanya CONTOH / BELUM DITERBITKAN. Belum ada penerbitan sertifikat, analitik nyata atau pembayaran. Lihat `admin-dashboard/README.md`.
 - Katalog masih 504 soal dan 30 materi contoh orisinal **draf**. UMPTN historis, SNBT 2026 dan OSN tetap berbeda; bukan arsip soal resmi atau silabus lengkap. TTS adalah suara sintetis perangkat, bukan rekaman manusia.
 
 ## Wajib sebelum pilot dengan pelajar sungguhan
@@ -39,7 +40,15 @@
 - [ ] Jalankan `demo` `npm test`, tes API dan CI Android pada commit rilis. Ikuti `android/TESTING.md`: uji launcher dengan beberapa bentuk ikon, layar kecil/rotasi/font besar/TalkBack, offline/retry, dan suara Indonesia nyata termasuk pelafalan rumus. Catat kegagalan dan perbaikan, bukan hanya build.
 - [ ] Uji instalasi web/ikon, navigasi, keyboard/screen reader dan akun pada browser/perangkat target melalui domain HTTPS. Evaluasi kebutuhan offline web dan service worker secara terpisah.
 
-### 5. Rilis Android dan operasional toko — pemilik produk
+### 5. Studio, sertifikat dan pendanaan — pemilik produk / guru / penasihat hukum
+
+- [ ] Ganti pilot satu server dengan desain otorisasi least-privilege dan isolasi tenant teruji pada seluruh backend/Supabase; minta audit keamanan independen, MFA, pemisahan tugas nyata, backup/restore, retensi, audit antiubah dan pengawasan operator. Role Studio tidak memperbaiki role guru/admin global lama.
+- [ ] Tetapkan penanggung jawab kurikulum, bukti lisensi/hak pakai, kapasitas review berkala, SLA/eskalasi, koreksi/penarikan, dan rencana distribusi ke Android/bank soal. Jalankan penjadwal dan pantau kegagalan; jatuh tempo tidak menarik konten secara otomatis.
+- [ ] Tentukan definisi dan tujuan metrik, ambang agregasi, hak akses, penilaian risiko anak, privasi default, consent yang sesuai, retensi dan penghapusan sebelum menghubungkan analitik siswa. Jangan gunakan progres yang dilaporkan klien sebagai nilai resmi atau untuk memprediksi individu.
+- [ ] Sebelum menerbitkan sertifikat CerdasKu nonformal: setujui kriteria, bukti penyelesaian dan peninjauan manusia; verifikasi identitas dan otoritas penerbit; bangun verifikasi, nomor, koreksi/pencabutan, retensi dan perlindungan data; lakukan telaah hukum. Contoh saat ini tidak memiliki fitur tersebut dan bukan ijazah/kompetensi resmi.
+- [ ] Jika monetisasi dipilih, telaah izin usaha/PSE, kontrak dan lisensi kontributor/aset, pajak, hak konsumen, donasi/iklan serta perlindungan anak. Jangan aktifkan iklan berbasis profil anak atau menjual data; review sponsor dan konflik editorial. Belum ada pembayaran/donasi/iklan aktif.
+
+### 6. Rilis Android dan operasional toko — pemilik produk
 
 - [ ] Tentukan application ID, versi/versionCode dan nama; buat AAB release, kelola signing key atau Play App Signing dengan aman, dan uji upgrade serta pemulihan. APK CI adalah **debug**, bukan release bertanda tangan.
 - [ ] Siapkan identitas toko, dukungan, kebijakan privasi, data safety, persyaratan anak dan pengujian distribusi sesuai kebijakan toko **pada waktu rilis**. Mulai dari pengujian terbatas setelah gerbang di atas disetujui.

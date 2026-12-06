@@ -24,6 +24,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from security import auth_config, install_security
+from studio_api import install_studio
 
 load_dotenv()
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
@@ -338,7 +339,8 @@ async def literacy(req: LiteracyRequest) -> dict[str, object]:
 
 @app.get('/', include_in_schema=False)
 async def root() -> RedirectResponse:
-    return RedirectResponse('/demo/')
+    # Optional preview convenience; both routes remain same-origin.
+    return RedirectResponse('/studio/' if os.getenv('CERDASKU_START_PAGE') == 'studio' else '/demo/')
 
 
 # For local evaluation the API can serve the demo on the same origin. Only the
@@ -349,7 +351,7 @@ DEMO_FILES = frozenset({
     '.', 'index.html', 'manifest.webmanifest', 'design.css', 'comparison.css',
     'progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js',
     'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js',
-    'comparison-ui.js', 'catalog-ui.js',
+    'comparison-ui.js', 'catalog-ui.js', 'studio-feed.js',
 })
 DEMO_MEDIA = frozenset({'.png', '.jpg', '.jpeg', '.webp', '.ico'})
 
@@ -366,3 +368,4 @@ class PublicDemoFiles(StaticFiles):
 
 
 app.mount('/demo', PublicDemoFiles(directory=ROOT / 'demo', html=True), name='demo')
+install_studio(app, ROOT, lambda *args, **kwargs: run_agent(*args, **kwargs), lambda: client, retrieve)

@@ -23,3 +23,7 @@ Run `tests/read_only_security_checks.sql` as a trusted project operator against 
 ## Server-graded flow and remaining safeguards
 
 The original safe RPCs (`get_practice_questions_for_student`, `get_question_for_student`, `submit_answer`) omit the answer key before grading and record server-assessed attempts separately; the offline catalogue UI does not use them. Staff roles must be granted only by a trusted operator, never through signup. Review the existing staff access and school-level boundaries, RLS, data retention, backups, deletion, privacy, consent and protections for minors before real deployment. The AI API scaffold and admin dashboard are not secured or connected production services.
+
+## Studio editorial terpisah
+
+Studio baru memakai Supabase hanya untuk memverifikasi identitas Auth, lalu memeriksa peran Studio di database SQLite privat yang diprovisikan operator; tidak ada migrasi atau perubahan role Supabase untuk fitur ini. Ini **tidak** memperbaiki RLS lama: peran `guru`/`admin` di Supabase masih global, dan belum ada isolasi sekolah/tenant. Jangan menggunakan data pelajar nyata sebelum desain hak akses end-to-end dan audit independen. Lihat `../admin-dashboard/README.md`.

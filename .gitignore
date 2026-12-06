@@ -12,3 +12,11 @@ __pycache__/
 *.py[cod]
 .gradle/
 build/
+
+# Local Studio pilot databases and SQLite sidecars (never commit real data)
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
