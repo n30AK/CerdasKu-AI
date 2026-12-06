@@ -4,7 +4,7 @@
   "private": true,
   "description": "Real-browser regression tests for the mobile demo navigation",
   "scripts": {
-    "test": "node --test mobile-navigation.test.cjs"
+    "test": "node --test *.test.cjs"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -257,3 +257,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .lesson-pitfalls { margin-top:18px; padding:16px; background:#fff9e9; border-radius:14px; }.lesson-pitfalls ul { margin-bottom:0; }.lesson-strategy { margin-top:18px; }.lesson-references { margin-top:16px; }
 @media(max-width:800px) { .syllabus-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:520px) { .syllabus-map,.lesson-content,.lesson-strategy,.lesson-references { padding:16px; }.material-grid,.syllabus-grid { grid-template-columns:1fr; }.lesson-content p,.lesson-content li { font-size:13px; } }
+
+/* Optional human-published pilot feed. Text remains readable without CSS/JS. */
+.studio-materials { margin: 24px 0; }
+.studio-pilot-label { color: #6b5bc3; background: #f0edff; border-radius: 8px; padding: 6px 8px; font-size: 9px; font-weight: 800; letter-spacing: .5px; }
+.studio-feed-status { color: #68748a; font-size: 12px; line-height: 1.55; }
+.studio-material { padding: 16px 18px; margin: 10px 0; }
+.studio-material summary { cursor: pointer; color: #25314a; font-size: 13px; }
+.studio-material summary span { display: block; margin: 5px 0 0 16px; color: #718098; font-size: 11px; }
+.studio-material-body { white-space: pre-wrap; color: #43516b; font-size: 13px; line-height: 1.7; }
+.studio-material-source { color: #718098; font-size: 11px; line-height: 1.5; }
+.studio-material a { font-size: 11px; font-weight: 700; }
+.reading-expansion summary { color: #574bc6; cursor: pointer; font-size: 11px; font-weight: 800; padding: 7px 0; }
+.reading-expansion p { color: #43516b; font-size: 12px; line-height: 1.65; }
+.reading-expansion small { color: #718098; font-size: 10px; }

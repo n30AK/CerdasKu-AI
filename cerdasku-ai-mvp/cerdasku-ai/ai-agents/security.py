@@ -103,6 +103,16 @@ class SecurityHeadersMiddleware:
                         "media-src 'self' blob:; connect-src 'self' https://*.supabase.co; "
                         "object-src 'none'; base-uri 'none'; form-action 'self'"
                     )
+                if path == "/studio" or path.startswith("/studio/"):
+                    # The Studio has no inline scripts or styles. Preview embedding
+                    # remains possible; configure frame-ancestors at a real gateway.
+                    headers["Content-Security-Policy"] = (
+                        "default-src 'self'; script-src 'self'; style-src 'self'; "
+                        "img-src 'self' data:; connect-src 'self' https://*.supabase.co; "
+                        "object-src 'none'; base-uri 'none'; form-action 'self'"
+                    )
+                if path in ("/studio-status", "/published/materials"):
+                    headers["Cache-Control"] = "no-store"
             await send(message)
 
         await self.app(scope, receive, guarded_send)
@@ -220,8 +230,14 @@ def install_security(app: FastAPI) -> None:
             auth_slots.release()
         if not user_id:
             return JSONResponse({"detail": "Sesi akun tidak valid."}, status_code=401)
-        if not limiter.allow("user:" + user_id, 6, 60) or slots.locked():
+        # Editorial CRUD needs more requests than generative calls. The AI
+        # assistant still shares the tighter model budget with the tutor.
+        editorial = request.url.path.startswith("/api/studio/") and request.url.path != "/api/studio/assist"
+        bucket = ("studio:" if editorial else "user:") + user_id
+        if not limiter.allow(bucket, 30 if editorial else 6, 300 if editorial else 60) or slots.locked():
             return JSONResponse({"detail": "Batas permintaan tercapai. Coba lagi nanti."}, status_code=429)
+        # Set only after verification; handlers must never accept actor IDs from the client.
+        request.state.user_id = user_id
         await slots.acquire()
         try:
             return await asyncio.wait_for(call_next(request), timeout=27.0)
