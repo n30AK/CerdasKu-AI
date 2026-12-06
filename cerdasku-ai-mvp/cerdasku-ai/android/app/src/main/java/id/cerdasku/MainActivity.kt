@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -280,7 +281,8 @@ private fun CerdasKuApp() {
                         )
                         "Akun" -> PracticeAccountScreen(
                             account = account, guest = guestSession,
-                            onAuthenticate = accountModel::authenticate, onSync = accountModel::sync,
+                            onAuthenticate = accountModel::authenticate, onRecoverPassword = accountModel::recoverPassword,
+                            onResendConfirmation = accountModel::resendConfirmation, onSync = accountModel::sync,
                             onImport = { accountModel.importGuest(guestSession) }, onSignOut = { clearLocal ->
                                 val naraRemoved = if (clearLocal && account.userId != null) naraStore.forget(account.userId).durable else true
                                 accountModel.signOut(clearLocal, naraRemoved)
@@ -311,6 +313,8 @@ private fun CerdasKuApp() {
 @Composable
 private fun ExploreMenuSheet(selectedTab: String, onDismiss: () -> Unit, onSelect: (String) -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val uri = LocalUriHandler.current
+    var studioLinkFailed by remember { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = Color.White) {
         Column(
             Modifier.testTag("explore-list").fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 4.dp),
@@ -341,6 +345,13 @@ private fun ExploreMenuSheet(selectedTab: String, onDismiss: () -> Unit, onSelec
                     if (current) Text("✓", modifier = Modifier.clearAndSetSemantics { }, color = Purple, fontWeight = FontWeight.Bold)
                 }
             }
+            TextButton(modifier = Modifier.testTag("explore-studio").fillMaxWidth(), onClick = {
+                studioLinkFailed = runCatching {
+                    uri.openUri("https://n30ak.github.io/CerdasKu-AI/cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/")
+                }.isFailure
+            }) { Text("Studio admin · simulasi ↗", color = Purple, fontSize = 14.sp) }
+            Text("Dibuka di browser; perubahan hanya contoh di browser itu, bukan data siswa.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(horizontal = 14.dp))
+            if (studioLinkFailed) Text("Browser tidak tersedia. Buka Studio dari situs CerdasKu.", color = Color(0xFF9B4525), fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp))
             Spacer(Modifier.height(12.dp))
         }
     }

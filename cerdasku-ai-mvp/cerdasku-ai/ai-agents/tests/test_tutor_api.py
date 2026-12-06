@@ -96,6 +96,15 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
                     "/demo/node_modules/jsdom/package.json", "/demo/.env", "/demo/assets/.env.png"):
             self.assertEqual((await self.client.get(url)).status_code, 404, url)
         self.assertIn("application/manifest+json", (await self.client.get("/demo/manifest.webmanifest")).headers["content-type"])
+        for url in ("/demo/auth-callback.html", "/demo/auth-callback.js", "/demo/auth-callback.css"):
+            response = await self.client.get(url)
+            self.assertEqual(response.status_code, 200, url)
+        callback = await self.client.get("/demo/auth-callback.html")
+        self.assertEqual(callback.headers["cache-control"], "private, no-store")
+        self.assertEqual(callback.headers["referrer-policy"], "no-referrer")
+        self.assertIn("frame-ancestors 'none'", callback.headers["content-security-policy"])
+        self.assertNotIn("unsafe-inline", callback.headers["content-security-policy"])
+        self.assertEqual((await self.client.get("/demo/auth-callback.js")).headers["cache-control"], "private, no-store")
         auth_error = await self.client.post("/api/tutor", json=BODY)
         self.assertEqual(auth_error.status_code, 401)
         self.assertEqual(auth_error.headers["cache-control"], "private, no-store")

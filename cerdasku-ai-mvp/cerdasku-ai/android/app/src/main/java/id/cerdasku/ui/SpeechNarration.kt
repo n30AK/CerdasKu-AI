@@ -56,6 +56,8 @@ class SpeechNarrationController(context: Context) {
     private var closed = false
     private var hasFocus = false
     private var serial = 0L
+    private var initGeneration = 0L
+    private val tutorQueue = TutorSpeechQueue()
     private var pendingUtterance: String? = null
     private var segments: List<SpeechSegment> = emptyList()
     private var position = 0
@@ -75,19 +77,29 @@ class SpeechNarrationController(context: Context) {
     var notice by mutableStateOf("")
         private set
 
-    init {
+    init { initializeEngine() }
+
+    private fun initializeEngine() {
+        if (closed) return
+        val generation = ++initGeneration
+        initialized = false
+        availability = SpeechAvailability.INITIALIZING
+        voiceOptions = emptyList()
+        runCatching { engine?.shutdown() }
+        engine = null
         try {
             engine = TextToSpeech(appContext) { status ->
                 // Posting also handles engines that invoke the callback before the constructor returns.
                 handler.post {
-                    if (closed) return@post
+                    if (closed || generation != initGeneration) return@post
                     val tts = engine
                     if (status != TextToSpeech.SUCCESS || tts == null) {
                         availability = SpeechAvailability.ENGINE_UNAVAILABLE
+                        if (tutorQueue.hasPending()) stop("Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat.")
                     } else {
                         initialized = true
-                        tts.setAudioAttributes(attributes)
-                        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                        runCatching { tts.setAudioAttributes(attributes) }
+                        val listenerStatus = runCatching { tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                             override fun onStart(utteranceId: String?) {
                                 handler.post {
                                     if (isCurrent(utteranceId)) {
@@ -112,13 +124,35 @@ class SpeechNarrationController(context: Context) {
                                     if (isCurrent(utteranceId)) stop("Narasi gagal diputar. Periksa suara dan pengaturan audio perangkat.")
                                 }
                             }
-                        })
+                        }) }.getOrDefault(TextToSpeech.ERROR)
+                        if (listenerStatus != TextToSpeech.SUCCESS) {
+                            initialized = false
+                            availability = SpeechAvailability.ENGINE_UNAVAILABLE
+                            if (tutorQueue.hasPending()) stop("Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat.")
+                            return@post
+                        }
                         refreshLanguage()
+                        // A tap or tutor answer during startup is not discarded.
+                        // stop(), backgrounding and navigation cancel the queue.
+                        tutorQueue.take()?.let { playTutor(it.text, it.voiceName) }
                     }
                 }
             }
+            // A broken engine may never call back; expose a retry instead of
+            // leaving a queued response silently loading forever.
+            handler.postDelayed({
+                if (!closed && generation == initGeneration && availability == SpeechAvailability.INITIALIZING) {
+                    initGeneration++
+                    initialized = false
+                    runCatching { engine?.shutdown() }
+                    engine = null
+                    availability = SpeechAvailability.ENGINE_UNAVAILABLE
+                    if (tutorQueue.hasPending()) stop("Mesin text-to-speech tidak merespons. Periksa pengaturan perangkat dan muat ulang.")
+                }
+            }, 15_000L)
         } catch (_: Exception) {
             availability = SpeechAvailability.ENGINE_UNAVAILABLE
+            if (tutorQueue.hasPending()) stop("Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat.")
         }
     }
 
@@ -144,14 +178,32 @@ class SpeechNarrationController(context: Context) {
         return supported
     }
 
-    /** Re-query after a user installs a voice without restarting the app. */
-    fun refreshVoiceOptions() { refreshLanguage() }
+    /** Retry the engine, or re-query it after a user installs a voice. */
+    fun refreshVoiceOptions() {
+        if (closed) return
+        noticeId = null; notice = ""
+        if (!initialized && availability != SpeechAvailability.INITIALIZING) initializeEngine()
+        else if (initialized) refreshLanguage()
+    }
 
     /** Nara uses the same audio focus and lifecycle-safe engine as comparisons. */
     fun playTutor(text: String, voiceName: String) {
         stop()
         val safeText = text.trim().take(2000)
-        if (safeText.isEmpty() || !refreshLanguage()) return
+        if (safeText.isEmpty() || closed) return
+        if (availability == SpeechAvailability.INITIALIZING) {
+            tutorQueue.replace(safeText, voiceName.take(200))
+            activeId = "nara-tutor"; playback = SpeechPlayback.LOADING
+            noticeId = null; notice = ""
+            return
+        }
+        if (!refreshLanguage()) {
+            noticeId = "nara-tutor"
+            notice = if (availability == SpeechAvailability.ENGINE_UNAVAILABLE)
+                "Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat lalu tekan Muat ulang."
+            else "Suara Bahasa Indonesia belum tersedia. Pasang atau aktifkan data suara di pengaturan perangkat, lalu tekan Muat ulang."
+            return
+        }
         val tts = engine ?: return
         if (voiceName.isNotBlank()) {
             val voice = runCatching { tts.voices.orEmpty().firstOrNull {
@@ -170,12 +222,12 @@ class SpeechNarrationController(context: Context) {
     }
 
     private fun requestFocus(): Boolean {
-        hasFocus = audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        hasFocus = runCatching { audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED }.getOrDefault(false)
         return hasFocus
     }
 
     private fun releaseFocus() {
-        if (hasFocus) audioManager.abandonAudioFocusRequest(focusRequest)
+        if (hasFocus) runCatching { audioManager.abandonAudioFocusRequest(focusRequest) }
         hasFocus = false
     }
 
@@ -218,6 +270,7 @@ class SpeechNarrationController(context: Context) {
     // Android TTS has no pause API. Resume intentionally restarts the current authored segment.
     fun pause(message: String = "Narasi dijeda. Lanjutkan akan mengulang bagian ini dari awal.") {
         if (activeId == null || playback == SpeechPlayback.PAUSED || playback == SpeechPlayback.IDLE) return
+        if (tutorQueue.hasPending()) { stop(message); return }
         pendingUtterance = null
         serial++
         runCatching { engine?.stop() }
@@ -239,6 +292,7 @@ class SpeechNarrationController(context: Context) {
     fun stop(message: String = "Narasi dihentikan.") {
         val previous = activeId
         val hadSpeech = previous != null || pendingUtterance != null
+        tutorQueue.clear()
         pendingUtterance = null
         serial++
         if (hadSpeech) runCatching { engine?.stop() }
@@ -256,6 +310,7 @@ class SpeechNarrationController(context: Context) {
         if (closed) return
         stop()
         closed = true
+        initGeneration++
         runCatching { engine?.shutdown() }
         engine = null
     }
@@ -264,10 +319,10 @@ class SpeechNarrationController(context: Context) {
         activeId == id && playback == SpeechPlayback.LOADING -> "Menyiapkan narasi…"
         activeId == id && playback == SpeechPlayback.PLAYING -> "Sedang dibacakan · bagian ${position + 1} dari ${segments.size}."
         activeId == id && playback == SpeechPlayback.PAUSED -> notice
-        noticeId == id && notice.isNotBlank() -> notice
         availability == SpeechAvailability.INITIALIZING -> "Menyiapkan mesin text-to-speech…"
-        availability == SpeechAvailability.ENGINE_UNAVAILABLE -> "Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat."
-        availability == SpeechAvailability.LANGUAGE_UNAVAILABLE -> "Suara Bahasa Indonesia belum tersedia. Pasang atau aktifkan data suara di pengaturan perangkat, lalu coba lagi."
+        availability == SpeechAvailability.ENGINE_UNAVAILABLE -> "Mesin text-to-speech tidak tersedia. Periksa pengaturan perangkat lalu tekan Muat ulang."
+        availability == SpeechAvailability.LANGUAGE_UNAVAILABLE -> "Suara Bahasa Indonesia belum tersedia. Pasang atau aktifkan data suara di pengaturan perangkat, lalu tekan Muat ulang."
+        noticeId == id && notice.isNotBlank() -> notice
         else -> "Siap dibacakan dengan suara sintetis Bahasa Indonesia."
     }
 }

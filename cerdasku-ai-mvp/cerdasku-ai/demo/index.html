@@ -106,7 +106,7 @@ function guideWasDismissed() {
 }
 const state = {
   view: 'home', index: 0, selected: -1, checked: false, reviewMode: false, reviewBankId: null,
-  guideVisible: !guideWasDismissed(), accountMode: 'signin',
+  guideVisible: !guideWasDismissed(), accountMode: 'signin', accountEmail: '',
   xpEarned: 0, reviewDate: null, storageAvailable: !!storage,
   activeQuestion: null,
   progress: progress.load(storage, questionIds, practiceIds),
@@ -830,11 +830,15 @@ function renderAccount() {
   const status = `<p class="account-status" id="accountStatus" role="status">${esc(info.status)}</p>`;
   const intro = `<div class="page-head"><div><div class="eyebrow">AKUN OPSIONAL</div><h1>Akun &amp; sinkronisasi</h1><p>Belajar sebagai tamu tetap bisa. Akun menyelaraskan progres contoh, bukan nilai resmi.</p></div></div>`;
   if (!info.signedIn) {
-    const signup = state.accountMode === 'signup';
-    return `${intro}<div class="account-layout"><section class="soft-card account-card"><span class="account-icon" aria-hidden="true">✦</span><h2>${signup ? 'Buat akun belajar' : 'Selamat datang kembali'}</h2><p>${signup ? 'Daftar dengan email; verifikasi mungkin diperlukan sebelum masuk.' : 'Masuk dengan email dan kata sandi Supabase.'}</p>
-      <form id="accountForm" onsubmit="submitAccount(event)"><label for="accountEmail">Email</label><input id="accountEmail" name="email" type="email" autocomplete="email" required maxlength="254"><label for="accountPassword">Kata sandi</label><input id="accountPassword" name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" maxlength="128"><button type="submit" class="btn-primary">${signup ? 'Daftar dengan email' : 'Masuk'}</button></form>${status}
-      <button class="inline-link account-switch" type="button" onclick="switchAccountMode()">${signup ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button>
-      <p class="account-small">Verifikasi email mengikuti konfigurasi Supabase. Saat ini alamat pengalihan proyek masih localhost dan SMTP khusus belum disiapkan; setelah mengeklik tautan verifikasi, kembali ke aplikasi untuk masuk. Admin perlu menyiapkan domain dan email untuk penggunaan umum.</p></section>
+    const mode = state.accountMode, signup = mode === 'signup', emailOnly = mode === 'recover' || mode === 'resend';
+    const heading = {signin:'Selamat datang kembali', signup:'Buat akun belajar', recover:'Lupa kata sandi?', resend:'Kirim ulang verifikasi'}[mode];
+    const description = {signin:'Masuk dengan email dan kata sandi akun belajar.', signup:'Daftar dengan email; buka tautan verifikasi sebelum masuk.', recover:'Masukkan email akun. Jika terdaftar, tautan untuk membuat kata sandi baru akan dikirim.', resend:'Masukkan email yang dipakai saat mendaftar. Jika masih perlu verifikasi, kami akan mencoba mengirim tautan lagi.'}[mode];
+    const submitLabel = {signin:'Masuk', signup:'Daftar dengan email', recover:'Kirim tautan pemulihan', resend:'Kirim ulang verifikasi'}[mode];
+    const password = emailOnly ? '' : `<label for="accountPassword">Kata sandi</label><div class="password-field"><input id="accountPassword" name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" maxlength="128"><button type="button" class="password-toggle" aria-label="Tampilkan kata sandi" aria-pressed="false" onclick="togglePassword(this)">Tampilkan</button></div>`;
+    return `${intro}<div class="account-layout"><section class="soft-card account-card"><span class="account-icon" aria-hidden="true">✦</span><h2>${heading}</h2><p>${description}</p>
+      <form id="accountForm" onsubmit="submitAccount(event)"><label for="accountEmail">Email</label><input id="accountEmail" name="email" type="email" autocomplete="email" value="${esc(state.accountEmail)}" required maxlength="254">${password}<button type="submit" class="btn-primary">${submitLabel}</button></form>${status}
+      <div class="account-links">${emailOnly ? `<button class="inline-link account-switch" type="button" onclick="setAccountMode('signin')">← Kembali ke masuk</button>` : `<button class="inline-link account-switch" type="button" onclick="switchAccountMode()">${signup ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button><button class="inline-link account-switch" type="button" onclick="setAccountMode('recover')">Lupa kata sandi?</button><button class="inline-link account-switch" type="button" onclick="setAccountMode('resend')">Kirim ulang email verifikasi</button>`}</div>
+      <p class="account-small">Periksa kotak masuk dan spam. Jika email tidak datang atau tautan menuju localhost, pengelola perlu menyiapkan alamat pemulihan dan layanan email. Tautan pemulihan dibuka di browser, lalu kembali ke aplikasi untuk masuk.</p></section>
       <aside class="soft-card account-benefits"><span class="eyebrow">KENDALI DI TANGANMU</span><h2>Belajar sesuai kebutuhan</h2><ul><li><b>Mode tamu tetap ada</b><span>${guestTotals.attempts} jawaban di perangkat ini, tidak otomatis dikirim ke akun.</span></li><li><b>Impor atas pilihanmu</b><span>Setelah masuk dan sinkronisasi awal, kamu dapat mengimpor progres tamu satu kali.</span></li><li><b>Privasi progres</b><span>Hanya ID soal, hasil benar/salah, tanggal dan ringkasan impor yang diselaraskan; bukan pilihan jawaban atau percakapan tutor.</span></li></ul><p class="account-small">Sesi login disimpan sampai tab ditutup. Jangan gunakan perangkat bersama tanpa keluar dari akun.</p></aside></div>`;
   }
   const guestInfo = guestTotals.attempts || guestTotals.xp
@@ -842,24 +846,47 @@ function renderAccount() {
   return `${intro}<div class="account-layout"><section class="soft-card account-card"><span class="account-icon" aria-hidden="true">✓</span><h2>Akun terhubung</h2><p class="account-email">${esc(info.email || 'Akun CerdasKu')}</p>${status}<div class="sync-metrics"><div><b>${stats().attempts}</b><span>jawaban akun</span></div><div><b>${info.pending}</b><span>menunggu sinkron</span></div></div><div class="account-actions"><button type="button" class="btn-primary" onclick="syncAccount()" ${info.syncing ? 'disabled' : ''}>${info.syncing ? 'Menyelaraskan…' : 'Sinkronkan sekarang'}</button><button type="button" class="btn-outline" onclick="signOutAccount()">Keluar akun</button><button type="button" class="btn-outline" onclick="signOutAccount(true)">Keluar &amp; hapus data lokal</button></div><p class="account-small">Keluar biasa menyimpan cache di browser untuk percobaan ulang. Pilihan hapus lokal juga menghapus percakapan Nara akun ini, bukan akun atau data cloud. Tab lain dapat menyimpan ulang datanya.</p></section>
   <aside class="soft-card account-benefits"><span class="eyebrow">PROGRES TAMU</span><h2>Gabungkan jika kamu mau</h2><p>${esc(guestInfo)}</p><p>Impor hanya sekali per akun. Data tamu tetap ada di browser; impor tidak menghapusnya. Sinkronisasi awal harus selesai sebelum impor.</p><button type="button" class="btn-outline" onclick="importGuestProgress()" ${!info.canImport || (!guestTotals.attempts && !guestTotals.xp) ? 'disabled' : ''}>${info.imported ? 'Progres tamu sudah diimpor' : 'Impor progres tamu'}</button><p class="account-small">Progres contoh dinilai pada perangkat dan dapat dimodifikasi; XP dan akurasi ini berbeda dari penilaian server. Data akun tidak dihapus dengan tombol hapus tamu.</p></aside></div>`;
 }
-function switchAccountMode() { state.accountMode = state.accountMode === 'signup' ? 'signin' : 'signup'; render(); document.getElementById('accountEmail')?.focus(); }
+function setAccountMode(mode) {
+  if (!['signin','signup','recover','resend'].includes(mode)) return;
+  if (document.querySelector('#accountForm button[type="submit"]')?.disabled) return;
+  const emailInput = document.getElementById('accountEmail');
+  if (emailInput) state.accountEmail = emailInput.value.trim();
+  state.accountMode = mode; render(); document.getElementById('accountEmail')?.focus();
+}
+function switchAccountMode() { setAccountMode(state.accountMode === 'signup' ? 'signin' : 'signup'); }
+function togglePassword(button) {
+  const input = button.parentElement.querySelector('input');
+  const showing = input.type === 'password';
+  input.type = showing ? 'text' : 'password';
+  button.textContent = showing ? 'Sembunyikan' : 'Tampilkan';
+  button.setAttribute('aria-label', showing ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+  button.setAttribute('aria-pressed', String(showing));
+}
 async function submitAccount(event) {
   event.preventDefault();
-  const form = event.currentTarget, email = form.elements.email.value.trim(), password = form.elements.password.value;
+  const form = event.currentTarget, email = form.elements.email.value.trim(), password = form.elements.password?.value || '';
+  const mode = state.accountMode;
+  state.accountEmail = email;
   const button = form.querySelector('button[type="submit"]'), status = document.getElementById('accountStatus');
-  button.disabled = true; status.textContent = state.accountMode === 'signup' ? 'Mendaftarkan akun…' : 'Memeriksa akun…';
+  button.disabled = true; status.textContent = mode === 'signup' ? 'Mendaftarkan akun…' : mode === 'signin' ? 'Memeriksa akun…' : 'Meminta email…';
   try {
-    if (state.accountMode === 'signup') {
+    if (mode === 'signup') {
       const result = await account.signUp(email, password);
-      if (!result.signedIn) {
-        form.elements.password.value = '';
-        status.textContent = 'Jika pendaftaran diterima, periksa email untuk verifikasi lalu kembali dan masuk. Pengiriman email bergantung pada konfigurasi proyek.';
-      }
-    } else await account.signIn(email, password);
+      if (!result.signedIn) status.textContent = 'Jika pendaftaran diterima, periksa email dan spam untuk verifikasi, lalu kembali dan masuk.';
+    } else if (mode === 'signin') await account.signIn(email, password);
+    else if (mode === 'recover') {
+      await account.recoverPassword(email);
+      status.textContent = 'Jika email terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.';
+    } else if (mode === 'resend') {
+      await account.resendConfirmation(email);
+      status.textContent = 'Jika akun perlu verifikasi, tautan akan dikirim. Periksa kotak masuk dan spam.';
+    }
   } catch (error) {
-    form.elements.password.value = '';
     status.textContent = error.message || 'Permintaan akun gagal.';
-  } finally { button.disabled = false; }
+  } finally {
+    if (form.elements.password) form.elements.password.value = '';
+    button.disabled = false;
+  }
 }
 async function syncAccount() { await account.sync(); }
 async function importGuestProgress() {

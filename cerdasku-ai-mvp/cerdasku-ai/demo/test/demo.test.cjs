@@ -1672,3 +1672,34 @@ test('admin links are visible in desktop and mobile navigation and target the sa
   assert.equal(doc.querySelector('#studioMaterials a.studio-link').getAttribute('href'), '/studio/');
   assert.match(doc.querySelector('#studioMaterials').textContent, /terpisah dari katalog contoh/i);
 });
+
+test('account controls reveal passwords and offer recovery or confirmation resend without exposing account existence', async t => {
+  const calls = [];
+  const fetcher = async (url, options) => {
+    calls.push({url, method:options.method, body:JSON.parse(options.body), redirect:options.redirect});
+    return {ok:true,status:200,text:async ()=>'{}'};
+  };
+  const dom = await openDemo(t,{setupFetch:fetcher}), doc = dom.window.document;
+  click(dom,'#sideNav [data-view="account"]');
+  const password = doc.querySelector('#accountPassword');
+  password.value='example-pass';
+  const toggle = click(dom,'.password-toggle');
+  assert.equal(password.type,'text'); assert.equal(toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(toggle.getAttribute('aria-label'),'Sembunyikan kata sandi');
+  toggle.click(); assert.equal(password.type,'password');
+  doc.querySelector('#accountEmail').value='learner@example.test';
+  clickButton(dom,'Lupa kata sandi?');
+  assert.equal(doc.querySelector('#accountPassword'), null);
+  assert.equal(doc.querySelector('#accountEmail').value,'learner@example.test');
+  doc.querySelector('#accountForm').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  for (let i=0;i<30 && !doc.querySelector('#accountStatus').textContent.includes('Jika email terdaftar');i++) await new Promise(r=>setTimeout(r,5));
+  assert.match(doc.querySelector('#accountStatus').textContent,/Jika email terdaftar/);
+  assert.deepEqual(calls[0].body,{email:'learner@example.test'});
+  assert.ok(calls[0].url.endsWith('/auth/v1/recover')); assert.equal(calls[0].redirect,'error');
+  clickButton(dom,'Kembali ke masuk'); clickButton(dom,'Kirim ulang email verifikasi');
+  doc.querySelector('#accountForm').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  for (let i=0;i<30 && calls.length<2;i++) await new Promise(r=>setTimeout(r,5));
+  assert.deepEqual(calls[1].body,{type:'signup',email:'learner@example.test'});
+  assert.ok(calls[1].url.endsWith('/auth/v1/resend'));
+  assert.equal(dom.window.sessionStorage.getItem('cerdasku-account-session-v1'),null);
+});

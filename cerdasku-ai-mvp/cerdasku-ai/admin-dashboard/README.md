@@ -4,7 +4,9 @@
 
 ## Coba tanpa akun: simulasi browser
 
-Dari aplikasi web yang dilayani backend, pilih **Studio admin** pada sidebar atau **Lainnya → Studio admin** di ponsel; alamatnya `/studio/` pada origin yang sama. Saat berkas siswa dibuka langsung, tautan tersebut membuka `admin-dashboard/index.html` sebagai simulasi lokal (ketersediaan penyimpanan bergantung pada browser); route `/studio/` memerlukan server yang menyajikannya. Atau jalankan API sesuai `../ai-agents/README.md` dan buka `http://localhost:8000/studio/`. Tampilan awal adalah **simulasi**: contoh, peran, semua perubahan, riwayat dan audit contoh tersimpan di `localStorage` pada browser/origin itu saja. Jika penyimpanan gagal, perubahan hanya di memori tab dan ada peringatan. Reset mengganti contoh lokal; jika gagal menyimpan, data lama mungkin masih ada dan perlu dihapus melalui pengaturan data situs browser. Tidak ada perubahan ke server/Supabase dan tidak ada materi simulasi yang sampai ke siswa.
+Buka [Studio CerdasKu di GitHub Pages](https://n30ak.github.io/CerdasKu-AI/cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/) untuk simulasi. Di Android versi ini pilih **Lainnya → Studio admin · simulasi**; tautannya membuka halaman yang sama di browser dan memerlukan internet. Pada web, pilih **Studio admin** di sidebar atau **Lainnya** di ponsel: versi statis/berkas membuka dashboard sebagai direktori saudara, sedangkan versi yang dilayani backend memakai `/studio/` pada origin yang sama. Atau jalankan API sesuai `../ai-agents/README.md` dan buka `http://localhost:8000/studio/`.
+
+Tampilan awal adalah **simulasi**: contoh, peran, semua perubahan, riwayat dan audit contoh tersimpan di `localStorage` pada browser/origin itu saja. Jika penyimpanan gagal, perubahan hanya di memori tab dan ada peringatan. Reset mengganti contoh lokal; jika gagal menyimpan, data lama mungkin masih ada dan perlu dihapus melalui pengaturan data situs browser. Tidak ada perubahan ke server/Supabase dan tidak ada materi simulasi yang sampai ke siswa. GitHub Pages tidak menyediakan backend pilot; **Masuk server** di sana tidak mengaktifkan dashboard produksi.
 
 Untuk mencoba satu siklus:
 

@@ -61,18 +61,17 @@ object SupabaseRest {
             val code = connection.responseCode
             val stream = if (code in 200..299) connection.inputStream else connection.errorStream
             val response = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
-            if (code !in 200..299) throw IOException("Supabase mengembalikan HTTP $code: ${safeMessage(response)}")
+            if (code !in 200..299) {
+                val errorCode = runCatching {
+                    val json = JSONObject(response)
+                    json.optString("error_code").ifBlank { (json.opt("code") as? String).orEmpty() }.takeIf { it.isNotBlank() }
+                }.getOrNull()
+                throw AccountHttpException(code, errorCode)
+            }
             response
         } finally {
             connection.disconnect()
         }
-    }
-
-    private fun safeMessage(response: String): String = try {
-        val json = JSONObject(response)
-        json.optString("msg").ifBlank { json.optString("message") }.ifBlank { "Permintaan gagal." }
-    } catch (_: Exception) {
-        "Permintaan gagal. Periksa koneksi dan konfigurasi Supabase."
     }
 
     suspend fun signUp(email: String, password: String, fullName: String): String? {
@@ -113,6 +112,15 @@ object SupabaseRest {
     suspend fun signUpSession(email: String, password: String): AuthSession? {
         val json = JSONObject(request("POST", "/auth/v1/signup", body = JSONObject().put("email", email.trim()).put("password", password)))
         return if (json.optString("access_token").isNotBlank() && json.optString("refresh_token").isNotBlank()) parseSession(json) else null
+    }
+
+    /** Email links use the Auth project's configured HTTPS Site URL. */
+    suspend fun recoverPassword(email: String) {
+        request("POST", "/auth/v1/recover", body = JSONObject().put("email", email.trim()))
+    }
+
+    suspend fun resendConfirmation(email: String) {
+        request("POST", "/auth/v1/resend", body = JSONObject().put("type", "signup").put("email", email.trim()))
     }
 
     suspend fun refreshSession(session: AuthSession): AuthSession {

@@ -349,6 +349,7 @@ async def root() -> RedirectResponse:
 # production reverse proxy must use its own audited allowlist and HTTPS.
 DEMO_FILES = frozenset({
     '.', 'index.html', 'manifest.webmanifest', 'design.css', 'comparison.css',
+    'auth-callback.html', 'auth-callback.js', 'auth-callback.css',
     'progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js',
     'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js',
     'comparison-ui.js', 'catalog-ui.js', 'studio-feed.js',

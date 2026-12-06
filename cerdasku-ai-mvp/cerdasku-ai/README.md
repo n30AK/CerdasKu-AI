@@ -24,11 +24,11 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Alur materi**: gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Katalog memiliki 627 soal dan 153 materi contoh orisinal **draf**, belum ditinjau guru; 384 soal lama merupakan variasi angka dari 64 konsep. Ada 123 materi baru yang ditulis per topik, masing-masing dengan satu latihan baru.
 
 ### Pengalaman guru/admin
-Tautan **Studio admin** tersedia pada sidebar web (di ponsel: **Lainnya**). Saat dilayani backend tautannya menuju `/studio/`; saat membuka berkas demo langsung, tautan membuka simulasi lokal. Studio menyediakan draf materi/soal, review independen, keputusan penerbit yang berbeda, riwayat versi, sumber/hak pakai, dan jadwal pemeriksaan. AI hanya asisten draf. Diagram pengguna sepenuhnya simulasi dan tidak membaca data siswa; sertifikat hanya contoh belum diterbitkan. Pilot satu server belum memiliki isolasi sekolah atau keamanan enterprise.
+Tautan **Studio admin** tersedia pada sidebar web (di ponsel: **Lainnya**), dan pada Android **Lainnya → Studio admin · simulasi** membuka [Studio di browser](https://n30ak.github.io/CerdasKu-AI/cerdasku-ai-mvp/cerdasku-ai/admin-dashboard/). Saat dilayani backend, tautan web menuju `/studio/`; versi statis membuka simulasi lokal. Studio menyediakan draf materi/soal, review independen, keputusan penerbit yang berbeda, riwayat versi, sumber/hak pakai, dan jadwal pemeriksaan. AI hanya asisten draf. Diagram pengguna sepenuhnya simulasi dan tidak membaca data siswa; sertifikat hanya contoh belum diterbitkan. Pilot satu server belum memiliki isolasi sekolah atau keamanan enterprise.
 
 ## Status peluncuran
 
-Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Penguatan akun/API dan penghapusan cache lokal tetap merupakan batas prototipe, bukan persetujuan rilis. Lihat [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) untuk gerbang keamanan, akun, privasi anak, review guru, perangkat dan distribusi. Pemulihan kata sandi dan penghapusan akun cloud mandiri belum tersedia.
+Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Penguatan akun/API dan penghapusan cache lokal tetap merupakan batas prototipe, bukan persetujuan rilis. Lihat [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) untuk gerbang keamanan, akun, privasi anak, review guru, perangkat dan distribusi. Pemulihan kata sandi memerlukan deployment callback HTTPS, pengaturan Auth/SMTP dan uji email nyata; penghapusan akun cloud mandiri belum tersedia.
 
 ## Struktur workspace
 

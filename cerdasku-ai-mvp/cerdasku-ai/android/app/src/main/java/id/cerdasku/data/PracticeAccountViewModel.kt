@@ -162,8 +162,28 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
                     update("Berhasil masuk. Menyelaraskan progres…", busy = false)
                     sync()
                 }
-            } catch (_: Exception) {
-                if (generation == currentGeneration) update("Permintaan akun gagal. Periksa koneksi, verifikasi email, atau kredensial.", busy = false)
+            } catch (error: Exception) {
+                if (generation == currentGeneration) update(accountErrorMessage(error), busy = false)
+            }
+        }
+    }
+
+    fun recoverPassword(email: String) = sendAccountEmail(email, recovery = true)
+    fun resendConfirmation(email: String) = sendAccountEmail(email, recovery = false)
+
+    private fun sendAccountEmail(email: String, recovery: Boolean) {
+        if (state.busy || session != null) return
+        val currentGeneration = generation
+        update("Meminta email…", busy = true)
+        viewModelScope.launch {
+            try {
+                if (recovery) SupabaseRest.recoverPassword(email) else SupabaseRest.resendConfirmation(email)
+                if (generation == currentGeneration) update(
+                    if (recovery) "Jika email terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam."
+                    else "Jika akun perlu verifikasi, tautan akan dikirim. Periksa kotak masuk dan spam.", busy = false,
+                )
+            } catch (error: Exception) {
+                if (generation == currentGeneration) update(accountErrorMessage(error), busy = false)
             }
         }
     }

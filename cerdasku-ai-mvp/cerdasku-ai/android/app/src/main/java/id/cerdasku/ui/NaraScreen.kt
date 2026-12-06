@@ -1,5 +1,7 @@
 package id.cerdasku.ui
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,7 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -70,9 +74,11 @@ fun NaraScreen(
     var showForget by remember { mutableStateOf(false) }
     var showNewChat by remember { mutableStateOf(false) }
     var voicesExpanded by remember { mutableStateOf(false) }
+    var settingsFailed by remember { mutableStateOf(false) }
     val speech = audio.speech
     val chatScroll = rememberLazyListState()
     val uri = LocalUriHandler.current
+    val androidContext = LocalContext.current
 
     fun update(next: NaraProfile) { profile = store.save(scope, next) }
     fun send(raw: String) {
@@ -88,7 +94,7 @@ fun NaraScreen(
         if (profile.messages.isNotEmpty()) chatScroll.scrollToItem(profile.messages.lastIndex)
     }
 
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp).testTag("nara-screen"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF302B4C)), shape = RoundedCornerShape(22.dp), modifier = Modifier.padding(top = 8.dp)) {
                 Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -113,6 +119,27 @@ fun NaraScreen(
                         }
                         TextButton(onClick = { showNewChat = true }) { Text("Obrolan baru", color = NaraPurple, fontSize = 10.sp) }
                     }
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(if (profile.voiceEnabled) "Suara Nara aktif" else "Suara Nara nonaktif", color = NaraInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("Aktifkan untuk membaca setiap jawaban otomatis.", color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp)
+                        }
+                        Switch(checked = profile.voiceEnabled, onCheckedChange = { enabled ->
+                            update(profile.copy(voiceEnabled = enabled)); if (!enabled) speech.stop()
+                        }, modifier = Modifier.testTag("nara-voice-toggle").semantics { contentDescription = "Suara Nara" })
+                    }
+                    Text(speech.statusFor("nara-tutor"), color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp,
+                        modifier = Modifier.testTag("nara-speech-status").semantics { liveRegion = LiveRegionMode.Polite })
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        TextButton(modifier = Modifier.weight(1f).testTag("nara-voice-preview"), onClick = {
+                            audio.stop(); speech.playTutor("Halo, aku Nara. Yuk, kita pahami satu langkah kecil, lalu coba ingat bersama.", profile.voiceName)
+                        }) { Text("Coba suara", fontSize = 10.sp) }
+                        TextButton(modifier = Modifier.weight(1f), onClick = {
+                            profile.messages.lastOrNull { it.role == "ai" }?.let { audio.stop(); speech.playTutor(it.text, profile.voiceName) }
+                        }) { Text("Baca jawaban", fontSize = 10.sp) }
+                        TextButton(modifier = Modifier.weight(1f), onClick = { speech.stop() }) { Text("Hentikan", fontSize = 10.sp) }
+                    }
+                    Text("Suara memakai volume media dan mesin TTS perangkat, bukan mikrofon. Coba suara dapat diputar meski suara otomatis nonaktif.", color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(bottom = 8.dp))
                     LazyColumn(Modifier.fillMaxWidth().height(270.dp).background(Color(0xFFFAF9FB), RoundedCornerShape(12.dp)).padding(10.dp), state = chatScroll, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(profile.messages) { message ->
                             val user = message.role == "user"
@@ -159,15 +186,8 @@ fun NaraScreen(
             }
         }
         item {
-            NaraCard("DENGARKAN NARA", "Suara tutor") {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(if (profile.voiceEnabled) "Suara aktif" else "Suara nonaktif", color = NaraInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                        Text("Suara sintetis perangkat; beberapa suara memakai jaringan.", color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp)
-                    }
-                    Switch(checked = profile.voiceEnabled, onCheckedChange = { enabled -> update(profile.copy(voiceEnabled = enabled)); if (!enabled) speech.stop() },
-                        modifier = Modifier.semantics { contentDescription = "Suara Nara" })
-                }
+            NaraCard("DENGARKAN NARA", "Pilihan suara perangkat") {
+                Text("Pilih suara Bahasa Indonesia yang tersedia. Beberapa suara memakai jaringan. Jika tidak terdengar, naikkan volume media, pasang data suara di pengaturan, lalu muat ulang.", color = NaraMuted, fontSize = 11.sp, lineHeight = 16.sp)
                 Box {
                     TextButton(onClick = { voicesExpanded = true }) {
                         Text(if (profile.voiceName.isBlank()) "Suara: otomatis ▾" else "Suara: ${profile.voiceName.take(35)} ▾", fontSize = 11.sp)
@@ -180,12 +200,14 @@ fun NaraScreen(
                         }
                     }
                 }
-                Text(speech.statusFor("nara-tutor"), color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = { audio.stop(); speech.playTutor("Halo, aku Nara. Yuk, kita pahami satu langkah kecil, lalu coba ingat bersama.", profile.voiceName) }) { Text("Coba suara", fontSize = 10.sp) }
-                    TextButton(onClick = { speech.stop() }) { Text("Hentikan", fontSize = 10.sp) }
-                    TextButton(onClick = { speech.refreshVoiceOptions() }) { Text("Muat ulang", fontSize = 10.sp) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TextButton(modifier = Modifier.weight(1f), onClick = {
+                        settingsFailed = runCatching { androidContext.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
+                            .recoverCatching { androidContext.startActivity(Intent(Settings.ACTION_SETTINGS)) }.isFailure
+                    }) { Text("Pengaturan suara", fontSize = 10.sp) }
+                    TextButton(modifier = Modifier.weight(1f), onClick = { speech.refreshVoiceOptions() }) { Text("Muat ulang", fontSize = 10.sp) }
                 }
+                if (settingsFailed) Text("Buka pengaturan perangkat, lalu cari text-to-speech atau keluaran teks ke ucapan.", color = NaraMuted, fontSize = 10.sp, lineHeight = 15.sp)
             }
         }
         item {

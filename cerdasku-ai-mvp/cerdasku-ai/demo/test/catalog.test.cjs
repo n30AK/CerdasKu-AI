@@ -328,3 +328,18 @@ test('six additional templates and three OSN materials contain explicit spoken d
   assert.equal((1/4) * (3/4), 3/16);
   assert.deepEqual([1,2,3].map(n => n*n-(n-1)*(n-1)), [1,3,5]);
 });
+
+test('Studio link works on the API mount, a nested static site and local files', () => {
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(__dirname, '../catalog-ui.js'), 'utf8');
+  for (const [protocol, pathname, expected] of [
+    ['https:', '/demo/', '/studio/'],
+    ['http:', '/demo/index.html', '/studio/'],
+    ['https:', '/CerdasKu-AI/cerdasku-ai-mvp/cerdasku-ai/demo/', '../admin-dashboard/index.html'],
+    ['file:', '/some/folder/demo/index.html', '../admin-dashboard/index.html'],
+  ]) {
+    const window = { location:{protocol,pathname} };
+    vm.runInNewContext(code,{window});
+    assert.equal(window.CerdasKuCatalogUI.studioHref(),expected,`${protocol} ${pathname}`);
+  }
+});

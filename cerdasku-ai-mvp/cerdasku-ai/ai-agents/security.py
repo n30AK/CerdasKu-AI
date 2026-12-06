@@ -103,6 +103,16 @@ class SecurityHeadersMiddleware:
                         "media-src 'self' blob:; connect-src 'self' https://*.supabase.co; "
                         "object-src 'none'; base-uri 'none'; form-action 'self'"
                     )
+                if path in ("/demo/auth-callback.html", "/demo/auth-callback.js"):
+                    # This page handles one-time Auth tokens. Unlike the demo,
+                    # it needs no inline code and should never be framed/cached.
+                    headers["Cache-Control"] = "private, no-store"
+                    if path.endswith(".html"):
+                        headers["Content-Security-Policy"] = (
+                            "default-src 'none'; script-src 'self'; style-src 'self'; "
+                            "connect-src https://*.supabase.co; object-src 'none'; "
+                            "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+                        )
                 if path == "/studio" or path.startswith("/studio/"):
                     # The Studio has no inline scripts or styles. Preview embedding
                     # remains possible; configure frame-ancestors at a real gateway.

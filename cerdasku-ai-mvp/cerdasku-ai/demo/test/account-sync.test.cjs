@@ -26,6 +26,7 @@ function server() {
     const u = new URL(url); const body = options.body ? JSON.parse(options.body) : null;
     requests.push({ path:u.pathname, search:u.search, method:options.method, body, headers:options.headers });
     if (u.pathname.endsWith('/signup')) return response(200, { user:{ id:A } }); // email confirmation
+    if (u.pathname.endsWith('/recover') || u.pathname.endsWith('/resend')) return response(200, {});
     if (u.pathname.endsWith('/token')) {
       const id = u.searchParams.get('grant_type') === 'refresh_token' ? body.refresh_token.replace('refresh-','') : body.email.startsWith('a@') ? A : B;
       return response(200, session(id));
@@ -352,4 +353,57 @@ test('synthetic PostgreSQL byte boundary imports exactly 131072 bytes, not one b
   assert.equal(rejected.view().pending, 0);
   assert.equal(rejected.view().canImport, true);
   assert.equal(t.db.size, 0);
+});
+
+test('recovery and resend send only email to the project and do not create a session', async () => {
+  const s = server(), { c, storage, sessionStorage } = client(s);
+  await c.recoverPassword('  learner@example.test  ');
+  await c.resendConfirmation('  learner@example.test  ');
+  const calls = s.requests.filter(r => /\/(recover|resend)$/.test(r.path));
+  assert.deepEqual(calls.map(r => [r.path, r.method, r.body]), [
+    ['/auth/v1/recover', 'POST', {email:'learner@example.test'}],
+    ['/auth/v1/resend', 'POST', {type:'signup',email:'learner@example.test'}],
+  ]);
+  assert.equal(c.view().signedIn, false);
+  assert.equal(storage.length, 0); assert.equal(sessionStorage.length, 0);
+  await c.signIn('a@example.test','password');
+  await assert.rejects(c.recoverPassword('learner@example.test'), /Keluar/);
+  await assert.rejects(c.resendConfirmation('learner@example.test'), /Keluar/);
+});
+
+test('Auth errors are translated by safe codes, never by reflecting server diagnostics', async () => {
+  for (const [status, code, pattern] of [
+    [400, 'email_not_confirmed', /belum diverifikasi/],
+    [400, 'invalid_credentials', /tidak cocok/],
+    [403, 'email_address_not_authorized', /pengelola/i],
+    [429, 'over_email_send_rate_limit', /Batas pengiriman/],
+    [500, 'unexpected_failure', /Permintaan akun gagal/],
+  ]) {
+    const fetch = async () => response(status, { code, message:'PRIVATE SERVER DETAIL' });
+    const c = createClient({progress:P,questionIds:[],storage:new Storage(),sessionStorage:new Storage(),config,fetch,crypto});
+    await assert.rejects(c.signIn('person@example.test','pw'), error => {
+      assert.match(error.message, pattern); assert.doesNotMatch(error.message,/PRIVATE/); return true;
+    });
+  }
+  const c = createClient({progress:P,questionIds:[],storage:new Storage(),sessionStorage:new Storage(),config,
+    fetch:async()=>response(400,{code:400,error_code:'email_not_confirmed',msg:'PRIVATE'}),crypto});
+  await assert.rejects(c.signIn('person@example.test','pw'),/belum diverifikasi/);
+});
+
+test('a pending recovery blocks concurrent account operations', async () => {
+  const s = server(), originalFetch = s.fetch;
+  let release, entered;
+  const gate = new Promise(resolve => { release = resolve; });
+  const started = new Promise(resolve => { entered = resolve; });
+  s.fetch = async (url, options) => {
+    if (url.endsWith('/recover')) { entered(); await gate; }
+    return originalFetch(url,options);
+  };
+  const { c } = client(s);
+  const first = c.recoverPassword('a@example.test');
+  await started;
+  await assert.rejects(c.signIn('b@example.test','password'), /sebelumnya masih berlangsung/);
+  await assert.rejects(c.resendConfirmation('a@example.test'), /sebelumnya masih berlangsung/);
+  release(); await first;
+  assert.equal(c.view().signedIn, false);
 });
