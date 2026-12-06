@@ -163,3 +163,39 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 @media (max-width: 350px) { .topbar-brand strong span, .streak-label { display: none; }.hero h2 { font-size: 22px; }.hero-copy { max-width: 69%; }.path-card strong { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* Optional account and learning-data controls. */
+.account-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:18px; align-items:start; }
+.account-card, .account-benefits { padding:26px; }
+.account-card h2, .account-benefits h2 { margin:12px 0 8px; font-size:21px; letter-spacing:-.4px; }
+.account-card p, .account-benefits p { color:#626a78; font-size:13px; line-height:1.6; }
+.account-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; background:#fce9af; color:#403719; font-weight:900; }
+#accountForm { display:grid; gap:8px; margin:22px 0 12px; }
+#accountForm label { color:#364052; font-size:12px; font-weight:750; }
+#accountForm input { width:100%; min-height:46px; border:1px solid #cfd3da; border-radius:10px; padding:10px 12px; background:#fff; color:#202637; }
+#accountForm button { margin-top:8px; }
+.account-status { min-height:20px; padding:10px 12px; border-radius:9px; background:#f4f3eb; color:#394254 !important; }
+.account-email { overflow-wrap:anywhere; font-weight:700; }
+.account-small { font-size:11px !important; color:#69717e; }
+.account-benefits { background:#fffcf2; border-color:#ece3c6; }
+.account-benefits ul { list-style:none; padding:0; margin:20px 0; display:grid; gap:18px; }
+.account-benefits li { display:grid; gap:4px; padding-left:18px; position:relative; font-size:13px; }
+.account-benefits li:before { content:'✓'; position:absolute; left:0; color:#8a6a14; font-weight:900; }
+.account-benefits li span { color:#626a78; font-size:12px; line-height:1.5; }
+.sync-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:20px 0; }
+.sync-metrics div { padding:13px; border:1px solid #eeece3; border-radius:12px; background:#faf9f5; }
+.sync-metrics b,.sync-metrics span { display:block; }.sync-metrics b { font-size:22px; }.sync-metrics span { color:#626a78; font-size:11px; }
+.account-actions { display:flex; flex-wrap:wrap; gap:8px; }
+@media(max-width:800px) { .account-layout { grid-template-columns:1fr; }.account-card,.account-benefits { padding:20px; } }
+.bank-clear { justify-self:start; align-self:end; min-height:42px; }
+.bank-history { margin-left:auto; color:#536648; font-weight:750; }
+.material-overview { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.material-overview span { padding:6px 9px; border-radius:8px; background:#f3f2eb; color:#515c68; font-size:11px; font-weight:700; }
+.material-intro { color:#626a78; font-size:12px; line-height:1.5; }
+#bankQuestions { scroll-margin-top:90px; }
+.progress-scope { display:flex; justify-content:space-between; gap:15px; align-items:center; padding:15px 18px; border:1px solid #ece2bd; border-radius:14px; background:#fff9e8; margin-bottom:16px; }
+.progress-scope b,.progress-scope span { display:block; }.progress-scope b { font-size:13px; }.progress-scope span { color:#606776; font-size:11px; line-height:1.5; margin-top:3px; }
+.progress-tracks { margin-top:27px; }.progress-tracks > p { margin:-4px 0 14px; color:#646d79; font-size:12px; }.progress-track-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.progress-track { display:grid; gap:9px; min-width:0; padding:16px; color:#202637; text-align:left; }.progress-track:hover { border-color:#cfb96b; }.progress-track > span { font-size:12px; font-weight:750; }.progress-track b { font-size:21px; }.progress-track b small { color:#737b87; font-size:11px; font-weight:600; }.progress-track > small { color:#514691; font-size:11px; font-weight:800; }
+.progress-track-meter { height:6px; overflow:hidden; border-radius:20px; background:#eeeee7; }.progress-track-meter i { display:block; height:100%; background:#e3b32e; border-radius:20px; }
+@media(max-width:800px) { .progress-track-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .progress-scope { align-items:flex-start; flex-direction:column; }.progress-track { padding:13px; } }

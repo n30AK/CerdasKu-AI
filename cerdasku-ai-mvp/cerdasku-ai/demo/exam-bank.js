@@ -1093,16 +1093,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 2, b = 2, dan c = 8.",
+          "why": "x = (8 − 2)/2 = 6/2 = 3; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 2, b adalah dua, dan c adalah 8. Kurangi dua dari 8, hasilnya 6. Bagi dengan 2, sehingga x sama dengan 3."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1144,16 +1169,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 3, b = 2, dan c = 14.",
+          "why": "x = (14 − 2)/3 = 12/3 = 4; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 3, b adalah dua, dan c adalah 14. Kurangi dua dari 14, hasilnya 12. Bagi dengan 3, sehingga x sama dengan 4."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1195,16 +1245,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 4, b = 2, dan c = 22.",
+          "why": "x = (22 − 2)/4 = 20/4 = 5; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 4, b adalah dua, dan c adalah 22. Kurangi dua dari 22, hasilnya 20. Bagi dengan 4, sehingga x sama dengan 5."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1246,16 +1321,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 5, b = 2, dan c = 32.",
+          "why": "x = (32 − 2)/5 = 30/5 = 6; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 5, b adalah dua, dan c adalah 32. Kurangi dua dari 32, hasilnya 30. Bagi dengan 5, sehingga x sama dengan 6."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1297,16 +1397,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 6, b = 2, dan c = 44.",
+          "why": "x = (44 − 2)/6 = 42/6 = 7; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 6, b adalah dua, dan c adalah 44. Kurangi dua dari 44, hasilnya 42. Bagi dengan 6, sehingga x sama dengan 7."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1348,16 +1473,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi b pada kedua ruas ax + b = c.",
+          "why": "Operasi yang sama menjaga kedua ruas tetap setara: ax = c − b.",
+          "speech": "Mulai dari a kali x ditambah b sama dengan c. Kurangi b dari kedua ruas. Persamaan tetap setara, dan tersisa a kali x sama dengan c dikurangi b."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan a yang tidak nol.",
+          "why": "Dari ax = c − b diperoleh x = (c − b)/a. Inilah asal bentuk cepat.",
+          "speech": "Bagi kedua ruas dengan a yang tidak nol. Jadi x sama dengan c dikurangi b, kemudian dibagi a. Itulah asal bentuk singkat pada cara cepat."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan pengurangan dan pembagian kedua ruas.",
-          "why": "Dari ax + b = c, kurangi b dan bagi a sehingga x = (c − b)/a, dengan a tidak nol."
+          "how": "Masukkan a = 7, b = 2, dan c = 58.",
+          "why": "x = (58 − 2)/7 = 56/7 = 8; hasil sama dengan langkah umum.",
+          "speech": "Pada soal, a adalah 7, b adalah dua, dan c adalah 58. Kurangi dua dari 58, hasilnya 56. Bagi dengan 7, sehingga x sama dengan 8."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Koefisien x tidak boleh nol ketika kita membagi. Lakukan operasi yang sama pada kedua ruas.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1399,16 +1549,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 2, d = 3 dan k = 6.",
+          "why": "U₆ = 2 + (6 − 1) × 3 = 2 + 15 = 17.",
+          "speech": "Suku pertamanya 2 dan bedanya tiga. Suku keenam adalah 2 ditambah lima kali tiga, yaitu 17."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1450,16 +1626,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 3, d = 3 dan k = 6.",
+          "why": "U₆ = 3 + (6 − 1) × 3 = 3 + 15 = 18.",
+          "speech": "Suku pertamanya 3 dan bedanya tiga. Suku keenam adalah 3 ditambah lima kali tiga, yaitu 18."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1501,16 +1703,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 4, d = 3 dan k = 6.",
+          "why": "U₆ = 4 + (6 − 1) × 3 = 4 + 15 = 19.",
+          "speech": "Suku pertamanya 4 dan bedanya tiga. Suku keenam adalah 4 ditambah lima kali tiga, yaitu 19."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1552,16 +1780,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 5, d = 3 dan k = 6.",
+          "why": "U₆ = 5 + (6 − 1) × 3 = 5 + 15 = 20.",
+          "speech": "Suku pertamanya 5 dan bedanya tiga. Suku keenam adalah 5 ditambah lima kali tiga, yaitu 20."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1603,16 +1857,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 6, d = 3 dan k = 6.",
+          "why": "U₆ = 6 + (6 − 1) × 3 = 6 + 15 = 21.",
+          "speech": "Suku pertamanya 6 dan bedanya tiga. Suku keenam adalah 6 ditambah lima kali tiga, yaitu 21."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1654,16 +1934,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tuliskan beberapa suku dari suku pertama a.",
+          "why": "U₁ = a, U₂ = a + d, U₃ = a + 2d: jumlah penambahan satu kurang dari nomor suku.",
+          "speech": "Suku pertama adalah a, suku kedua a ditambah d, dan suku ketiga a ditambah dua kali d. Banyak penambahan satu kurang dari nomor suku."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Rumus langsung menghitung lima penambahan beda dari suku pertama.",
-          "why": "Suku keenam berada lima langkah setelah suku pertama; setiap langkah menambah beda yang tetap."
+          "how": "Dari pola penambahan, rumuskan suku ke-k.",
+          "why": "Uₖ = a + (k − 1)d; pada suku keenam ada lima penambahan, bukan enam.",
+          "speech": "Untuk suku ke k, mulai dari suku pertama dan tambahkan beda sebanyak k dikurangi satu kali. Rumusnya a ditambah k dikurangi satu, dikali d. Suku keenam membutuhkan lima penambahan."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan a = 7, d = 3 dan k = 6.",
+          "why": "U₆ = 7 + (6 − 1) × 3 = 7 + 15 = 22.",
+          "speech": "Suku pertamanya 7 dan bedanya tiga. Suku keenam adalah 7 ditambah lima kali tiga, yaitu 22."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Cara ini berlaku jika beda antarsuku tetap dan suku pertama diberi nomor satu.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1705,16 +2011,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 5 dan D = 1.",
+          "why": "x = (5 + 1)/2 = 6/2 = 3; y = 2 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 5 dan D sama dengan 1. Jumlah keduanya 6, lalu bagi dua sehingga x sama dengan 3. Sebagai pemeriksaan, y sama dengan 2 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1756,16 +2087,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 7 dan D = 1.",
+          "why": "x = (7 + 1)/2 = 8/2 = 4; y = 3 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 7 dan D sama dengan 1. Jumlah keduanya 8, lalu bagi dua sehingga x sama dengan 4. Sebagai pemeriksaan, y sama dengan 3 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1807,16 +2163,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 9 dan D = 1.",
+          "why": "x = (9 + 1)/2 = 10/2 = 5; y = 4 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 9 dan D sama dengan 1. Jumlah keduanya 10, lalu bagi dua sehingga x sama dengan 5. Sebagai pemeriksaan, y sama dengan 4 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1858,16 +2239,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 11 dan D = 1.",
+          "why": "x = (11 + 1)/2 = 12/2 = 6; y = 5 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 11 dan D sama dengan 1. Jumlah keduanya 12, lalu bagi dua sehingga x sama dengan 6. Sebagai pemeriksaan, y sama dengan 5 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1909,16 +2315,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 13 dan D = 1.",
+          "why": "x = (13 + 1)/2 = 14/2 = 7; y = 6 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 13 dan D sama dengan 1. Jumlah keduanya 14, lalu bagi dua sehingga x sama dengan 7. Sebagai pemeriksaan, y sama dengan 6 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1960,16 +2391,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Jumlahkan x + y = S dan x − y = D ruas demi ruas.",
+          "why": "(x + y) + (x − y) = S + D; y dan −y saling meniadakan sehingga 2x = S + D.",
+          "speech": "Jumlahkan persamaan x ditambah y sama dengan S, dan x dikurangi y sama dengan D. Positif y dan negatif y saling menghilangkan, sehingga dua x sama dengan S ditambah D."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi kedua ruas dengan 2.",
+          "why": "Dari 2x = S + D diperoleh x = (S + D)/2. Itulah asal cara cepat.",
+          "speech": "Bagi kedua ruas dengan dua. Hasilnya x sama dengan jumlah S dan D dibagi dua. Rumus cepat ini adalah hasil eliminasi yang sama, ditulis dalam satu baris."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menggabungkan penjumlahan dua persamaan dan pembagian dua.",
-          "why": "Saat x + y dan x − y dijumlahkan, y saling menghapus sehingga tersisa 2x."
+          "how": "Pada soal S = 15 dan D = 1.",
+          "why": "x = (15 + 1)/2 = 16/2 = 8; y = 7 juga memenuhi kedua persamaan.",
+          "speech": "Masukkan S sama dengan 15 dan D sama dengan 1. Jumlah keduanya 16, lalu bagi dua sehingga x sama dengan 8. Sebagai pemeriksaan, y sama dengan 7 memenuhi kedua persamaan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Bentuk singkat ini langsung berlaku untuk pasangan x ditambah y dan x dikurangi y dengan urutan yang sama.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7519,16 +7975,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 10 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 10 = 20 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 10 mililiter adalah 20 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7570,16 +8051,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 20 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 20 = 40 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 20 mililiter adalah 40 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7621,16 +8127,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 30 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 30 = 60 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 30 mililiter adalah 60 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7672,16 +8203,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 40 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 40 = 80 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 40 mililiter adalah 80 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7723,16 +8279,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 50 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 50 = 100 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 50 mililiter adalah 100 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -7774,16 +8355,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari definisi konsentrasi M = n/V.",
+          "why": "Jumlah mol n = MV. Jika tidak ada zat yang hilang, M₁V₁ = M₂V₂.",
+          "speech": "Konsentrasi molar adalah jumlah mol dibagi volume larutan, sehingga mol sama dengan konsentrasi dikali volume. Jika zat terlarut tidak hilang, jumlah mol sebelum dan sesudah sama. Maka konsentrasi awal kali volume awal sama dengan konsentrasi akhir kali volume akhir."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat memakai kebalikan perubahan konsentrasi.",
-          "why": "Jika jumlah mol tetap, M₁V₁ = M₂V₂; konsentrasi setengah berarti volume akhir dua kali."
+          "how": "Susun ulang untuk volume akhir dengan M₂ tidak nol.",
+          "why": "V₂ = (M₁/M₂)V₁. Volume awal dan akhir memakai satuan yang sama.",
+          "speech": "Bagi kedua ruas dengan konsentrasi akhir yang tidak nol. Volume akhir sama dengan rasio konsentrasi awal terhadap konsentrasi akhir, dikali volume awal. Gunakan satuan volume yang sama di kedua sisi."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bandingkan 2 mol/L dan 1 mol/L, lalu masukkan 60 mL.",
+          "why": "Konsentrasi menjadi setengah, sehingga V₂ = 2 × 60 = 120 mL. Ini volume akhir, bukan volume air tambahan.",
+          "speech": "Konsentrasi akhir setengah dari semula, sehingga volume akhir dua kali volume awal. Dua kali 60 mililiter adalah 120 mililiter. Ini volume akhir, bukan volume air yang ditambahkan."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Zat terlarut tidak hilang, volume awal dan akhir memakai satuan yang sama, dan yang diminta adalah volume akhir.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14502,16 +15108,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 5 m dan g = 10 m/s².",
+          "why": "t = √(5/5) = √1 = 1 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 5 meter. Bagi 5 dengan lima, hasilnya 1. Akar tidak negatifnya 1, jadi waktu jatuhnya 1 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14552,16 +15184,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 20 m dan g = 10 m/s².",
+          "why": "t = √(20/5) = √4 = 2 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 20 meter. Bagi 20 dengan lima, hasilnya 4. Akar tidak negatifnya 2, jadi waktu jatuhnya 2 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14602,16 +15260,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 45 m dan g = 10 m/s².",
+          "why": "t = √(45/5) = √9 = 3 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 45 meter. Bagi 45 dengan lima, hasilnya 9. Akar tidak negatifnya 3, jadi waktu jatuhnya 3 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14652,16 +15336,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 80 m dan g = 10 m/s².",
+          "why": "t = √(80/5) = √16 = 4 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 80 meter. Bagi 80 dengan lima, hasilnya 16. Akar tidak negatifnya 4, jadi waktu jatuhnya 4 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14702,16 +15412,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 125 m dan g = 10 m/s².",
+          "why": "t = √(125/5) = √25 = 5 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 125 meter. Bagi 125 dengan lima, hasilnya 25. Akar tidak negatifnya 5, jadi waktu jatuhnya 5 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -14752,16 +15488,42 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Mulai dari gerak dipercepat tetap dari keadaan diam.",
+          "why": "h = ½gt². Mengalikan dua dan membagi g memberi t² = 2h/g.",
+          "speech": "Benda mulai diam dengan percepatan tetap. Jarak jatuh h sama dengan setengah kali g kali t kuadrat. Kalikan kedua ruas dengan dua dan bagi dengan g yang positif. Diperoleh t kuadrat sama dengan dua h dibagi g."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat menyederhanakan persamaan gerak untuk g = 10 lalu mengambil akar.",
-          "why": "h = ½gt² menjadi h = 5t²; menyelesaikannya untuk waktu positif memberi t = √(h/5)."
+          "how": "Ambil akar nonnegatif karena waktu berlalu tidak negatif.",
+          "why": "t = √(2h/g). Jika g = 10 m/s², bentuk ini menyederhana menjadi t = √(h/5).",
+          "speech": "Karena yang dicari waktu yang telah berlalu, ambil akar yang tidak negatif. Waktu sama dengan akar dari dua h dibagi g. Dengan g sepuluh, dua dibagi sepuluh menjadi seperlima, sehingga waktu adalah akar dari h dibagi lima."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Substitusikan h = 180 m dan g = 10 m/s².",
+          "why": "t = √(180/5) = √36 = 6 s, sama dengan hasil cara umum.",
+          "speech": "Tinggi pada soal 180 meter. Bagi 180 dengan lima, hasilnya 36. Akar tidak negatifnya 6, jadi waktu jatuhnya 6 sekon."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Benda mulai diam, percepatan gravitasi tetap dan positif, hambatan udara diabaikan, dan waktu yang dipilih tidak negatif.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -16902,16 +17664,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 5 dengan 3: 5 = 3 × 1 + 2.",
+          "why": "Maka 2^5 ≡ 2^2 ≡ 4 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 5 sama dengan tiga kali 1 ditambah 2. Maka sisanya sama dengan dua pangkat 2 modulo tujuh, yaitu 4. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -16952,16 +17739,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 6 dengan 3: 6 = 3 × 2 + 0.",
+          "why": "Maka 2^6 ≡ 2^0 ≡ 1 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 6 sama dengan tiga kali 2 ditambah 0. Maka sisanya sama dengan dua pangkat 0 modulo tujuh, yaitu 1. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -17002,16 +17814,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 7 dengan 3: 7 = 3 × 2 + 1.",
+          "why": "Maka 2^7 ≡ 2^1 ≡ 2 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 7 sama dengan tiga kali 2 ditambah 1. Maka sisanya sama dengan dua pangkat 1 modulo tujuh, yaitu 2. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -17052,16 +17889,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 8 dengan 3: 8 = 3 × 2 + 2.",
+          "why": "Maka 2^8 ≡ 2^2 ≡ 4 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 8 sama dengan tiga kali 2 ditambah 2. Maka sisanya sama dengan dua pangkat 2 modulo tujuh, yaitu 4. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -17102,16 +17964,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 9 dengan 3: 9 = 3 × 3 + 0.",
+          "why": "Maka 2^9 ≡ 2^0 ≡ 1 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 9 sama dengan tiga kali 3 ditambah 0. Maka sisanya sama dengan dua pangkat 0 modulo tujuh, yaitu 1. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -17152,16 +18039,41 @@
       "comparison": [
         {
           "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Buktikan siklus yang dipakai, bukan menebak pola.",
+          "why": "2¹ ≡ 2, 2² ≡ 4, dan 2³ = 8 ≡ 1 (mod 7). Kelompok tiga pangkat dapat dihapus.",
+          "speech": "Pangkat satu dari dua bersisa dua modulo tujuh, pangkat dua bersisa empat, dan pangkat tiga adalah delapan yang bersisa satu. Jadi setiap kelompok tiga pangkat berperan sebagai satu dalam perkalian modulo tujuh."
+        },
+        {
+          "general": [
             0,
             1
           ],
           "quick": [
             0
           ],
-          "how": "Cara cepat mereduksi pangkat berdasarkan periode yang telah ditunjukkan.",
-          "why": "Karena 2³ bersisa 1 modulo 7, setiap tambahan tiga pangkat tidak mengubah sisa."
+          "how": "Tulis pangkat sebagai 3q + r dengan r = 0, 1, atau 2.",
+          "why": "2^(3q+r) = (2³)^q × 2^r ≡ 1^q × 2^r (mod 7).",
+          "speech": "Bagi pangkat menjadi tiga kali q ditambah sisa r, dengan r nol, satu, atau dua. Dua pangkat tiga q ditambah r sama dengan dua pangkat tiga, dipangkatkan q, lalu dikali dua pangkat r. Karena dua pangkat tiga kongruen satu modulo tujuh, sisanya sama dengan dua pangkat r modulo tujuh."
+        },
+        {
+          "general": [
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 10 dengan 3: 10 = 3 × 3 + 1.",
+          "why": "Maka 2^10 ≡ 2^1 ≡ 2 (mod 7); untuk r = 0, 2⁰ = 1.",
+          "speech": "Pangkat 10 sama dengan tiga kali 3 ditambah 1. Maka sisanya sama dengan dua pangkat 1 modulo tujuh, yaitu 2. Jika sisanya nol, dua pangkat nol adalah satu."
         }
       ],
+      "comparisonDepth": "detailed",
+      "conditionSpeech": "Periode tiga ini dibuktikan khusus untuk basis dua modulo tujuh; pasangan basis dan modulus lain harus diperiksa lagi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -23604,15 +24516,32 @@
       "comparison": [
         {
           "general": [
+            0,
+            1,
             2
           ],
           "quick": [
             0
           ],
-          "how": "Strategi memakai periode yang telah dibuktikan untuk mereduksi pangkat 100.",
-          "why": "Karena 2³ ≡ 1 (mod 7), setiap tambahan tiga pangkat memberi sisa yang sama; 100 bersisa 1 ketika dibagi 3."
+          "how": "Buktikan bahwa tiga faktor 2 memberi sisa 1 modulo 7.",
+          "why": "2³ = 8 = 7 + 1, sehingga 2³ ≡ 1 (mod 7).",
+          "speech": "Delapan sama dengan tujuh ditambah satu, sehingga dua pangkat tiga kongruen satu modulo tujuh. Itulah dasar kelompok tiga pangkat yang digunakan strategi."
+        },
+        {
+          "general": [
+            1,
+            2
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Uraikan 100 menjadi kelompok berisi tiga pangkat dan sisanya.",
+          "why": "100 = 3 × 33 + 1, maka 2¹⁰⁰ = (2³)³³ × 2 ≡ 1³³ × 2 ≡ 2 (mod 7).",
+          "speech": "Seratus sama dengan tiga kali tiga puluh tiga ditambah satu. Dua pangkat seratus sama dengan dua pangkat tiga yang dipangkatkan tiga puluh tiga, lalu dikali dua. Modulo tujuh, bagian pertama bersisa satu, jadi sisa akhirnya dua."
         }
-      ]
+      ],
+      "conditionSpeech": "Periode bergantung pada basis dan modulus. Buktikan dulu sebelum mereduksi pangkat.",
+      "comparisonDepth": "detailed"
     },
     {
       "id": "osn-materi-hitung",
@@ -23686,10 +24615,25 @@
           "quick": [
             0
           ],
-          "how": "Strategi menghitung selisih posisi pada selang waktu satuan berturut-turut dari keadaan diam.",
-          "why": "Untuk s(t) = ½at², selisih n² − (n − 1)² = 2n − 1 menghasilkan faktor 1, 3, 5, dan seterusnya."
+          "how": "Mulai dari posisi dan ambil selisih untuk selang ke-n.",
+          "why": "Untuk v₀ = 0, s(n) − s(n − 1) = ½a[n² − (n − 1)²], dengan panjang selang satu satuan waktu.",
+          "speech": "Jika kecepatan awal nol, perpindahan pada selang ke n adalah posisi pada waktu n dikurangi posisi pada waktu n dikurangi satu. Posisi awal saling menghapus, sehingga tersisa setengah a kali selisih n kuadrat dan n dikurangi satu kuadrat."
+        },
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kembangkan kuadrat dalam selisih posisi.",
+          "why": "n² − (n − 1)² = 2n − 1; untuk n = 1, 2, 3 faktornya 1, 3, 5.",
+          "speech": "Kembangkan n dikurangi satu kuadrat menjadi n kuadrat dikurangi dua n ditambah satu. Kurangkan dari n kuadrat dan tersisa dua n dikurangi satu. Untuk selang pertama, kedua, dan ketiga faktornya satu, tiga, dan lima. Faktor setengah a sama, sehingga perbandingannya satu banding tiga banding lima."
         }
-      ]
+      ],
+      "conditionSpeech": "Pola ini mensyaratkan keadaan awal diam, percepatan positif dan konstan, serta selang waktu yang sama.",
+      "comparisonDepth": "detailed"
     },
     {
       "id": "osn-materi-pereaksi",
@@ -23760,16 +24704,29 @@
         {
           "general": [
             0,
-            1,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung tiap peluang dari persilangan satu gen.",
+          "why": "Aa × Aa menghasilkan aa = 1/4. Bb × Bb menghasilkan BB atau Bb = 3/4 untuk fenotipe dominan.",
+          "speech": "Persilangan A kecil a dengan A kecil a menghasilkan empat kemungkinan yang sama peluangnya: A A, A kecil a, A kecil a, dan kecil a kecil a. Peluang kecil a kecil a adalah satu per empat. Dengan cara serupa, peluang fenotipe dominan pada gen B adalah tiga per empat jika dominansinya penuh."
+        },
+        {
+          "general": [
             2
           ],
           "quick": [
             0
           ],
-          "how": "Strategi menggabungkan peluang aa dan fenotipe dominan B untuk dua gen.",
-          "why": "Peluang aa adalah 1/4 dan B_ adalah 3/4; dengan asortasi bebas peluang bersama adalah hasil kalinya."
+          "how": "Gabungkan peluang kedua gen setelah memeriksa independensinya.",
+          "why": "Dengan asortasi bebas, P(aa dan B_) = 1/4 × 3/4 = 3/16.",
+          "speech": "Jika kedua gen berasortasi bebas, kejadian yang diminta independen. Kalikan peluang kecil a kecil a, satu per empat, dengan peluang fenotipe dominan B, tiga per empat. Hasilnya tiga per enam belas."
         }
-      ]
+      ],
+      "conditionSpeech": "Perkalian peluang ini mensyaratkan asortasi bebas, dominansi penuh dan peluang gamet normal. Pautan gen dapat mengubah hasil.",
+      "comparisonDepth": "detailed"
     },
     {
       "id": "osn-materi-biner",

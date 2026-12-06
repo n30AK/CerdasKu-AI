@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -21,7 +21,7 @@ class DemoResources extends ResourceLoader {
   }
 }
 
-async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false, setupSpeech = null } = {}) {
+async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false, setupSpeech = null, setupFetch = null } = {}) {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error));
@@ -40,6 +40,7 @@ async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedSt
       window.confirm = () => true;
       window.matchMedia = query => ({ matches: reduceMotion && query.includes('prefers-reduced-motion'), media: query });
       if (setupSpeech) setupSpeech(window);
+      if (setupFetch) window.fetch = setupFetch;
       if (blockedStorage) {
         Object.defineProperty(window, 'localStorage', {
           configurable: true,
@@ -104,7 +105,7 @@ test('mobile navigation exposes every view, handles escape and reflects the sele
   const dom = await openDemo(t);
   const doc = dom.window.document;
   const views = [...doc.querySelectorAll('#mobileNav [data-view], #mobileMenu [data-view]')].map(el => el.dataset.view).sort();
-  assert.deepEqual(views, ['home','literacy','osn','practice','progress','ptn','sma','tricks','tutor']);
+  assert.deepEqual(views, ['account','home','literacy','osn','practice','progress','ptn','sma','tricks','tutor']);
   assert.equal(doc.querySelector('#mobileMenu').hidden, true);
   click(dom, '#mobileMore');
   assert.equal(doc.querySelector('#mobileMore').getAttribute('aria-expanded'), 'true');
@@ -233,10 +234,10 @@ test('legacy data is explained, and reset respects confirmation and preserves un
   assert.match(dom.window.document.querySelector('#view').textContent, /Progres lama diimpor/);
   assert.match(dom.window.document.querySelector('#view').textContent, /0 benar dari 0 jawaban/);
   dom.window.confirm = () => false;
-  clickButton(dom, 'Hapus progres demo');
+  clickButton(dom, 'Hapus progres tamu');
   assert.equal(dom.window.document.querySelector('#xpCount').textContent, '10');
   dom.window.confirm = () => true;
-  clickButton(dom, 'Hapus progres demo');
+  clickButton(dom, 'Hapus progres tamu');
   assert.equal(dom.window.document.querySelector('#xpCount').textContent, '0');
   assert.equal(dom.window.localStorage.getItem(P.LEGACY_KEY), null);
   assert.equal(dom.window.localStorage.getItem('unrelated'), 'do-not-delete');
@@ -304,7 +305,7 @@ test('UMPTN catalogue shows original samples, two solutions, subject and search 
   assert.match(view.textContent, /93 soal/);
   assert.match(view.textContent, /Contoh orisinal · bukan soal resmi/);
   assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 5);
-  assert.equal(dom.window.document.querySelectorAll('#mobileMenu button').length, 5);
+  assert.equal(dom.window.document.querySelectorAll('#mobileMenu button').length, 6);
   click(dom, '.bank-card summary');
   assert.match(view.querySelector('.bank-card').textContent, /Kunci: C\. 29/);
   assert.match(view.querySelector('.bank-card').textContent, /Penyelesaian teori umum/);
@@ -704,7 +705,9 @@ test('OSN material relationships highlight the authored theory and strategy toge
   const next = comparison.querySelector('[data-compare-action="next"]');
   for (let i = 0; i < 5; i++) next.click();
   assert.match(comparison.querySelector('.compare-stage-title').textContent, /Hubungan kedua cara/);
-  assert.match(comparison.querySelector('.compare-stage-body').textContent, /2³.*1.*100/);
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /2³.*1/);
+  next.click();
+  assert.match(comparison.querySelector('.compare-stage-body').textContent, /100.*33.*2/);
   assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
   assert.ok(comparison.querySelector('.compare-general .compare-step:nth-child(3)').classList.contains('compare-step-active'));
   assert.ok(comparison.querySelector('.compare-quick .compare-step:first-child').classList.contains('compare-step-active'));
@@ -883,7 +886,7 @@ test('repeated correct bank answers do not award XP twice and reset clears card 
   assert.equal(dom.window.document.querySelector('#xpCount').textContent, '10');
   assert.equal(savedProgress(dom).questions[id].attempts, 2);
   click(dom, '#sideNav [data-view="progress"]');
-  clickButton(dom, 'Hapus progres demo');
+  clickButton(dom, 'Hapus progres tamu');
   click(dom, '#sideNav [data-view="ptn"]');
   assert.equal(dom.window.document.querySelector(`[data-question-id="${id}"][data-bank-action="check"]`).disabled, true);
   assert.equal(dom.window.document.querySelector('#xpCount').textContent, '0');
@@ -1157,4 +1160,67 @@ test('the exact detailed script survives bank trick and scheduled review context
   assert.match(el.querySelector('.compare-derivation h4').textContent, /langkah demi langkah/);
   assert.match(el.querySelector('.compare-tts-transcript').textContent, /koefisien utama a harus tidak nol/);
   assert.match(el.querySelector('.compare-derivation').textContent, /49 − 20 = 29/);
+});
+
+test('catalogue status filters, reset, material jump and progress tracks reflect real attempts', async t => {
+  const dom = await openDemo(t);
+  const doc = dom.window.document;
+  click(dom, '#sideNav [data-view="sma"]');
+  const status = doc.querySelector('[data-bank-filter="status"]');
+  status.value = 'new'; status.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+  assert.match(doc.querySelector('#bankQuestions').textContent, /270 soal · 0 sudah dicoba/);
+  assert.equal(doc.activeElement.dataset.bankFilter, 'status');
+  const card = doc.querySelector('.bank-question');
+  card.querySelector('[data-bank-action="select"]').click();
+  doc.querySelector('.bank-question [data-bank-action="check"]').click();
+  assert.match(doc.querySelector('#bankQuestions').textContent, /269 soal/);
+  const tried = doc.querySelector('[data-bank-filter="status"]');
+  tried.value = 'tried'; tried.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+  assert.match(doc.querySelector('#bankQuestions').textContent, /1 soal · 1 sudah dicoba/);
+  assert.match(doc.querySelector('.bank-history').textContent, /1 kali dicoba/);
+  click(dom, '.bank-clear');
+  assert.equal(doc.activeElement.getAttribute('name'), 'query');
+  assert.match(doc.querySelector('#bankQuestions').textContent, /270 soal/);
+  click(dom, '#sideNav [data-view="progress"]');
+  assert.match([...doc.querySelectorAll('.progress-track')].find(el => el.textContent.includes('Kelas X–XII')).textContent, /1\s*\/\s*270 soal/);
+  click(dom, '#sideNav [data-view="osn"]');
+  const material = doc.querySelector('.bank-card:not(.bank-question)');
+  assert.match(material.textContent, /landasan teori.*strategi.*asal trik rinci/i);
+  material.querySelector('summary').click(); material.querySelector('[data-bank-action="subject"]').click();
+  assert.equal(doc.querySelector('[data-bank-filter="subject"]').value, 'Matematika');
+  assert.equal(doc.activeElement.id, 'bankQuestions');
+});
+
+test('account UI uses real auth calls, keeps guest separate, and imports only on explicit confirmation', async t => {
+  const id='a1000000-0000-4000-8000-000000000001', rows=new Map(), requests=[];
+  const res = (status,data) => ({ok:status>=200&&status<300,status,text:async()=>data == null ? '' : JSON.stringify(data)});
+  const fetch = async (url, options={}) => {
+    const path=new URL(url); const body=options.body && JSON.parse(options.body);
+    requests.push({path:path.pathname,method:options.method,body});
+    if (path.pathname.endsWith('/token')) return res(200,{access_token:'test-token',refresh_token:'test-refresh',expires_in:3600,user:{id,email:'learner@example.test'}});
+    if (path.pathname.endsWith('/logout')) return res(204,null);
+    if (options.method==='POST') { for (const row of body) if (!rows.has(row.event_id)) rows.set(row.event_id,row); return res(201,null); }
+    return res(200,[...rows.values()].sort((a,b)=>a.event_id.localeCompare(b.event_id)));
+  };
+  const dom=await openDemo(t,{setupFetch:fetch}); const doc=dom.window.document;
+  click(dom,'#sideNav [data-view="practice"]'); click(dom,'.option:nth-child(2)'); click(dom,'.quiz-actions .btn-primary');
+  assert.equal(savedProgress(dom).questions['math-quadratic'].correct,1);
+  click(dom,'#sideNav [data-view="account"]');
+  assert.match(doc.querySelector('.account-benefits').textContent,/1 jawaban/);
+  doc.querySelector('#accountEmail').value='learner@example.test'; doc.querySelector('#accountPassword').value='test-password';
+  doc.querySelector('#accountForm').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+  for(let i=0;i<20 && !doc.querySelector('.sync-metrics');i++) await new Promise(r=>setTimeout(r,5));
+  for(let i=0;i<20 && !doc.querySelector('.account-benefits button:not([disabled])');i++) await new Promise(r=>setTimeout(r,5));
+  assert.match(doc.querySelector('.sync-metrics').textContent,/0.*jawaban akun/);
+  assert.equal(rows.size,0,'no implicit import');
+  click(dom,'.account-benefits button');
+  for(let i=0;i<20 && rows.size===0;i++) await new Promise(r=>setTimeout(r,5));
+  assert.equal(rows.size,1); assert.equal([...rows.values()][0].kind,'import');
+  assert.equal(savedProgress(dom).questions['math-quadratic'].correct,1,'guest remains unchanged');
+  assert.ok(requests.some(r=>r.path.endsWith('/token') && r.body.email==='learner@example.test'));
+  assert.doesNotMatch(Object.values(dom.window.localStorage).join(' '), /test-password|test-refresh|test-token/);
+  click(dom,'.account-actions .btn-outline');
+  for(let i=0;i<20 && !doc.querySelector('#accountForm');i++) await new Promise(r=>setTimeout(r,5));
+  assert.ok(doc.querySelector('#accountForm')); assert.equal(doc.querySelector('#xpCount').textContent,'10');
+  await new Promise(r=>setTimeout(r,20)); // allow the logout request and its feedback to settle
 });

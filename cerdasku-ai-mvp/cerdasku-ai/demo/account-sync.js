@@ -1,0 +1,308 @@
+/* Optional Supabase account for the offline example catalogue. The server stores
+   immutable, idempotent practice events, not official grades or answer choices. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CerdasKuAccount = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const SESSION_KEY = 'cerdasku-account-session-v1';
+  const PREFIX = 'cerdasku-account-event-v1:';
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
+  const PAGE_SIZE = 250;
+  const BATCH_SIZE = 100;
+
+  function createClient(options) {
+    const { progress: P, questionIds, storage, sessionStorage, config, fetch: fetcher,
+      crypto: random, onChange = () => {}, now = () => Date.now() } = options;
+    const knownIds = new Set(questionIds);
+    const memory = new Map();
+    const validConfig = /^https:\/\/[^/]+$/.test(config?.url || '') &&
+      /^sb_publishable_[A-Za-z0-9_-]+$/.test(config?.publishableKey || '');
+    let session = null, inFlight = null, pulled = false, resyncRequested = false, status = 'Mode tamu di perangkat ini.';
+    let durable = !!storage;
+
+    function key(userId, id) { return `${PREFIX}${userId.toLowerCase()}:${id.toLowerCase()}`; }
+    function validRow(row, userId) {
+      if (!row || typeof row !== 'object' || typeof row.user_id !== 'string' || row.user_id.toLowerCase() !== userId.toLowerCase() ||
+          !UUID.test(row.event_id || '') || !Number.isFinite(Date.parse(row.occurred_at))) return false;
+      if (row.kind === 'attempt') {
+        return row.event_id.toLowerCase() !== userId.toLowerCase() && SLUG.test(row.question_id || '') &&
+          typeof row.correct === 'boolean' && !!P.parseDate(row.day) && row.payload == null;
+      }
+      if (row.kind === 'import') {
+        return row.event_id.toLowerCase() === userId.toLowerCase() && row.question_id == null &&
+          row.correct == null && row.day == null && row.payload && row.payload.version === 2 &&
+          JSON.stringify(row.payload).length <= 130000;
+      }
+      return false;
+    }
+
+    function remember(userId, row, synced) {
+      if (!validRow(row, userId)) return false;
+      const k = key(userId, row.event_id), value = JSON.stringify({ row, synced: !!synced });
+      try {
+        if (!storage) throw new Error('storage unavailable');
+        storage.setItem(k, value);
+        memory.delete(k);
+        return true;
+      } catch (_) { memory.set(k, value); durable = false; return false; }
+    }
+
+    function entries(userId) {
+      const prefix = `${PREFIX}${userId.toLowerCase()}:`, values = new Map();
+      try {
+        if (storage) for (let i = 0; i < storage.length; i++) {
+          const k = storage.key(i);
+          if (k?.startsWith(prefix)) values.set(k, storage.getItem(k));
+        }
+      } catch (_) { durable = false; }
+      // The in-memory copy is needed if storage was blocked or quota was exceeded.
+      for (const [k, v] of memory) if (k.startsWith(prefix)) values.set(k, v);
+      const result = [];
+      for (const value of values.values()) {
+        try {
+          const item = JSON.parse(value);
+          if (validRow(item.row, userId)) result.push({ row: item.row, synced: item.synced === true });
+        } catch (_) { /* Ignore damaged local entries, not the rest of the account. */ }
+      }
+      return result;
+    }
+
+    function derive(rows) {
+      let result = P.empty();
+      const importedDays = new Set();
+      // An import represents a previously aggregated guest snapshot. It never invents
+      // individual attempts or their timestamps.
+      for (const row of rows.filter(r => r.kind === 'import')) {
+        const snapshot = P.normalize(row.payload, questionIds);
+        result.importedLegacy ||= snapshot.importedLegacy;
+        for (const [id, item] of Object.entries(snapshot.questions)) {
+          const old = result.questions[id] || { attempts: 0, correct: 0, firstCorrect: false, lastAttempt: null, nextReview: null };
+          old.attempts += item.attempts;
+          old.correct += item.correct;
+          old.firstCorrect ||= item.firstCorrect;
+          if (item.lastAttempt && (!old.lastAttempt || item.lastAttempt > old.lastAttempt)) {
+            old.lastAttempt = item.lastAttempt; old.nextReview = item.nextReview;
+          }
+          result.questions[id] = old;
+          if (item.lastAttempt) importedDays.add(`${id}|${item.lastAttempt}`);
+        }
+        for (const [day, count] of Object.entries(snapshot.activity)) result.activity[day] = (result.activity[day] || 0) + count;
+      }
+      const attempts = rows.filter(r => r.kind === 'attempt' && knownIds.has(r.question_id))
+        .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at) || a.event_id.localeCompare(b.event_id));
+      for (const row of attempts) {
+        const old = result.questions[row.question_id] || { attempts: 0, correct: 0, firstCorrect: false, lastAttempt: null, nextReview: null };
+        old.attempts++; if (row.correct) old.correct++;
+        old.firstCorrect ||= row.correct;
+        const next = P.addDays(row.day, row.correct ? 3 : 1);
+        if (!old.lastAttempt || row.day > old.lastAttempt) {
+          old.lastAttempt = row.day; old.nextReview = next;
+        } else if (row.day === old.lastAttempt) {
+          // The imported snapshot has no time of day. Prefer the earlier review on
+          // that ambiguous day rather than pretend to know which attempt was last.
+          old.nextReview = importedDays.has(`${row.question_id}|${row.day}`) && old.nextReview
+            ? [old.nextReview, next].sort()[0] : next;
+        }
+        result.questions[row.question_id] = old;
+        result.activity[row.day] = (result.activity[row.day] || 0) + 1;
+      }
+      return result;
+    }
+
+    function view() {
+      const items = session ? entries(session.user.id) : [];
+      return {
+        configured: validConfig,
+        signedIn: !!session,
+        userId: session?.user.id || null,
+        email: session?.user.email || '',
+        progress: session ? derive(items.map(item => item.row)) : null,
+        pending: items.filter(item => !item.synced).length,
+        imported: items.some(item => item.row.kind === 'import'),
+        canImport: !!session && pulled && !items.some(item => item.row.kind === 'import'),
+        durable, syncing: !!inFlight, status,
+      };
+    }
+    function notify() { onChange(view()); }
+    function setStatus(message) { status = message; notify(); }
+
+    function parseSession(data) {
+      const id = data?.user?.id;
+      if (!UUID.test(id || '') || typeof data.access_token !== 'string' || !data.access_token ||
+          typeof data.refresh_token !== 'string' || !data.refresh_token) throw new Error('Sesi akun tidak lengkap.');
+      const expiry = Number(data.expires_at) || Math.floor(now() / 1000) + Number(data.expires_in || 3600);
+      return { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: expiry,
+        user: { id: id.toLowerCase(), email: String(data.user.email || '') } };
+    }
+    function saveSession() {
+      try {
+        if (session) sessionStorage?.setItem(SESSION_KEY, JSON.stringify(session));
+        else sessionStorage?.removeItem(SESSION_KEY);
+      } catch (_) { /* Session remains only in memory. */ }
+    }
+    try {
+      const saved = sessionStorage?.getItem(SESSION_KEY);
+      if (saved) { session = parseSession(JSON.parse(saved)); status = 'Memuat progres akun…'; }
+    } catch (_) { saveSession(); }
+
+    async function request(path, { method = 'GET', token, body, prefer } = {}) {
+      if (!validConfig) throw new Error('Konfigurasi akun belum tersedia.');
+      let response;
+      try {
+        response = await fetcher(`${config.url}${path}`, {
+          method,
+          headers: { apikey: config.publishableKey, Authorization: `Bearer ${token || config.publishableKey}`,
+            Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+            ...(prefer ? { Prefer: prefer } : {}) },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        });
+      } catch (_) { throw new Error('Koneksi tidak tersedia. Progres yang tersimpan di perangkat tetap aman.'); }
+      const text = await response.text();
+      if (!response.ok) {
+        const error = new Error(response.status === 401 || response.status === 403
+          ? 'Sesi atau kredensial ditolak. Periksa akun atau masuk kembali.'
+          : response.status === 429 ? 'Terlalu banyak permintaan. Coba lagi nanti.'
+            : 'Permintaan akun gagal. Periksa koneksi atau konfigurasi Supabase.');
+        error.status = response.status;
+        throw error;
+      }
+      if (!text) return null;
+      try { return JSON.parse(text); } catch (_) { throw new Error('Respons server tidak dapat dibaca.'); }
+    }
+
+    async function tokenFor(current) {
+      if (session !== current) throw new Error('Akun telah berubah.');
+      if (current.expires_at > Math.floor(now() / 1000) + 60) return current.access_token;
+      const data = await request('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: current.refresh_token } });
+      if (session !== current) throw new Error('Akun telah berubah.');
+      const replacement = parseSession(data);
+      if (replacement.user.id !== current.user.id) throw new Error('Sesi akun berubah. Masuk kembali.');
+      Object.assign(current, replacement);
+      saveSession();
+      return current.access_token;
+    }
+
+    async function signIn(email, password) {
+      if (session) throw new Error('Keluar dari akun saat ini sebelum masuk akun lain.');
+      const data = await request('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email.trim(), password } });
+      session = parseSession(data); pulled = false; saveSession();
+      setStatus('Berhasil masuk. Menyelaraskan progres…');
+      await sync();
+      return view();
+    }
+    async function signUp(email, password) {
+      if (session) throw new Error('Keluar dari akun saat ini sebelum mendaftar akun lain.');
+      const data = await request('/auth/v1/signup', { method: 'POST', body: { email: email.trim(), password } });
+      if (data?.access_token && data?.refresh_token) {
+        session = parseSession(data); pulled = false; saveSession();
+        setStatus('Akun dibuat. Menyelaraskan progres…');
+        await sync();
+        return { signedIn: true };
+      }
+      return { signedIn: false };
+    }
+    async function signOut() {
+      const previous = session;
+      session = null; pulled = false; inFlight = null; resyncRequested = false; saveSession();
+      status = 'Mode tamu di perangkat ini. Cache akun tersimpan terpisah.'; notify();
+      if (!previous) return true;
+      try { await request('/auth/v1/logout', { method: 'POST', token: previous.access_token }); return true; }
+      catch (_) { return false; }
+    }
+
+    async function pull(current, token) {
+      let last = null;
+      for (let page = 0; page < 1000; page++) {
+        if (session !== current) return;
+        const after = last ? `&event_id=gt.${encodeURIComponent(last)}` : '';
+        const path = `/rest/v1/catalog_practice_events?select=user_id,event_id,kind,question_id,correct,day,occurred_at,payload&user_id=eq.${encodeURIComponent(current.user.id)}&order=event_id.asc&limit=${PAGE_SIZE}${after}`;
+        const rows = await request(path, { token });
+        if (session !== current) return;
+        if (!Array.isArray(rows) || rows.some(row => !validRow(row, current.user.id))) throw new Error('Data progres server tidak valid.');
+        for (const row of rows) remember(current.user.id, row, true); // server wins an ID collision
+        if (rows.length < PAGE_SIZE) return;
+        const next = rows[rows.length - 1].event_id;
+        if (next === last) throw new Error('Halaman progres server tidak valid.');
+        last = next;
+      }
+      throw new Error('Progres terlalu besar untuk diselaraskan dalam satu sesi.');
+    }
+
+    async function sync() {
+      if (!session) return;
+      if (inFlight) { resyncRequested = true; return inFlight; }
+      const current = session;
+      inFlight = (async () => {
+        let succeeded = false;
+        try {
+          setStatus('Menyelaraskan progres akun…');
+          const token = await tokenFor(current);
+          await pull(current, token);
+          if (session !== current) return;
+          const pending = entries(current.user.id).filter(item => !item.synced).map(item => item.row);
+          for (let i = 0; i < pending.length; i += BATCH_SIZE) {
+            if (session !== current) return;
+            const batch = pending.slice(i, i + BATCH_SIZE);
+            await request('/rest/v1/catalog_practice_events?on_conflict=user_id,event_id', {
+              method: 'POST', token, body: batch, prefer: 'resolution=ignore-duplicates,return=minimal',
+            });
+            if (session !== current) return;
+            for (const row of batch) remember(current.user.id, row, true);
+          }
+          await pull(current, token);
+          if (session !== current) return;
+          pulled = true;
+          succeeded = true;
+          status = 'Progres akun tersinkron. Latihan contoh bukan nilai resmi.';
+        } catch (error) {
+          if (session === current) status = error.message || 'Sinkronisasi belum berhasil; coba lagi.';
+        } finally {
+          if (session === current) {
+            inFlight = null; notify();
+            const again = succeeded && resyncRequested;
+            resyncRequested = false;
+            if (again) Promise.resolve().then(() => { if (session === current) sync(); });
+          }
+        }
+      })();
+      notify();
+      return inFlight;
+    }
+
+    function newId() {
+      if (typeof random?.randomUUID === 'function') return random.randomUUID();
+      if (!random?.getRandomValues) throw new Error('Perangkat tidak dapat membuat ID progres yang aman.');
+      const bytes = new Uint8Array(16); random.getRandomValues(bytes);
+      bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+      const s = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+      return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
+    }
+    function record(questionId, correct, date) {
+      if (!session || !knownIds.has(questionId) || typeof correct !== 'boolean' || !P.parseDate(date)) throw new Error('Data latihan tidak valid.');
+      const before = view().progress;
+      const result = P.recordAttempt(before, questionId, correct, date);
+      const row = { user_id: session.user.id, event_id: newId().toLowerCase(), kind: 'attempt', question_id: questionId,
+        correct, day: date, occurred_at: new Date(now()).toISOString(), payload: null };
+      const saved = remember(session.user.id, row, false);
+      status = saved ? 'Ada latihan yang menunggu sinkronisasi.' : 'Progres hanya di memori; jangan tutup halaman sebelum tersinkron.';
+      notify();
+      return { ...result, progress: view().progress, saved };
+    }
+    function importGuest(snapshot) {
+      if (!session || !pulled || view().imported) throw new Error('Sinkronkan akun terlebih dahulu; impor tamu hanya sekali per akun.');
+      const cleaned = P.normalize(snapshot, questionIds);
+      if (!Object.keys(cleaned.questions).length && !Object.keys(cleaned.activity).length) throw new Error('Belum ada progres tamu untuk diimpor.');
+      const row = { user_id: session.user.id, event_id: session.user.id, kind: 'import', question_id: null, correct: null,
+        day: null, occurred_at: new Date(now()).toISOString(), payload: cleaned };
+      const saved = remember(session.user.id, row, false);
+      status = saved ? 'Impor disiapkan; progres tamu asli tetap tersimpan.' : 'Impor hanya di memori sampai tersinkron.';
+      notify();
+      return saved;
+    }
+    return { view, signIn, signUp, signOut, sync, record, importGuest, derive };
+  }
+  return { createClient, SESSION_KEY, PREFIX };
+});

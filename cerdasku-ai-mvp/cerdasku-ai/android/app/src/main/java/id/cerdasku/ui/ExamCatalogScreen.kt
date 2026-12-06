@@ -1,5 +1,7 @@
 package id.cerdasku.ui
 
+import id.cerdasku.data.SessionProgress
+
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -162,6 +164,7 @@ fun ExamCatalogScreen(
     onClearContext: () -> Unit,
     onTrick: (QuestionTrick) -> Unit,
     onAttempt: (String, Boolean) -> Unit,
+    progress: SessionProgress,
 ) {
     val context = LocalContext.current
     val catalog = remember(context) { runCatching { loadExamCatalog(context) }.getOrNull() }
@@ -169,6 +172,7 @@ fun ExamCatalogScreen(
     var grade by rememberSaveable(collection) { mutableStateOf("Semua kelas") }
     var year by rememberSaveable(collection) { mutableStateOf("Semua tahun") }
     var query by rememberSaveable(collection) { mutableStateOf("") }
+    var status by rememberSaveable(collection) { mutableStateOf("Semua soal") }
     val osn = collection == "osn"
     val school = collection == "sma"
 
@@ -186,6 +190,8 @@ fun ExamCatalogScreen(
         (subject == "Semua" || item.subject == subject) &&
             (!school || grade == "Semua kelas" || item.grade == grade) &&
             (year == "Semua tahun" || (year == "Contoh" && item.source.year == null) || item.source.year?.toString() == year) &&
+            (status == "Semua soal" || (status == "Belum dicoba" && (progress.questions[item.id]?.attempts ?: 0) == 0) ||
+                (status == "Sudah dicoba" && (progress.questions[item.id]?.attempts ?: 0) > 0)) &&
             (search.isEmpty() || listOf(item.subject, item.topic, item.prompt, item.source.exam.orEmpty(), item.source.year?.toString().orEmpty())
                 .any { it.contains(search, ignoreCase = true) })
     }
@@ -237,6 +243,11 @@ fun ExamCatalogScreen(
                     Text("Tahun soal", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     CatalogFilterRow(listOf("Semua tahun", "Contoh") + years, year) { year = it; onClearContext() }
                 }
+                Text("Status latihan", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                CatalogFilterRow(listOf("Semua soal", "Belum dicoba", "Sudah dicoba"), status) { status = it; onClearContext() }
+                TextButton(onClick = { subject = "Semua"; grade = "Semua kelas"; year = "Semua tahun"; status = "Semua soal"; query = ""; onClearContext() }) {
+                    Text("Atur ulang filter", color = CatalogPurple, fontSize = 11.sp)
+                }
             }
         }
         if (osn) {
@@ -244,10 +255,10 @@ fun ExamCatalogScreen(
             if (filteredMaterials.isEmpty()) item { CatalogEmpty("Tidak ada materi yang cocok dengan pencarian atau mapel ini.") }
             items(filteredMaterials, key = { "material-${it.id}" }) { item -> CatalogMaterialCard(item, audio) }
         }
-        item { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal") }
+        item { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal · ${filteredQuestions.count { (progress.questions[it.id]?.attempts ?: 0) > 0 }} dicoba") }
         if (filteredQuestions.isEmpty()) item { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
-        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick, onAttempt) }
-        item { Text("Percobaan bank masuk progres dan XP sesi demo; belum ada jadwal ulang atau sinkronisasi ke Supabase. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
+        items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick, onAttempt, progress.questions[item.id]?.attempts ?: 0) }
+        item { Text("Percobaan masuk progres contoh. Progres tamu bersifat sesi; progres akun dapat disinkronkan. Jadwal ulang belum ditampilkan di Android. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
     }
 }
 
@@ -304,7 +315,7 @@ private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
 )
 
 @Composable
-private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioController, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit, onAttempt: (String, Boolean) -> Unit) {
+private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioController, onContext: (QuestionTrick) -> Unit, onTrick: (QuestionTrick) -> Unit, onAttempt: (String, Boolean) -> Unit, attempts: Int) {
     var expanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var selected by rememberSaveable(item.id) { mutableIntStateOf(-1) }
     var checked by rememberSaveable(item.id) { mutableStateOf(false) }
@@ -314,6 +325,7 @@ private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioControll
             Text("${item.subject}${item.grade?.let { " · Kelas $it" } ?: ""} · ${item.topic}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             Spacer(Modifier.height(5.dp))
             CatalogSourceInfo(item.source)
+            Text(if (attempts > 0) "$attempts kali dicoba" else "Belum dicoba", color = CatalogMuted, fontSize = 10.sp)
             Spacer(Modifier.height(10.dp))
             Text(item.prompt, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp)
             Spacer(Modifier.height(8.dp))
@@ -368,6 +380,7 @@ private fun CatalogMaterialCard(item: CatalogMaterial, audio: HumanAudioControll
             Spacer(Modifier.height(10.dp))
             Text(item.title, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text(item.summary, color = CatalogMuted, fontSize = 12.sp, lineHeight = 18.sp)
+            Text("${item.theory.size} landasan teori · ${item.quick.size} strategi · ${if (item.comparisonDepth == "detailed") "asal trik rinci" else "hubungan ringkas"}", color = CatalogPurple, fontSize = 10.sp, modifier = Modifier.padding(top = 8.dp))
             TextButton(onClick = { expanded = !expanded }) {
                 Text(if (expanded) "Tutup materi" else "Buka materi dan strategi", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             }

@@ -1,12 +1,12 @@
 package id.cerdasku.data
 
-/** Actual answers in this prototype session; no dates, server sync, or claims of mastery. */
-data class SessionCounts(val attempts: Int, val correct: Int)
+/** Prototype practice counts; never an official assessment or a claim of mastery. */
+data class SessionCounts(val attempts: Int, val correct: Int, val firstCorrect: Boolean = correct > 0)
 
 data class SessionProgress(val questions: Map<String, SessionCounts> = emptyMap()) {
     val attempts: Long get() = questions.values.sumOf { it.attempts.toLong() }
     val correct: Long get() = questions.values.sumOf { it.correct.toLong() }
-    val xp: Int get() = questions.values.count { it.correct > 0 } * 10
+    val xp: Int get() = questions.values.count { it.firstCorrect } * 10
 
     fun accuracy(id: String? = null): Int? {
         val counts = if (id == null) SessionCountsSafe(attempts, correct)
@@ -19,12 +19,25 @@ data class SessionProgress(val questions: Map<String, SessionCounts> = emptyMap(
         if (!validId.matches(id)) return this
         val previous = questions[id] ?: SessionCounts(0, 0)
         if (previous.attempts == Int.MAX_VALUE) return this
-        val next = SessionCounts(previous.attempts + 1, previous.correct + if (wasCorrect) 1 else 0)
+        val next = SessionCounts(previous.attempts + 1, previous.correct + if (wasCorrect) 1 else 0, previous.firstCorrect || wasCorrect)
         return copy(questions = questions + (id to next))
     }
 
+    /** Combining distinct event IDs or a one-time import never awards first-correct XP twice. */
+    fun merge(other: SessionProgress): SessionProgress {
+        val combined = questions.toMutableMap()
+        other.questions.forEach { (id, next) ->
+            if (!validId.matches(id)) return@forEach
+            val old = combined[id] ?: SessionCounts(0, 0)
+            val attempts = (old.attempts.toLong() + next.attempts).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val correct = (old.correct.toLong() + next.correct).coerceAtMost(attempts.toLong()).toInt()
+            combined[id] = SessionCounts(attempts, correct, old.firstCorrect || next.firstCorrect || correct > 0)
+        }
+        return SessionProgress(combined)
+    }
+
     /** A compact, saveable representation; only counts, never chosen answers. */
-    fun saveRows(): List<String> = questions.map { (id, counts) -> "$id|${counts.attempts}|${counts.correct}" }
+    fun saveRows(): List<String> = questions.map { (id, counts) -> "$id|${counts.attempts}|${counts.correct}|${if (counts.firstCorrect) 1 else 0}" }
 
     companion object {
         private val validId = Regex("^[a-z0-9][a-z0-9-]{0,79}$")
@@ -33,7 +46,7 @@ data class SessionProgress(val questions: Map<String, SessionCounts> = emptyMap(
             val counts = mutableMapOf<String, SessionCounts>()
             rows.forEach { row ->
                 val parts = row.split('|')
-                if (parts.size != 3 || !validId.matches(parts[0]) || counts.containsKey(parts[0])) return@forEach
+                if (parts.size !in 3..4 || !validId.matches(parts[0]) || counts.containsKey(parts[0])) return@forEach
                 val attempts = parts[1].toIntOrNull() ?: return@forEach
                 val correct = parts[2].toIntOrNull() ?: return@forEach
                 if (attempts <= 0 || correct !in 0..attempts) return@forEach

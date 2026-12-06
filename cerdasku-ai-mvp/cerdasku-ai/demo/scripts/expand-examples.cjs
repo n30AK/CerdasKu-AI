@@ -5,6 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { preserveReview } = require('./review-preservation.cjs');
+const { detailedTemplate, materialDetails } = require('./detailed-explanations.cjs');
 const { templateComparison, curatedComparison, rootSquaresComparison } = require('./comparison-explanations.cjs');
 const file = path.resolve(__dirname, '../../content/exam-bank.json');
 const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -17,9 +18,10 @@ function add(collection, grade, template, subject, topic, build) {
     if (template === 'ptn-root-squares' && (general.length !== 2 || quick.length !== 1)) {
       throw new Error(`${template}: review the detailed derivation after changing steps`);
     }
+    const detailed = detailedTemplate(template, n, general, quick);
     const comparison = template === 'ptn-root-squares'
       ? rootSquaresComparison(n, n + 1)
-      : templateComparison(template, general, quick);
+      : detailed?.comparison || templateComparison(template, general, quick);
     if (!Number.isSafeInteger(value)) throw new Error(`${template}: expected an integer answer`);
     // Rotate plausible neighbouring numeric distractors so the key is not fixed.
     const candidates = [value, value - 1, value + 1, value + 2];
@@ -30,6 +32,7 @@ function add(collection, grade, template, subject, topic, build) {
       collection, ...(grade ? { grade } : {}), subject, topic, prompt,
       options: choices.map(String), answer: String.fromCharCode(65 + choices.indexOf(value)),
       general, quick, quickCondition, ...(comparison ? { comparison } : {}),
+      ...(detailed ? { comparisonDepth: detailed.comparisonDepth, conditionSpeech: detailed.conditionSpeech } : {}),
       ...(template === 'ptn-root-squares' ? {
         comparisonDepth: 'detailed',
         conditionSpeech: 'Untuk persamaan kuadrat, koefisien utama a harus tidak nol. Gunakan tanda negatif b pada rumus jumlah akar dan c pada rumus hasil kali. Akar pada contoh ini real.',
@@ -445,6 +448,14 @@ const checked = generated.map(q => {
   return preserveReview(q, previousById.get(q.id));
 });
 catalog.questions = existing.concat(checked);
+// A previous human review survives only if all teaching content is unchanged.
+catalog.materials = catalog.materials.map(item => {
+  const detail = materialDetails[item.id];
+  if (!detail) return item;
+  const source = { ...item.source, review: 'draft' };
+  delete source.reviewer; delete source.reviewedAt;
+  return preserveReview({ ...item, source, ...detail, comparisonDepth: 'detailed' }, item);
+});
 const output = JSON.stringify(catalog, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(file, 'utf8') !== output) {

@@ -281,3 +281,35 @@ test('Android session progress counts checked catalogue and short answers withou
   assert.match(activity, /SessionProgressSaver/);
   assert.doesNotMatch(activity, /mutableIntStateOf\(240\)|72%|32 soal dicoba|🔥 6/);
 });
+
+test('six additional templates and three OSN materials contain explicit spoken derivations', () => {
+  const { detailedTemplate, materialDetails } = require('../scripts/detailed-explanations.cjs');
+  const expected = {
+    'x-linear': n => n + 2,
+    'x-arithmetic': n => n + 16,
+    'x-system': n => n + 2,
+    'xi-dilution': n => 20 * n,
+    'ptn-fall': n => n,
+    'osn-modular-cycle': n => Number(2n ** BigInt(n + 4) % 7n),
+  };
+  const rows = catalog.questions.filter(q => Object.hasOwn(expected, q.generation?.template));
+  assert.equal(rows.length, 36);
+  for (const q of rows) {
+    const n = q.generation.variant;
+    const detail = detailedTemplate(q.generation.template, n, q.general, q.quick);
+    assert.equal(q.comparisonDepth, 'detailed', q.id);
+    assert.deepEqual(q.comparison, detail.comparison, q.id);
+    assert.equal(Number(q.options[q.answer.charCodeAt(0) - 65]), expected[q.generation.template](n), q.id);
+    assert.ok(q.comparison.length >= 3 && q.comparison.every(link => link.speech.length > 45), q.id);
+    assert.ok(q.conditionSpeech.length > 30, q.id);
+  }
+  for (const [id, detail] of Object.entries(materialDetails)) {
+    const m = catalog.materials.find(item => item.id === id);
+    assert.equal(m.comparisonDepth, 'detailed', id);
+    assert.deepEqual(m.comparison, detail.comparison, id);
+    assert.ok(m.comparison.every(link => link.speech.length > 45), id);
+  }
+  assert.equal(Number(2n ** 100n % 7n), 2);
+  assert.equal((1/4) * (3/4), 3/16);
+  assert.deepEqual([1,2,3].map(n => n*n-(n-1)*(n-1)), [1,3,5]);
+});
