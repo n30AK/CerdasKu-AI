@@ -17,9 +17,10 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Nara, tutor interaktif**: ilustrasi burung hantu, pilihan format yang dapat berubah, suara sintetis pilihan perangkat, pertanyaan mengingat, dan memori lokal yang bisa dihapus. Respons lokal terbatas; AI daring web memerlukan konfigurasi dan persetujuan.
 - **Literasi dan suara**: penjelasan asal trik dapat dibacakan dengan text-to-speech (TTS) bahasa Indonesia dari browser/perangkat; tidak perlu menyiapkan rekaman. Ketersediaan suara bergantung pada perangkat.
 - **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
-- **Bank kelas X–XII**: masing-masing 90 contoh dengan pilihan jawaban, pembahasan, dan filter kelas/mapel.
-- **Bank UMPTN & PTN**: 93 contoh latihan dengan teori dan trik cepat; arsip soal resmi per tahun belum tersedia.
-- **OSN**: 102 contoh latihan pengantar–menengah dan 10 materi pada sembilan bidang. Semua bank masih draf dan perlu review guru; 384 contoh adalah variasi angka dari 64 konsep.
+- **Bank kelas X–XII**: masing-masing 90 contoh soal, filter kelas/mapel, dan tiga materi matematika (satu per kelas).
+- **PTN & SNBT**: 114 contoh soal, termasuk 21 contoh untuk tujuh subtes SNBT 2026 dan 93 latihan mapel umum, serta tujuh materi SNBT. Peta UMPTN bersifat historis; arsip soal resmi per tahun belum tersedia.
+- **OSN**: 120 contoh latihan pengantar–menengah dan 20 materi pada sembilan bidang. Peta hanya ringkasan; praktikum, pemrograman dan uraian belum disimulasikan.
+- **Alur materi**: buka peta atau gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Seluruh 504 soal dan 30 materi adalah contoh orisinal draf yang perlu review guru; 384 soal merupakan variasi angka dari 64 konsep.
 
 ### Pengalaman guru/admin
 Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.

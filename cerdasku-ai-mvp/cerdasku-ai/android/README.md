@@ -1,6 +1,6 @@
 # Android MVP — CerdasKu AI
 
-Android Studio project using Kotlin and Jetpack Compose. The offline example catalogue is bundled from `../content/exam-bank.json`; its 465 questions and 10 OSN materials are original drafts requiring teacher review, not an official exam archive. The original CerdasKu interface uses its own illustration, not Justinmind/TrackTV artwork or code.
+Android Studio project using Kotlin and Jetpack Compose. The offline example catalogue is bundled from `../content/exam-bank.json`; its 504 questions and 30 learning materials are original drafts requiring teacher review, not an official exam archive. The original CerdasKu interface uses its own illustration, not Justinmind/TrackTV artwork or code.
 
 ## Run
 
@@ -13,6 +13,12 @@ SUPABASE_ANON_KEY=YOUR_PUBLIC_PUBLISHABLE_OR_ANON_KEY
 ```
 
 Never put a secret or service-role key in an APK. Gradle rejects the common `sb_secret_` and legacy `service_role` key formats; this is not a substitute for a secret scan and RLS. The publishable key is deliberately public.
+
+## Learning catalogue
+
+**Kelas X–XII**, **PTN/SNBT**, and **OSN** share the web catalogue: 270 class questions, 114 PTN questions (21 for the seven SNBT 2026 subtests and 93 general-subject examples), and 120 OSN questions. There are three class mathematics lessons, seven SNBT lessons, and 20 OSN lessons across nine fields. Each lesson links concepts and a worked example to specific practice and a comparison of strategies. Cards can also pass the exact question to Nara or the trick screen.
+
+The SNBT and OSN maps are partial summaries based on 2026 references; UMPTN is a separate historical map, not current SNBT or a past-paper archive. No practical, programming or long-answer OSN simulation is provided. All content and keys need educator review. External references require internet, and linking to them does not grant rights to reuse their contents. Three English-reading examples keep the questions and options in English while comparison TTS uses authored Indonesian explanations and spoken answer translations; actual pronunciation must be tested on a device.
 
 ## Account, offline practice and privacy
 

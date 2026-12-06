@@ -1388,7 +1388,7 @@
       "collection": "ptn",
       "subject": "Pemahaman Bacaan dan Menulis",
       "topic": "Penataan paragraf",
-      "prompt": "Susun kalimat ini agar runtut: (1) Setelah kering, kompos siap digunakan. (2) Pertama, bahan organik dicampur. (3) Campuran itu kemudian didiamkan hingga terurai.",
+      "prompt": "Susun kalimat ini agar runtut: (1) Setelah matang, kompos siap digunakan. (2) Pertama, bahan organik dicampur. (3) Campuran itu kemudian didiamkan hingga terurai.",
       "options": [
         "1–2–3",
         "2–3–1",
@@ -1397,7 +1397,7 @@
       ],
       "answer": "B",
       "general": [
-        "Urutannya ditandai pertama, kemudian, dan setelah kering, yaitu 2–3–1."
+        "Urutannya ditandai pertama, kemudian, dan setelah matang, yaitu 2–3–1."
       ],
       "quick": [
         "Ikuti penanda urutan: pertama → kemudian → setelah."
@@ -1422,7 +1422,7 @@
             0
           ],
           "how": "Ikuti penanda urutan: pertama → kemudian → setelah.",
-          "why": "Urutannya ditandai pertama, kemudian, dan setelah kering, yaitu 2–3–1."
+          "why": "Urutannya ditandai pertama, kemudian, dan setelah matang, yaitu 2–3–1."
         }
       ],
       "comparisonDepth": "summary",
@@ -1748,7 +1748,7 @@
       "collection": "ptn",
       "subject": "Literasi Bahasa Inggris",
       "topic": "Main idea",
-      "prompt": "Read: “The community library extended its opening hours on Saturdays. More visitors came in the afternoon, although the library did not count visits on other days.” What is the main point?",
+      "prompt": "Read: “The community library extended its opening hours on Saturdays. More visitors came on Saturday afternoons than before the change, although visits on other days were not counted.” What is the main point?",
       "options": [
         "Saturday hours were extended and afternoon visitors increased",
         "The library closed every Saturday",
@@ -1757,12 +1757,12 @@
       ],
       "answer": "A",
       "general": [
-        "The passage reports longer Saturday hours and more afternoon visitors; it gives no count for other days."
+        "Bacaan menyebut jam buka Sabtu diperpanjang dan jumlah pengunjung Sabtu sore meningkat dibandingkan sebelumnya; kunjungan hari lain tidak dihitung."
       ],
       "quick": [
-        "Combine the Saturday change and the reported afternoon result."
+        "Gabungkan perubahan jam Sabtu dan bertambahnya pengunjung sore."
       ],
-      "quickCondition": "Do not generalize the Saturday observation to every day.",
+      "quickCondition": "Jangan memperluas pengamatan hari Sabtu menjadi kesimpulan untuk setiap hari.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1781,12 +1781,15 @@
           "quick": [
             0
           ],
-          "how": "Combine the Saturday change and the reported afternoon result.",
-          "why": "The passage reports longer Saturday hours and more afternoon visitors; it gives no count for other days."
+          "how": "Gabungkan perubahan jam Sabtu dan bertambahnya pengunjung sore.",
+          "why": "Dua fakta itu merangkum isi bacaan; tidak ada data kunjungan hari lain.",
+          "speech": "Gagasan utama mencakup perubahan jam buka perpustakaan pada hari Sabtu dan bertambahnya pengunjung pada Sabtu sore. Bacaan tidak mencatat kunjungan hari lain, jadi jangan menggeneralisasi ke setiap hari."
         }
       ],
       "comparisonDepth": "summary",
-      "track": "snbt-2026"
+      "track": "snbt-2026",
+      "answerSpeech": "A, jam buka pada hari Sabtu diperpanjang dan pengunjung sore bertambah",
+      "conditionSpeech": "Jangan memperluas pengamatan hari Sabtu menjadi kesimpulan untuk setiap hari."
     },
     {
       "id": "snbt-lbe-reference",
@@ -1802,12 +1805,12 @@
       ],
       "answer": "B",
       "general": [
-        "The singular pronoun “It” refers to the new filter, the thing tested in the previous sentence."
+        "Kata ganti pada kalimat kedua merujuk pada penyaring baru yang diuji pada kalimat sebelumnya."
       ],
       "quick": [
-        "Ask what removed particles: the new filter."
+        "Cari benda yang menghilangkan partikel: penyaring baru."
       ],
-      "quickCondition": "Resolve the pronoun using grammar and the meaning of both sentences.",
+      "quickCondition": "Tentukan rujukan kata ganti menggunakan tata bahasa dan makna kedua kalimat.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1826,33 +1829,36 @@
           "quick": [
             0
           ],
-          "how": "Ask what removed particles: the new filter.",
-          "why": "The singular pronoun “It” refers to the new filter, the thing tested in the previous sentence."
+          "how": "Cocokkan tindakan menghilangkan partikel dengan penyaring baru.",
+          "why": "Penyaring baru sesuai dengan kata ganti tunggal dan makna kalimat.",
+          "speech": "Kata ganti pada kalimat kedua merujuk pada penyaring baru. Penyaring itulah yang diuji dan menghilangkan sebagian partikel dari air. Periksa kecocokan tata bahasa dan maknanya."
         }
       ],
       "comparisonDepth": "summary",
-      "track": "snbt-2026"
+      "track": "snbt-2026",
+      "answerSpeech": "B, penyaring baru",
+      "conditionSpeech": "Tentukan rujukan kata ganti menggunakan tata bahasa dan makna kedua kalimat."
     },
     {
       "id": "snbt-lbe-inference",
       "collection": "ptn",
       "subject": "Literasi Bahasa Inggris",
       "topic": "Inference",
-      "prompt": "Read: “Nina checked the weather forecast and took a raincoat. The forecast predicted rain.” Which statement is supported?",
+      "prompt": "Read: “Nina checked the weather forecast, which predicted rain, and took a raincoat before leaving.” Which conclusion is best supported?",
       "options": [
         "It definitely rained",
-        "Rain was predicted",
+        "Nina prepared for possible rain",
         "Nina lost the raincoat",
         "The forecast predicted snow"
       ],
       "answer": "B",
       "general": [
-        "The passage explicitly says the forecast predicted rain; it does not say whether rain actually occurred."
+        "Nina melihat prakiraan hujan lalu membawa jas hujan. Ini mendukung simpulan bahwa ia bersiap untuk kemungkinan hujan, bukan bahwa hujan pasti terjadi."
       ],
       "quick": [
-        "Predicted rain means rain was forecast, not certain to have happened."
+        "Prakiraan hujan dan jas hujan mendukung persiapan menghadapi kemungkinan hujan."
       ],
-      "quickCondition": "A forecast is not proof that the event occurred.",
+      "quickCondition": "Prakiraan bukan bukti bahwa hujan benar-benar terjadi.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -1871,19 +1877,22 @@
           "quick": [
             0
           ],
-          "how": "Predicted rain means rain was forecast, not certain to have happened.",
-          "why": "The passage explicitly says the forecast predicted rain; it does not say whether rain actually occurred."
+          "how": "Hubungkan prakiraan hujan dengan tindakan membawa jas hujan.",
+          "why": "Tindakan itu mendukung inferensi persiapan, tetapi tidak membuktikan hujan terjadi.",
+          "speech": "Nina melihat prakiraan hujan dan membawa jas hujan. Kita dapat menyimpulkan bahwa ia bersiap menghadapi kemungkinan hujan. Bacaan tidak memastikan bahwa hujan benar-benar turun."
         }
       ],
       "comparisonDepth": "summary",
-      "track": "snbt-2026"
+      "track": "snbt-2026",
+      "answerSpeech": "B, Nina bersiap untuk kemungkinan hujan",
+      "conditionSpeech": "Prakiraan bukan bukti bahwa hujan benar-benar terjadi."
     },
     {
       "id": "snbt-pm-tangki",
       "collection": "ptn",
       "subject": "Penalaran Matematika",
       "topic": "Model linear",
-      "prompt": "Tangki berisi 40 liter. Pompa menambah 20 liter per menit dengan laju tetap tanpa kebocoran. Berapa menit paling sedikit agar isi tangki mencapai 200 liter?",
+      "prompt": "Tangki berkapasitas 200 liter berisi 40 liter. Pompa menambah 20 liter per menit dengan laju tetap tanpa kebocoran. Berapa menit paling sedikit agar isi tangki mencapai 200 liter?",
       "options": [
         "6",
         "7",
@@ -1892,7 +1901,7 @@
       ],
       "answer": "C",
       "general": [
-        "Model volume V = 40 + 20t. Syarat V ≥ 200 memberi 20t ≥ 160, sehingga t ≥ 8 menit."
+        "Sebelum penuh, model volumenya V = 40 + 20t. Untuk V = 200, diperoleh 20t = 160 dan t = 8 menit."
       ],
       "quick": [
         "Kekurangan 160 liter; pada 20 liter per menit perlu 8 menit."
@@ -1917,7 +1926,7 @@
             0
           ],
           "how": "Kekurangan 160 liter; pada 20 liter per menit perlu 8 menit.",
-          "why": "Model volume V = 40 + 20t. Syarat V ≥ 200 memberi 20t ≥ 160, sehingga t ≥ 8 menit."
+          "why": "Sebelum penuh, model volumenya V = 40 + 20t. Untuk V = 200, diperoleh 20t = 160 dan t = 8 menit."
         }
       ],
       "comparisonDepth": "summary",
@@ -26398,7 +26407,7 @@
       "summary": "Hubungkan posisi, kecepatan awal, percepatan, dan interval waktu.",
       "theory": [
         "Dengan percepatan konstan, s(t) = s₀ + v₀t + ½at².",
-        "Jarak selama suatu interval diperoleh dari selisih posisi jika arah gerak tidak berbalik.",
+        "Jarak selama suatu interval adalah besar selisih posisi jika arah gerak tidak berbalik.",
         "Tulis satuan dan periksa kondisi awal sebelum menyederhanakan rumus."
       ],
       "quick": [
@@ -26853,6 +26862,13 @@
               "Metode titik tengah memakai rata-rata harga dan rata-rata kuantitas sebagai pembagi perubahan, sehingga basis persentasenya sama saat arah perbandingan dibalik.",
               "Rumus besarnya |(ΔQ/Q rata-rata)/(ΔP/P rata-rata)|. Pastikan rata-rata dan perubahan harga tidak nol."
             ]
+          },
+          {
+            "title": "Titik tengah dan perkiraan lokal",
+            "paragraphs": [
+              "Metode titik tengah membandingkan dua keadaan menggunakan rata-rata sebagai dasar persentase. Elastisitas titik mengukur kepekaan pada satu titik kurva; nilainya tidak selalu sama dengan elastisitas titik tengah di antara dua keadaan.",
+              "Jika kurva permintaan Q(P) terdiferensialkan dan Q tidak nol, besar elastisitas titik adalah |(dQ/dP) × (P/Q)| pada titik tersebut. Untuk kurva yang halus dan perubahan harga kecil, rasio persentase dengan dasar nilai awal yang konsisten dapat memperkirakan elastisitas titik."
+            ]
           }
         ],
         "example": {
@@ -26869,7 +26885,8 @@
         "kurasi-osn-elastisitas"
       ],
       "references": [
-        "osn-2026"
+        "osn-2026",
+        "belajar-elastisitas"
       ]
     },
     {
@@ -27357,7 +27374,7 @@
           {
             "title": "Aliran energi",
             "paragraphs": [
-              "Produsen mengubah energi menjadi biomassa; konsumen memperoleh sebagian energi dengan memakan organisme lain. Sebagian energi berpindah ke lingkungan melalui proses kehidupan.",
+              "Produsen menyimpan sebagian energi dalam biomassa; konsumen memperoleh sebagian energi dengan memakan organisme lain. Sebagian energi berpindah ke lingkungan melalui proses kehidupan.",
               "Efisiensi perpindahan berbeda-beda. Jika suatu soal memberikan 10%, gunakan angka itu hanya sebagai asumsi model soal."
             ]
           },
@@ -27513,7 +27530,7 @@
             "title": "Orbit dan periode",
             "paragraphs": [
               "Sumbu semimayor a adalah setengah sumbu terpanjang elips orbit. Periode T adalah waktu satu putaran.",
-              "Untuk dua benda bermassa kecil yang mengorbit pusat massa yang sama, T² berbanding dengan a³."
+              "Untuk dua planet bermassa jauh lebih kecil daripada bintang pusat yang sama, T² berbanding dengan a³."
             ]
           },
           {
@@ -28053,7 +28070,7 @@
           {
             "title": "Bilangan dan persamaan",
             "paragraphs": [
-              "Persamaan menyatakan dua ruas bernilai sama. Operasi yang sama pada kedua ruas mempertahankan kesetaraan; pembagian mensyaratkan pembagi tidak nol.",
+              "Persamaan menyatakan dua ruas bernilai sama. Menambah atau mengurangi bilangan yang sama, atau mengalikan atau membagi dengan bilangan yang sama bukan nol, pada kedua ruas menghasilkan persamaan ekuivalen.",
               "Rata-rata aritmetika diperoleh dari jumlah data dibagi banyak data. Nilai ekstrem dapat memengaruhi rata-rata."
             ]
           },
@@ -28345,13 +28362,13 @@
       "title": "Persamaan linear satu variabel",
       "summary": "Bangun persamaan ekuivalen dan periksa solusi melalui substitusi.",
       "theory": [
-        "Operasi yang sama pada kedua ruas menghasilkan persamaan ekuivalen.",
+        "Menambah atau mengurangi bilangan yang sama, atau mengalikan atau membagi dengan bilangan bukan nol, pada kedua ruas menghasilkan persamaan ekuivalen.",
         "Substitusi kembali dapat memeriksa solusi."
       ],
       "quick": [
         "Gunakan operasi invers dan periksa hasil."
       ],
-      "quickCondition": "Pembagian hanya dengan bilangan bukan nol.",
+      "quickCondition": "Perkalian dan pembagian kedua ruas hanya dengan bilangan bukan nol; gunakan operasi yang dapat dibalik.",
       "source": {
         "kind": "original",
         "exam": null,
@@ -28388,7 +28405,7 @@
         },
         "pitfalls": [
           "Lakukan operasi yang sama pada kedua ruas.",
-          "Jangan membagi dengan nol."
+          "Jangan membagi atau mengalikan kedua ruas dengan nol; perkalian nol dapat menghilangkan informasi."
         ]
       },
       "practiceIds": [
@@ -28410,10 +28427,11 @@
           ],
           "how": "Gunakan operasi invers pada kedua ruas dan uji solusi.",
           "why": "Menambah nilai yang sama atau membagi dengan nilai bukan nol menjaga kesetaraan; substitusi memeriksa persamaan awal.",
-          "speech": "Lakukan operasi yang sama pada kedua ruas. Bagi hanya dengan bilangan yang tidak nol, lalu substitusikan hasil ke persamaan awal untuk memeriksanya."
+          "speech": "Menambah atau mengurangi bilangan yang sama pada kedua ruas menjaga ekuivalensi. Mengalikan atau membagi dengan bilangan yang sama hanya aman untuk ekuivalensi jika bilangan itu tidak nol. Periksa hasil pada persamaan awal."
         }
       ],
-      "comparisonDepth": "summary"
+      "comparisonDepth": "summary",
+      "conditionSpeech": "Perkalian atau pembagian kedua ruas harus menggunakan bilangan yang sama dan bukan nol."
     },
     {
       "id": "kelas-xi-materi-fungsi",
@@ -28648,6 +28666,12 @@
       "title": "OpenStax · Aturan turunan",
       "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
       "note": "Penjelasan konsep berbahasa Inggris; penempatan kelas dapat berbeda."
+    },
+    {
+      "id": "belajar-elastisitas",
+      "title": "OpenStax · Elastisitas harga permintaan",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply",
+      "note": "Bacaan eksternal berbahasa Inggris; periksa lisensi sebelum menggunakan ulang isi."
     }
   ],
   "curricula": [

@@ -78,6 +78,7 @@ private data class CatalogQuestion(
     val quick: List<String>,
     val quickCondition: String,
     val conditionSpeech: String?,
+    val answerSpeech: String?,
     val links: List<ComparisonLink>,
     val comparisonDepth: String,
     val source: CatalogSource,
@@ -165,6 +166,7 @@ private fun loadExamCatalog(context: Context): ExamCatalog {
             prompt = row.getString("prompt"), options = row.getJSONArray("options").stringList(),
             answer = row.getString("answer"), general = row.getJSONArray("general").stringList(),
             quick = row.getJSONArray("quick").stringList(), quickCondition = row.getString("quickCondition"), conditionSpeech = row.optionalText("conditionSpeech"),
+            answerSpeech = row.optionalText("answerSpeech"),
             links = row.comparisonLinks(), comparisonDepth = row.optionalText("comparisonDepth") ?: "summary", source = row.catalogSource(),
         )
     }
@@ -427,7 +429,7 @@ private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
     subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,
     origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; else -> "OSN" },
     id = id, general = general, answerText = "$answer. ${options.getOrNull(answer.firstOrNull()?.minus('A') ?: -1).orEmpty()}",
-    links = links, comparisonDepth = comparisonDepth, conditionSpeech = conditionSpeech,
+    links = links, comparisonDepth = comparisonDepth, conditionSpeech = conditionSpeech, answerSpeech = answerSpeech,
 )
 
 @Composable

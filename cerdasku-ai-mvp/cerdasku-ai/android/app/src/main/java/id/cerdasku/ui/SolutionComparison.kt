@@ -21,6 +21,7 @@ data class SolutionComparison(
     val scope: String = "soal",
     val comparisonDepth: String = "summary",
     val conditionSpeech: String? = null,
+    val answerSpeech: String? = null,
 )
 
 data class ComparisonStage(
@@ -56,7 +57,10 @@ fun SolutionComparison.speechSegments(): List<SpeechSegment> {
         SpeechSegment(authored ?: "${link.how} ${link.why}", firstLink + index)
     }
     val spokenCondition = conditionSpeech?.takeIf { it.isNotBlank() && it.length <= 2000 } ?: condition
-    val answer = answerText?.let { " Kunci untuk diperiksa: $it." }.orEmpty()
+    val answer = answerText?.let { displayed ->
+        val spoken = answerSpeech?.takeIf { it.isNotBlank() && it.length <= 2000 } ?: displayed
+        " Kunci untuk diperiksa: $spoken."
+    }.orEmpty()
     return segments + SpeechSegment("Batas berlaku: $spokenCondition$answer", stages().lastIndex)
 }
 

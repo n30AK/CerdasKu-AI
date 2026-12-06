@@ -678,6 +678,11 @@ test('comparison keeps TTS but no longer shows extra recording controls', async 
   assert.ok(comparison.querySelector('.compare-tts'));
   assert.equal(comparison.querySelector('input[type="file"]'), null);
   assert.doesNotMatch(comparison.textContent, /Rekaman tambahan/);
+  for (const view of ['tricks', 'literacy']) {
+    click(dom, `#sideNav [data-view="${view}"]`);
+    assert.doesNotMatch(dom.window.document.querySelector('#view').textContent, /Rekaman manusia belum tersedia/);
+    assert.match(dom.window.document.querySelector('#view').textContent, /TTS jika suara tersedia/);
+  }
 });
 
 test('OSN material relationships highlight the authored theory and strategy together', async t => {
@@ -1007,11 +1012,14 @@ test('a missing relationship has no generated narrative; detailed speech text is
   const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
   const [first, second] = dom.window.CerdasKuExamBank.questions;
   first.comparison[0].speech = '<img src=x onerror=alert(1)> & teks';
+  first.answerSpeech = '<img src=x onerror=alert(1)> & kunci';
   second.comparison = [{ general: [999], quick: [0], how: 'salah', why: 'salah' }];
   click(dom, '#sideNav [data-view="ptn"]');
   const a = comparisonFor(dom);
   assert.equal(a.querySelector('.compare-tts-transcript img'), null);
   assert.match(a.querySelector('.compare-tts-transcript').textContent, /<img src=x/);
+  assert.equal(a.dataset.speechAnswer, '<img src=x onerror=alert(1)> & kunci');
+  assert.equal(a.querySelector('.compare-tts-transcript').querySelectorAll('img').length, 0);
   speechButton(a, 'play').click();
   assert.equal(synth.utterances[0].text, '<img src=x onerror=alert(1)> & teks');
   const b = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
@@ -1444,4 +1452,49 @@ test('lesson markup and reference URLs are escaped and unrelated links are not s
   assert.equal(doc.querySelector('.lesson-references img'), null);
   assert.equal(doc.querySelector('.lesson-references a'), null);
   assert.match(doc.querySelector('.lesson-references').textContent, /<img src=x onerror=alert\(2\)>/);
+});
+
+test('English literacy comparison narrates Indonesian explanations and translated keys in lesson, trick, and review', async t => {
+  const synth = fakeSpeech();
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  const doc = dom.window.document;
+  click(dom, '#sideNav [data-view="ptn"]');
+  click(dom, '[data-material-id="snbt-materi-lbe"]');
+  const ids = ['snbt-lbe-main', 'snbt-lbe-reference', 'snbt-lbe-inference'];
+  const checkSpeech = id => {
+    const question = dom.window.CerdasKuExamBank.questions.find(q => q.id === id);
+    const el = comparisonFor(dom, id);
+    assert.ok(el.querySelector('.compare-answer').textContent.startsWith(question.answer + '.'));
+    assert.ok(el.querySelector('.compare-answer').textContent.includes(question.options[question.answer.charCodeAt(0)-65]), 'the displayed answer stays English');
+    assert.ok(el.querySelector('.compare-tts-transcript').textContent.includes(question.answerSpeech));
+    speechButton(el, 'play').click();
+    let current = synth.utterances.at(-1);
+    assert.equal(current.text, question.comparison[0].speech);
+    assert.equal(current.lang, 'id-ID');
+    current.onstart(); current.onend();
+    current = synth.utterances.at(-1);
+    assert.ok(current.text.includes(question.conditionSpeech));
+    assert.ok(current.text.includes(question.answerSpeech));
+    assert.doesNotMatch(current.text, /Saturday hours|The new filter|Nina prepared/);
+    current.onstart(); current.onend();
+  };
+  for (const id of ids) checkSpeech(id);
+  click(dom, '[data-bank-action="trick"][data-question-id="snbt-lbe-main"]');
+  checkSpeech('snbt-lbe-main');
+  clickButton(dom, 'Kembali ke soal');
+  assert.equal(doc.querySelector('#lessonHeading').textContent.includes('English literacy'), true);
+
+  const progress = P.recordAttempt(P.empty(), 'snbt-lbe-reference', false, '2026-12-05').progress;
+  const reviewSynth = fakeSpeech();
+  const review = await openDemo(t, {
+    setupSpeech: window => reviewSynth.install(window),
+    saved: { [P.STORAGE_KEY]: JSON.stringify(progress) }, now: timestamp(2026, 12, 6),
+  });
+  clickButton(review, 'Mulai pengulangan');
+  click(review, '.option:nth-child(1)');
+  click(review, '.quiz-actions .btn-primary');
+  const comparison = comparisonFor(review, 'snbt-lbe-reference');
+  speechButton(comparison, 'play').click();
+  reviewSynth.utterances.at(-1).onend();
+  assert.match(reviewSynth.utterances.at(-1).text, /B, penyaring baru/);
 });

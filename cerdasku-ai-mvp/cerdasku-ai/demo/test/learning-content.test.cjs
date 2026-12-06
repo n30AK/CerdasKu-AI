@@ -79,6 +79,8 @@ test('validator rejects bad sources, broken practice links, track mixups and inc
   fails(d => { const m = d.materials.find(x => x.id === 'kelas-x-materi-linear'); m.practiceIds[0] = 'latihan-sma-xi-xi-composition-1'; }, /must match the material collection/);
   fails(d => { d.questions.find(x => x.id === 'snbt-pu-deduksi').track = null; }, /SNBT subjects require the SNBT track/);
   fails(d => { d.questions.find(x => x.id === 'osn-modulo').track = 'snbt-2026'; }, /invalid SNBT track/);
+  fails(d => { d.questions.find(x => x.id === 'snbt-lbe-main').answerSpeech = ''; }, /answerSpeech must be nonempty/);
+  fails(d => { d.questions.find(x => x.id === 'snbt-lbe-main').answerSpeech = 'x'.repeat(2001); }, /answerSpeech must be nonempty/);
 });
 
 test('39 added drafts have independently checked answers; numbers follow their stated assumptions', () => {
@@ -91,7 +93,7 @@ test('39 added drafts have independently checked answers; numbers follow their s
     'snbt-lbi-utama':'Pemanfaatan air hujan untuk penyiraman mengurangi pemakaian air keran',
     'snbt-lbi-simpulan':'Sebagian besar siswa yang disurvei membawa botol sendiri',
     'snbt-lbi-bukti':'Waktu perjalanan rute lama dan baru dalam kondisi yang sebanding',
-    'snbt-lbe-main':'Saturday hours were extended and afternoon visitors increased', 'snbt-lbe-reference':'The new filter', 'snbt-lbe-inference':'Rain was predicted',
+    'snbt-lbe-main':'Saturday hours were extended and afternoon visitors increased', 'snbt-lbe-reference':'The new filter', 'snbt-lbe-inference':'Nina prepared for possible rain',
     'snbt-pm-tangki':String((200-40)/20), 'snbt-pm-tarif':`${(16-10)/(3-2)} km`, 'snbt-pm-diskon':`${200*.8+10} ribu rupiah`,
     'belajar-osn-geom-sudut':`${100/2}°`, 'belajar-osn-geom-sebangun':`${12*(3/2)**2} cm²`,
     'belajar-osn-aljabar-identitas':String(3**2-2), 'belajar-osn-aljabar-selisih':String(Math.sqrt(7**2-4*10)),
@@ -121,4 +123,45 @@ test('new summary speech is authored and not mislabeled a detailed derivation', 
     assert.ok(m.comparison[0].general.every(i => i < m.theory.length), m.id);
   }
   assert.match(bank.materials.find(m => m.id === 'snbt-materi-lbe').comparison[0].speech, /bacaan berbahasa Inggris/);
+});
+
+test('lessons distinguish midpoint from point elasticity and state invertible equation operations', () => {
+  const elasticity = bank.materials.find(m => m.id === 'osn-materi-ekonomi');
+  const lessonText = elasticity.lesson.sections.flatMap(s => s.paragraphs).join(' ');
+  assert.match(lessonText, /rata-rata.*elastisitas titik.*satu titik/is);
+  assert.match(lessonText, /\|\(dQ\/dP\) × \(P\/Q\)\|/);
+  assert.match(lessonText, /perubahan harga kecil.*memperkirakan elastisitas titik/);
+  assert.ok(elasticity.references.includes('belajar-elastisitas'));
+  // A straight demand curve Q = 80 − 2P has point elasticity 1/3 at P=10,
+  // whereas the midpoint elasticity from (10,60) to (20,40) is 3/5.
+  const midpoint = Math.abs((-20 / 50) / (10 / 15));
+  const point = Math.abs(-2 * 10 / 60);
+  assert.ok(Math.abs(midpoint - 3/5) < 1e-12);
+  assert.ok(Math.abs(point - 1/3) < 1e-12);
+  assert.notEqual(midpoint, point);
+  for (const id of ['kelas-x-materi-linear', 'snbt-materi-pk']) {
+    const item = bank.materials.find(m => m.id === id);
+    const text = [...item.theory, ...item.lesson.sections.flatMap(s => s.paragraphs)].join(' ');
+    assert.match(text, /mengalikan atau membagi dengan bilangan (?:yang sama )?bukan nol/);
+  }
+  assert.match(bank.materials.find(m => m.id === 'kelas-x-materi-linear').quickCondition, /Perkalian dan pembagian.*bukan nol/);
+});
+
+test('English reading examples have authored Indonesian summaries and spoken answer translations', () => {
+  const snippets = {
+    'snbt-lbe-main': ['pengunjung pada Sabtu sore', 'jam buka pada hari Sabtu'],
+    'snbt-lbe-reference': ['penyaring baru', 'penyaring baru'],
+    'snbt-lbe-inference': ['kemungkinan hujan', 'kemungkinan hujan'],
+  };
+  for (const [id, [explanation, answerText]] of Object.entries(snippets)) {
+    const q = byId.get(id);
+    assert.ok(q.comparison[0].speech.includes(explanation), id);
+    assert.ok(q.conditionSpeech.length && q.answerSpeech.includes(answerText), id);
+    assert.ok(q.answerSpeech.startsWith(q.answer + ','), id);
+    assert.match(q.prompt, /^Read:/, id);
+  }
+  assert.match(byId.get('snbt-lbe-inference').general[0], /bukan bahwa hujan pasti terjadi/);
+  assert.match(byId.get('snbt-pbm-urutan').comparison[0].why, /setelah matang/);
+  assert.match(byId.get('snbt-pm-tangki').prompt, /kapasitas 200 liter/);
+  assert.match(bank.materials.find(m => m.id === 'osn-materi-gerak').theory[1], /besar selisih posisi/);
 });

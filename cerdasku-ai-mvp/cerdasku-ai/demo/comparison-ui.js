@@ -118,17 +118,20 @@
     const quick = Array.isArray(item.quick) ? item.quick : [];
     const links = validLinks(item, general, quick);
     const answer = item.answerText || '';
+    // An authored spoken answer can translate a foreign-language option without changing the displayed key.
+    const answerSpeech = answer && typeof item.answerSpeech === 'string' && item.answerSpeech.trim() && item.answerSpeech.length <= 2000
+      ? item.answerSpeech.trim() : answer;
     const conditionSpeech = typeof item.conditionSpeech === 'string' && item.conditionSpeech.trim() && item.conditionSpeech.length <= 2000
       ? item.conditionSpeech.trim() : item.quickCondition;
     const stageCount = 1 + general.length + quick.length + Math.max(1, links.length) + 1;
     const motionOff = reducedMotion();
     const detailed = item.comparisonDepth === 'detailed' && links.length >= 2 &&
       links.length === item.comparison?.length && links.every(link => typeof link.speech === 'string' && link.speech.trim() && link.speech.length <= 2000);
-    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-speech-condition="${esc(conditionSpeech)}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
+    return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-speech-condition="${esc(conditionSpeech)}" data-speech-answer="${esc(answerSpeech)}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
       <div class="compare-heading"><div><span class="compare-kicker">PAHAMI DUA CARA</span><h3>Bandingkan langkahnya</h3><p>Langkah kiri dan kanan berasal dari ${scope === 'materi' ? 'materi' : 'soal'} yang sama.</p></div><span class="compare-count">1 / ${stageCount}</span></div>
       <div class="compare-grid"><section class="compare-panel compare-general"><div class="compare-panel-label">01 · CARA UMUM</div><h4>${esc(generalTitle)}</h4>${stepsHtml(general)}</section><section class="compare-panel compare-quick"><div class="compare-panel-label">02 · CARA CEPAT</div><h4>${esc(quickTitle)}</h4>${stepsHtml(quick)}<p class="compare-condition"><b>Batas berlaku:</b> <span class="compare-condition-text">${esc(item.quickCondition)}</span></p></section></div>
       <div class="compare-link"><svg viewBox="0 0 320 54" aria-hidden="true"><path class="compare-arrow" d="M12 27 H125 M195 27 H308 M116 19 L125 27 L116 35 M204 19 L195 27 L204 35"/><circle class="compare-ring" cx="160" cy="27" r="23"/><path class="compare-symbol" d="M150 27 H170 M150 27 L155 22 M150 27 L155 32 M170 27 L165 22 M170 27 L165 32"/></svg><span>${answer ? `Kunci untuk diperiksa: <b class="compare-answer">${esc(answer)}</b>` : 'Hubungkan konsep dan batas berlaku'}</span></div>
-      ${speechHtml(links, conditionSpeech, detailed, answer)}${explanationHtml(links, detailed)}
+      ${speechHtml(links, conditionSpeech, detailed, answerSpeech)}${explanationHtml(links, detailed)}
       <div class="compare-caption" role="status" aria-live="polite"><strong class="compare-stage-title">Mulai dari ${scope === 'materi' ? 'materi' : 'soal'}</strong><span class="compare-stage-body">Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya.</span></div>
       <div class="compare-controls"><button type="button" data-compare-action="previous" aria-label="Langkah sebelumnya" disabled>← Kembali</button><button type="button" class="compare-play" data-compare-action="play" ${motionOff ? 'disabled' : ''}>▶ Putar animasi</button><button type="button" data-compare-action="next" aria-label="Langkah berikutnya">Lanjut →</button></div><p class="compare-motion-note">${motionOff ? 'Gerak dikurangi aktif. Gunakan Kembali dan Lanjut untuk mengikuti langkah.' : 'Putar, jeda, atau pindah langkah secara manual.'}</p>
       <small class="compare-footnote">Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.</small></section>`;
@@ -280,7 +283,7 @@
     const firstLinkStage = 1 + general.length + quick.length;
     const segments = links.map((link, index) => ({ text: spokenLink(link), stage: firstLinkStage + index }));
     const condition = el.dataset.speechCondition || el.querySelector('.compare-condition-text').textContent.trim();
-    const answer = el.querySelector('.compare-answer')?.textContent.trim();
+    const answer = el.dataset.speechAnswer || el.querySelector('.compare-answer')?.textContent.trim();
     segments.push({ text: `Batas berlaku: ${condition}${answer ? ` Kunci untuk diperiksa: ${answer}.` : ''}`, stage: stages.length - 1 });
     speechSession = { el, voice, segments, index: 0, paused: false, utterance: null };
     setSpeechControls(el, 'Menyiapkan narasi…');

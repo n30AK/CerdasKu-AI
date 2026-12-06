@@ -52,6 +52,9 @@ function validateCatalog(catalog) {
     if (item.conditionSpeech !== undefined && (!text(item.conditionSpeech) || item.conditionSpeech.length > 2000)) {
       fail(where, 'conditionSpeech must be nonempty and at most 2000 characters');
     }
+    if (item.answerSpeech !== undefined && (!text(item.answerSpeech) || item.answerSpeech.length > 2000)) {
+      fail(where, 'answerSpeech must be nonempty and at most 2000 characters');
+    }
     sourceCheck(item.source, `${where}.source`);
     return true;
   }

@@ -3,6 +3,7 @@ package id.cerdasku.data
 import id.cerdasku.ui.ComparisonLink
 import id.cerdasku.ui.CueStage
 import id.cerdasku.ui.NarrationCue
+import id.cerdasku.ui.QuestionTrick
 import id.cerdasku.ui.SolutionComparison
 import id.cerdasku.ui.audioDurationMatches
 import id.cerdasku.ui.stageAtPosition
@@ -121,6 +122,24 @@ class SolutionComparisonTest {
         assertTrue(invalid.speechSegments().isEmpty())
         val absent = math.copy(links = emptyList())
         assertTrue(absent.speechSegments().isEmpty())
+    }
+
+    @Test
+    fun authoredSpokenAnswerSurvivesContextAndDoesNotChangeTheDisplayedAnswer() {
+        val trick = QuestionTrick(
+            subject = "Literasi Bahasa Inggris", topic = "Reference", prompt = "What does it refer to?",
+            steps = listOf("Cari rujukan"), condition = "Gunakan konteks", origin = "PTN", id = "sample",
+            general = listOf("Periksa kalimat"), answerText = "B. The new filter",
+            links = listOf(ComparisonLink(listOf(0), listOf(0), "Cari rujukan", "Cocokkan makna", "Penyaring baru.")),
+            conditionSpeech = "Periksa makna kalimat.", answerSpeech = "B, penyaring baru",
+        )
+        val comparison = trick.asComparison()
+        assertTrue(comparison.stages().last().body.contains("B. The new filter"))
+        assertTrue(comparison.speechSegments().last().text.contains("B, penyaring baru"))
+        assertFalse(comparison.speechSegments().last().text.contains("The new filter"))
+        assertTrue(comparison.speechSegments().last().text.contains("Periksa makna kalimat"))
+        assertTrue(comparison.copy(answerSpeech = "").speechSegments().last().text.contains("B. The new filter"))
+        assertFalse(comparison.copy(answerText = null).speechSegments().last().text.contains("Kunci"))
     }
 
     @Test
