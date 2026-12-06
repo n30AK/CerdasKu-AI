@@ -232,3 +232,27 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 @media(max-width:800px) { .nara-layout { grid-template-columns:1fr; }.nara-side { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }.nara-hero { min-height:210px; }.nara-chat .chat-messages { height:320px; } }
 @media(max-width:520px) { .nara-page-head { gap:8px; }.nara-page-head h1 { font-size:22px; }.nara-mode { font-size:9px; padding:7px; }.nara-hero { min-height:188px; }.nara-hero-copy { max-width:66%; padding:21px; }.nara-hero h2 { font-size:23px; }.nara-hero p { font-size:11px; }.nara-hero-image { width:47%; }.nara-hero-tags { gap:4px; margin-top:12px; }.nara-hero-tags span { padding:5px 7px; font-size:9px; }.nara-side { grid-template-columns:1fr; }.nara-chat .chat-messages { height:290px; }.nara-reset span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .nara-layout *, .nara-layout *::before, .nara-layout *::after { animation:none !important; transition:none !important; } }
+
+/* Study first, then topic-linked practice. Curriculum maps are explicitly partial. */
+.syllabus-map, .lesson-content, .lesson-strategy, .lesson-references { padding:22px; margin-bottom:16px; }
+.syllabus-map summary, .lesson-strategy summary { cursor:pointer; font-weight:800; color:#514691; line-height:1.5; }
+.syllabus-map summary span { font-size:12px; font-weight:650; }
+.syllabus-map > p, .lesson-references > p, .lesson-footnote, .lesson-hint { color:#626a78; font-size:12px; line-height:1.6; }
+.syllabus-map h3 { font-size:14px; margin:18px 0 8px; }
+.syllabus-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.syllabus-grid > div { background:#f8f7f2; border-radius:12px; padding:12px; min-width:0; }
+.syllabus-grid strong { font-size:12px; color:#383950; }.syllabus-grid p { color:#66707d; font-size:11px; line-height:1.5; margin:6px 0 0; }
+.reference-list { padding-left:18px; margin:10px 0; display:grid; gap:10px; }
+.reference-list li { color:#514691; font-size:12px; line-height:1.5; }.reference-list a { color:#514691; font-weight:750; overflow-wrap:anywhere; }.reference-list small { display:block; color:#69717e; font-size:11px; }
+.filter-note { margin:10px 2px 0; color:#626a78; font-size:11px; line-height:1.5; }
+.catalog-jump { display:flex; flex-wrap:wrap; gap:16px; margin:14px 2px; }.catalog-jump a { color:#514691; font-size:12px; font-weight:800; }
+.material-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.material-card { display:flex; flex-direction:column; align-items:flex-start; }.material-card .bank-summary { flex:1; }.material-card button { margin-top:4px; }
+.lesson-back { padding:10px 0; color:#514691; font-size:12px; font-weight:800; }.lesson-head { margin:8px 0 18px; }.lesson-head p.bank-source { margin-top:10px; }
+#lessonHeading, #lessonPractice, #bankMaterials { scroll-margin-top:90px; }
+.lesson-content h2,.lesson-references h2 { font-size:18px; margin:8px 0 10px; }.lesson-content h3 { font-size:15px; margin:0 0 8px; }
+.lesson-content p, .lesson-content li { color:#414c5d; font-size:13px; line-height:1.7; }.lesson-content ul { margin:8px 0; padding-left:20px; }.lesson-kicker { color:#8a6b16; font-size:10px; letter-spacing:.8px; font-weight:900; }
+.lesson-section { padding:20px 0 2px; border-top:1px solid #eeedf0; margin-top:18px; }.lesson-section p { margin:7px 0; }
+.lesson-example { margin-top:20px; border-radius:15px; background:#f5f2fb; border:1px solid #e8e2f3; padding:17px; }.lesson-example span { color:#66548b; font-size:10px; font-weight:900; letter-spacing:.6px; }.lesson-example h3 { margin:8px 0; }.lesson-example p { margin:0; }
+.lesson-pitfalls { margin-top:18px; padding:16px; background:#fff9e9; border-radius:14px; }.lesson-pitfalls ul { margin-bottom:0; }.lesson-strategy { margin-top:18px; }.lesson-references { margin-top:16px; }
+@media(max-width:800px) { .syllabus-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .syllabus-map,.lesson-content,.lesson-strategy,.lesson-references { padding:16px; }.material-grid,.syllabus-grid { grid-template-columns:1fr; }.lesson-content p,.lesson-content li { font-size:13px; } }

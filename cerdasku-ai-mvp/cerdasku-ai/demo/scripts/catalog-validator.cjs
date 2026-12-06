@@ -94,12 +94,55 @@ function validateCatalog(catalog) {
   }
   if (!Array.isArray(catalog.questions)) fail('catalog', 'questions must be an array');
   if (!Array.isArray(catalog.materials)) fail('catalog', 'materials must be an array');
+  if (!Array.isArray(catalog.references)) fail('catalog', 'references must be an array');
+  if (!Array.isArray(catalog.curricula)) fail('catalog', 'curricula must be an array');
+  const references = new Map();
+  (Array.isArray(catalog.references) ? catalog.references : []).forEach((ref, index) => {
+    const where = `references[${index}]`;
+    if (!ref || !text(ref.id) || references.has(ref.id) || !text(ref.title) || !text(ref.note)) {
+      fail(where, 'unique id, title and note are required');
+      return;
+    }
+    try { if (new URL(ref.url).protocol !== 'https:') throw new Error(); }
+    catch (_) { fail(where, 'an https reference URL is required'); }
+    references.set(ref.id, ref);
+  });
+  const referenceCheck = (list, where, required = false) => {
+    if (!Array.isArray(list) || (required && !list.length) || new Set(list).size !== list.length || list.some(id => !references.has(id))) {
+      fail(where, 'references must identify distinct existing sources');
+    }
+  };
+  const curricula = Array.isArray(catalog.curricula) ? catalog.curricula : [];
+  const curriculumIds = new Set();
+  curricula.forEach((curriculum, index) => {
+    const where = `curricula[${index}]`;
+    if (!curriculum || !text(curriculum.id) || curriculumIds.has(curriculum.id) || !['osn', 'ptn'].includes(curriculum.collection)
+      || !text(curriculum.title) || !text(curriculum.description)) {
+      fail(where, 'unique id, collection, title and description are required');
+      return;
+    }
+    curriculumIds.add(curriculum.id);
+    referenceCheck(curriculum.references, `${where}.references`, true);
+    if (!Array.isArray(curriculum.areas) || !curriculum.areas.length) fail(where, 'areas are required');
+    else {
+      const names = new Set();
+      curriculum.areas.forEach((area, i) => {
+        if (!area || !text(area.subject) || names.has(area.subject) || !strings(area.topics)) fail(`${where}.areas[${i}]`, 'distinct subject and topics are required');
+        else names.add(area.subject);
+      });
+    }
+  });
+  const questionsById = new Map((Array.isArray(catalog.questions) ? catalog.questions : []).filter(Boolean).map(q => [q.id, q]));
+  const snbtAreas = curricula.find(c => c?.id === 'snbt-2026')?.areas;
+  const snbtSubjects = new Set((Array.isArray(snbtAreas) ? snbtAreas : []).map(area => area?.subject).filter(text));
   (Array.isArray(catalog.questions) ? catalog.questions : []).forEach((item, index) => {
     const where = `questions[${index}]`;
     if (!common(item, where)) return;
     if (!['sma', 'ptn', 'osn'].includes(item.collection)) fail(where, 'invalid collection');
     if (item.collection === 'sma' && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'school questions require grade X, XI or XII');
     if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
+    if (item.track != null && (item.track !== 'snbt-2026' || item.collection !== 'ptn' || !snbtSubjects.has(item.subject))) fail(where, 'invalid SNBT track or subject');
+    if (item.collection === 'ptn' && snbtSubjects.has(item.subject) && item.track !== 'snbt-2026') fail(where, 'SNBT subjects require the SNBT track');
     if (!text(item.topic) || !text(item.prompt)) fail(where, 'topic and prompt are required');
     if (!strings(item.general)) fail(where, 'general solution steps are required');
     comparisonCheck(item, item.general, where);
@@ -112,8 +155,28 @@ function validateCatalog(catalog) {
   (Array.isArray(catalog.materials) ? catalog.materials : []).forEach((item, index) => {
     const where = `materials[${index}]`;
     if (!common(item, where)) return;
-    if (item.collection !== 'osn') fail(where, 'material must belong to OSN');
+    if (!['sma', 'ptn', 'osn'].includes(item.collection)) fail(where, 'invalid material collection');
+    if (item.collection === 'sma' && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'school materials require grade X, XI or XII');
+    if (item.grade != null && !['X', 'XI', 'XII'].includes(item.grade)) fail(where, 'invalid grade');
+    if (item.track != null && (item.track !== 'snbt-2026' || item.collection !== 'ptn' || !snbtSubjects.has(item.subject))) fail(where, 'invalid SNBT track or subject');
+    if (item.collection === 'ptn' && snbtSubjects.has(item.subject) && item.track !== 'snbt-2026') fail(where, 'SNBT subjects require the SNBT track');
     if (!text(item.title) || !text(item.summary) || !strings(item.theory)) fail(where, 'title, summary and theory are required');
+    const lesson = item.lesson;
+    if (!lesson || !strings(lesson.goals) || !Array.isArray(lesson.sections) || lesson.sections.length < 2
+      || lesson.sections.some(section => !section || !text(section.title) || !strings(section.paragraphs))
+      || !lesson.example || !text(lesson.example.prompt) || !text(lesson.example.explanation) || !strings(lesson.pitfalls)) {
+      fail(where, 'lesson requires goals, two sections, a worked example and pitfalls');
+    }
+    referenceCheck(item.references, `${where}.references`, true);
+    if (!strings(item.practiceIds) || new Set(item.practiceIds).size !== item.practiceIds.length) fail(where, 'distinct linked practiceIds are required');
+    else item.practiceIds.forEach(id => {
+      const q = questionsById.get(id);
+      if (!q || q.collection !== item.collection || q.subject !== item.subject
+        || (item.collection === 'sma' && q.grade !== item.grade)
+        || (item.collection === 'ptn' && (q.track || null) !== (item.track || null))) {
+        fail(where, `practice ${id} must match the material collection, subject, grade and track`);
+      }
+    });
     comparisonCheck(item, item.theory, where);
   });
   return errors;

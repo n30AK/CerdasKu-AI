@@ -39,7 +39,7 @@
       <button data-view="home" class="active"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-home"></use></svg>Beranda</button>
       <button data-view="practice"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-pencil"></use></svg>Latihan singkat</button>
       <button data-view="sma"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-books"></use></svg>Kelas X–XII</button>
-      <button data-view="ptn"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-campus"></use></svg>UMPTN &amp; PTN</button>
+      <button data-view="ptn"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-campus"></use></svg>PTN / SNBT</button>
       <button data-view="osn"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-award"></use></svg>Olimpiade OSN</button>
       <button data-view="tricks"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>Trik cepat</button>
       <button data-view="literacy"><svg class="nav-ico" aria-hidden="true" focusable="false"><use href="#icon-read"></use></svg>Literasi</button>
@@ -85,7 +85,7 @@ const questions=[
  {id:'biology-genetics',subject:'BIOLOGI',topic:'Genetika · Level 1',question:'Pada persilangan Aa × Aa dengan dominansi penuh, rasio fenotip dominan : resesif adalah …',options:['1 : 1','2 : 1','3 : 1','9 : 3 : 3 : 1'],answer:2,explanation:'Kemungkinan genotipe AA, Aa, Aa, aa menghasilkan tiga fenotip dominan dan satu resesif.',trick:'Buat kotak Punnett 2 × 2, lalu hitung fenotip. Rasio 3 : 1 berlaku untuk asumsi dominansi penuh.'},
  {id:'literacy-evidence',subject:'LITERASI',topic:'Membaca kritis · Level 1',question:'Sebuah artikel menyebut, “Siswa yang tidur cukup memiliki nilai lebih tinggi.” Apa yang perlu diperiksa sebelum menyimpulkan tidur menyebabkan nilai meningkat?',options:['Warna halaman artikel','Apakah ada bukti dan faktor lain yang dikendalikan','Jumlah komentar pembaca','Panjang judulnya'],answer:1,explanation:'Hubungan dua hal belum otomatis membuktikan sebab-akibat. Periksa desain penelitian, bukti, dan faktor lain.',trick:'Pisahkan klaim, bukti, dan opini. Tanyakan: siapa penulisnya, datanya dari mana, dan apa penjelasan alternatifnya?'}
 ];
-const navItems=[['home','home','Beranda'],['practice','pencil','Latihan'],['sma','books','Kelas'],['ptn','campus','UMPTN'],['osn','award','OSN'],['tricks','spark','Trik'],['literacy','read','Baca'],['tutor','chat','Tutor'],['progress','chart','Progres'],['account','user','Akun']];
+const navItems=[['home','home','Beranda'],['practice','pencil','Latihan'],['sma','books','Kelas'],['ptn','campus','PTN / SNBT'],['osn','award','OSN'],['tricks','spark','Trik'],['literacy','read','Baca'],['tutor','chat','Tutor'],['progress','chart','Progres'],['account','user','Akun']];
 const progress = window.CerdasKuProgress;
 const practiceIds = questions.map(q => q.id);
 const catalogQuestions = window.CerdasKuExamBank.questions;
@@ -104,7 +104,8 @@ const state = {
   xpEarned: 0, reviewDate: null, storageAvailable: !!storage,
   activeQuestion: null,
   progress: progress.load(storage, questionIds, practiceIds),
-  catalogFilters: {sma:{subject:'all',grade:'all',year:'all',query:'',page:1}, ptn:{subject:'all',year:'all',query:'',page:1}, osn:{subject:'all',year:'all',query:'',page:1}},
+  catalogFilters: {sma:{subject:'all',grade:'all',year:'all',query:'',page:1}, ptn:{subject:'all',track:'all',year:'all',query:'',page:1}, osn:{subject:'all',year:'all',query:'',page:1}},
+  catalogLessons: {sma:null, ptn:null, osn:null},
   catalogAnswers: Object.create(null),
 };
 // Keep the guest snapshot independently of the active account. If browser storage
@@ -132,7 +133,7 @@ function accountChanged(info) {
   }
   if (document.getElementById('view')?.children.length) {
     const identityChanged = hadAccount !== undefined && (hadAccount !== info.signedIn || previousUser !== info.userId);
-    if (['account','progress'].includes(state.view) || (identityChanged && state.view === 'tutor')) render(); else syncNav();
+    if (identityChanged || ['account','progress'].includes(state.view)) render({discardDetails:identityChanged}); else syncNav();
   }
 }
 let sessionStore;
@@ -207,7 +208,7 @@ function syncNav() {
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
-  const labels = {home:'Beranda', practice:'Latihan singkat', sma:'Kelas X–XII', ptn:'UMPTN & PTN', osn:'Olimpiade OSN', tricks:'Trik cepat', literacy:'Literasi', tutor:'AI Tutor', progress:'Progresku', account:'Akun & sinkronisasi'};
+  const labels = {home:'Beranda', practice:'Latihan singkat', sma:'Kelas X–XII', ptn:'PTN / SNBT', osn:'Olimpiade OSN', tricks:'Trik cepat', literacy:'Literasi', tutor:'AI Tutor', progress:'Progresku', account:'Akun & sinkronisasi'};
   const totals = stats();
   document.getElementById('crumbName').textContent = labels[state.view] || 'Beranda';
   document.getElementById('xpCount').textContent = totals.xp;
@@ -259,7 +260,7 @@ function renderGuide() {
   if (!state.guideVisible) return '';
   return `<section class="welcome-guide" id="welcomeGuide" aria-labelledby="guideTitle">
     <div class="guide-heading"><div><span class="guide-kicker">MULAI DI SINI</span><h2 id="guideTitle">Tiga langkah kecil untuk mulai</h2><p>Tidak perlu akun untuk mencoba demo lokal ini.</p></div><button type="button" class="guide-close" onclick="dismissGuide()" aria-label="Tutup panduan">×</button></div>
-    <ol class="guide-steps"><li><span>01</span><div><strong>Pilih jalur</strong><small>Jelajahi kelas, UMPTN, atau OSN.</small></div></li><li><span>02</span><div><strong>Coba soal</strong><small>Jawab dulu, lalu periksa hasilnya.</small></div></li><li><span>03</span><div><strong>Pahami &amp; ulangi</strong><small>Bandingkan dua cara dan dengarkan penjelasannya.</small></div></li></ol>
+    <ol class="guide-steps"><li><span>01</span><div><strong>Pilih jalur</strong><small>Jelajahi kelas, PTN/SNBT, atau OSN.</small></div></li><li><span>02</span><div><strong>Coba soal</strong><small>Jawab dulu, lalu periksa hasilnya.</small></div></li><li><span>03</span><div><strong>Pahami &amp; ulangi</strong><small>Bandingkan dua cara dan dengarkan penjelasannya.</small></div></li></ol>
     <div class="guide-actions"><button class="guide-action-primary" type="button" onclick="setView('sma')">Pilih jalur belajar <span aria-hidden="true">→</span></button><button class="guide-action-secondary" type="button" onclick="dismissGuide()">Saya mengerti</button></div>
   </section>`;
 }
@@ -281,7 +282,7 @@ function renderHome(){
   ${renderGuide()}
   <section class="path-section" aria-labelledby="pathTitle"><div class="section-head"><div><span class="section-kicker">PILIH LANGKAHMU</span><h2 id="pathTitle">Jelajahi jalur belajar</h2></div><span class="section-caption">Contoh soal lokal</span></div><div class="path-grid">
     <button class="path-card" onclick="setView('sma')"><span class="path-icon path-school">${navIcon('books')}</span><span><strong>Kelas X–XII</strong><small>${counts('sma')} soal contoh</small></span><span class="path-arrow" aria-hidden="true">↗</span></button>
-    <button class="path-card" onclick="setView('ptn')"><span class="path-icon path-ptn">${navIcon('campus')}</span><span><strong>UMPTN &amp; PTN</strong><small>${counts('ptn')} soal contoh</small></span><span class="path-arrow" aria-hidden="true">↗</span></button>
+    <button class="path-card" onclick="setView('ptn')"><span class="path-icon path-ptn">${navIcon('campus')}</span><span><strong>PTN &amp; SNBT</strong><small>${counts('ptn')} soal contoh</small></span><span class="path-arrow" aria-hidden="true">↗</span></button>
     <button class="path-card" onclick="setView('osn')"><span class="path-icon path-osn">${navIcon('award')}</span><span><strong>Olimpiade OSN</strong><small>${counts('osn')} soal · ${window.CerdasKuExamBank.materials.filter(material => material.collection === 'osn').length} materi</small></span><span class="path-arrow" aria-hidden="true">↗</span></button>
   </div></section>
   <div class="home-grid"><section aria-labelledby="subjectsTitle"><div class="section-head"><div><span class="section-kicker">LATIHAN SINGKAT</span><h2 id="subjectsTitle">Lanjutkan belajar</h2></div><button onclick="setView('sma')">Semua mapel <span aria-hidden="true">→</span></button></div><p class="section-description">Pilih soal contoh untuk mulai. Angka menunjukkan akurasi pada soal tersebut.</p><div class="subject-grid">${subjects.map(item => {
@@ -407,7 +408,7 @@ function renderPractice() {
   ${state.checked ? `<div class="explanation ${state.selected===q.answer?'good':'try'}" role="status"><strong>${feedback}</strong><b>🔁 Jadwal ulang:</b> ${formatDate(state.reviewDate)}</div>${window.CerdasKuComparison.render(activePracticeQuestion())}` : ''}
   <div class="quiz-actions"><button class="btn-outline" onclick="openPracticeTrick()">Lihat trik terkait</button>${state.checked ? `<button class="btn-primary" onclick="nextQuestion()">${state.reviewMode && !remainingReviews ? 'Selesai pengulangan' : 'Soal berikutnya →'}</button>` : `<button class="btn-primary" ${state.selected<0?'disabled':''} onclick="checkAnswer()">Periksa jawaban</button>`}</div></section>
   <aside class="quiz-side"><div class="soft-card side-info"><h3>🧭 Progres sesi</h3><p>Satu jawaban jadi satu langkah lebih dekat ke paham. Kamu bisa mengulang sesuka hati.</p>${bank ? '<p>Ini soal bank yang waktunya diulang.</p>' : `<div class="mini-question-map">${questions.map((_,i)=>`<span class="${i===state.index?'current':''}">${i+1}</span>`).join('')}</div>`}</div>
-  <div class="soft-card side-info" style="background:#f1fff8;border-color:#e0f3e9"><h3>🌱 Ingat</h3><p>Jawaban salah bukan kegagalan—itu petunjuk topik mana yang perlu dilatih. Baca pembahasannya, lalu coba lagi.</p></div><div class="soft-card side-info"><h3>Butuh bantuan?</h3><p>Buka tutor dengan konteks soal ini.</p><button class="btn-outline" style="margin-top:12px" onclick="openPracticeTutor()">Tanya AI Tutor</button></div><div class="soft-card side-info"><h3>Latihan lebih banyak</h3><p>Jelajahi soal kelas X, XI, dan XII, atau menu UMPTN dan OSN.</p><button class="btn-outline" style="margin-top:12px" onclick="setView('sma')">Buka bank kelas X–XII</button></div></aside></div>
+  <div class="soft-card side-info" style="background:#f1fff8;border-color:#e0f3e9"><h3>🌱 Ingat</h3><p>Jawaban salah bukan kegagalan—itu petunjuk topik mana yang perlu dilatih. Baca pembahasannya, lalu coba lagi.</p></div><div class="soft-card side-info"><h3>Butuh bantuan?</h3><p>Buka tutor dengan konteks soal ini.</p><button class="btn-outline" style="margin-top:12px" onclick="openPracticeTutor()">Tanya AI Tutor</button></div><div class="soft-card side-info"><h3>Latihan lebih banyak</h3><p>Jelajahi soal kelas X, XI, dan XII, atau menu PTN/SNBT dan OSN.</p><button class="btn-outline" style="margin-top:12px" onclick="setView('sma')">Buka bank kelas X–XII</button></div></aside></div>
   <div class="demo-note">Soal dan penilaian ini merupakan contoh lokal, bukan hasil AI langsung. ${storageMessage()}</div>`;
 }
 function selectAnswer(index) {
@@ -613,7 +614,7 @@ function renderProgress() {
   const tracks = [
     {id:'practice', label:'Latihan singkat', items:questions},
     {id:'sma', label:'Kelas X–XII', items:catalogQuestions.filter(q => q.collection === 'sma')},
-    {id:'ptn', label:'UMPTN & PTN', items:catalogQuestions.filter(q => q.collection === 'ptn')},
+    {id:'ptn', label:'PTN / SNBT', items:catalogQuestions.filter(q => q.collection === 'ptn')},
     {id:'osn', label:'Olimpiade OSN', items:catalogQuestions.filter(q => q.collection === 'osn')},
   ];
   return `<div class="page-head"><div><div class="eyebrow">SETIAP USAHA ADA ARTINYA</div><h1>Progres belajarmu</h1><p>Lihat usahamu dan pilih langkah berikutnya.</p></div>${accountView.signedIn ? '' : `<button class="btn-outline" onclick="resetProgress()">Hapus progres tamu</button>`}</div>
@@ -659,11 +660,12 @@ function resetProgress() {
 }
 function setCatalogFilter(collection, key, value) {
   const filters = state.catalogFilters[collection];
-  if (!filters || !['subject','year','grade','status'].includes(key)) return;
+  if (!filters || !['subject','year','grade','status','track'].includes(key)) return;
   if (key === 'status' && !['all','new','tried','due'].includes(value)) return;
   if (key === 'grade' && (collection !== 'sma' || !['all','X','XI','XII'].includes(value))) return;
+  if (key === 'track' && (collection !== 'ptn' || !['all','snbt','mapel'].includes(value))) return;
   filters[key] = String(value);
-  if (key === 'grade') filters.subject = 'all';
+  if (key === 'grade' || key === 'track') filters.subject = 'all';
   state.activeQuestion = null;
   filters.page = 1;
   render();
@@ -672,7 +674,7 @@ function setCatalogFilter(collection, key, value) {
 function clearCatalogFilters(collection) {
   const filters = state.catalogFilters[collection];
   if (!filters) return;
-  Object.assign(filters, {subject:'all', year:'all', status:'all', query:'', page:1}, collection === 'sma' ? {grade:'all'} : {});
+  Object.assign(filters, {subject:'all', year:'all', status:'all', query:'', page:1}, collection === 'sma' ? {grade:'all'} : {}, collection === 'ptn' ? {track:'all'} : {});
   state.activeQuestion = null; render();
   document.querySelector('.bank-search input')?.focus({preventScroll:true});
 }
@@ -691,7 +693,7 @@ function setCatalogPage(collection, page) {
   filters.page = Math.max(1, Math.min(Math.max(1, Math.ceil(count / window.CerdasKuCatalogUI.pageSize)), page));
   state.activeQuestion = null;
   render();
-  document.querySelector('.bank-heading')?.scrollIntoView?.({block:'start'});
+  document.getElementById('bankQuestions')?.scrollIntoView?.({block:'start'});
 }
 function setActiveCatalogQuestion(q) {
   const correctIndex = q.answer.charCodeAt(0) - 65;
@@ -706,12 +708,25 @@ function focusCatalogButton(id, action, option) {
 function handleCatalogAction(event) {
   const button = event.target.closest('button[data-bank-action]');
   if (!button || button.disabled) return;
-  if (button.dataset.bankAction === 'subject' && state.view === 'osn') {
-    const subject = button.dataset.subject;
-    if (!window.CerdasKuCatalogUI.subjects('osn').includes(subject)) return;
-    Object.assign(state.catalogFilters.osn, {subject, year:'all', status:'all', query:'', page:1});
-    render(); document.getElementById('bankQuestions')?.scrollIntoView?.({block:'start'});
-    document.getElementById('bankQuestions')?.focus({preventScroll:true}); return;
+  if (button.dataset.bankAction === 'material') {
+    const material = window.CerdasKuExamBank.materials.find(item => item.id === button.dataset.materialId && item.collection === state.view);
+    if (!material) return;
+    state.catalogLessons[state.view] = material.id;
+    state.activeQuestion = null;
+    render();
+    document.getElementById('lessonHeading')?.scrollIntoView?.({block:'start'});
+    document.getElementById('lessonHeading')?.focus({preventScroll:true});
+    return;
+  }
+  if (button.dataset.bankAction === 'materials' && state.catalogLessons[state.view]) {
+    const materialId = state.catalogLessons[state.view];
+    state.catalogLessons[state.view] = null;
+    state.activeQuestion = null;
+    render();
+    const opener = [...document.querySelectorAll('[data-bank-action="material"]')].find(item => item.dataset.materialId === materialId);
+    (opener || document.getElementById('bankMaterials'))?.focus({preventScroll:true});
+    opener?.scrollIntoView?.({block:'nearest'});
+    return;
   }
   const q = window.CerdasKuExamBank.questions.find(item => item.id === button.dataset.questionId && item.collection === state.view);
   if (!q) return;
@@ -743,7 +758,7 @@ function handleCatalogAction(event) {
     case 'retry':
       state.catalogAnswers[q.id] = {selected:-1,checked:false};
       setActiveCatalogQuestion(q);
-      render();
+      render({closeDetails:`question-${q.id}`});
       focusCatalogButton(q.id, 'select', 0);
       break;
     case 'trick': setActiveCatalogQuestion(q); setView('tricks'); break;
@@ -801,10 +816,24 @@ async function signOutAccount() {
   const revoked = await account.signOut();
   toast(revoked ? 'Akun telah keluar di perangkat ini.' : 'Keluar lokal berhasil, tetapi sesi server belum berhasil dicabut.');
 }
-function renderSma() { return window.CerdasKuCatalogUI.render('sma', state.catalogFilters.sma, state.catalogAnswers, state.progress); }
-function renderPtn() { return window.CerdasKuCatalogUI.render('ptn', state.catalogFilters.ptn, state.catalogAnswers, state.progress); }
-function renderOsn() { return window.CerdasKuCatalogUI.render('osn', state.catalogFilters.osn, state.catalogAnswers, state.progress); }
-function render(){window.CerdasKuComparison.stopAll();syncNav();const view=document.getElementById('view');const renderer={home:renderHome,practice:renderPractice,sma:renderSma,ptn:renderPtn,osn:renderOsn,tricks:renderTricks,literacy:renderLiteracy,tutor:renderTutor,progress:renderProgress,account:renderAccount}[state.view]||renderHome;view.innerHTML=renderer();if(state.view==='tutor'){document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();sendTutorMessage(document.getElementById('chatInput').value)})}document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>setView(b.dataset.view))}
+function renderSma() { return window.CerdasKuCatalogUI.render('sma', state.catalogFilters.sma, state.catalogAnswers, state.progress, state.catalogLessons.sma); }
+function renderPtn() { return window.CerdasKuCatalogUI.render('ptn', state.catalogFilters.ptn, state.catalogAnswers, state.progress, state.catalogLessons.ptn); }
+function renderOsn() { return window.CerdasKuCatalogUI.render('osn', state.catalogFilters.osn, state.catalogAnswers, state.progress, state.catalogLessons.osn); }
+function render(options = {}) {
+  window.CerdasKuComparison.stopAll();
+  syncNav();
+  const view = document.getElementById('view');
+  const scope = `${state.view}:${state.catalogLessons[state.view] || ''}`;
+  const openDetails = !options.discardDetails && view.dataset.renderScope === scope
+    ? new Set([...view.querySelectorAll('details[data-preserve-open][open]')].map(el => el.dataset.preserveOpen)) : new Set();
+  if (options.closeDetails) openDetails.delete(options.closeDetails);
+  const renderer = {home:renderHome,practice:renderPractice,sma:renderSma,ptn:renderPtn,osn:renderOsn,tricks:renderTricks,literacy:renderLiteracy,tutor:renderTutor,progress:renderProgress,account:renderAccount}[state.view] || renderHome;
+  view.innerHTML = renderer();
+  view.dataset.renderScope = scope;
+  view.querySelectorAll('details[data-preserve-open]').forEach(el => { if (openDetails.has(el.dataset.preserveOpen)) el.open = true; });
+  if (state.view === 'tutor') document.getElementById('chatForm').addEventListener('submit', e => { e.preventDefault(); sendTutorMessage(document.getElementById('chatInput').value); });
+  document.querySelectorAll('#sideNav button').forEach(b => b.onclick = () => setView(b.dataset.view));
+}
 const viewElement = document.getElementById('view');
 viewElement.addEventListener('click', event => {
   if (state.view !== 'tutor') return;

@@ -19,9 +19,9 @@ test('shared catalogue is valid, browser copy is identical, and both solution me
   assert.deepEqual(generated, catalog);
   assert.equal(catalog.questions.filter(q => q.collection === 'sma').length, 270);
   for (const grade of ['X', 'XI', 'XII']) assert.equal(catalog.questions.filter(q => q.collection === 'sma' && q.grade === grade).length, 90);
-  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 93);
-  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 102);
-  assert.equal(catalog.materials.length, 10);
+  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 114);
+  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 120);
+  assert.equal(catalog.materials.length, 30);
   assert.equal(new Set(catalog.questions.filter(q => q.collection === 'osn').map(q => q.subject)).size, 9);
   for (const q of catalog.questions) {
     assert.ok(q.general.length > 0 && q.quick.length > 0 && q.quickCondition);
@@ -170,7 +170,7 @@ test('Android and web share the original learning illustration and expose local 
 });
 
 test('all current examples have explicit, valid how/why links and future records may omit them', () => {
-  assert.equal(catalog.questions.length, 465);
+  assert.equal(catalog.questions.length, 504);
   for (const q of catalog.questions) {
     assert.ok(q.comparison?.length, `missing authored link for ${q.id}`);
     for (const link of q.comparison) {
@@ -268,7 +268,7 @@ test('detailed labels require complete authored speech, while summary and absent
 });
 
 test('OSN materials have explicitly authored comparisons with valid theory and strategy references', () => {
-  assert.equal(catalog.materials.length, 10);
+  assert.equal(catalog.materials.length, 30);
   for (const material of catalog.materials) {
     assert.ok(material.comparison?.length, material.id);
     for (const link of material.comparison) {

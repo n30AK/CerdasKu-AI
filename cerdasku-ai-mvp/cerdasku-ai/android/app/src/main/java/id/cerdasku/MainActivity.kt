@@ -137,6 +137,10 @@ private fun CerdasKuApp() {
         activeTrick = context
         selectedTab = "Trik"
     }
+    val openCatalogTutor: (QuestionTrick) -> Unit = { context ->
+        activeTrick = context
+        selectedTab = "Nara"
+    }
 
     MaterialTheme(colorScheme = lightColorScheme(
         primary = Purple, onPrimary = Color.White, secondary = Ink,
@@ -152,7 +156,7 @@ private fun CerdasKuApp() {
                             selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan") || (selectedTab == "Akun" && label == "Progres"),
                             onClick = { if (label != "Trik") activeTrick = null; selectedTab = label },
                             icon = { Text(icon, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
-                            label = { Text(label, fontSize = 10.sp) },
+                            label = { Text(if (label == "UMPTN") "PTN" else label, fontSize = 10.sp) },
                             alwaysShowLabel = true,
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Ink, selectedTextColor = Ink,
@@ -191,7 +195,7 @@ private fun CerdasKuApp() {
                             onTrick = { selectedTab = "Trik" },
                             onTutor = { activeTrick = null; selectedTab = "Nara" },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -214,8 +218,8 @@ private fun CerdasKuApp() {
                             onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
                             audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
@@ -350,7 +354,7 @@ private fun HomeScreen(
                             TextButton(onClick = onDismissGuide) { Text("Tutup", color = Purple, fontSize = 11.sp) }
                         }
                         Spacer(Modifier.height(12.dp))
-                        GuideStep("01", "Pilih jalur", "Jelajahi kelas, UMPTN, atau OSN.")
+                        GuideStep("01", "Pilih jalur", "Jelajahi kelas, PTN/SNBT, atau OSN.")
                         GuideStep("02", "Coba soal", "Jawab dulu, lalu periksa hasilnya.")
                         GuideStep("03", "Pahami & ulangi", "Bandingkan dua cara dan dengarkan penjelasannya.")
                         TextButton(onClick = { onOpenCatalog("Latihan") }) { Text("Pilih jalur belajar →", color = Purple, fontWeight = FontWeight.Bold) }
@@ -367,7 +371,7 @@ private fun HomeScreen(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PathCard("▤", "Kelas X–XII", Color(0xFFFAE9B4), Modifier.weight(1f)) { onOpenCatalog("Latihan") }
-                PathCard("◇", "UMPTN", Color(0xFFEAE6F8), Modifier.weight(1f)) { onOpenCatalog("UMPTN") }
+                PathCard("◇", "PTN / SNBT", Color(0xFFEAE6F8), Modifier.weight(1f)) { onOpenCatalog("UMPTN") }
                 PathCard("✦", "OSN", Color(0xFFDCEFE5), Modifier.weight(1f)) { onOpenCatalog("OSN") }
             }
         }
