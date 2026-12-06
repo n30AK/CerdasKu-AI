@@ -69,7 +69,7 @@
     <main class="page" id="view" tabindex="-1"></main>
   </div>
 </div>
-<div class="mobile-menu" id="mobileMenu" aria-label="Menu belajar lainnya" hidden></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu belajar lainnya" hidden></nav>
 <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi belajar"></nav>
 <div class="toast" id="toast"></div>
 <script src="progress.js"></script>
@@ -195,6 +195,7 @@ function questionAccuracy(id) {
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function setView(name){
+  closeMobileMenu();
   if (state.view === 'tutor' && name !== 'tutor') window.CerdasKuTutorSpeech.stop();
   if ((state.reviewMode || state.reviewBankId) && !['practice','tricks','tutor'].includes(name)) {
     state.reviewBankId = null; state.reviewMode = false; state.selected = -1; state.checked = false;
@@ -221,12 +222,22 @@ function syncNav() {
   document.getElementById('profileStatus').textContent = accountView.signedIn ? 'Akun · progres contoh' : 'Mode tamu · perangkat ini';
   const primary = ['home','practice','sma','tutor'];
   const more = navItems.filter(([id]) => !primary.includes(id));
-  const makeButton = ([id, icon, label], cls = '') => `<button type="button" data-view="${id}" class="${cls} ${state.view===id?'active':''}" ${state.view===id?'aria-current="page"':''} onclick="setView('${id}')">${navIcon(icon)}<span>${label}</span></button>`;
+  const makeButton = ([id, icon, label], cls = '') => `<button type="button" data-view="${id}" class="${cls}" onclick="setView('${id}')">${navIcon(icon)}<span>${label}</span></button>`;
   const menu = document.getElementById('mobileMenu');
-  menu.innerHTML = `<div class="mobile-menu-title">JELAJAHI CERDASKU</div>${more.map(item => makeButton(item, 'mobile-menu-item')).join('')}`;
-  menu.hidden = true;
-  document.getElementById('mobileNav').innerHTML = primary.map(id => makeButton(navItems.find(item => item[0] === id))).join('') +
-    `<button type="button" id="mobileMore" class="${more.some(([id]) => id === state.view) ? 'active' : ''}" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">${navIcon('menu')}<span>Lainnya</span></button>`;
+  const mobileNav = document.getElementById('mobileNav');
+  // Build once: account/sync updates may refresh navigation while the menu is
+  // open, and replacing its DOM would close it and lose the user's focus.
+  if (!mobileNav.firstElementChild) {
+    menu.innerHTML = `<div class="mobile-menu-title">JELAJAHI CERDASKU</div>${more.map(item => makeButton(item, 'mobile-menu-item')).join('')}`;
+    mobileNav.innerHTML = primary.map(id => makeButton(navItems.find(item => item[0] === id))).join('') +
+      `<button type="button" id="mobileMore" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">${navIcon('menu')}<span>Lainnya</span></button>`;
+  }
+  document.querySelectorAll('#mobileNav [data-view], #mobileMenu [data-view]').forEach(button => {
+    const active = button.dataset.view === state.view;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  });
+  document.getElementById('mobileMore').classList.toggle('active', more.some(([id]) => id === state.view));
 }
 function closeMobileMenu(restoreFocus = false) {
   const menu = document.getElementById('mobileMenu');
@@ -248,6 +259,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
 document.addEventListener('click', event => {
   if (!event.target.closest('#mobileMenu, #mobileMore')) closeMobileMenu();
 });
+window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMobileMenu(); });
 function dismissGuide() {
   state.guideVisible = false;
   try { storage?.setItem(GUIDE_KEY, '1'); } catch (_) { /* remains dismissed for this page session */ }

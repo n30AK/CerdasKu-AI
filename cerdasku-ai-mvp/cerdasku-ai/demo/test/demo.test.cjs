@@ -122,10 +122,16 @@ test('mobile navigation exposes every view, handles escape and reflects the sele
   assert.equal(doc.querySelector('#mobileMore').getAttribute('aria-expanded'), 'true');
   assert.equal(doc.querySelector('#mobileMenu').hidden, false);
   assert.equal(doc.activeElement.dataset.view, 'ptn');
+  const focused = doc.activeElement, trigger = doc.querySelector('#mobileMore');
+  dom.window.syncNav(); // e.g. an account/sync status update while the menu is open
+  assert.equal(doc.querySelector('#mobileMenu').hidden, false, 'background refresh must not dismiss the menu');
+  assert.equal(doc.querySelector('#mobileMore'), trigger, 'background refresh must not replace the trigger');
+  assert.equal(doc.activeElement, focused, 'background refresh keeps keyboard focus inside the menu');
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
   doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key:'Escape', bubbles:true }));
   assert.equal(doc.querySelector('#mobileMenu').hidden, true);
   assert.equal(doc.activeElement.id, 'mobileMore');
-  for (const [name, heading] of [['ptn', /PTN.*SNBT/], ['osn', /OSN/], ['tricks', /Trik/], ['literacy', /literasi/i], ['progress', /Progres/i]]) {
+  for (const [name, heading] of [['ptn', /PTN.*SNBT/], ['osn', /OSN/], ['tricks', /Trik/], ['literacy', /literasi/i], ['progress', /Progres/i], ['account', /Akun/i]]) {
     click(dom, '#mobileMore');
     click(dom, `#mobileMenu [data-view="${name}"]`);
     assert.match(doc.querySelector('#view h1').textContent, heading);
