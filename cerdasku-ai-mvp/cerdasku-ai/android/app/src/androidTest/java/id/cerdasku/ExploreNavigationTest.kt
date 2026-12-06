@@ -65,7 +65,8 @@ class ExploreNavigationTest {
         compose.onNodeWithText("Periksa jawaban").performScrollTo().performClick()
         compose.onNodeWithText("Tepat sekali! 🎉").performScrollTo().assertIsDisplayed()
         pressBack()
-        compose.onNodeWithText("Ruang literasi").assertIsDisplayed()
+        // Returning restores the reading page's previous scroll position.
+        compose.onNodeWithText("Ruang literasi").performScrollTo().assertIsDisplayed()
     }
 
     @Test
