@@ -4,6 +4,8 @@
 
 > **Status: MVP prototype.** Demo web dan layar Android memakai data contoh lokal. Dashboard belum terhubung ke Supabase; API AI adalah development scaffold dan belum memiliki autentikasi. Ini adalah fondasi produk, bukan klaim bahwa AI otomatis menjamin prestasi.
 
+Tampilan siswa menggunakan identitas CerdasKu orisinal dan pola kartu/progres umum, dengan panduan awal opsional dan navigasi seluler. Ilustrasi beranda dibuat untuk proyek ini; aset atau kode Justinmind/TrackTV tidak disalin. Demo tetap lokal, tanpa login atau sinkronisasi akun yang berfungsi.
+
 ## Kejutan produk: belajar seperti naik level
 
 CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat: **coba soal → temukan miskonsepsi → lihat penjelasan visual/teks/suara → ulangi dengan soal serupa → rayakan progres**. Arah produk: sekitar **70% latihan dan 30% penjelasan**, dengan tingkat kesulitan yang menyesuaikan penguasaan siswa.

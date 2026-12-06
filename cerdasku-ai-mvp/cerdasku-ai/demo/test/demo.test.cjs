@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'catalog-ui.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -76,6 +76,76 @@ function clickButton(dom, text) {
 function savedProgress(dom) {
   return JSON.parse(dom.window.localStorage.getItem(P.STORAGE_KEY));
 }
+
+test('optional guide is dismissible, persists locally and can be reopened without an account', async t => {
+  const first = await openDemo(t);
+  const view = () => first.window.document.querySelector('#view');
+  assert.match(view().querySelector('#welcomeGuide').textContent, /Tidak perlu akun/);
+  assert.match(view().querySelector('#welcomeGuide').textContent, /Pilih jalur[\s\S]*Coba soal[\s\S]*Pahami & ulangi/);
+  click(first, '[aria-label="Tutup panduan"]');
+  assert.equal(view().querySelector('#welcomeGuide'), null);
+  assert.equal(first.window.document.activeElement.id, 'guideToggle');
+  assert.equal(first.window.localStorage.getItem('cerdasku-guide-dismissed-v1'), '1');
+  const reloaded = await openDemo(t, { saved: { 'cerdasku-guide-dismissed-v1': '1' } });
+  assert.equal(reloaded.window.document.querySelector('#welcomeGuide'), null);
+  click(reloaded, '#guideToggle');
+  assert.ok(reloaded.window.document.querySelector('#welcomeGuide'));
+  click(reloaded, '.guide-action-primary');
+  assert.match(reloaded.window.document.querySelector('#view h1').textContent, /kelas X, XI & XII/);
+  assert.equal(reloaded.window.document.querySelector('input[type="password"]'), null);
+  const blocked = await openDemo(t, { blockedStorage: true });
+  click(blocked, '[aria-label="Tutup panduan"]');
+  assert.equal(blocked.window.document.querySelector('#welcomeGuide'), null);
+  click(blocked, '#guideToggle');
+  assert.ok(blocked.window.document.querySelector('#welcomeGuide'));
+});
+
+test('mobile navigation exposes every view, handles escape and reflects the selected page', async t => {
+  const dom = await openDemo(t);
+  const doc = dom.window.document;
+  const views = [...doc.querySelectorAll('#mobileNav [data-view], #mobileMenu [data-view]')].map(el => el.dataset.view).sort();
+  assert.deepEqual(views, ['home','literacy','osn','practice','progress','ptn','sma','tricks','tutor']);
+  assert.equal(doc.querySelector('#mobileMenu').hidden, true);
+  click(dom, '#mobileMore');
+  assert.equal(doc.querySelector('#mobileMore').getAttribute('aria-expanded'), 'true');
+  assert.equal(doc.querySelector('#mobileMenu').hidden, false);
+  assert.equal(doc.activeElement.dataset.view, 'ptn');
+  doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key:'Escape', bubbles:true }));
+  assert.equal(doc.querySelector('#mobileMenu').hidden, true);
+  assert.equal(doc.activeElement.id, 'mobileMore');
+  for (const [name, heading] of [['ptn', /UMPTN/], ['osn', /OSN/], ['tricks', /Trik/], ['literacy', /literasi/i], ['progress', /Progres/i]]) {
+    click(dom, '#mobileMore');
+    click(dom, `#mobileMenu [data-view="${name}"]`);
+    assert.match(doc.querySelector('#view h1').textContent, heading);
+    assert.equal(doc.querySelector('#mobileMenu').hidden, true);
+    assert.equal(doc.querySelector('#mobileMore').classList.contains('active'), true);
+    assert.equal(doc.querySelector(`#sideNav [data-view="${name}"]`).getAttribute('aria-current'), 'page');
+  }
+  click(dom, '#mobileNav [data-view="tutor"]');
+  assert.match(doc.querySelector('#view h1').textContent, /Nara/);
+  assert.equal(doc.querySelector('#mobileNav [data-view="tutor"]').getAttribute('aria-current'), 'page');
+});
+
+test('learning path cards route to real catalogues and short-answer selection keeps keyboard focus', async t => {
+  const dom = await openDemo(t);
+  const doc = dom.window.document;
+  const paths = [...doc.querySelectorAll('.path-card')];
+  assert.equal(paths.length, 3);
+  assert.match(paths[0].textContent, /270 soal/);
+  assert.match(paths[1].textContent, /93 soal/);
+  assert.match(paths[2].textContent, /102 soal · 10 materi/);
+  paths[2].click();
+  assert.match(doc.querySelector('#view h1').textContent, /OSN/);
+  click(dom, '#sideNav [data-view="home"]');
+  click(dom, '.subject:nth-child(2)');
+  assert.match(doc.querySelector('.question-text').textContent, /ketinggian/);
+  click(dom, '.option:nth-child(2)');
+  assert.equal(doc.activeElement, doc.querySelector('.option:nth-child(2)'));
+  assert.equal(doc.activeElement.getAttribute('aria-pressed'), 'true');
+  click(dom, '.quiz-actions .btn-primary');
+  assert.equal(doc.activeElement, doc.querySelector('.quiz-actions .btn-primary'));
+  assert.equal(doc.querySelectorAll('.compare-grid .compare-panel').length, 2);
+});
 
 test('wrong answer persists; a due review earns XP and reschedules on the next day', async t => {
   const first = await openDemo(t);
@@ -233,7 +303,8 @@ test('UMPTN catalogue shows original samples, two solutions, subject and search 
   assert.match(view.textContent, /Arsip soal resmi per tahun belum tersedia/);
   assert.match(view.textContent, /93 soal/);
   assert.match(view.textContent, /Contoh orisinal · bukan soal resmi/);
-  assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 9);
+  assert.equal(dom.window.document.querySelectorAll('#mobileNav button').length, 5);
+  assert.equal(dom.window.document.querySelectorAll('#mobileMenu button').length, 5);
   click(dom, '.bank-card summary');
   assert.match(view.querySelector('.bank-card').textContent, /Kunci: C\. 29/);
   assert.match(view.querySelector('.bank-card').textContent, /Penyelesaian teori umum/);

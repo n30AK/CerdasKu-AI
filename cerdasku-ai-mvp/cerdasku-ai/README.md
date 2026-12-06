@@ -9,6 +9,7 @@
 CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat: **coba soal → temukan miskonsepsi → lihat penjelasan visual/teks/suara → ulangi dengan soal serupa → rayakan progres**. Arah produk: sekitar **70% latihan dan 30% penjelasan**, dengan tingkat kesulitan yang menyesuaikan penguasaan siswa.
 
 ### Pengalaman siswa
+- **Beranda dan panduan awal** dengan identitas CerdasKu, kartu jalur belajar, latihan, serta progres lokal; tidak ada login palsu.
 - **Misi 10 menit** dengan target kecil, XP, streak, lencana, dan refleksi tanpa menghukum siswa yang terlewat.
 - **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
@@ -29,7 +30,8 @@ Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank so
 cerdasku-ai/
 ├── README.md
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
-│   ├── index.html
+│   ├── index.html / design.css   # shell, panduan, navigasi dan identitas visual
+│   ├── assets/                    # ilustrasi orisinal buatan AI
 │   ├── progress.js
 │   ├── comparison-ui.js / comparison.css # dua cara, asal trik dan TTS
 │   ├── catalog-ui.js / exam-bank.js # katalog kelas, UMPTN/PTN dan OSN offline

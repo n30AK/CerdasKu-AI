@@ -147,11 +147,26 @@ test('Android bundles the shared catalogue, grade collection and context-aware t
   assert.match(activity, /"Latihan" -> ExamCatalogScreen\(collection = "sma", audio = audio, onContext = selectCatalogQuestion/);
   assert.match(activity, /"UMPTN" -> ExamCatalogScreen\(collection = "ptn", audio = audio, onContext = selectCatalogQuestion/);
   assert.match(activity, /"OSN" -> ExamCatalogScreen\(collection = "osn", audio = audio, onContext = selectCatalogQuestion/);
-  assert.match(activity, /SubjectCard\("⚛️", "Fisika"[^\n]+\{ onStart\(1\) \}/);
+  assert.match(activity, /SubjectCard\("↗", "Fisika"[^\n]+\{ onStart\(1\) \}/);
   assert.match(activity, /context = activeTrick/);
   assert.doesNotMatch(activity, /TrickScreen\(onSpeak = \{ speak\("Untuk persamaan kuadrat/);
   assert.match(screen, /grade == "Semua kelas" \|\| item.grade == grade/);
   assert.match(screen, /onContext\(item.asTrick\(\)\)/);
+});
+
+test('Android and web share the original learning illustration and expose local guide paths', () => {
+  const project = path.resolve(__dirname, '../..');
+  const activity = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/MainActivity.kt'), 'utf8');
+  const webImage = fs.readFileSync(path.join(project, 'demo/assets/jelajah-belajar.jpg'));
+  const androidImage = fs.readFileSync(path.join(project, 'android/app/src/main/res/drawable/jelajah_belajar.jpg'));
+  assert.deepEqual(androidImage, webImage);
+  assert.match(activity, /painterResource\(id = R\.drawable\.jelajah_belajar\)/);
+  assert.match(activity, /guideVisible = true[\s\S]*guideRequested = true/);
+  assert.match(activity, /onOpenCatalog\("Latihan"\)/);
+  assert.match(activity, /onOpenCatalog\("UMPTN"\)/);
+  assert.match(activity, /onOpenCatalog\("OSN"\)/);
+  assert.match(activity, /SubjectCard\("✿", "Biologi"[^\n]+\{ onStart\(2\) \}/);
+  assert.match(activity, /SubjectCard\("“”", "Literasi"[^\n]+\{ onStart\(3\) \}/);
 });
 
 test('all current examples have explicit, valid how/why links and future records may omit them', () => {
