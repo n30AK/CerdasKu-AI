@@ -76,5 +76,17 @@ val sampleQuestions = listOf(
         listOf("Masing-masing induk menghasilkan gamet A dan a dengan peluang yang sama.", "Kotak Punnett memberi AA, Aa, Aa, aa: tiga fenotip dominan dan satu resesif."),
         "Cara cepat merangkum pencacahan empat kombinasi ke dalam kotak Punnett.",
         "Dengan dominansi penuh, AA dan Aa berfenotip dominan, sedangkan aa resesif; peluang keempat kombinasi sama."
+    ),
+    DemoQuestion(
+        "Literasi", "Membaca kritis",
+        "Sebuah artikel menyebut, “Siswa yang tidur cukup memiliki nilai lebih tinggi.” Apa yang perlu diperiksa sebelum menyimpulkan tidur menyebabkan nilai meningkat?",
+        listOf("Warna halaman artikel", "Apakah ada bukti dan faktor lain yang dikendalikan", "Jumlah komentar pembaca", "Panjang judulnya"), 1,
+        "Hubungan dua hal belum otomatis membuktikan sebab-akibat. Periksa desain penelitian, bukti, dan faktor lain.",
+        "Pisahkan klaim, bukti, dan opini. Tanyakan: siapa penulisnya, datanya dari mana, dan apa penjelasan alternatifnya?",
+        "Hubungan dua variabel saja tidak membuktikan sebab-akibat; periksa desain dan faktor lain.",
+        "literacy-evidence",
+        listOf("Identifikasi klaim tentang hubungan tidur dan nilai serta bukti yang mendukungnya.", "Periksa desain penelitian dan faktor lain sebelum menyimpulkan sebab-akibat."),
+        "Cara cepat mengubah pemeriksaan umum menjadi daftar klaim, bukti, sumber, dan alternatif.",
+        "Hubungan dalam data dapat dipengaruhi faktor lain atau arah hubungan yang berbeda; korelasi saja tidak membuktikan penyebab."
     )
 )

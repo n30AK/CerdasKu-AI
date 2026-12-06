@@ -24,7 +24,7 @@ function server() {
   async function fetch(url, options = {}) {
     if (!online) throw new Error('network offline');
     const u = new URL(url); const body = options.body ? JSON.parse(options.body) : null;
-    requests.push({ path:u.pathname, method:options.method, body, headers:options.headers });
+    requests.push({ path:u.pathname, search:u.search, method:options.method, body, headers:options.headers });
     if (u.pathname.endsWith('/signup')) return response(200, { user:{ id:A } }); // email confirmation
     if (u.pathname.endsWith('/token')) {
       const id = u.searchParams.get('grant_type') === 'refresh_token' ? body.refresh_token.replace('refresh-','') : body.email.startsWith('a@') ? A : B;
@@ -89,6 +89,8 @@ test('offline queue survives logout and relogin, remains account-scoped, and ret
   assert.deepEqual({attempts:stat(c).attempts, correct:stat(c).correct, xp:stat(c).xp}, {attempts:2,correct:1,xp:10});
   assert.equal(c.view().pending, 0); assert.equal(s.db.size, 3);
   assert.ok([...storage.map.keys()].filter(k => k.startsWith(PREFIX)).every(k => !k.includes('pass')));
+  const logout = s.requests.find(r => r.path.endsWith('/logout'));
+  assert.equal(logout.search, '?scope=local', 'logout must not revoke other devices');
   for (const row of s.db.values()) assert.deepEqual(Object.keys(row).sort(), ['correct','day','event_id','kind','occurred_at','payload','question_id','user_id'].sort());
 });
 

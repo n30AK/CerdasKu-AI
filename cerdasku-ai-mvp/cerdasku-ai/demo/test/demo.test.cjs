@@ -78,6 +78,16 @@ function savedProgress(dom) {
   return JSON.parse(dom.window.localStorage.getItem(P.STORAGE_KEY));
 }
 
+test('short-practice question IDs stay shared across web and Android', () => {
+  const shortList = html.match(/const questions\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(shortList, 'web short-practice list exists');
+  const webIds = [...shortList[1].matchAll(/\bid:'([a-z0-9-]+)'/g)].map(match => match[1]);
+  const kotlin = fs.readFileSync(path.join(__dirname, '../../android/app/src/main/java/id/cerdasku/data/DemoQuestions.kt'), 'utf8');
+  const androidIds = [...kotlin.matchAll(/^\s*"([a-z][a-z0-9]+(?:-[a-z0-9]+)+)",\s*$/gm)].map(match => match[1]);
+  assert.ok(webIds.length > 0);
+  assert.deepEqual(androidIds, webIds);
+});
+
 test('optional guide is dismissible, persists locally and can be reopened without an account', async t => {
   const first = await openDemo(t);
   const view = () => first.window.document.querySelector('#view');

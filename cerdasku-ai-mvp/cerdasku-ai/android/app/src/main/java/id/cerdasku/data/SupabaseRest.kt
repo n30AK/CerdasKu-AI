@@ -119,7 +119,7 @@ object SupabaseRest {
         return next
     }
 
-    suspend fun signOutSession(accessToken: String) { request("POST", "/auth/v1/logout", accessToken) }
+    suspend fun signOutSession(accessToken: String) { request("POST", "/auth/v1/logout?scope=local", accessToken) }
 
     suspend fun fetchCatalogEvents(userId: String, accessToken: String, after: String?): JSONArray {
         val id = UUID.fromString(userId).toString()

@@ -49,8 +49,11 @@ data class SessionProgress(val questions: Map<String, SessionCounts> = emptyMap(
                 if (parts.size !in 3..4 || !validId.matches(parts[0]) || counts.containsKey(parts[0])) return@forEach
                 val attempts = parts[1].toIntOrNull() ?: return@forEach
                 val correct = parts[2].toIntOrNull() ?: return@forEach
-                if (attempts <= 0 || correct !in 0..attempts) return@forEach
-                counts[parts[0]] = SessionCounts(attempts, correct)
+                if (parts.size == 4 && parts[3] !in setOf("0", "1")) return@forEach
+                val firstCorrect = correct > 0 || (parts.size == 4 && parts[3] == "1")
+                // Legacy imports may have earned XP without a recorded attempt or date.
+                if (attempts < 0 || correct !in 0..attempts || (attempts == 0 && !firstCorrect)) return@forEach
+                counts[parts[0]] = SessionCounts(attempts, correct, firstCorrect)
             }
             return SessionProgress(counts)
         }

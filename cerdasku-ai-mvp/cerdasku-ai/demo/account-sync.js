@@ -209,7 +209,7 @@
       session = null; pulled = false; inFlight = null; resyncRequested = false; saveSession();
       status = 'Mode tamu di perangkat ini. Cache akun tersimpan terpisah.'; notify();
       if (!previous) return true;
-      try { await request('/auth/v1/logout', { method: 'POST', token: previous.access_token }); return true; }
+      try { await request('/auth/v1/logout?scope=local', { method: 'POST', token: previous.access_token }); return true; }
       catch (_) { return false; }
     }
 
