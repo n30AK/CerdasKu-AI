@@ -46,26 +46,29 @@
   function scopeFor(userId) { return typeof userId === 'string' && UUID.test(userId) ? `account:${userId.toLowerCase()}` : 'guest'; }
 
   function create(storage) {
-    const cache = new Map();
-    let scope = 'guest', durable = !!storage;
+    const cache = new Map(), durability = new Map();
+    let scope = 'guest';
     function read(key) {
       if (cache.has(key)) return cache.get(key);
-      let data = blank();
+      let data = blank(), durable = !!storage;
       try { if (storage) data = normalize(JSON.parse(storage.getItem(PREFIX + key) || 'null')); }
       catch (_) { durable = false; }
       cache.set(key, data);
+      durability.set(key, durable);
       return data;
     }
     function save() {
       const data = read(scope);
+      let durable = false;
       try {
         if (!storage) throw new Error('storage unavailable');
         storage.setItem(PREFIX + scope, JSON.stringify(data));
         durable = true;
-      } catch (_) { durable = false; }
+      } catch (_) { /* Keep this profile in memory and report the failed write. */ }
+      durability.set(scope, durable);
       return durable;
     }
-    function view() { return { ...JSON.parse(JSON.stringify(read(scope))), scope, durable }; }
+    function view() { return { ...JSON.parse(JSON.stringify(read(scope))), scope, durable:durability.get(scope) === true }; }
     function setScope(userId) { scope = scopeFor(userId); read(scope); return view(); }
     function append(role, text, source = 'lokal', metadata = {}) {
       if (!['user', 'ai'].includes(role) || typeof text !== 'string' || !text.trim()) throw new Error('Pesan tidak valid.');
@@ -102,8 +105,8 @@
         storage.removeItem(PREFIX + scope);
         removed = storage.getItem(PREFIX + scope) === null;
         if (!removed) throw new Error('could not remove data');
-        durable = true;
-      } catch (_) { durable = false; }
+      } catch (_) { removed = false; }
+      durability.set(scope, removed);
       return { ...view(), removed };
     }
     read(scope);

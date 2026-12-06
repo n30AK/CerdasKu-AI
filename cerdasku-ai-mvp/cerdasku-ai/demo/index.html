@@ -556,7 +556,8 @@ function refreshTutorVoices() {
   select.disabled = !voices.length; if (preview) preview.disabled = !voices.length;
   const message = !window.CerdasKuTutorSpeech.supported() ? 'Browser belum mendukung suara; teks tetap tersedia.'
     : !voices.length ? 'Belum ada suara Indonesia. Aktifkan atau pasang suara di perangkat.'
-      : naraMemory.view().voiceEnabled ? 'Aktif: Nara akan membacakan jawaban baru.' : 'Nonaktif: teks tetap dapat dibaca.';
+      : selected && !voices.some(voice => voice.id === selected) ? 'Suara yang dipilih tidak lagi tersedia. Pilih suara lain atau otomatis.'
+        : naraMemory.view().voiceEnabled ? 'Aktif: Nara akan membacakan jawaban baru.' : 'Nonaktif: teks tetap dapat dibaca.';
   window.CerdasKuTutorSpeech.status(message);
 }
 
@@ -827,8 +828,9 @@ viewElement.addEventListener('change', event => {
   else if (input.id === 'naraVoiceToggle') {
     naraMemory.voice(input.checked);
     if (!input.checked) window.CerdasKuTutorSpeech.stop();
-  } else if (input.id === 'naraVoice') naraMemory.voice(undefined, input.value);
-  else if (input.id === 'naraOnline') {
+  } else if (input.id === 'naraVoice') {
+    window.CerdasKuTutorSpeech.stop(); naraMemory.voice(undefined, input.value);
+  } else if (input.id === 'naraOnline') {
     if (input.checked && !accountView.signedIn) {
       input.checked = false; toast('Masuk akun terlebih dahulu untuk memakai AI daring.'); return;
     }

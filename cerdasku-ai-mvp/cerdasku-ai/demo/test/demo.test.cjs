@@ -1223,6 +1223,16 @@ test('Nara voice selection is opt-in, handles new Indonesian voices, and stops o
   sendNara(dom, 'Jelaskan persamaan kuadrat dengan sederhana');
   assert.match(synth.utterances.at(-1).text, /x²/);
   assert.equal(synth.utterances.at(-1).voice.voiceURI, 'cloud-id');
+  synth.voices = synth.voices.filter(voice => voice.voiceURI !== 'cloud-id');
+  synth.voicesChanged();
+  assert.match(dom.window.document.querySelector('#tutorVoiceStatus').textContent, /tidak lagi tersedia/);
+  const utteranceCount = synth.utterances.length;
+  click(dom, '#naraVoicePreview');
+  assert.equal(synth.utterances.length, utteranceCount, 'an unavailable selection is not silently replaced');
+  select = dom.window.document.querySelector('#naraVoice');
+  select.value = ''; select.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+  click(dom, '#naraVoicePreview');
+  assert.equal(synth.utterances.at(-1).voice.voiceURI, 'local-id');
   const before = synth.cancels;
   click(dom, '#sideNav [data-view="home"]');
   assert.ok(synth.cancels > before);

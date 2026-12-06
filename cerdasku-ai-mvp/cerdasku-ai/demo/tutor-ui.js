@@ -23,7 +23,8 @@
       voices.map(v => `<option value="${esc(v.id)}" ${memory.voiceId === v.id ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}${v.local ? ' · perangkat' : ''}</option>`).join('');
     const voiceHint = !speechSupported ? 'Browser belum mendukung suara; teks tetap tersedia.' : !voices.length
       ? 'Belum ada suara Indonesia. Aktifkan atau pasang suara di perangkat.'
-      : memory.voiceEnabled ? 'Aktif: Nara akan membacakan jawaban baru.' : 'Nonaktif: teks tetap dapat dibaca.';
+      : missingVoice ? 'Suara yang dipilih tidak lagi tersedia. Pilih suara lain atau otomatis.'
+        : memory.voiceEnabled ? 'Aktif: Nara akan membacakan jawaban baru.' : 'Nonaktif: teks tetap dapat dibaca.';
     const contextHtml = context
       ? `Soal aktif: <b>${esc(context.subject)} · ${esc(context.topic)}</b> — ${esc(context.prompt)} <button class="tiny-link" type="button" onclick="clearActiveQuestion()">Hapus konteks</button>`
       : 'Belum ada soal aktif. Pilih soal latihan jika ingin membahasnya bersama Nara.';

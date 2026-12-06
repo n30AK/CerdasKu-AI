@@ -90,3 +90,16 @@ test('corrupt data, oversized messages and untrusted model metadata are sanitize
   assert.deepEqual(item.agents, ['tutor', 'research']);
   assert.deepEqual(item.sources, ['<img src=x>']);
 });
+
+test('storage durability warnings stay attached to each profile when identities switch', () => {
+  const storage = new Storage(), memory = M.create(storage);
+  const write = storage.setItem.bind(storage);
+  storage.setItem = (key, value) => { if (key.endsWith(':guest')) throw new Error('quota for guest'); write(key, value); };
+  memory.append('user', 'unsaved guest message');
+  assert.equal(memory.view().durable, false);
+  memory.setScope(A); memory.append('user', 'saved account message');
+  assert.equal(memory.view().durable, true);
+  memory.setScope(null);
+  assert.equal(memory.view().durable, false, 'another profile saving must not hide the guest failure');
+  assert.match(JSON.stringify(memory.view()), /unsaved guest message/);
+});

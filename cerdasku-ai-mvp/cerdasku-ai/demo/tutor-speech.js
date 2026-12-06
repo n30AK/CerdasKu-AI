@@ -25,6 +25,7 @@
     status(message);
   }
   function speak(text, requestedId = '') {
+    stop();
     if (!supported()) { status('Browser ini belum mendukung suara. Teks tetap tersedia.'); return false; }
     const list = voices();
     if (!list.length) { status('Suara Bahasa Indonesia belum tersedia. Pasang atau aktifkan suara Indonesia di perangkat.'); return false; }
@@ -34,7 +35,6 @@
     try { native = root.speechSynthesis.getVoices().find(v => String(v.voiceURI || v.name) === choice.id); }
     catch (_) { native = null; }
     if (!native) { status('Suara yang dipilih belum tersedia. Coba pilih lagi.'); return false; }
-    stop();
     let utterance;
     try { utterance = new root.SpeechSynthesisUtterance(String(text).slice(0, 2000)); }
     catch (_) { status('Suara tidak dapat disiapkan.'); return false; }
