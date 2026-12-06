@@ -14,6 +14,10 @@ SUPABASE_ANON_KEY=YOUR_PUBLIC_PUBLISHABLE_OR_ANON_KEY
 
 Never put a secret or service-role key in an APK. Gradle rejects the common `sb_secret_` and legacy `service_role` key formats; this is not a substitute for a secret scan and RLS. The publishable key is deliberately public. Account requests require an HTTPS hosted Supabase project origin with one project label, reject URL userinfo/path/query, and do not follow redirects. Custom domains are not yet supported by this prototype.
 
+## Navigation
+
+Use **Lainnya** in the bottom bar to open **JELAJAHI CERDASKU**: **PTN / SNBT**, **OSN**, **Trik**, **Baca**, **Progres**, and **Akun**. The menu scrolls on short or landscape screens; tap the close button, outside the sheet, or Android Back to dismiss it. Back from a destination returns to the preceding screen. **Latihan** in the bottom bar opens the class catalogue; short practice is available from Beranda and Baca. Baca contains the same introductory critical-reading text and example summaries as the web demo, plus an answerable sample literacy question; these are draft materials, not a full reading catalogue.
+
 ## Learning catalogue
 
 **Kelas X–XII**, **PTN/SNBT**, and **OSN** share the web catalogue: 270 class questions, 114 PTN questions (21 for the seven SNBT 2026 subtests and 93 general-subject examples), and 120 OSN questions. There are three class mathematics lessons, seven SNBT lessons, and 20 OSN lessons across nine fields. Each lesson links concepts and a worked example to specific practice and a comparison of strategies. Cards can also pass the exact question to Nara or the trick screen.
@@ -46,4 +50,4 @@ An enabled Indonesian TTS engine and voice data are required. Missing engines/vo
 
 ## Tests and release limitations
 
-See [`TESTING.md`](TESTING.md) for the reproducible device/emulator and Indonesian-voice checklist. CI runs JVM unit tests, builds a debug APK and checks shared assets; those checks do **not** establish that Android ran on a device or that sound was heard. The current sandbox has no Android device/emulator or installed Indonesian voice. Test actual signup and cross-device synchronization with properly configured Supabase and test accounts; review RLS, access boundaries, XSS, retention, backups, privacy, and protection of minors before production. See `../supabase/README.md` and `../demo/README.md`.
+See [`TESTING.md`](TESTING.md) for the reproducible device/emulator and Indonesian-voice checklist. CI runs JVM unit tests, builds a debug APK, checks shared assets, and includes emulator UI tests for the explore menu; these checks do **not** establish physical-device behavior or that sound was heard. The current sandbox has no Android device/emulator or installed Indonesian voice. Test actual signup and cross-device synchronization with properly configured Supabase and test accounts; review RLS, access boundaries, XSS, retention, backups, privacy, and protection of minors before production. See `../supabase/README.md` and `../demo/README.md`.

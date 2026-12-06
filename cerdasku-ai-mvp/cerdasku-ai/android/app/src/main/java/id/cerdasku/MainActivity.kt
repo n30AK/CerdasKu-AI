@@ -2,6 +2,7 @@ package id.cerdasku
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,9 +33,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -60,9 +65,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,6 +81,8 @@ import id.cerdasku.data.DemoQuestion
 import id.cerdasku.data.SessionProgress
 import id.cerdasku.data.PracticeAccountViewModel
 import id.cerdasku.data.sampleQuestions
+import id.cerdasku.ui.AppNavigation
+import id.cerdasku.ui.AppNavigationState
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
 import id.cerdasku.ui.HumanAudioController
@@ -90,6 +102,10 @@ private val Navy = Color(0xFF172641)
 private val SessionProgressSaver = listSaver<SessionProgress, String>(
     save = { it.saveRows() }, restore = { SessionProgress.restoreRows(it) },
 )
+private val NavigationStateSaver = listSaver<AppNavigationState, String>(
+    save = { listOf(it.current) + it.history },
+    restore = { rows -> if (rows.isEmpty()) AppNavigationState() else AppNavigationState(rows.first(), rows.drop(1)) },
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -100,7 +116,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun CerdasKuApp() {
-    var selectedTab by rememberSaveable { mutableStateOf("Beranda") }
+    var navigation by rememberSaveable(stateSaver = NavigationStateSaver) { mutableStateOf(AppNavigationState()) }
+    val selectedTab = navigation.current
+    val navigate: (String) -> Unit = { route -> navigation = navigation.open(route) }
+    var showExploreMenu by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = !showExploreMenu && navigation.history.isNotEmpty()) { navigation = navigation.back() }
     var guideVisible by rememberSaveable { mutableStateOf(true) }
     var guideRequested by remember { mutableStateOf(false) }
     var questionIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -135,11 +155,18 @@ private fun CerdasKuApp() {
     val clearCatalogQuestion: () -> Unit = { activeTrick = null }
     val openCatalogTrick: (QuestionTrick) -> Unit = { context ->
         activeTrick = context
-        selectedTab = "Trik"
+        navigate("Trik")
     }
     val openCatalogTutor: (QuestionTrick) -> Unit = { context ->
         activeTrick = context
-        selectedTab = "Nara"
+        navigate("Nara")
+    }
+    val openShortPractice: (Int) -> Unit = { index ->
+        questionIndex = index
+        picked = -1
+        checked = false
+        activeTrick = sampleQuestions[index].asTrick()
+        navigate("Demo")
     }
 
     MaterialTheme(colorScheme = lightColorScheme(
@@ -151,20 +178,33 @@ private fun CerdasKuApp() {
             contentWindowInsets = WindowInsets.navigationBars,
             bottomBar = {
                 NavigationBar(containerColor = Color.White) {
-                    listOf("Beranda" to "⌂", "Latihan" to "✎", "UMPTN" to "▧", "OSN" to "◇", "Trik" to "✦", "Progres" to "↗").forEach { (label, icon) ->
+                    val navColors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = Ink, selectedTextColor = Ink,
+                        indicatorColor = Color(0xFFFFEAA7),
+                        unselectedIconColor = Muted, unselectedTextColor = Muted,
+                    )
+                    AppNavigation.primary.forEach { item ->
                         NavigationBarItem(
-                            selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan") || (selectedTab == "Akun" && label == "Progres"),
-                            onClick = { if (label != "Trik") activeTrick = null; selectedTab = label },
-                            icon = { Text(icon, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
-                            label = { Text(if (label == "UMPTN") "PTN" else label, fontSize = 10.sp) },
+                            selected = AppNavigation.isPrimarySelected(selectedTab, item),
+                            onClick = {
+                                if (item.route != "Nara") activeTrick = null
+                                navigate(item.route)
+                            },
+                            icon = { Text(item.icon, modifier = Modifier.clearAndSetSemantics { }, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
+                            label = { Text(item.label, fontSize = 11.sp, maxLines = 1) },
                             alwaysShowLabel = true,
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = Ink, selectedTextColor = Ink,
-                                indicatorColor = Color(0xFFFFEAA7),
-                                unselectedIconColor = Muted, unselectedTextColor = Muted,
-                            ),
+                            colors = navColors,
                         )
                     }
+                    NavigationBarItem(
+                        selected = showExploreMenu || AppNavigation.isExploreSelected(selectedTab),
+                        onClick = { showExploreMenu = true },
+                        modifier = Modifier.testTag("explore-trigger").semantics { stateDescription = if (showExploreMenu) "Terbuka" else "Tertutup" },
+                        icon = { Text("☰", modifier = Modifier.clearAndSetSemantics { }, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
+                        label = { Text("Lainnya", fontSize = 11.sp, maxLines = 1) },
+                        alwaysShowLabel = true,
+                        colors = navColors,
+                    )
                 }
             }
         ) { padding ->
@@ -173,8 +213,8 @@ private fun CerdasKuApp() {
                     activeTrick = null
                     guideVisible = true
                     guideRequested = true
-                    selectedTab = "Beranda"
-                }, onTutor = { selectedTab = "Nara" })
+                    navigate("Beranda")
+                }, onTutor = { navigate("Nara") })
                 tabState.SaveableStateProvider(selectedTab) {
                     when (selectedTab) {
                         "Beranda" -> HomeScreen(
@@ -184,16 +224,10 @@ private fun CerdasKuApp() {
                             guideRequested = guideRequested,
                             onGuideShown = { guideRequested = false },
                             onDismissGuide = { guideVisible = false },
-                            onOpenCatalog = { tab -> activeTrick = null; selectedTab = tab },
-                            onStart = { index ->
-                                questionIndex = index
-                                picked = -1
-                                checked = false
-                                activeTrick = sampleQuestions[index].asTrick()
-                                selectedTab = "Demo"
-                            },
-                            onTrick = { selectedTab = "Trik" },
-                            onTutor = { activeTrick = null; selectedTab = "Nara" },
+                            onOpenCatalog = { tab -> activeTrick = null; navigate(tab) },
+                            onStart = openShortPractice,
+                            onTrick = { navigate("Trik") },
+                            onTutor = { activeTrick = null; navigate("Nara") },
                         )
                         "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Demo" -> QuizScreen(
@@ -215,21 +249,22 @@ private fun CerdasKuApp() {
                                 picked = -1
                                 checked = false
                             },
-                            onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
+                            onTrick = { activeTrick = question.asTrick(); navigate("Trik") },
                             audio = audio,
                         )
                         "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
-                            onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
+                            onBack = { navigate(activeTrick?.origin ?: "Latihan") },
                             audio = audio,
                         )
+                        "Baca" -> LiteracyScreen(onPractice = { openShortPractice(3) })
                         "Nara" -> NaraScreen(
                             scope = progressScope, context = if (previousScope == progressScope) activeTrick else null,
                             progress = session, audio = audio, store = naraStore,
-                            onPractice = { activeTrick = null; selectedTab = "Latihan" },
-                            onTrick = { selectedTab = "Trik" }, onClearContext = { activeTrick = null },
+                            onPractice = { activeTrick = null; navigate("Latihan") },
+                            onTrick = { navigate("Trik") }, onClearContext = { activeTrick = null },
                         )
                         "Akun" -> PracticeAccountScreen(
                             account = account, guest = guestSession,
@@ -238,12 +273,63 @@ private fun CerdasKuApp() {
                                 val naraRemoved = if (clearLocal && account.userId != null) naraStore.forget(account.userId).durable else true
                                 accountModel.signOut(clearLocal, naraRemoved)
                             },
-                            onBack = { selectedTab = "Progres" },
+                            onBack = { navigate("Progres") },
                         )
-                        else -> ProgressScreen(progress = session, signedIn = account.signedIn, onAccount = { selectedTab = "Akun" })
+                        "Progres" -> ProgressScreen(progress = session, signedIn = account.signedIn, onAccount = { navigate("Akun") })
+                        else -> Text("Halaman tidak tersedia. Pilih menu untuk melanjutkan.", modifier = Modifier.padding(18.dp), color = Muted)
                     }
                 }
             }
+        }
+        if (showExploreMenu) {
+            ExploreMenuSheet(
+                selectedTab = selectedTab,
+                onDismiss = { showExploreMenu = false },
+                onSelect = { route ->
+                    showExploreMenu = false
+                    if (route != "Trik") activeTrick = null
+                    navigate(route)
+                },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ExploreMenuSheet(selectedTab: String, onDismiss: () -> Unit, onSelect: (String) -> Unit) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = Color.White) {
+        Column(
+            Modifier.testTag("explore-list").fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 4.dp),
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("JELAJAHI CERDASKU", color = Color(0xFF846A28), fontWeight = FontWeight.ExtraBold,
+                    fontSize = 12.sp, letterSpacing = 1.sp, modifier = Modifier.weight(1f))
+                IconButton(onClick = onDismiss, modifier = Modifier.semantics { contentDescription = "Tutup menu Jelajahi CerdasKu" }) {
+                    Text("×", color = Muted, fontSize = 25.sp)
+                }
+            }
+            AppNavigation.explore.forEach { item ->
+                val current = selectedTab == item.route
+                Row(
+                    modifier = Modifier.testTag("explore-${item.route}").fillMaxWidth().heightIn(min = 52.dp)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(if (current) Color(0xFFFFF4D0) else Color.Transparent)
+                        .clickable(role = Role.Button) { onSelect(item.route) }
+                        .semantics { selected = current }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(item.icon, modifier = Modifier.clearAndSetSemantics { }, color = Purple,
+                        fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.width(14.dp))
+                    Text(item.label, modifier = Modifier.weight(1f), color = Ink,
+                        fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    if (current) Text("✓", modifier = Modifier.clearAndSetSemantics { }, color = Purple, fontWeight = FontWeight.Bold)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
         }
     }
 }
@@ -582,6 +668,56 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, audio: Huma
             }
         }
         item { Spacer(Modifier.height(8.dp)) }
+    }
+}
+
+@Composable
+private fun LiteracyScreen(onPractice: () -> Unit) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item {
+            Column(Modifier.padding(top = 8.dp)) {
+                Text("BACA SINGKAT · PAHAM LEBIH DALAM", color = Purple, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp)
+                Text("Ruang literasi", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Baca ringkasan, lalu uji pemahamanmu.", color = Muted, fontSize = 12.sp)
+            }
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAE8)), shape = RoundedCornerShape(20.dp)) {
+                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Text("PILIHAN HARI INI · 4 MENIT", color = Color(0xFF846A28), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("Jangan mudah percaya judul: cara membaca informasi secara kritis", color = Ink, fontSize = 17.sp, fontWeight = FontWeight.Bold, lineHeight = 23.sp)
+                    Text("Bedakan klaim, bukti, dan opini. Tanyakan siapa penulisnya, kapan diterbitkan, data apa yang dipakai, dan apakah sumber tepercaya lain mengonfirmasi. Hubungan antara dua hal belum otomatis membuktikan sebab-akibat.", color = Muted, fontSize = 13.sp, lineHeight = 20.sp)
+                    Button(onClick = onPractice, colors = ButtonDefaults.buttonColors(containerColor = Navy, contentColor = Color.White)) {
+                        Text("Uji pemahaman", fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+        item {
+            Text("Jelajahi bacaan", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+        }
+        item {
+            ReadingSummary("STRATEGI BELAJAR", "Belajar efektif dalam sesi 10 menit",
+                "Pilih satu tujuan, coba soal tanpa melihat pembahasan, periksa alasan, lalu catat satu kesalahan untuk ditinjau kembali.")
+        }
+        item {
+            ReadingSummary("BIOLOGI", "Ekosistem: hubungan dalam jaring kehidupan",
+                "Kenali produsen, konsumen, dan pengurai; satu perubahan dapat memengaruhi banyak bagian ekosistem.")
+        }
+        item {
+            Text("Ringkasan ini adalah konten contoh dan masih perlu ditinjau guru. Materi produksi perlu sumber dan lisensi yang sesuai.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(bottom = 18.dp))
+        }
+    }
+}
+
+@Composable
+private fun ReadingSummary(category: String, title: String, summary: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text(category, color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            Text(title, color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(summary, color = Muted, fontSize = 13.sp, lineHeight = 20.sp)
+        }
     }
 }
 

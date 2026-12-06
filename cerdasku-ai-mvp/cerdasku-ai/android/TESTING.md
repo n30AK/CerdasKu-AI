@@ -2,20 +2,20 @@
 
 ## What has and has not been tested
 
-The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and inspects the bundled catalogue/audio assets. Web tests simulate TTS callbacks and network failures; a live database RLS check uses rolled-back synthetic users. **These are not device, audible-voice, or real signup tests.** No Android device/emulator or Indonesian TTS voice is available in the current sandbox. Record device model, OS version, TTS engine/version, Indonesian voice, connection mode, build commit, date and results when the following checks are actually performed.
+The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and inspects the bundled catalogue/audio assets. It also runs `:app:connectedDebugAndroidTest` on an emulator configured at 320 dp width and 1.3× font scale, including a short landscape case. Web tests simulate TTS callbacks and network failures; a live database RLS check uses rolled-back synthetic users. **Passing these checks is not a physical-device, audible-voice, or real signup test.** No Android device/emulator or Indonesian TTS voice is available in the current sandbox. Record device model, OS version, TTS engine/version, Indonesian voice, connection mode, build commit, date and results when the following checks are actually performed.
 
 ## Build and install
 
 1. Install JDK 17, Android SDK 35 and Gradle 8.9, or open the project in Android Studio. Set `sdk.dir` in `local.properties`.
 2. In `android/`, run `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`. Alternatively, download the `cerdasku-android-debug` artifact from a successful GitHub Actions run (retained for seven days). This is a debug build, not a signed release.
-3. Start an Android emulator or attach a device with debugging enabled. Confirm `adb devices` lists it as `device`, then install `adb install -r app/build/outputs/apk/debug/app-debug.apk` (or the extracted artifact path).
+3. Start an Android emulator or attach a device with debugging enabled. Confirm `adb devices` lists it as `device`, then install `adb install -r app/build/outputs/apk/debug/app-debug.apk` (or the extracted artifact path). With a single device attached, run `gradle :app:connectedDebugAndroidTest --no-daemon` for the automated navigation UI tests; one test changes orientation.
 4. Before signup tests, configure a real HTTPS site URL, permitted redirects, and SMTP for the Supabase project. Use two separate test accounts and test data only. Never put passwords/tokens in shell history, logs, screenshots or bug reports.
 
 ## Checklist
 
 | Area | Steps and expected result |
 |---|---|
-| Navigation/layout | Check the owl launcher icon on multiple launcher masks and densities, then try 320 dp and a larger phone, rotation, large font and TalkBack. Open all banks, filters, a material, two-column comparison, Progres and Akun. No clipped controls; accessible names and selected filters are clear. |
+| Navigation/layout | Check the owl launcher icon on multiple launcher masks and densities, then try 320 dp and a larger phone, rotation, large font and TalkBack. Tap **Lainnya**, scroll if needed and open all six items: PTN / SNBT, OSN, Trik, Baca, Progres and Akun. Back/outside/close dismiss the menu; Back from a destination returns to the preceding screen, and the current item is indicated. In Baca, open **Uji pemahaman**, answer and return. Open banks, filters, a material and a two-column comparison. No clipped controls; accessible names and selected filters are clear. |
 | Guest | Answer a short question and a bank question. Counts and XP reflect actual attempts; no data is uploaded before login. Kill/reopen: guest session is not promised to persist. |
 | Account separation | Answer as guest, then log into A; the guest's selected/checked answers must not appear as A's. Answer as A, sync, log out, and log into B. B must not see A's selections, cache or events; guest history is not imported automatically. |
 | Explicit import | After initial sync, import guest data once, confirm it remains in the guest session and appears once in A. Repeat login/retry and verify no duplication; imported Android guest counts have no invented dates. |
