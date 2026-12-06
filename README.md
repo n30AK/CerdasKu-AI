@@ -2,7 +2,7 @@
 
 **Dari Siswa Biasa Jadi Siswa Berprestasi** — ruang belajar SMA/sederajat yang menggabungkan latihan terarah, trik yang menjelaskan alasan, literasi ringkas, dan AI tutor yang suportif.
 
-> **Status: MVP prototype.** Demo web dan layar Android memakai data contoh lokal. Dashboard belum terhubung ke Supabase; API AI adalah development scaffold dan belum memiliki autentikasi. Ini adalah fondasi produk, bukan klaim bahwa AI otomatis menjamin prestasi.
+> **Status: MVP prototype.** Web dan Android dapat mencoba Nara dalam mode contoh lokal. AI generatif web bersifat opsional dan memerlukan akun, backend satu origin, serta model yang dikonfigurasi; belum diuji dengan penyedia nyata. API kini memiliki gerbang Auth dan batas dasar per proses, tetapi belum siap produksi. Dashboard admin masih demo lokal. Tidak ada jaminan prestasi.
 
 Tampilan siswa menggunakan identitas CerdasKu orisinal dan pola kartu/progres umum, dengan panduan awal opsional dan navigasi seluler. Ilustrasi beranda dibuat untuk proyek ini; aset atau kode Justinmind/TrackTV tidak disalin. Akun email Supabase dan sinkronisasi progres latihan contoh tersedia secara opsional; mode tamu tetap terpisah. Verifikasi email memerlukan penyiapan domain/SMTP sebelum penggunaan umum.
 
@@ -15,12 +15,13 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Latihan adaptif** dan pembahasan yang menyoroti alasan, bukan hanya tanda benar/salah.
 - **Trik cepat yang bertanggung jawab**: langkah ringkas, contoh, asumsi, serta jebakan umum. Trik membantu konsep—bukan menggantikan pemahaman.
 - **Dua cara berdampingan**: langkah umum dan cepat disorot, lalu hubungan, alasan, dan batas berlaku ditampilkan; semua pemetaan contoh masih memerlukan review guru.
-- **Nara, AI Tutor**: rancangan tutor bahasa Indonesia yang menjelaskan bertahap, memakai analogi, dan menerima pertanyaan tanpa menghakimi.
+- **Nara, tutor interaktif**: ilustrasi burung hantu, pilihan format yang dapat berubah, suara sintetis pilihan perangkat, pertanyaan mengingat, dan memori lokal yang bisa dihapus. Respons lokal terbatas; AI daring web memerlukan konfigurasi dan persetujuan.
 - **Literasi dan suara**: penjelasan asal trik dapat dibacakan dengan text-to-speech (TTS) bahasa Indonesia dari browser/perangkat; tidak perlu menyiapkan rekaman. Ketersediaan suara bergantung pada perangkat.
 - **Pengulangan berjeda**: jadwalkan topik untuk ditinjau lagi berdasarkan jawaban dan keyakinan siswa.
-- **Bank kelas X–XII**: masing-masing 90 contoh dengan pilihan jawaban, pembahasan, dan filter kelas/mapel.
-- **Bank UMPTN & PTN**: 93 contoh latihan dengan teori dan trik cepat; arsip soal resmi per tahun belum tersedia.
-- **OSN**: 102 contoh latihan pengantar–menengah dan 10 materi pada sembilan bidang. Semua bank masih draf dan perlu review guru; 384 contoh adalah variasi angka dari 64 konsep.
+- **Bank kelas X–XII**: masing-masing 90 contoh soal, filter kelas/mapel, dan tiga materi matematika (satu per kelas).
+- **PTN & SNBT**: 114 contoh soal, termasuk 21 contoh untuk tujuh subtes SNBT 2026 dan 93 latihan mapel umum, serta tujuh materi SNBT. Peta UMPTN bersifat historis; arsip soal resmi per tahun belum tersedia.
+- **OSN**: 120 contoh latihan pengantar–menengah dan 20 materi pada sembilan bidang. Peta hanya ringkasan; praktikum, pemrograman dan uraian belum disimulasikan.
+- **Alur materi**: buka peta atau gunakan filter, baca konsep dan contoh, kerjakan soal terkait, lalu bandingkan strategi dan dengarkan ringkasan TTS. Seluruh 504 soal dan 30 materi adalah contoh orisinal draf yang perlu review guru; 384 soal merupakan variasi angka dari 64 konsep.
 
 ### Pengalaman guru/admin
 Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.
@@ -33,6 +34,7 @@ cerdasku-ai/
 ├── demo/                           # prototype siswa: latihan dan pengulangan lokal
 │   ├── index.html
 │   ├── progress.js
+│   ├── tutor-memory.js / tutor-speech.js / tutor-ui.js # memori lokal, suara, UI Nara
 │   ├── comparison-ui.js / comparison.css # dua cara, asal trik dan TTS
 │   ├── catalog-ui.js / exam-bank.js # katalog kelas, UMPTN/PTN dan OSN offline
 │   ├── human-audio.js              # manifest rekaman untuk web (saat ini kosong)
@@ -49,7 +51,7 @@ cerdasku-ai/
 │   ├── schema.sql                  # tabel, RLS, auth trigger, RPC grading aman
 │   └── seed.sql                    # topik, trik, soal, lencana contoh
 ├── ai-agents/
-│   ├── agents.py                   # FastAPI + spesialis AI + RAG lokal sederhana
+│   ├── agents.py / security.py     # API dan batas dasar + spesialis + RAG lokal
 │   ├── requirements.txt
 │   └── .env.example
 └── knowledge-base/knowledge-base.md # konten demo dan kebijakan kurasi
@@ -85,37 +87,29 @@ Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil pr
 Buka folder `android/` di Android Studio (JDK 17, Android SDK 35) lalu jalankan aplikasi. Akun opsional menyinkronkan progres katalog contoh; sesi login disimpan hanya di memori. Android belum menampilkan jadwal ulang atau riwayat harian. Lihat panduan pengujian perangkat di `android/TESTING.md`.
 
 ### 3) Multi-Agent API
+
+Untuk menguji AI generatif **secara lokal**, baca `cerdasku-ai-mvp/cerdasku-ai/ai-agents/README.md` dan konfigurasikan Auth Supabase serta kunci model hanya di server:
+
 ```bash
-cd ai-agents
+cd cerdasku-ai-mvp/cerdasku-ai/ai-agents
 python -m venv .venv
 # aktifkan virtual environment, lalu:
 pip install -r requirements.txt
-cp .env.example .env             # Windows: salin file secara manual
-# masukkan OPENAI_API_KEY di .env; jangan commit .env
-uvicorn agents:app --reload --host 0.0.0.0 --port 8000
+cp .env.example .env             # isi konfigurasi lokal; jangan commit .env
+uvicorn agents:app --host 127.0.0.1 --port 8000
 ```
 
-Cek `/health` dan dokumentasi API lokal di `/docs`. Endpoint meliputi `/api/ask`, `/api/quiz`, `/api/evaluate`, dan `/api/literacy`. Tanpa API key, endpoint menggunakan fallback teks lokal, bukan AI.
+Buka `http://localhost:8000/demo/`, masuk akun, dan aktifkan AI daring setelah membaca persetujuan. Agen riset/literasi/progres adalah opsional dan memakai pengetahuan lokal draf, **bukan pencarian internet langsung**. Tanpa model atau Auth yang berfungsi, web memakai respons lokal. Android belum terhubung ke AI daring. Jangan membuka prototipe ini ke publik tanpa pengamanan, moderasi, tata kelola data anak, dan pengujian menyeluruh.
 
 ### 4) GitHub
-```bash
-git init
-git add .
-git commit -m "CerdasKu AI MVP prototype"
-git branch -M main
-git remote add origin https://github.com/USERNAME/cerdasku-ai.git
-git push -u origin main
-```
+
+CI menjalankan tes web, tes API dan build Android pada pull request; lihat `.github/workflows/demo-tests.yml` untuk rinciannya.
 
 ## Rancangan multi-agent
 
-1. **Orchestrator** memilih spesialis berdasarkan kebutuhan.
-2. **Tutor** mengajar konsep; **Trick** menjelaskan strategi dan batas berlakunya.
-3. **Quiz Generator** menyusun draf soal; **Evaluator** memberi umpan balik dan jadwal review.
-4. **Motivator** mendukung kebiasaan belajar; **Literacy Curator** merangkum bacaan; **Reporter** direncanakan untuk laporan guru/orang tua.
-5. Agen mengambil referensi dari knowledge base. Prototype Python menggunakan pencarian kata kunci; produksi sebaiknya memakai retrieval teruji/pgvector, metadata kurikulum, kutipan sumber, moderasi, dan evaluasi manusia.
+Router memilih hingga dua spesialis riset, literasi, progres, atau trik berdasarkan permintaan, lalu tutor menyusun jawaban dengan model yang dikonfigurasi. Riset hanya memakai basis pengetahuan lokal draf; progres bersumber dari hitungan latihan yang dilaporkan klien. Hasil model tetap dapat keliru dan memerlukan review guru. Model tidak dilatih ulang dari riwayat; preferensi hanya pilihan yang dapat berubah, bukan diagnosis.
 
-**Penting:** API prototype belum memverifikasi JWT dan belum diberi rate limit. Jangan dibuka untuk pengguna sungguhan sebelum autentikasi Supabase, pembatasan biaya, moderasi, HTTPS, kebijakan privasi, perlindungan data siswa, dan review guru diterapkan. Kunci LLM hanya disimpan di backend; jangan taruh di APK atau web.
+**Penting:** API memverifikasi sesi melalui Supabase Auth dan menerapkan batas ukuran/rate bersifat per proses. Ini belum cukup untuk produksi: masih diperlukan gateway, kuota terdistribusi dan pembatasan biaya, moderasi, HTTPS, perlindungan data anak, kebijakan retensi/penghapusan, serta audit keamanan. Kunci LLM hanya di backend; jangan taruh di APK atau web.
 
 ## Tentang pengetahuan dan hak cipta
 

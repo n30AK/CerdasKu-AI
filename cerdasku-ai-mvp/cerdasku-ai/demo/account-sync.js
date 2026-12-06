@@ -20,7 +20,7 @@
     const memory = new Map();
     const validConfig = /^https:\/\/[^/]+$/.test(config?.url || '') &&
       /^sb_publishable_[A-Za-z0-9_-]+$/.test(config?.publishableKey || '');
-    let session = null, inFlight = null, pulled = false, resyncRequested = false, authenticating = false, status = 'Mode tamu di perangkat ini.';
+    let session = null, inFlight = null, refreshing = null, pulled = false, resyncRequested = false, authenticating = false, status = 'Mode tamu di perangkat ini.';
     let durable = !!storage;
 
     function key(userId, id) { return `${PREFIX}${userId.toLowerCase()}:${id.toLowerCase()}`; }
@@ -174,16 +174,27 @@
     }
 
     async function tokenFor(current) {
-      if (session !== current) throw new Error('Akun telah berubah.');
+      if (!current || session !== current) throw new Error('Masuk terlebih dahulu atau akun telah berubah.');
       if (current.expires_at > Math.floor(now() / 1000) + 60) return current.access_token;
-      const data = await request('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: current.refresh_token } });
-      if (session !== current) throw new Error('Akun telah berubah.');
-      const replacement = parseSession(data);
-      if (replacement.user.id !== current.user.id) throw new Error('Sesi akun berubah. Masuk kembali.');
-      Object.assign(current, replacement);
-      saveSession();
-      return current.access_token;
+      // Sync and tutor may request a token together. Refresh tokens can rotate, so
+      // share the same in-flight refresh for this session rather than racing it.
+      if (refreshing?.current === current) return refreshing.promise;
+      const promise = (async () => {
+        const data = await request('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: current.refresh_token } });
+        if (session !== current) throw new Error('Akun telah berubah.');
+        const replacement = parseSession(data);
+        if (replacement.user.id !== current.user.id) throw new Error('Sesi akun berubah. Masuk kembali.');
+        Object.assign(current, replacement);
+        saveSession();
+        return current.access_token;
+      })();
+      refreshing = { current, promise };
+      try { return await promise; }
+      finally { if (refreshing?.promise === promise) refreshing = null; }
     }
+    // The caller must send this only to the same-origin tutor endpoint. Never
+    // put the token in a URL, prompt, localStorage, logs or a third-party call.
+    function tutorToken() { return tokenFor(session); }
 
     async function signIn(email, password) {
       if (session) throw new Error('Keluar dari akun saat ini sebelum masuk akun lain.');
@@ -312,7 +323,7 @@
       notify();
       return saved;
     }
-    return { view, signIn, signUp, signOut, sync, record, importGuest, derive };
+    return { view, signIn, signUp, signOut, sync, record, importGuest, derive, tutorToken };
   }
   return { createClient, SESSION_KEY, PREFIX };
 });

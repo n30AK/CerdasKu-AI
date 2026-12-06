@@ -19,9 +19,9 @@ test('shared catalogue is valid, browser copy is identical, and both solution me
   assert.deepEqual(generated, catalog);
   assert.equal(catalog.questions.filter(q => q.collection === 'sma').length, 270);
   for (const grade of ['X', 'XI', 'XII']) assert.equal(catalog.questions.filter(q => q.collection === 'sma' && q.grade === grade).length, 90);
-  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 93);
-  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 102);
-  assert.equal(catalog.materials.length, 10);
+  assert.equal(catalog.questions.filter(q => q.collection === 'ptn').length, 114);
+  assert.equal(catalog.questions.filter(q => q.collection === 'osn').length, 120);
+  assert.equal(catalog.materials.length, 30);
   assert.equal(new Set(catalog.questions.filter(q => q.collection === 'osn').map(q => q.subject)).size, 9);
   for (const q of catalog.questions) {
     assert.ok(q.general.length > 0 && q.quick.length > 0 && q.quickCondition);
@@ -170,7 +170,7 @@ test('Android and web share the original learning illustration and expose local 
 });
 
 test('all current examples have explicit, valid how/why links and future records may omit them', () => {
-  assert.equal(catalog.questions.length, 465);
+  assert.equal(catalog.questions.length, 504);
   for (const q of catalog.questions) {
     assert.ok(q.comparison?.length, `missing authored link for ${q.id}`);
     for (const link of q.comparison) {
@@ -204,20 +204,32 @@ test('validator rejects missing explanations, duplicate and out-of-range step li
   assert.match(validateCatalog(sample).join('\n'), /at least one relationship/);
 });
 
-test('web and Android expose clearly labelled platform TTS separately from optional recordings', () => {
+test('Nara image is shared by web and Android and both expose a local tutor', () => {
+  const project = path.resolve(__dirname, '../..');
+  const web = fs.readFileSync(path.join(project, 'demo/assets/nara-tutor.jpg'));
+  const android = fs.readFileSync(path.join(project, 'android/app/src/main/res/drawable/nara_tutor.jpg'));
+  assert.deepEqual(web, android);
+  assert.ok(web.length > 1000);
+  const native = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/NaraScreen.kt'), 'utf8');
+  assert.match(native, /R\.drawable\.nara_tutor/);
+  assert.match(native, /NaraMemoryStore/);
+  assert.match(native, /playTutor/);
+  assert.doesNotMatch(native, /Rekaman tambahan/);
+});
+
+test('web and Android expose platform TTS without the removed extra-recording UI', () => {
   const project = path.resolve(__dirname, '../..');
   const comparison = fs.readFileSync(path.join(project, 'demo/comparison-ui.js'), 'utf8');
   const speech = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/SpeechNarration.kt'), 'utf8');
-  const humanAudio = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/HumanAudio.kt'), 'utf8');
+  const comparisonView = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ComparisonView.kt'), 'utf8');
   const manifest = fs.readFileSync(path.join(project, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
   assert.match(comparison, /SpeechSynthesisUtterance/);
   assert.match(comparison, /suara sintetis Bahasa Indonesia/);
   assert.match(speech, /TextToSpeech/);
   assert.match(speech, /Locale\("id", "ID"\)/);
   assert.match(manifest, /android\.intent\.action\.TTS_SERVICE/);
-  assert.match(comparison, /Rekaman tambahan \(opsional\)/);
-  assert.match(humanAudio, /ActivityResultContracts\.OpenDocument/);
-  assert.match(humanAudio, /uri\.scheme != "content"/);
+  assert.doesNotMatch(comparison, /Rekaman tambahan \(opsional\)/);
+  assert.doesNotMatch(comparisonView, /HumanAudioControls/);
 });
 
 test('detailed quadratic derivations explain factor expansion, coefficients, identity and answer for every variant', () => {
@@ -256,7 +268,7 @@ test('detailed labels require complete authored speech, while summary and absent
 });
 
 test('OSN materials have explicitly authored comparisons with valid theory and strategy references', () => {
-  assert.equal(catalog.materials.length, 10);
+  assert.equal(catalog.materials.length, 30);
   for (const material of catalog.materials) {
     assert.ok(material.comparison?.length, material.id);
     for (const link of material.comparison) {

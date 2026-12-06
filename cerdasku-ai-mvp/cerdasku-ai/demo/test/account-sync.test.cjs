@@ -162,3 +162,34 @@ test('a failed local write stays in memory, warns, and can still be uploaded', a
   assert.equal(result.saved,false); assert.equal(c.view().durable,false); assert.equal(stat(c).attempts,1);
   await c.sync(); assert.equal(s.db.size,1); assert.equal(c.view().pending,0);
 });
+
+test('tutor and progress share a single refresh and never return an old account token after logout', async () => {
+  const s = server(), ss = new Storage();
+  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, user:{id:A,email:'a@example.test'} }));
+  const original = s.fetch;
+  let release, entered;
+  const blocked = new Promise(resolve => { release = resolve; });
+  const reached = new Promise(resolve => { entered = resolve; });
+  s.fetch = async (url, options) => {
+    if (url.includes('grant_type=refresh_token')) { entered(); await blocked; }
+    return original(url, options);
+  };
+  const {c} = client(s, new Storage(), ss);
+  const first = c.tutorToken(), second = c.tutorToken();
+  await reached; release();
+  assert.deepEqual(await Promise.all([first, second]), [`access-${A}`, `access-${A}`]);
+  assert.equal(s.requests.filter(r => r.search === '?grant_type=refresh_token').length, 1);
+  await c.signOut();
+  await assert.rejects(c.tutorToken(), /Masuk/);
+
+  // A refresh that completes after sign-out must not hand the old token to tutor.
+  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, user:{id:A,email:'a@example.test'} }));
+  let finish, started;
+  const paused = new Promise(resolve => { finish = resolve; });
+  const begun = new Promise(resolve => { started = resolve; });
+  s.fetch = async (url, options) => { if (url.includes('grant_type=refresh_token')) { started(); await paused; } return original(url, options); };
+  const restored = client(s, new Storage(), ss).c;
+  const stale = restored.tutorToken();
+  await begun; await restored.signOut(); finish();
+  await assert.rejects(stale, /berubah/);
+});

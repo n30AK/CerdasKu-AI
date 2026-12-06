@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -73,6 +74,8 @@ import id.cerdasku.data.sampleQuestions
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
 import id.cerdasku.ui.HumanAudioController
+import id.cerdasku.ui.NaraMemoryStore
+import id.cerdasku.ui.NaraScreen
 import id.cerdasku.ui.QuestionTrick
 import id.cerdasku.ui.PracticeAccountScreen
 import id.cerdasku.ui.rememberHumanAudioController
@@ -117,8 +120,11 @@ private fun CerdasKuApp() {
     var previousScope by rememberSaveable { mutableStateOf(progressScope) }
     val tabState = key(progressScope) { rememberSaveableStateHolder() }
     val audio = rememberHumanAudioController()
+    val appContext = LocalContext.current.applicationContext
+    val naraStore = remember(appContext) { NaraMemoryStore(appContext) }
     LaunchedEffect(progressScope) {
         if (previousScope != progressScope) {
+            audio.stop()
             picked = -1; checked = false; activeTrick = null
             previousScope = progressScope
         }
@@ -130,6 +136,10 @@ private fun CerdasKuApp() {
     val openCatalogTrick: (QuestionTrick) -> Unit = { context ->
         activeTrick = context
         selectedTab = "Trik"
+    }
+    val openCatalogTutor: (QuestionTrick) -> Unit = { context ->
+        activeTrick = context
+        selectedTab = "Nara"
     }
 
     MaterialTheme(colorScheme = lightColorScheme(
@@ -146,7 +156,7 @@ private fun CerdasKuApp() {
                             selected = selectedTab == label || (selectedTab == "Demo" && label == "Latihan") || (selectedTab == "Akun" && label == "Progres"),
                             onClick = { if (label != "Trik") activeTrick = null; selectedTab = label },
                             icon = { Text(icon, fontSize = 19.sp, fontWeight = FontWeight.Bold) },
-                            label = { Text(label, fontSize = 10.sp) },
+                            label = { Text(if (label == "UMPTN") "PTN" else label, fontSize = 10.sp) },
                             alwaysShowLabel = true,
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Ink, selectedTextColor = Ink,
@@ -164,7 +174,7 @@ private fun CerdasKuApp() {
                     guideVisible = true
                     guideRequested = true
                     selectedTab = "Beranda"
-                })
+                }, onTutor = { selectedTab = "Nara" })
                 tabState.SaveableStateProvider(selectedTab) {
                     when (selectedTab) {
                         "Beranda" -> HomeScreen(
@@ -183,8 +193,9 @@ private fun CerdasKuApp() {
                                 selectedTab = "Demo"
                             },
                             onTrick = { selectedTab = "Trik" },
+                            onTutor = { activeTrick = null; selectedTab = "Nara" },
                         )
-                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
+                        "Latihan" -> ExamCatalogScreen(collection = "sma", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Demo" -> QuizScreen(
                             question = question,
                             number = questionIndex + 1,
@@ -207,12 +218,18 @@ private fun CerdasKuApp() {
                             onTrick = { activeTrick = question.asTrick(); selectedTab = "Trik" },
                             audio = audio,
                         )
-                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
-                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onAttempt = recordAttempt, progress = session)
+                        "UMPTN" -> ExamCatalogScreen(collection = "ptn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
+                        "OSN" -> ExamCatalogScreen(collection = "osn", audio = audio, onContext = selectCatalogQuestion, onClearContext = clearCatalogQuestion, onTrick = openCatalogTrick, onTutor = openCatalogTutor, onAttempt = recordAttempt, progress = session)
                         "Trik" -> TrickScreen(
                             context = activeTrick,
                             onBack = { selectedTab = activeTrick?.origin ?: "Latihan" },
                             audio = audio,
+                        )
+                        "Nara" -> NaraScreen(
+                            scope = progressScope, context = if (previousScope == progressScope) activeTrick else null,
+                            progress = session, audio = audio, store = naraStore,
+                            onPractice = { activeTrick = null; selectedTab = "Latihan" },
+                            onTrick = { selectedTab = "Trik" }, onClearContext = { activeTrick = null },
                         )
                         "Akun" -> PracticeAccountScreen(
                             account = account, guest = guestSession,
@@ -229,7 +246,7 @@ private fun CerdasKuApp() {
 }
 
 @Composable
-private fun TopBar(xp: Int, onGuide: () -> Unit) {
+private fun TopBar(xp: Int, onGuide: () -> Unit, onTutor: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().background(Amber).statusBarsPadding().padding(horizontal = 18.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -244,6 +261,10 @@ private fun TopBar(xp: Int, onGuide: () -> Unit) {
                 Text("CerdasKu AI", color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("RUANG UNTUK BERTUMBUH", color = Color(0xFF5C512D), fontSize = 8.sp, letterSpacing = .8.sp, maxLines = 1)
             }
+        }
+        IconButton(onClick = onTutor, modifier = Modifier.semantics { contentDescription = "Buka tutor Nara" }) {
+            Image(painterResource(R.drawable.nara_tutor), contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.size(33.dp).clip(RoundedCornerShape(11.dp)))
         }
         IconButton(onClick = onGuide, modifier = Modifier.semantics { contentDescription = "Buka panduan CerdasKu" }) {
             Text("?", color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
@@ -265,6 +286,7 @@ private fun HomeScreen(
     onOpenCatalog: (String) -> Unit,
     onStart: (Int) -> Unit,
     onTrick: () -> Unit,
+    onTutor: () -> Unit,
 ) {
     val listState = rememberLazyListState()
     LaunchedEffect(guideRequested, guideVisible) {
@@ -332,7 +354,7 @@ private fun HomeScreen(
                             TextButton(onClick = onDismissGuide) { Text("Tutup", color = Purple, fontSize = 11.sp) }
                         }
                         Spacer(Modifier.height(12.dp))
-                        GuideStep("01", "Pilih jalur", "Jelajahi kelas, UMPTN, atau OSN.")
+                        GuideStep("01", "Pilih jalur", "Jelajahi kelas, PTN/SNBT, atau OSN.")
                         GuideStep("02", "Coba soal", "Jawab dulu, lalu periksa hasilnya.")
                         GuideStep("03", "Pahami & ulangi", "Bandingkan dua cara dan dengarkan penjelasannya.")
                         TextButton(onClick = { onOpenCatalog("Latihan") }) { Text("Pilih jalur belajar →", color = Purple, fontWeight = FontWeight.Bold) }
@@ -349,7 +371,7 @@ private fun HomeScreen(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PathCard("▤", "Kelas X–XII", Color(0xFFFAE9B4), Modifier.weight(1f)) { onOpenCatalog("Latihan") }
-                PathCard("◇", "UMPTN", Color(0xFFEAE6F8), Modifier.weight(1f)) { onOpenCatalog("UMPTN") }
+                PathCard("◇", "PTN / SNBT", Color(0xFFEAE6F8), Modifier.weight(1f)) { onOpenCatalog("UMPTN") }
                 PathCard("✦", "OSN", Color(0xFFDCEFE5), Modifier.weight(1f)) { onOpenCatalog("OSN") }
             }
         }
@@ -367,6 +389,20 @@ private fun HomeScreen(
         item { SubjectCard("↗", "Fisika", "Gerak dan gaya", progress.accuracy("physics-fall"), Color(0xFFD6EEF1)) { onStart(1) } }
         item { SubjectCard("✿", "Biologi", "Genetika", progress.accuracy("biology-genetics"), Color(0xFFE3EFCF)) { onStart(2) } }
         item { SubjectCard("“”", "Literasi", "Membaca kritis", progress.accuracy("literacy-evidence"), Color(0xFFF8DED0)) { onStart(3) } }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFF0ECF8)), shape = RoundedCornerShape(18.dp), modifier = Modifier.clickable { onTutor() }) {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(painterResource(R.drawable.nara_tutor), contentDescription = null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.size(58.dp).clip(RoundedCornerShape(14.dp)))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Belajar bareng Nara", color = Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text("Teman belajar dengan suara dan memori lokal.", color = Muted, fontSize = 11.sp)
+                    }
+                    Text("→", color = Purple, fontSize = 20.sp)
+                }
+            }
+        }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Mint), shape = RoundedCornerShape(18.dp), modifier = Modifier.clickable { onTrick() }) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {

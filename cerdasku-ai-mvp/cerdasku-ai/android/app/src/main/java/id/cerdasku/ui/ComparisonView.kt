@@ -134,7 +134,6 @@ fun ComparisonView(comparison: SolutionComparison, audio: HumanAudioController) 
             if (motionEnabled) "Putar, jeda, atau pindah langkah secara manual." else "Gerak dikurangi aktif. Gunakan Sebelum dan Lanjut untuk mengikuti langkah.",
             color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp,
         )
-        HumanAudioControls(comparison, audio, motionEnabled)
         Text("Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.", color = CompareMuted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 10.dp))
     }
 }

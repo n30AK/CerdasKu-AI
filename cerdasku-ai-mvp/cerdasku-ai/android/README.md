@@ -1,6 +1,6 @@
 # Android MVP — CerdasKu AI
 
-Android Studio project using Kotlin and Jetpack Compose. The offline example catalogue is bundled from `../content/exam-bank.json`; its 465 questions and 10 OSN materials are original drafts requiring teacher review, not an official exam archive. The original CerdasKu interface uses its own illustration, not Justinmind/TrackTV artwork or code.
+Android Studio project using Kotlin and Jetpack Compose. The offline example catalogue is bundled from `../content/exam-bank.json`; its 504 questions and 30 learning materials are original drafts requiring teacher review, not an official exam archive. The original CerdasKu interface uses its own illustration, not Justinmind/TrackTV artwork or code.
 
 ## Run
 
@@ -14,6 +14,12 @@ SUPABASE_ANON_KEY=YOUR_PUBLIC_PUBLISHABLE_OR_ANON_KEY
 
 Never put a secret or service-role key in an APK. Gradle rejects the common `sb_secret_` and legacy `service_role` key formats; this is not a substitute for a secret scan and RLS. The publishable key is deliberately public.
 
+## Learning catalogue
+
+**Kelas X–XII**, **PTN/SNBT**, and **OSN** share the web catalogue: 270 class questions, 114 PTN questions (21 for the seven SNBT 2026 subtests and 93 general-subject examples), and 120 OSN questions. There are three class mathematics lessons, seven SNBT lessons, and 20 OSN lessons across nine fields. Each lesson links concepts and a worked example to specific practice and a comparison of strategies. Cards can also pass the exact question to Nara or the trick screen.
+
+The SNBT and OSN maps are partial summaries based on 2026 references; UMPTN is a separate historical map, not current SNBT or a past-paper archive. No practical, programming or long-answer OSN simulation is provided. All content and keys need educator review. External references require internet, and linking to them does not grant rights to reuse their contents. Three English-reading examples keep the questions and options in English while comparison TTS uses authored Indonesian explanations and spoken answer translations; actual pronunciation must be tested on a device.
+
 ## Account, offline practice and privacy
 
 **Progres → Akun** offers optional Supabase email signup and password login. Guest practice stays separate in the current Android session and is never uploaded automatically. Once initial account sync succeeds, a learner can explicitly import the guest summary once; that summary has no fabricated historical dates. Account attempts are persisted as separate UUID events in app-private preferences and synchronized with the same RLS-protected Supabase table as web. Duplicate retries are ignored, and independent device events are combined rather than overwriting counts. First-correct XP is calculated from the combined example history.
@@ -22,13 +28,21 @@ The event includes user ID, question ID, correct/incorrect, local date and times
 
 The connected project currently uses `localhost` as its auth site URL and has no custom SMTP configured. Email delivery and confirmation redirects must be configured and tested before public signup works reliably; after following an existing confirmation link, return to the app and sign in. No real-account end-to-end signup has been verified in this sandbox.
 
-The catalogue is assessed **on the device** and its synchronized event data, XP and accuracy are self-reported and modifiable. They are not official grades, not `profiles.xp`, and do not use the server-graded `submit_answer` RPC. The separate server-graded question/RPC interface in `SupabaseRest.kt` is not wired to these offline example screens. Do not use example progress for grading or selection. Android currently displays total counts/accuracy but not the web's daily chart or review schedule; web/Android dates come from their respective device clocks. Tutors and the admin dashboard remain prototypes, not connected AI or an admin service.
+The catalogue is assessed **on the device** and its synchronized event data, XP and accuracy are self-reported and modifiable. They are not official grades, not `profiles.xp`, and do not use the server-graded `submit_answer` RPC. The separate server-graded question/RPC interface in `SupabaseRest.kt` is not wired to these offline example screens. Do not use example progress for grading or selection. Android currently displays total counts/accuracy but not the web's daily chart or review schedule; web/Android dates come from their respective device clocks. The Android tutor is a local example, not connected generative AI; the separate web prototype has an optional configured AI backend. The admin dashboard remains a demo.
+
+## Nara tutor
+
+Tap Nara's owl image in the top bar or the home card. Android shows the same original AI-created Nara image as web, a local conversation, active-question context, four changeable explanation formats, recall prompts, links to three external videos, and a local progress summary. The reply logic is deliberately limited: it can explain selected authored questions but cannot solve arbitrary questions. The simple opt-out detector recognizes some explicit preference requests; it is not a diagnosis, fixed learning style, or model training. AI generative responses and multi-agent calls are currently web-only and require separate backend configuration.
+
+Up to 80 messages, format and voice settings are stored in app-private `nara-memory-v1` preferences, separately for guest and each account ID, and are **not** synchronized with web or Supabase. They are not encrypted. Logout switches the displayed scope but does not erase the former account's device cache; use **Hapus percakapan & pilihan** on a shared device. The button does not delete practice progress or any data a separate provider may have retained. If a local write/deletion fails, the UI warns that changes are only in app memory and old data may remain. A new conversation removes messages while keeping preferences. Backup is disabled; clearing app data or uninstalling may remove this memory.
+
+Voice is opt-in and uses the installed Android TTS engine; users can choose an available Indonesian voice, preview it, stop it, and refresh the list after installation. Some voices require network processing by the engine provider. Voice quality, Indonesian availability, math pronunciation and audio focus require physical testing; synthetic speech must not be described as recorded human narration.
 
 ## Two solutions and Indonesian speech
 
 General and quick solutions remain side by side with authored links, conditions and direct Android `TextToSpeech`; no human recording is required. The detailed quadratic example and variants, 36 further examples across six concepts, three OSN materials, and the short quadratic sample contain written derivations and spoken wording. Other entries identify their shorter relationships as summaries. All content and narration still require teacher review.
 
-An enabled Indonesian TTS engine and voice data are required. Missing engines/voices produce a visible fallback while text remains available. Playback is opt-in with pause/resume/stop. Android TTS has no native pause, so resuming repeats the current section. Highlighting follows utterance-start callbacks; with reduced animation use manual steps. Speech stops or pauses on navigation, backgrounding or audio-focus loss. Pronunciation, voice downloads, offline behavior, and any network processing depend on the installed engine. Optional audio files remain separate, and the bundled human-recording manifest is empty.
+An enabled Indonesian TTS engine and voice data are required. Missing engines/voices produce a visible fallback while text remains available. Playback is opt-in with pause/resume/stop. Android TTS has no native pause, so resuming repeats the current section. Highlighting follows utterance-start callbacks; with reduced animation use manual steps. Speech stops or pauses on navigation, backgrounding or audio-focus loss. Pronunciation, voice downloads, offline behavior, and any network processing depend on the installed engine. The extra-recording UI has been removed; the old internal human-recording manifest remains empty.
 
 ## Tests and release limitations
 

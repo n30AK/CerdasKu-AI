@@ -1,44 +1,43 @@
-# CerdasKu AI — Multi-Agent API
+# CerdasKu AI — API Nara dan spesialis
 
-Prototype backend untuk Tutor, Trik Cepat, Generator Quiz, Evaluator, Motivator, dan peringkas Literasi. **Kunci LLM wajib berada di backend, jangan pernah ditaruh di APK, browser, atau repository.**
+API ini **prototipe**, bukan layanan yang siap dipakai siswa sungguhan. Default tanpa konfigurasi menolak permintaan `/api/*`; tidak ada kunci model dalam repositori. Web tetap dapat memakai respons contoh lokal tanpa API. Android saat ini hanya memakai respons lokal.
 
-## Jalankan lokal
+## Jalankan untuk pengembangan lokal
 
 ```bash
-cd ai-agents
+cd cerdasku-ai-mvp/cerdasku-ai/ai-agents   # dari root repository
 python -m venv .venv
-# macOS/Linux: source .venv/bin/activate
-# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate; Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env   # Windows: salin manual
-# isi OPENAI_API_KEY di .env (jangan commit .env)
-uvicorn agents:app --reload --host 0.0.0.0 --port 8000
+cp .env.example .env                        # Windows: salin manual
+# Atur SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, dan OPENAI_API_KEY di .env.
+# Pakai proyek Supabase yang sama dengan demo/supabase-config.js.
+uvicorn agents:app --host 127.0.0.1 --port 8000
 ```
 
-Cek `GET /health`. Swagger lokal tersedia di `/docs`.
+Buka `http://localhost:8000/demo/` (frontend dan API satu origin), masuk akun, buka **Tutor**, lalu setujui sakelar **AI daring**. Pengaturan domain/SMTP Supabase diperlukan untuk pendaftaran dan verifikasi email yang andal. `GET /health` hanya melaporkan apakah variabel konfigurasi ada dan valid secara bentuk, **bukan** bukti koneksi Auth/model berhasil. Tanpa model yang bisa dipakai, web kembali ke jawaban lokal dan memberi label yang benar. Kunci model hanya di backend; jangan pernah menaruhnya di web, APK, URL, log, atau git.
 
-## Endpoint MVP
+Verifikasi server menerima **hosted Supabase HTTPS** dan kunci `sb_publishable_…` saja. JWT dikirim melalui header `Authorization` ke endpoint same-origin; backend memeriksanya melalui endpoint Auth proyek yang dikonfigurasi dan menggunakan ID dari hasil Auth, bukan dari body. Jika Auth tidak dapat dihubungi, permintaan gagal tertutup. `NARA_ALLOWED_ORIGINS` adalah daftar origin browser eksak; ganti dengan origin HTTPS Anda pada deployment (jangan pakai `*`). Tidak ada CORS lintas origin yang diaktifkan; siapkan reverse proxy satu origin bila frontend dilayani terpisah.
 
-- `POST /api/ask` — `mode`: `auto`, `tutor`, `trick`, atau `motivation`.
-- `POST /api/quiz` — minta paket soal pilihan ganda yang dapat ditinjau guru.
-- `POST /api/evaluate` — umpan balik jawaban + jadwal pengulangan.
-- `POST /api/literacy` — ringkasan bacaan yang diberikan pengguna.
+## Perilaku dan batasan agen
 
-Jika API key belum diatur, API mengembalikan jawaban fallback berbasis cuplikan lokal agar UI tetap bisa diuji. Fallback **bukan** model AI.
+- `POST /api/tutor`: router kata kunci memilih maksimal dua spesialis **riset, literasi, progres, atau trik**, lalu Nara merangkai hasil melalui satu panggilan tutor. Jadi satu permintaan bisa melakukan hingga tiga panggilan model. Output mencantumkan agen yang benar-benar menjawab dan judul potongan lokal draf yang disertakan; bukan bukti bahwa jawaban benar.
+- Riset memakai **hanya basis pengetahuan lokal** yang masih draf; tidak ada pencarian internet langsung. Literasi menilai klaim/bukti dari teks yang diberikan, bukan memverifikasi fakta secara otomatis. Progres memakai jumlah percobaan/benar yang dilaporkan klien; ini bukan nilai resmi, diagnosis, ukuran penguasaan, atau prediksi prestasi.
+- Preferensi format dapat dipilih/diubah, dan ungkapan pilihan eksplisit dapat dikenali secara sederhana. Model tidak dilatih ulang dari percakapan. Riwayat yang dikirim maksimal delapan pesan; model tutor saat ini menerima hingga enam pesan sebelumnya. Soal aktif digunakan hanya bila pertanyaan secara eksplisit merujuk soal tersebut.
+- Endpoint lama `/api/ask`, `/api/quiz`, `/api/evaluate`, dan `/api/literacy` juga dilindungi gerbang yang sama. Generator soal adalah draf yang perlu review guru. `model_used: false` berarti fallback, bukan AI generatif.
 
-## Desain agent
+Pengguna secara eksplisit mengaktifkan AI daring setiap sesi. Browser mengirim pertanyaan, riwayat terbatas, preferensi format, soal aktif, dan hitungan latihan ke backend; backend mengirim data yang relevan ke penyedia model. Tidak ada penyimpanan percakapan server dalam kode ini, tetapi penyedia, proxy, atau log infrastruktur dapat memiliki retensi tersendiri. Hapus lokal **tidak** menghapus salinan yang mungkin ada pada penyedia. Jangan kirim data pribadi, kata sandi, atau informasi sensitif; pahami kebijakan penyedia sebelum mengaktifkan. Suara perangkat mungkin juga memakai layanan daring tergantung mesin yang dipilih.
 
-`Orchestrator` memilih spesialis berdasarkan tujuan; setiap spesialis menerima potongan pengetahuan relevan (RAG sederhana berbasis kata kunci) dan konteks minimum. Tahap berikutnya: embedding per materi, `pgvector`, filter per kelas/kurikulum, evaluasi otomatis, dan penyimpanan log yang mematuhi kebijakan privasi.
+## Keamanan dasar dan pekerjaan sebelum rilis
 
-## Sebelum rilis publik (wajib)
+Semua `/api/*` memerlukan sesi Auth; request dibatasi menjadi 32 KiB, enam per menit dan 60 per jam per pengguna, dengan batas IP dan tiga request bersamaan **per proses**. Router membatasi panggilan model dan timeout; prompt tidak ditulis ke log aplikasi. Batas ini hilang saat restart, tidak dibagi antar-worker/instance, dan berada di belakang verifikasi Auth; reverse proxy bisa membuat semua pengguna berbagi satu bucket IP. Jangan percaya `X-Forwarded-For` tanpa proxy tepercaya. Ini **bukan** perlindungan produksi atau jaminan biaya.
 
-Prototype ini sengaja belum mengautentikasi API. Sebelum dipakai siswa sungguhan:
-1. Verifikasi JWT Supabase di setiap endpoint dan ambil `student_id` dari JWT, bukan dari body request.
-2. Batasi request, ukuran teks, biaya/token, dan concurrency; tambah observabilitas tanpa merekam isi chat sensitif.
-3. Terapkan moderasi, pelaporan konten, batas usia, penghapusan data, dan review guru.
-4. Validasi soal & kunci jawaban oleh manusia; hasil generatif tidak otomatis dianggap benar.
-5. Atur CORS hanya ke domain aplikasi dan gunakan HTTPS.
-6. Untuk penggunaan di Indonesia, lakukan review privasi dan kepatuhan hukum sebelum mengumpulkan data anak/siswa.
+Sebelum penggunaan publik: pasang gateway HTTPS dengan batas request/rate/concurrency/budget yang atomik dan terdistribusi, konfigurasi proxy tepercaya, audit dan uji penetrasi, pemantauan tanpa isi chat sensitif, moderasi, keamanan anak, persetujuan yang sesuai usia, kebijakan dan penghapusan data menyeluruh, serta review hukum/privasi. Uji Auth, RLS, pemisahan akun, suara, dan penyedia model end-to-end. Kualitas pengetahuan, tautan, kunci, dan jawaban harus ditinjau guru; AI dapat keliru. Jangan mengekspos server pengembangan atau menganggap konfigurasi ini siap produksi.
 
-### Sumber pengetahuan
-Jangan menyalin “seluruh internet” secara otomatis. Gunakan kurikulum resmi, materi berlisensi terbuka, atau konten yang dibuat tim; simpan sumber, tanggal, lisensi, jenjang, dan reviewer pada setiap potongan. Lihat `../knowledge-base/knowledge-base.md`.
+## Tes
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tes memakai server Auth dan provider model simulasi, termasuk verifikasi gerbang, batas ukuran/rate, routing, dan perlindungan konteks. Ini bukan pengujian login Supabase atau generasi model langsung. Lihat `../knowledge-base/knowledge-base.md` untuk prinsip kurasi dan metadata sumber.

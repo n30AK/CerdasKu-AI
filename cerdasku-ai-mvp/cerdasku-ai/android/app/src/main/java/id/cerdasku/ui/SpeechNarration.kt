@@ -35,6 +35,7 @@ import java.util.Locale
 
 enum class SpeechAvailability { INITIALIZING, READY, LANGUAGE_UNAVAILABLE, ENGINE_UNAVAILABLE }
 enum class SpeechPlayback { IDLE, LOADING, PLAYING, PAUSED }
+data class SpeechVoiceOption(val name: String, val language: String, val networkRequired: Boolean)
 
 /** A single platform TTS engine shared across comparisons; all state changes are on the main thread. */
 class SpeechNarrationController(context: Context) {
@@ -60,6 +61,8 @@ class SpeechNarrationController(context: Context) {
     private var position = 0
 
     var availability by mutableStateOf(SpeechAvailability.INITIALIZING)
+        private set
+    var voiceOptions by mutableStateOf<List<SpeechVoiceOption>>(emptyList())
         private set
     var playback by mutableStateOf(SpeechPlayback.IDLE)
         private set
@@ -132,7 +135,38 @@ class SpeechNarrationController(context: Context) {
                 tts.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
         }.getOrDefault(false)
         availability = if (supported) SpeechAvailability.READY else SpeechAvailability.LANGUAGE_UNAVAILABLE
+        voiceOptions = if (!supported) emptyList() else runCatching {
+            tts.voices.orEmpty().filter { it.locale.language.equals("id", true) || it.locale.language.equals("in", true) }
+                .sortedWith(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
+                .map { SpeechVoiceOption(it.name, it.locale.toLanguageTag(), it.isNetworkConnectionRequired) }
+                .distinctBy { it.name }
+        }.getOrDefault(emptyList())
         return supported
+    }
+
+    /** Re-query after a user installs a voice without restarting the app. */
+    fun refreshVoiceOptions() { refreshLanguage() }
+
+    /** Nara uses the same audio focus and lifecycle-safe engine as comparisons. */
+    fun playTutor(text: String, voiceName: String) {
+        stop()
+        val safeText = text.trim().take(2000)
+        if (safeText.isEmpty() || !refreshLanguage()) return
+        val tts = engine ?: return
+        if (voiceName.isNotBlank()) {
+            val voice = runCatching { tts.voices.orEmpty().firstOrNull {
+                it.name == voiceName && (it.locale.language.equals("id", true) || it.locale.language.equals("in", true))
+            } }.getOrNull()
+            if (voice == null || runCatching { tts.setVoice(voice) }.getOrDefault(TextToSpeech.ERROR) != TextToSpeech.SUCCESS) {
+                noticeId = "nara-tutor"
+                notice = "Suara yang dipilih belum tersedia. Pilih suara lain atau otomatis."
+                return
+            }
+        }
+        noticeId = null; notice = ""; activeId = "nara-tutor"
+        segments = listOf(SpeechSegment(safeText, 0)); position = 0; stageIndex = -1
+        if (!requestFocus()) { stop("Audio sedang digunakan aplikasi lain."); return }
+        speakCurrent()
     }
 
     private fun requestFocus(): Boolean {

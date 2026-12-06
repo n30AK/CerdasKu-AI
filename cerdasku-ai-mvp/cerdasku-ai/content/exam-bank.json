@@ -1063,6 +1063,1752 @@
       ]
     },
     {
+      "id": "snbt-pu-deduksi",
+      "collection": "ptn",
+      "subject": "Penalaran Umum",
+      "topic": "Deduksi",
+      "prompt": "Jika aplikasi terbuka, ponsel menyala. Ponsel tidak menyala. Dengan kedua pernyataan itu sebagai premis, kesimpulan yang pasti benar adalah …",
+      "options": [
+        "Aplikasi terbuka",
+        "Aplikasi tidak terbuka",
+        "Ponsel rusak",
+        "Aplikasi pernah dibuka kemarin"
+      ],
+      "answer": "B",
+      "general": [
+        "Misalkan P adalah aplikasi terbuka dan Q adalah ponsel menyala. Dari P → Q dan bukan Q, modus tollens menghasilkan bukan P."
+      ],
+      "quick": [
+        "P → Q; bukan Q; maka bukan P."
+      ],
+      "quickCondition": "Kesimpulan mengikuti premis yang diasumsikan benar; tidak menentukan penyebab ponsel mati.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "P → Q; bukan Q; maka bukan P.",
+          "why": "Misalkan P adalah aplikasi terbuka dan Q adalah ponsel menyala. Dari P → Q dan bukan Q, modus tollens menghasilkan bukan P."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pu-pola",
+      "collection": "ptn",
+      "subject": "Penalaran Umum",
+      "topic": "Induksi",
+      "prompt": "Jumlah buku yang ditata tiap hari adalah 4, 7, 10, 13. Jika pola penambahan tetap berlanjut, jumlah hari berikutnya adalah …",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": "B",
+      "general": [
+        "Selisih berturut-turut adalah 3. Jika selisih tetap, setelah 13 terdapat 13 + 3 = 16."
+      ],
+      "quick": [
+        "Tambahkan 3 pada suku terakhir: 16."
+      ],
+      "quickCondition": "Pola dilanjutkan dengan asumsi penambahan tetap seperti dinyatakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tambahkan 3 pada suku terakhir: 16.",
+          "why": "Selisih berturut-turut adalah 3. Jika selisih tetap, setelah 13 terdapat 13 + 3 = 16."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pu-jadwal",
+      "collection": "ptn",
+      "subject": "Penalaran Umum",
+      "topic": "Penalaran kuantitatif",
+      "prompt": "Dua bus berangkat bersama hari ini. Bus A berangkat setiap 6 hari dan bus B setiap 8 hari. Jika jadwal berulang tetap, berapa hari lagi keduanya pertama kali berangkat bersama?",
+      "options": [
+        "14",
+        "24",
+        "36",
+        "48"
+      ],
+      "answer": "B",
+      "general": [
+        "Kejadian bersamaan berikutnya adalah kelipatan persekutuan positif terkecil 6 dan 8. KPK-nya 24 hari."
+      ],
+      "quick": [
+        "KPK(6, 8) = 24 hari."
+      ],
+      "quickCondition": "Hitungan dimulai setelah keberangkatan bersama hari ini dan jadwal berulang tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "KPK(6, 8) = 24 hari.",
+          "why": "Kejadian bersamaan berikutnya adalah kelipatan persekutuan positif terkecil 6 dan 8. KPK-nya 24 hari."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-ppu-konteks",
+      "collection": "ptn",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Makna kata",
+      "prompt": "Dalam kalimat “Laporan itu kredibel karena datanya dapat diperiksa dan metodenya dijelaskan”, makna kredibel yang paling tepat adalah …",
+      "options": [
+        "Dapat dipercaya",
+        "Sangat singkat",
+        "Sulit ditemukan",
+        "Tidak perlu diperiksa"
+      ],
+      "answer": "A",
+      "general": [
+        "Konteks data dan metode yang dapat diperiksa mendukung makna kredibel sebagai dapat dipercaya."
+      ],
+      "quick": [
+        "Hubungkan kredibel dengan alasan dapat diperiksa: dapat dipercaya."
+      ],
+      "quickCondition": "Arti kata dipilih sesuai konteks, bukan hanya kemiripan bunyi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan kredibel dengan alasan dapat diperiksa: dapat dipercaya.",
+          "why": "Konteks data dan metode yang dapat diperiksa mendukung makna kredibel sebagai dapat dipercaya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-ppu-rujukan",
+      "collection": "ptn",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Rujukan kata",
+      "prompt": "“Sekolah menanam pohon di halaman. Langkah itu membuat sebagian halaman lebih teduh.” Frasa “langkah itu” merujuk pada …",
+      "options": [
+        "Halaman yang teduh",
+        "Menanam pohon di halaman",
+        "Menebang pohon",
+        "Membangun ruang kelas"
+      ],
+      "answer": "B",
+      "general": [
+        "Kalimat kedua merujuk tindakan pada kalimat pertama, yaitu sekolah menanam pohon di halaman."
+      ],
+      "quick": [
+        "Cari tindakan pada kalimat sebelumnya: menanam pohon."
+      ],
+      "quickCondition": "Rujukan ditentukan dari hubungan antar kalimat pada teks yang tersedia.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari tindakan pada kalimat sebelumnya: menanam pohon.",
+          "why": "Kalimat kedua merujuk tindakan pada kalimat pertama, yaitu sekolah menanam pohon di halaman."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-ppu-hubungan",
+      "collection": "ptn",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "topic": "Hubungan gagasan",
+      "prompt": "“Uji coba menunjukkan alat menghemat air. Namun, uji coba baru dilakukan di satu lokasi.” Kalimat kedua berfungsi untuk …",
+      "options": [
+        "Membatasi kekuatan kesimpulan dari uji coba",
+        "Membuktikan alat gagal di semua lokasi",
+        "Menyatakan alat belum pernah diuji",
+        "Menunjukkan lokasi tidak berpengaruh"
+      ],
+      "answer": "A",
+      "general": [
+        "Kata namun memperkenalkan keterbatasan: satu lokasi belum cukup untuk memastikan hasil berlaku luas."
+      ],
+      "quick": [
+        "Satu lokasi adalah batas bukti, bukan bukti alat gagal."
+      ],
+      "quickCondition": "Tidak ada informasi hasil di lokasi lain; jangan menganggapnya sudah diketahui.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Satu lokasi adalah batas bukti, bukan bukti alat gagal.",
+          "why": "Kata namun memperkenalkan keterbatasan: satu lokasi belum cukup untuk memastikan hasil berlaku luas."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pbm-ringkas",
+      "collection": "ptn",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Kalimat efektif",
+      "prompt": "Pilih kalimat yang paling ringkas tanpa mengubah makna bahwa semua peserta hadir.",
+      "options": [
+        "Seluruh peserta-peserta semuanya hadir",
+        "Seluruh peserta hadir",
+        "Para seluruh peserta-peserta hadir",
+        "Semua para peserta-peserta hadir"
+      ],
+      "answer": "B",
+      "general": [
+        "Kata seluruh sudah menyatakan semua; pengulangan peserta dan tambahan penanda jamak lain tidak diperlukan."
+      ],
+      "quick": [
+        "Gunakan satu penanda keseluruhan: seluruh peserta hadir."
+      ],
+      "quickCondition": "Kalimat harus tetap mempertahankan makna seluruh peserta hadir.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan satu penanda keseluruhan: seluruh peserta hadir.",
+          "why": "Kata seluruh sudah menyatakan semua; pengulangan peserta dan tambahan penanda jamak lain tidak diperlukan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pbm-urutan",
+      "collection": "ptn",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Penataan paragraf",
+      "prompt": "Susun kalimat ini agar runtut: (1) Setelah matang, kompos siap digunakan. (2) Pertama, bahan organik dicampur. (3) Campuran itu kemudian didiamkan hingga terurai.",
+      "options": [
+        "1–2–3",
+        "2–3–1",
+        "3–1–2",
+        "3–2–1"
+      ],
+      "answer": "B",
+      "general": [
+        "Urutannya ditandai pertama, kemudian, dan setelah matang, yaitu 2–3–1."
+      ],
+      "quick": [
+        "Ikuti penanda urutan: pertama → kemudian → setelah."
+      ],
+      "quickCondition": "Penanda waktu dan rujukan “campuran itu” harus sesuai dengan konteks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ikuti penanda urutan: pertama → kemudian → setelah.",
+          "why": "Urutannya ditandai pertama, kemudian, dan setelah matang, yaitu 2–3–1."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pbm-konjungsi",
+      "collection": "ptn",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "topic": "Hubungan kalimat",
+      "prompt": "“Hujan deras membuat lapangan tergenang. …, pertandingan dipindahkan ke dalam gedung.” Penghubung yang paling sesuai adalah …",
+      "options": [
+        "Sebaliknya",
+        "Oleh karena itu",
+        "Meskipun demikian",
+        "Misalnya"
+      ],
+      "answer": "B",
+      "general": [
+        "Kalimat kedua menyatakan akibat dari genangan, sehingga hubungan sebab-akibat ditandai oleh “Oleh karena itu”."
+      ],
+      "quick": [
+        "Genangan → pertandingan dipindah: gunakan “Oleh karena itu”."
+      ],
+      "quickCondition": "Pilih penghubung berdasarkan hubungan makna kedua kalimat, bukan sekadar posisi kata.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Genangan → pertandingan dipindah: gunakan “Oleh karena itu”.",
+          "why": "Kalimat kedua menyatakan akibat dari genangan, sehingga hubungan sebab-akibat ditandai oleh “Oleh karena itu”."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pk-rata",
+      "collection": "ptn",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Rata-rata",
+      "prompt": "Nilai tiga kuis adalah 70, 80, dan 90. Rata-rata ketiganya adalah …",
+      "options": [
+        "75",
+        "80",
+        "85",
+        "90"
+      ],
+      "answer": "B",
+      "general": [
+        "Jumlah nilai 70 + 80 + 90 = 240; dibagi 3 menghasilkan rata-rata 80."
+      ],
+      "quick": [
+        "Nilai tengah 80 dan dua nilai lain berjarak sama darinya, jadi rata-rata 80."
+      ],
+      "quickCondition": "Cara nilai tengah ini berlaku untuk tiga nilai dengan jarak simetris.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Nilai tengah 80 dan dua nilai lain berjarak sama darinya, jadi rata-rata 80.",
+          "why": "Jumlah nilai 70 + 80 + 90 = 240; dibagi 3 menghasilkan rata-rata 80."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pk-aljabar",
+      "collection": "ptn",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Persamaan linear",
+      "prompt": "Jika 3x + 4 = 19, nilai x adalah …",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": "C",
+      "general": [
+        "Kurangi kedua ruas dengan 4: 3x = 15. Bagi kedua ruas dengan 3 sehingga x = 5."
+      ],
+      "quick": [
+        "Kurangi 19 dengan 4 lalu bagi 3: 5."
+      ],
+      "quickCondition": "Operasi dilakukan pada kedua ruas dan pembagi 3 tidak nol.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kurangi 19 dengan 4 lalu bagi 3: 5.",
+          "why": "Kurangi kedua ruas dengan 4: 3x = 15. Bagi kedua ruas dengan 3 sehingga x = 5."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pk-peluang",
+      "collection": "ptn",
+      "subject": "Pengetahuan Kuantitatif",
+      "topic": "Peluang tanpa pengembalian",
+      "prompt": "Kantong berisi 3 bola biru dan 2 bola merah. Dua bola diambil acak tanpa pengembalian. Peluang keduanya biru adalah …",
+      "options": [
+        "1/5",
+        "3/10",
+        "2/5",
+        "3/5"
+      ],
+      "answer": "B",
+      "general": [
+        "Peluang bola pertama biru 3/5; setelah satu biru diambil, peluang biru kedua 2/4. Hasilnya 3/5 × 2/4 = 3/10."
+      ],
+      "quick": [
+        "Ada C(3,2) = 3 pasangan biru dari C(5,2) = 10 pasangan."
+      ],
+      "quickCondition": "Pengambilan acak tanpa pengembalian; semua pasangan dianggap sama mungkin.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ada C(3,2) = 3 pasangan biru dari C(5,2) = 10 pasangan.",
+          "why": "Peluang bola pertama biru 3/5; setelah satu biru diambil, peluang biru kedua 2/4. Hasilnya 3/5 × 2/4 = 3/10."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-lbi-utama",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Gagasan utama",
+      "prompt": "Bacalah: “Kebun sekolah menampung air hujan dalam tangki. Air itu digunakan menyiram tanaman pada hari kering. Cara ini mengurangi penggunaan air keran.” Gagasan utamanya adalah …",
+      "options": [
+        "Tangki selalu penuh sepanjang tahun",
+        "Pemanfaatan air hujan untuk penyiraman mengurangi pemakaian air keran",
+        "Tanaman tidak membutuhkan air saat kering",
+        "Semua kebun harus memakai air keran"
+      ],
+      "answer": "B",
+      "general": [
+        "Ketiga kalimat menjelaskan penampungan air hujan untuk menyiram dan dampaknya pada penggunaan air keran."
+      ],
+      "quick": [
+        "Pilih gagasan yang merangkum kegiatan dan manfaatnya, bukan klaim yang tidak tertulis."
+      ],
+      "quickCondition": "Ringkasan tidak boleh menambah klaim seperti “selalu” yang tidak didukung teks.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih gagasan yang merangkum kegiatan dan manfaatnya, bukan klaim yang tidak tertulis.",
+          "why": "Ketiga kalimat menjelaskan penampungan air hujan untuk menyiram dan dampaknya pada penggunaan air keran."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-lbi-simpulan",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Inferensi",
+      "prompt": "Bacalah: “Dari 40 siswa yang disurvei, 30 membawa botol minum sendiri. Survei hanya dilakukan di satu kelas.” Simpulan yang didukung adalah …",
+      "options": [
+        "Semua siswa di sekolah membawa botol",
+        "Sebagian besar siswa yang disurvei membawa botol sendiri",
+        "Tidak ada siswa membawa botol",
+        "Semua kelas memiliki hasil yang sama"
+      ],
+      "answer": "B",
+      "general": [
+        "Sebanyak 30 dari 40 lebih dari separuh responden. Karena hanya satu kelas disurvei, hasil tidak memastikan keadaan seluruh sekolah."
+      ],
+      "quick": [
+        "30/40 = 3/4 responden; batasi simpulan pada siswa yang disurvei."
+      ],
+      "quickCondition": "Sampel satu kelas tidak otomatis mewakili seluruh sekolah.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "30/40 = 3/4 responden; batasi simpulan pada siswa yang disurvei.",
+          "why": "Sebanyak 30 dari 40 lebih dari separuh responden. Karena hanya satu kelas disurvei, hasil tidak memastikan keadaan seluruh sekolah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-lbi-bukti",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Indonesia",
+      "topic": "Evaluasi bukti",
+      "prompt": "Seorang siswa berkata, “Rute baru membuat perjalanan lebih cepat.” Data manakah yang paling langsung membantu menilai klaim tersebut?",
+      "options": [
+        "Warna bus pada rute baru",
+        "Waktu perjalanan rute lama dan baru dalam kondisi yang sebanding",
+        "Nama pengemudi rute baru",
+        "Jumlah kursi di kelas"
+      ],
+      "answer": "B",
+      "general": [
+        "Membandingkan waktu kedua rute dengan kondisi sebanding berkaitan langsung dengan klaim kecepatan perjalanan."
+      ],
+      "quick": [
+        "Klaim tentang waktu → bandingkan waktu kedua rute dengan kondisi sebanding."
+      ],
+      "quickCondition": "Perbedaan lalu lintas dan waktu pengukuran tetap perlu diperhitungkan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Klaim tentang waktu → bandingkan waktu kedua rute dengan kondisi sebanding.",
+          "why": "Membandingkan waktu kedua rute dengan kondisi sebanding berkaitan langsung dengan klaim kecepatan perjalanan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-lbe-main",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "Main idea",
+      "prompt": "Read: “The community library extended its opening hours on Saturdays. More visitors came on Saturday afternoons than before the change, although visits on other days were not counted.” What is the main point?",
+      "options": [
+        "Saturday hours were extended and afternoon visitors increased",
+        "The library closed every Saturday",
+        "All visits increased every day",
+        "The library stopped counting visitors"
+      ],
+      "answer": "A",
+      "general": [
+        "Bacaan menyebut jam buka Sabtu diperpanjang dan jumlah pengunjung Sabtu sore meningkat dibandingkan sebelumnya; kunjungan hari lain tidak dihitung."
+      ],
+      "quick": [
+        "Gabungkan perubahan jam Sabtu dan bertambahnya pengunjung sore."
+      ],
+      "quickCondition": "Jangan memperluas pengamatan hari Sabtu menjadi kesimpulan untuk setiap hari.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gabungkan perubahan jam Sabtu dan bertambahnya pengunjung sore.",
+          "why": "Dua fakta itu merangkum isi bacaan; tidak ada data kunjungan hari lain.",
+          "speech": "Gagasan utama mencakup perubahan jam buka perpustakaan pada hari Sabtu dan bertambahnya pengunjung pada Sabtu sore. Bacaan tidak mencatat kunjungan hari lain, jadi jangan menggeneralisasi ke setiap hari."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026",
+      "answerSpeech": "A, jam buka pada hari Sabtu diperpanjang dan pengunjung sore bertambah",
+      "conditionSpeech": "Jangan memperluas pengamatan hari Sabtu menjadi kesimpulan untuk setiap hari."
+    },
+    {
+      "id": "snbt-lbe-reference",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "Reference in context",
+      "prompt": "Read: “The researchers tested a new filter. It removed some particles from the water.” What does “It” refer to?",
+      "options": [
+        "The water",
+        "The new filter",
+        "The researchers",
+        "The particles"
+      ],
+      "answer": "B",
+      "general": [
+        "Kata ganti pada kalimat kedua merujuk pada penyaring baru yang diuji pada kalimat sebelumnya."
+      ],
+      "quick": [
+        "Cari benda yang menghilangkan partikel: penyaring baru."
+      ],
+      "quickCondition": "Tentukan rujukan kata ganti menggunakan tata bahasa dan makna kedua kalimat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan tindakan menghilangkan partikel dengan penyaring baru.",
+          "why": "Penyaring baru sesuai dengan kata ganti tunggal dan makna kalimat.",
+          "speech": "Kata ganti pada kalimat kedua merujuk pada penyaring baru. Penyaring itulah yang diuji dan menghilangkan sebagian partikel dari air. Periksa kecocokan tata bahasa dan maknanya."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026",
+      "answerSpeech": "B, penyaring baru",
+      "conditionSpeech": "Tentukan rujukan kata ganti menggunakan tata bahasa dan makna kedua kalimat."
+    },
+    {
+      "id": "snbt-lbe-inference",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Inggris",
+      "topic": "Inference",
+      "prompt": "Read: “Nina checked the weather forecast, which predicted rain, and took a raincoat before leaving.” Which conclusion is best supported?",
+      "options": [
+        "It definitely rained",
+        "Nina prepared for possible rain",
+        "Nina lost the raincoat",
+        "The forecast predicted snow"
+      ],
+      "answer": "B",
+      "general": [
+        "Nina melihat prakiraan hujan lalu membawa jas hujan. Ini mendukung simpulan bahwa ia bersiap untuk kemungkinan hujan, bukan bahwa hujan pasti terjadi."
+      ],
+      "quick": [
+        "Prakiraan hujan dan jas hujan mendukung persiapan menghadapi kemungkinan hujan."
+      ],
+      "quickCondition": "Prakiraan bukan bukti bahwa hujan benar-benar terjadi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hubungkan prakiraan hujan dengan tindakan membawa jas hujan.",
+          "why": "Tindakan itu mendukung inferensi persiapan, tetapi tidak membuktikan hujan terjadi.",
+          "speech": "Nina melihat prakiraan hujan dan membawa jas hujan. Kita dapat menyimpulkan bahwa ia bersiap menghadapi kemungkinan hujan. Bacaan tidak memastikan bahwa hujan benar-benar turun."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026",
+      "answerSpeech": "B, Nina bersiap untuk kemungkinan hujan",
+      "conditionSpeech": "Prakiraan bukan bukti bahwa hujan benar-benar terjadi."
+    },
+    {
+      "id": "snbt-pm-tangki",
+      "collection": "ptn",
+      "subject": "Penalaran Matematika",
+      "topic": "Model linear",
+      "prompt": "Tangki berkapasitas 200 liter berisi 40 liter. Pompa menambah 20 liter per menit dengan laju tetap tanpa kebocoran. Berapa menit paling sedikit agar isi tangki mencapai 200 liter?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "10"
+      ],
+      "answer": "C",
+      "general": [
+        "Sebelum penuh, model volumenya V = 40 + 20t. Untuk V = 200, diperoleh 20t = 160 dan t = 8 menit."
+      ],
+      "quick": [
+        "Kekurangan 160 liter; pada 20 liter per menit perlu 8 menit."
+      ],
+      "quickCondition": "Laju konstan, tidak ada kebocoran, dan kapasitas tangki minimal 200 liter.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kekurangan 160 liter; pada 20 liter per menit perlu 8 menit.",
+          "why": "Sebelum penuh, model volumenya V = 40 + 20t. Untuk V = 200, diperoleh 20t = 160 dan t = 8 menit."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pm-tarif",
+      "collection": "ptn",
+      "subject": "Penalaran Matematika",
+      "topic": "Membandingkan model",
+      "prompt": "Tarif perjalanan A adalah 10 ribu rupiah ditambah 3 ribu per km; tarif B 16 ribu ditambah 2 ribu per km. Pada jarak berapa tarifnya sama?",
+      "options": [
+        "3 km",
+        "6 km",
+        "8 km",
+        "13 km"
+      ],
+      "answer": "B",
+      "general": [
+        "Dalam ribu rupiah, samakan 10 + 3x = 16 + 2x. Mengurangkan 2x dan 10 dari kedua ruas menghasilkan x = 6 km."
+      ],
+      "quick": [
+        "A memiliki selisih awal 6 ribu lebih rendah, tetapi naik 1 ribu lebih banyak per km; sama pada 6 km."
+      ],
+      "quickCondition": "Model tarif dianggap tetap dan tidak ada biaya tambahan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "A memiliki selisih awal 6 ribu lebih rendah, tetapi naik 1 ribu lebih banyak per km; sama pada 6 km.",
+          "why": "Dalam ribu rupiah, samakan 10 + 3x = 16 + 2x. Mengurangkan 2x dan 10 dari kedua ruas menghasilkan x = 6 km."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "snbt-pm-diskon",
+      "collection": "ptn",
+      "subject": "Penalaran Matematika",
+      "topic": "Persentase kontekstual",
+      "prompt": "Sebuah tas seharga 200 ribu rupiah didiskon 20%, lalu dikenai biaya pengiriman tetap 10 ribu rupiah. Total yang dibayar adalah …",
+      "options": [
+        "150 ribu rupiah",
+        "160 ribu rupiah",
+        "170 ribu rupiah",
+        "190 ribu rupiah"
+      ],
+      "answer": "C",
+      "general": [
+        "Harga setelah diskon = 200 × 0,8 = 160 ribu; tambah pengiriman 10 ribu menjadi 170 ribu rupiah."
+      ],
+      "quick": [
+        "Diskon 40 ribu, lalu tambah 10 ribu: total 170 ribu."
+      ],
+      "quickCondition": "Diskon hanya berlaku pada harga tas, bukan biaya pengiriman.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Diskon 40 ribu, lalu tambah 10 ribu: total 170 ribu.",
+          "why": "Harga setelah diskon = 200 × 0,8 = 160 ribu; tambah pengiriman 10 ribu menjadi 170 ribu rupiah."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "track": "snbt-2026"
+    },
+    {
+      "id": "belajar-osn-geom-sudut",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Geometri lingkaran",
+      "prompt": "Sudut pusat AOB menghadap busur kecil AB sebesar 100°. Titik C terletak pada busur besar AB. Berapa besar sudut keliling ACB yang menghadap busur kecil AB?",
+      "options": [
+        "40°",
+        "50°",
+        "80°",
+        "100°"
+      ],
+      "answer": "B",
+      "general": [
+        "Sudut keliling yang menghadap busur yang sama besarnya setengah sudut pusat: 100°/2 = 50°."
+      ],
+      "quick": [
+        "Sudut keliling = setengah sudut pusat: 50°."
+      ],
+      "quickCondition": "Titik C berada pada busur besar, sehingga kedua sudut menghadap busur kecil AB yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Sudut keliling = setengah sudut pusat: 50°.",
+          "why": "Sudut keliling yang menghadap busur yang sama besarnya setengah sudut pusat: 100°/2 = 50°."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-geom-sebangun",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Kesebangunan",
+      "prompt": "Dua segitiga sebangun memiliki rasio sisi bersesuaian kecil : besar = 2 : 3. Jika luas segitiga kecil 12 cm², luas segitiga besar adalah …",
+      "options": [
+        "18 cm²",
+        "24 cm²",
+        "27 cm²",
+        "30 cm²"
+      ],
+      "answer": "C",
+      "general": [
+        "Rasio luas adalah kuadrat rasio sisi, yaitu 4 : 9. Luas besar = 12 × 9/4 = 27 cm²."
+      ],
+      "quick": [
+        "Faktor luas (3/2)² = 9/4; 12 × 9/4 = 27 cm²."
+      ],
+      "quickCondition": "Segitiga benar-benar sebangun dan rasio sisi dibandingkan dalam urutan yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Faktor luas (3/2)² = 9/4; 12 × 9/4 = 27 cm².",
+          "why": "Rasio luas adalah kuadrat rasio sisi, yaitu 4 : 9. Luas besar = 12 × 9/4 = 27 cm²."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-aljabar-identitas",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Identitas aljabar",
+      "prompt": "Jika x ≠ 0 dan x + 1/x = 3, nilai x² + 1/x² adalah …",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "answer": "B",
+      "general": [
+        "Kuadratkan: (x + 1/x)² = x² + 2 + 1/x² = 9. Jadi x² + 1/x² = 7."
+      ],
+      "quick": [
+        "Kuadratkan 3 lalu kurangi 2: 9 − 2 = 7."
+      ],
+      "quickCondition": "x tidak nol agar 1/x terdefinisi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kuadratkan 3 lalu kurangi 2: 9 − 2 = 7.",
+          "why": "Kuadratkan: (x + 1/x)² = x² + 2 + 1/x² = 9. Jadi x² + 1/x² = 7."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-aljabar-selisih",
+      "collection": "osn",
+      "subject": "Matematika",
+      "topic": "Identitas aljabar",
+      "prompt": "Bilangan real x dan y memenuhi x + y = 7 dan xy = 10. Nilai |x − y| adalah …",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "(x − y)² = (x + y)² − 4xy = 49 − 40 = 9. Nilai mutlak selisihnya 3."
+      ],
+      "quick": [
+        "Akar nonnegatif dari 7² − 4 × 10 adalah 3."
+      ],
+      "quickCondition": "Karena yang ditanya nilai mutlak, ambil akar nonnegatif.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Akar nonnegatif dari 7² − 4 × 10 adalah 3.",
+          "why": "(x − y)² = (x + y)² − 4xy = 49 − 40 = 9. Nilai mutlak selisihnya 3."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-energi-jatuh",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Kekekalan energi",
+      "prompt": "Benda dilepas dari keadaan diam pada ketinggian 5 m. Abaikan hambatan udara dan gunakan g = 10 m/s². Kelajuan tepat sebelum mencapai tanah adalah …",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s"
+      ],
+      "answer": "B",
+      "general": [
+        "Kekekalan energi memberi mgh = ½mv². Dengan h = 5 dan g = 10, v² = 100 sehingga v = 10 m/s."
+      ],
+      "quick": [
+        "Gunakan v = √(2gh) = √100 = 10 m/s."
+      ],
+      "quickCondition": "Benda mulai diam; hambatan udara diabaikan dan g dianggap tetap.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan v = √(2gh) = √100 = 10 m/s.",
+          "why": "Kekekalan energi memberi mgh = ½mv². Dengan h = 5 dan g = 10, v² = 100 sehingga v = 10 m/s."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-energi-pegas",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Kekekalan energi",
+      "prompt": "Pegas ideal dengan k = 200 N/m ditekan 0,10 m. Jika seluruh energi pegas menjadi energi kinetik balok 0,5 kg pada bidang licin, kelajuan balok adalah …",
+      "options": [
+        "1 m/s",
+        "2 m/s",
+        "4 m/s",
+        "5 m/s"
+      ],
+      "answer": "B",
+      "general": [
+        "Energi pegas ½kx² = ½ × 200 × 0,10² = 1 J. Dari ½mv² = 1 diperoleh v² = 4 dan v = 2 m/s."
+      ],
+      "quick": [
+        "Samakan kx² = mv²: v = 0,10√(200/0,5) = 2 m/s."
+      ],
+      "quickCondition": "Tidak ada kehilangan energi dan energi pegas seluruhnya menjadi energi kinetik balok.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Samakan kx² = mv²: v = 0,10√(200/0,5) = 2 m/s.",
+          "why": "Energi pegas ½kx² = ½ × 200 × 0,10² = 1 J. Dari ½mv² = 1 diperoleh v² = 4 dan v = 2 m/s."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-graf-jarak",
+      "collection": "osn",
+      "subject": "Informatika",
+      "topic": "Penelusuran graf",
+      "prompt": "Graf tak berarah memiliki sisi A–B, A–C, B–D, C–D, D–E. Berapa jumlah sisi minimum pada lintasan A ke E?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B",
+      "general": [
+        "E hanya terhubung ke D; jarak minimum A ke D adalah 2 sisi melalui B atau C. Maka ke E memerlukan 3 sisi."
+      ],
+      "quick": [
+        "BFS memberi lapisan A, lalu B/C, lalu D, lalu E: 3 sisi."
+      ],
+      "quickCondition": "Untuk graf tak berbobot, BFS menemukan jumlah sisi minimum, bukan bobot total pada graf berbobot.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "BFS memberi lapisan A, lalu B/C, lalu D, lalu E: 3 sisi.",
+          "why": "E hanya terhubung ke D; jarak minimum A ke D adalah 2 sisi melalui B atau C. Maka ke E memerlukan 3 sisi."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-kepler",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "topic": "Hukum Kepler",
+      "prompt": "Dua planet bermassa sangat kecil mengorbit bintang yang sama. Sumbu semimayor planet kedua 9 kali planet pertama. Berapa rasio periode orbit kedua terhadap pertama?",
+      "options": [
+        "3 : 1",
+        "9 : 1",
+        "18 : 1",
+        "27 : 1"
+      ],
+      "answer": "D",
+      "general": [
+        "Hukum Kepler III memberi (T₂/T₁)² = (a₂/a₁)³ = 9³. Jadi T₂/T₁ = √729 = 27."
+      ],
+      "quick": [
+        "Untuk bintang yang sama, T ∝ a^(3/2); 9^(3/2) = 27."
+      ],
+      "quickCondition": "Massa planet diabaikan terhadap massa bintang dan kedua orbit mengelilingi bintang yang sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Untuk bintang yang sama, T ∝ a^(3/2); 9^(3/2) = 27.",
+          "why": "Hukum Kepler III memberi (T₂/T₁)² = (a₂/a₁)³ = 9³. Jadi T₂/T₁ = √729 = 27."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-pasar-ekuilibrium",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Keseimbangan pasar",
+      "prompt": "Permintaan Qd = 20 − 2P dan penawaran Qs = 2 + P. Pada harga dan kuantitas nonnegatif, harga keseimbangan P adalah …",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": "B",
+      "general": [
+        "Pada keseimbangan Qd = Qs: 20 − 2P = 2 + P, jadi 18 = 3P dan P = 6. Kuantitasnya 8."
+      ],
+      "quick": [
+        "Samakan permintaan dan penawaran: 18 = 3P, maka P = 6."
+      ],
+      "quickCondition": "Model linear berlaku pada daerah yang disebutkan dan tidak ada intervensi atau pergeseran kurva.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Samakan permintaan dan penawaran: 18 = 3P, maka P = 6.",
+          "why": "Pada keseimbangan Qd = Qs: 20 − 2P = 2 + P, jadi 18 = 3P dan P = 6. Kuantitasnya 8."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-pasar-geser",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "topic": "Pergeseran permintaan",
+      "prompt": "Pada pasar persaingan dengan penawaran tetap menaik, pendapatan konsumen meningkat dan barang tersebut normal. Jika faktor lain tetap, permintaan bergeser ke kanan. Arah perubahan harga dan kuantitas keseimbangan adalah …",
+      "options": [
+        "Harga naik, kuantitas naik",
+        "Harga turun, kuantitas naik",
+        "Harga naik, kuantitas turun",
+        "Harga dan kuantitas pasti tetap"
+      ],
+      "answer": "A",
+      "general": [
+        "Dengan kurva penawaran menaik tetap, pergeseran permintaan ke kanan menghasilkan perpotongan baru dengan harga dan kuantitas lebih tinggi."
+      ],
+      "quick": [
+        "Permintaan naik pada penawaran menaik yang tetap → harga dan kuantitas naik."
+      ],
+      "quickCondition": "Berlaku dengan kurva penawaran menaik dan faktor lain tetap; bukan gerak sepanjang kurva permintaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Permintaan naik pada penawaran menaik yang tetap → harga dan kuantitas naik.",
+          "why": "Dengan kurva penawaran menaik tetap, pergeseran permintaan ke kanan menghasilkan perpotongan baru dengan harga dan kuantitas lebih tinggi."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-geo-overlay",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Analisis spasial",
+      "prompt": "Sebuah peta digital memiliki lapisan lahan datar dan lapisan zona aman banjir. Operasi apa yang diperlukan untuk memperoleh wilayah yang memenuhi kedua syarat sekaligus?",
+      "options": [
+        "Irisan kedua lapisan",
+        "Gabungan semua area dari kedua lapisan",
+        "Menghapus kedua lapisan",
+        "Mengurutkan nama kecamatan"
+      ],
+      "answer": "A",
+      "general": [
+        "Wilayah yang memenuhi kedua syarat adalah bagian yang berada pada kedua himpunan, yaitu irisannya."
+      ],
+      "quick": [
+        "Kata “kedua syarat” menunjukkan irisan, bukan gabungan."
+      ],
+      "quickCondition": "Ketepatan hasil tetap bergantung pada kualitas, tahun, dan sistem koordinat data.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kata “kedua syarat” menunjukkan irisan, bukan gabungan.",
+          "why": "Wilayah yang memenuhi kedua syarat adalah bagian yang berada pada kedua himpunan, yaitu irisannya."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-geo-populasi",
+      "collection": "osn",
+      "subject": "Geografi",
+      "topic": "Kependudukan",
+      "prompt": "Wilayah memiliki 8.000 penduduk dan luas 20 km². Berapa kepadatan penduduk rata-ratanya?",
+      "options": [
+        "40 jiwa/km²",
+        "200 jiwa/km²",
+        "400 jiwa/km²",
+        "800 jiwa/km²"
+      ],
+      "answer": "C",
+      "general": [
+        "Kepadatan rata-rata = jumlah penduduk/luas = 8.000/20 = 400 jiwa per km²."
+      ],
+      "quick": [
+        "Bagi 8.000 dengan 20: 400 jiwa/km²."
+      ],
+      "quickCondition": "Angka ini rata-rata wilayah dan tidak menunjukkan sebaran penduduk di setiap tempat.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Bagi 8.000 dengan 20: 400 jiwa/km².",
+          "why": "Kepadatan rata-rata = jumlah penduduk/luas = 8.000/20 = 400 jiwa per km²."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-bumi-subduksi",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Tektonik lempeng",
+      "prompt": "Pada batas konvergen, satu lempeng samudra menunjam ke bawah lempeng lain. Proses tersebut disebut …",
+      "options": [
+        "Pemekaran dasar samudra",
+        "Subduksi",
+        "Pelapukan",
+        "Sedimentasi"
+      ],
+      "answer": "B",
+      "general": [
+        "Penunjaman satu lempeng di bawah lempeng lain pada batas konvergen disebut subduksi."
+      ],
+      "quick": [
+        "Konvergen dengan penunjaman → subduksi."
+      ],
+      "quickCondition": "Tidak semua batas konvergen identik; tumbukan dua benua mempunyai karakter berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Konvergen dengan penunjaman → subduksi.",
+          "why": "Penunjaman satu lempeng di bawah lempeng lain pada batas konvergen disebut subduksi."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-bumi-siklus",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "topic": "Siklus batuan",
+      "prompt": "Batuan beku mengalami pelapukan, materialnya diangkut dan diendapkan, lalu mengalami pemadatan dan sementasi. Batuan hasil akhirnya adalah …",
+      "options": [
+        "Batuan sedimen",
+        "Batuan beku baru tanpa pendinginan",
+        "Magma",
+        "Air tanah"
+      ],
+      "answer": "A",
+      "general": [
+        "Pelapukan, pengangkutan, pengendapan, pemadatan, dan sementasi dapat membentuk batuan sedimen."
+      ],
+      "quick": [
+        "Endapan yang terpadatkan dan tersementasi menjadi batuan sedimen."
+      ],
+      "quickCondition": "Proses tersebut adalah salah satu jalur siklus batuan; jenis batuan lain dapat berubah lewat jalur berbeda.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Endapan yang terpadatkan dan tersementasi menjadi batuan sedimen.",
+          "why": "Pelapukan, pengangkutan, pengendapan, pemadatan, dan sementasi dapat membentuk batuan sedimen."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-ekologi-energi",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Aliran energi ekosistem",
+      "prompt": "Pada suatu rantai makanan ideal yang diasumsikan hanya 10% energi berpindah ke tingkat trofik berikutnya, produsen menyimpan 20.000 kJ. Energi yang tersedia bagi konsumen sekunder adalah …",
+      "options": [
+        "200 kJ",
+        "2.000 kJ",
+        "10.000 kJ",
+        "20.000 kJ"
+      ],
+      "answer": "A",
+      "general": [
+        "Konsumen primer menerima 10% × 20.000 = 2.000 kJ; konsumen sekunder menerima 10% × 2.000 = 200 kJ."
+      ],
+      "quick": [
+        "Dua kali perpindahan 10%: 20.000 × 0,1² = 200 kJ."
+      ],
+      "quickCondition": "Efisiensi 10% adalah asumsi soal, bukan nilai pasti semua ekosistem.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Dua kali perpindahan 10%: 20.000 × 0,1² = 200 kJ.",
+          "why": "Konsumen primer menerima 10% × 20.000 = 2.000 kJ; konsumen sekunder menerima 10% × 2.000 = 200 kJ."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-ekologi-percobaan",
+      "collection": "osn",
+      "subject": "Biologi",
+      "topic": "Eksperimen biologi",
+      "prompt": "Untuk menguji pengaruh intensitas cahaya terhadap laju fotosintesis tanaman sejenis, rancangan mana paling membantu mengisolasi pengaruh cahaya?",
+      "options": [
+        "Ubah cahaya, suhu, dan jenis tanaman sekaligus",
+        "Ubah intensitas cahaya, pertahankan faktor lain sejauh mungkin, dan gunakan ulangan",
+        "Ukur satu tanaman tanpa membandingkan intensitas",
+        "Ubah hanya warna pot dan tidak ukur fotosintesis"
+      ],
+      "answer": "B",
+      "general": [
+        "Memvariasikan cahaya dengan faktor lain terkendali dan pengulangan membantu membedakan pengaruh cahaya dari faktor lain."
+      ],
+      "quick": [
+        "Ubah satu variabel utama, kendalikan yang lain, dan ulangi pengukuran."
+      ],
+      "quickCondition": "Kontrol tidak menjamin semua faktor sempurna; laporkan keterbatasan eksperimen.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ubah satu variabel utama, kendalikan yang lain, dan ulangi pengukuran.",
+          "why": "Memvariasikan cahaya dengan faktor lain terkendali dan pengulangan membantu membedakan pengaruh cahaya dari faktor lain."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-gerak-perpindahan",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Gerak dipercepat beraturan",
+      "prompt": "Benda bergerak lurus dengan kecepatan awal 2 m/s dan percepatan tetap 3 m/s² searah gerak. Berapa perpindahan selama 4 s?",
+      "options": [
+        "20 m",
+        "24 m",
+        "32 m",
+        "40 m"
+      ],
+      "answer": "C",
+      "general": [
+        "Gunakan Δx = v₀t + ½at² = 2 × 4 + ½ × 3 × 4² = 32 m."
+      ],
+      "quick": [
+        "8 m dari kecepatan awal ditambah 24 m akibat percepatan menjadi 32 m."
+      ],
+      "quickCondition": "Percepatan tetap dan searah gerak selama interval.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "8 m dari kecepatan awal ditambah 24 m akibat percepatan menjadi 32 m.",
+          "why": "Gunakan Δx = v₀t + ½at² = 2 × 4 + ½ × 3 × 4² = 32 m."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "belajar-osn-gerak-interval",
+      "collection": "osn",
+      "subject": "Fisika",
+      "topic": "Gerak dipercepat beraturan",
+      "prompt": "Benda bergerak lurus dengan v₀ = 3 m/s dan percepatan tetap 2 m/s² searah gerak. Berapa jarak yang ditempuh antara t = 1 s dan t = 2 s?",
+      "options": [
+        "4 m",
+        "5 m",
+        "6 m",
+        "8 m"
+      ],
+      "answer": "C",
+      "general": [
+        "Posisi relatif x(t) = 3t + t². Maka x(2) − x(1) = (6 + 4) − (3 + 1) = 6 m."
+      ],
+      "quick": [
+        "Kecepatan rata-rata pada interval itu (5 + 7)/2 = 6 m/s; jaraknya 6 m."
+      ],
+      "quickCondition": "Percepatan tetap dan benda tidak berbalik selama interval.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "comparison": [
+        {
+          "general": [
+            0
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kecepatan rata-rata pada interval itu (5 + 7)/2 = 6 m/s; jaraknya 6 m.",
+          "why": "Posisi relatif x(t) = 3t + t². Maka x(2) − x(1) = (6 + 4) − (3 + 1) = 6 m."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
       "id": "latihan-sma-x-x-linear-1",
       "collection": "sma",
       "grade": "X",
@@ -24535,7 +26281,43 @@
         }
       ],
       "conditionSpeech": "Periode bergantung pada basis dan modulus. Buktikan dulu sebelum mereduksi pangkat.",
-      "comparisonDepth": "detailed"
+      "comparisonDepth": "detailed",
+      "lesson": {
+        "goals": [
+          "Menjelaskan kongruensi dan mencari sisa berpangkat dengan pola yang dibuktikan."
+        ],
+        "sections": [
+          {
+            "title": "Apa itu kongruensi?",
+            "paragraphs": [
+              "Dua bilangan kongruen modulo m bila selisihnya habis dibagi m. Kongruensi mengelompokkan bilangan menurut sisa pembagian oleh m.",
+              "Penjumlahan dan perkalian dapat dilakukan pada wakil sisanya; pembagian memerlukan syarat tambahan dan tidak selalu aman."
+            ]
+          },
+          {
+            "title": "Mencari periode",
+            "paragraphs": [
+              "Untuk pangkat besar, hitung beberapa pangkat sampai menemukan pola yang dapat dibuktikan, kemudian bagi eksponen menjadi kelompok periode dan sisa.",
+              "Jelaskan mengapa kelompok periode boleh diganti; jangan hanya menebak dari beberapa angka."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Tentukan sisa 3⁵ saat dibagi 5.",
+          "explanation": "Karena 3² = 9 ≡ −1 (mod 5), maka 3⁴ ≡ 1 dan 3⁵ ≡ 3. Sisanya 3."
+        },
+        "pitfalls": [
+          "Jangan membagi kedua ruas kongruensi tanpa memeriksa syarat invers atau faktor persekutuan.",
+          "Periode bergantung pada basis dan modulus."
+        ]
+      },
+      "practiceIds": [
+        "latihan-osn-osn-modular-cycle-1",
+        "kurasi-osn-modulo"
+      ],
+      "references": [
+        "osn-2026"
+      ]
     },
     {
       "id": "osn-materi-hitung",
@@ -24573,6 +26355,42 @@
           "how": "Strategi menerapkan inklusi-eksklusi pada blok yang panjangnya KPK 6 dan 10.",
           "why": "Pola kelipatan keduanya berulang tiap 30 bilangan, dan irisan dalam setiap blok harus dihitung sekali."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Membedakan aturan perkalian, susunan berurutan, dan penghitungan irisan."
+        ],
+        "sections": [
+          {
+            "title": "Membagi masalah menjadi pilihan",
+            "paragraphs": [
+              "Aturan perkalian berlaku saat pilihan dilakukan berurutan: kalikan banyak pilihan pada tiap tahap, dengan memperhitungkan batas dari pilihan sebelumnya.",
+              "Jika urutan tidak penting, satu kelompok dapat terhitung beberapa kali sebagai susunan berbeda; perbaiki perhitungan itu."
+            ]
+          },
+          {
+            "title": "Menghindari hitung ganda",
+            "paragraphs": [
+              "Untuk dua kelompok, jumlah yang memenuhi A atau B adalah |A| + |B| − |A ∩ B|. Irisan dikurangi karena sudah dihitung dua kali.",
+              "Untuk lintasan dengan langkah kanan dan atas, hitung posisi langkah salah satu jenis; panjang lintasan dan banyak tiap langkah harus tetap."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dari 12 peserta, 7 suka sains, 5 suka seni, dan 2 suka keduanya. Berapa yang suka setidaknya satu?",
+          "explanation": "Jumlahnya 7 + 5 − 2 = 10 peserta. Dua yang suka keduanya tidak boleh dihitung dua kali."
+        },
+        "pitfalls": [
+          "Bedakan “dan” (irisan) dari “atau” (gabungan).",
+          "Periksa apakah objek dibedakan dan apakah urutan penting."
+        ]
+      },
+      "practiceIds": [
+        "osn-digit",
+        "latihan-osn-osn-grid-paths-1"
+      ],
+      "references": [
+        "osn-2026"
       ]
     },
     {
@@ -24583,7 +26401,7 @@
       "summary": "Hubungkan posisi, kecepatan awal, percepatan, dan interval waktu.",
       "theory": [
         "Dengan percepatan konstan, s(t) = s₀ + v₀t + ½at².",
-        "Jarak selama suatu interval diperoleh dari selisih posisi jika arah gerak tidak berbalik.",
+        "Jarak selama suatu interval adalah besar selisih posisi jika arah gerak tidak berbalik.",
         "Tulis satuan dan periksa kondisi awal sebelum menyederhanakan rumus."
       ],
       "quick": [
@@ -24627,7 +26445,43 @@
         }
       ],
       "conditionSpeech": "Pola ini mensyaratkan keadaan awal diam, percepatan positif dan konstan, serta selang waktu yang sama.",
-      "comparisonDepth": "detailed"
+      "comparisonDepth": "detailed",
+      "lesson": {
+        "goals": [
+          "Membedakan posisi, perpindahan, jarak, dan menerapkan model gerak dipercepat."
+        ],
+        "sections": [
+          {
+            "title": "Besaran dan model",
+            "paragraphs": [
+              "Posisi menyatakan letak terhadap titik acuan; perpindahan adalah perubahan posisi bertanda. Jarak merupakan panjang lintasan dan tidak selalu sama dengan besar perpindahan.",
+              "Dalam satu dimensi dengan percepatan tetap, v = v₀ + at dan x = x₀ + v₀t + ½at². Pilih arah positif sebelum memasukkan tanda."
+            ]
+          },
+          {
+            "title": "Membaca interval",
+            "paragraphs": [
+              "Perpindahan selama t₁ hingga t₂ adalah x(t₂) − x(t₁). Jika arah berbalik di antaranya, jarak harus dijumlahkan pada setiap bagian lintasan.",
+              "Untuk percepatan tetap, kecepatan rata-rata dalam selang juga sama dengan rata-rata kecepatan awal dan akhir selang."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Benda dari diam dipercepat 2 m/s² selama 4 s. Berapa perpindahannya?",
+          "explanation": "x − x₀ = ½ × 2 × 4² = 16 m; arah positif sama dengan arah percepatan."
+        },
+        "pitfalls": [
+          "Model rumus ini tidak otomatis berlaku jika percepatan berubah.",
+          "Jarak interval bukan posisi pada akhir interval."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-gerak-perpindahan",
+        "belajar-osn-gerak-interval"
+      ],
+      "references": [
+        "osn-2026"
+      ]
     },
     {
       "id": "osn-materi-pereaksi",
@@ -24667,6 +26521,43 @@
           "how": "Strategi membaca hasil satu paket reaksi setelah reaktan pembatas dan persamaan setara diperiksa.",
           "why": "Satu paket koefisien memakai dan menghasilkan jumlah mol sesuai koefisien reaksi; reaktan lain harus cukup."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Menentukan pereaksi pembatas dan menghitung produk teoretis."
+        ],
+        "sections": [
+          {
+            "title": "Mol dan persamaan setara",
+            "paragraphs": [
+              "Koefisien persamaan setara menunjukkan rasio mol reaktan dan produk, bukan rasio massa secara langsung. Ubah massa ke mol memakai n = massa/massa molar bila diperlukan.",
+              "Pereaksi pembatas habis lebih dahulu sesuai perbandingan reaksi; pereaksi lain tersisa."
+            ]
+          },
+          {
+            "title": "Membandingkan paket reaksi",
+            "paragraphs": [
+              "Bagi jumlah mol awal setiap reaktan dengan koefisiennya. Nilai terkecil adalah banyaknya paket reaksi maksimum; kalikan dengan koefisien produk.",
+              "Prediksi ini hasil teoretis bila reaksi sempurna tanpa reaksi samping; hasil eksperimen bisa berbeda."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pada N₂ + 3H₂ → 2NH₃ tersedia 1 mol N₂ dan 6 mol H₂. Berapa mol NH₃ maksimum?",
+          "explanation": "N₂ membatasi: 1/1 lebih kecil dari 6/3. Satu paket menghasilkan 2 mol NH₃."
+        },
+        "pitfalls": [
+          "Pastikan persamaan setara sebelum membandingkan mol.",
+          "Koefisien tidak langsung menunjukkan massa; hitung massa molar."
+        ]
+      },
+      "practiceIds": [
+        "osn-pereaksi",
+        "latihan-osn-osn-limiting-2"
+      ],
+      "references": [
+        "osn-2026",
+        "chem-open"
       ]
     },
     {
@@ -24720,7 +26611,44 @@
         }
       ],
       "conditionSpeech": "Perkalian peluang ini mensyaratkan asortasi bebas, dominansi penuh dan peluang gamet normal. Pautan gen dapat mengubah hasil.",
-      "comparisonDepth": "detailed"
+      "comparisonDepth": "detailed",
+      "lesson": {
+        "goals": [
+          "Menggunakan peluang genotipe dan fenotipe untuk persilangan bebas."
+        ],
+        "sections": [
+          {
+            "title": "Alel dan gamet",
+            "paragraphs": [
+              "Individu heterozigot Aa menghasilkan gamet A dan a dengan peluang sama pada meiosis normal. Gabungan gamet dari kedua induk membentuk genotipe keturunan.",
+              "Dominansi menjelaskan hubungan alel dan fenotipe pada sifat tertentu; dominan tidak berarti lebih sering atau lebih baik."
+            ]
+          },
+          {
+            "title": "Menggabungkan dua gen",
+            "paragraphs": [
+              "Untuk dua gen yang berasortasi bebas, peluang gabungan dapat diperoleh dengan mengalikan peluang tiap sifat. Nilai harapan jumlah = peluang × jumlah keturunan.",
+              "Nilai harapan adalah rata-rata jangka panjang, bukan jumlah yang pasti muncul dalam satu keluarga."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pada Aa × Aa, berapa peluang keturunan heterozigot?",
+          "explanation": "Gamet A dan a dari tiap induk memberi AA, Aa, aA, aa dengan peluang sama. Dua dari empat heterozigot, yaitu 1/2."
+        },
+        "pitfalls": [
+          "Jangan mengalikan peluang sifat jika informasi menunjukkan pautan gen yang mengubah independensi.",
+          "Bedakan genotipe, fenotipe, dan nilai harapan."
+        ]
+      },
+      "practiceIds": [
+        "latihan-osn-osn-genetic-expectation-1",
+        "latihan-osn-osn-genetic-expectation-2"
+      ],
+      "references": [
+        "osn-2026",
+        "bio-open"
+      ]
     },
     {
       "id": "osn-materi-biner",
@@ -24759,6 +26687,44 @@
           "how": "Strategi menghitung batas logaritmik dengan membandingkan 65 terhadap pangkat dua.",
           "why": "Karena 2⁶ < 65 ≤ 2⁷, ⌈log₂(64 + 1)⌉ = 7 pemeriksaan untuk kasus terburuk."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Menjelaskan prasyarat dan langkah pencarian biner pada data terurut."
+        ],
+        "sections": [
+          {
+            "title": "Mengapa data harus terurut?",
+            "paragraphs": [
+              "Pencarian biner membandingkan target dengan elemen tengah. Pada urutan menaik, jika target lebih kecil, bagian kanan dapat dibuang; jika lebih besar, bagian kiri dapat dibuang.",
+              "Tanpa urutan yang diketahui, kita tidak dapat memastikan bagian mana yang aman dibuang."
+            ]
+          },
+          {
+            "title": "Interval dan batas kerja",
+            "paragraphs": [
+              "Tetapkan batas kiri dan kanan, periksa nilai tengah, lalu perbarui batas hingga ditemukan atau interval kosong. Setiap iterasi mengurangi interval; untuk n elemen, batas terburuk standar adalah ⌈log₂(n + 1)⌉ pemeriksaan.",
+              "Perhatikan apakah soal menghitung pemeriksaan elemen atau perbandingan operator; keduanya dapat didefinisikan berbeda."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Cari 9 dalam daftar [1, 3, 5, 7, 9, 11, 13].",
+          "explanation": "Periksa 7 di tengah, buang bagian kiri termasuk 7, lalu periksa 11 dan 9. Target ditemukan dalam tiga pemeriksaan."
+        },
+        "pitfalls": [
+          "Jangan gunakan pencarian biner biasa pada daftar yang belum diurutkan.",
+          "Perbarui batas sehingga elemen tengah yang sudah diperiksa tidak diperiksa terus-menerus."
+        ]
+      },
+      "practiceIds": [
+        "latihan-osn-osn-binary-comparisons-1",
+        "latihan-osn-osn-binary-comparisons-2"
+      ],
+      "references": [
+        "osn-2026",
+        "toki-silabus",
+        "toki-arsip"
       ]
     },
     {
@@ -24797,6 +26763,42 @@
           "how": "Strategi memakai rasio jarak tanpa menghitung luminositas dan 4π berulang.",
           "why": "Pada luminositas sama, F berbanding 1/d²; jarak dua kali membuat fluks 1/2² dari semula."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Menghubungkan luminositas, jarak, dan fluks teramati dengan asumsi yang jelas."
+        ],
+        "sections": [
+          {
+            "title": "Luminositas dan fluks",
+            "paragraphs": [
+              "Luminositas L adalah daya total yang dipancarkan sumber. Fluks F adalah daya yang diterima per satuan luas; keduanya bukan besaran yang sama.",
+              "Untuk sumber isotropik tanpa penyerapan, energi menyebar pada permukaan bola seluas 4πd² sehingga F = L/(4πd²)."
+            ]
+          },
+          {
+            "title": "Membandingkan sumber",
+            "paragraphs": [
+              "Untuk dua sumber, F₂/F₁ = (L₂/L₁)(d₁/d₂)². Tentukan lebih dahulu apakah luminositas kedua sumber sama.",
+              "Penyerapan antarbintang, arah pancaran, dan definisi pita pengamatan dapat memengaruhi pengukuran nyata."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika luminositas tetap dan jarak menjadi lima kali, berapa fluks relatifnya?",
+          "explanation": "F baru/F lama = (1/5)² = 1/25, dengan asumsi pancaran isotropik tanpa penyerapan."
+        },
+        "pitfalls": [
+          "Fluks berbanding terbalik dengan kuadrat jarak, bukan hanya jarak.",
+          "Jangan gunakan rasio jarak saja bila luminositas berbeda."
+        ]
+      },
+      "practiceIds": [
+        "latihan-osn-osn-flux-distance-2",
+        "latihan-osn-osn-flux-distance-3"
+      ],
+      "references": [
+        "osn-2026"
       ]
     },
     {
@@ -24835,6 +26837,50 @@
           "how": "Strategi menyederhanakan pembagian dua perubahan relatif dalam rumus titik tengah.",
           "why": "Faktor 1/2 pada rata-rata harga dan kuantitas saling menghapus dalam rasio kedua perubahan relatif."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Menghitung elastisitas permintaan dan menafsirkan nilainya."
+        ],
+        "sections": [
+          {
+            "title": "Apa yang diukur?",
+            "paragraphs": [
+              "Elastisitas harga permintaan mengukur respons relatif kuantitas yang diminta terhadap perubahan relatif harga. Untuk kurva permintaan biasa, arahnya negatif; besar elastisitas sering dinyatakan sebagai nilai mutlak.",
+              "Nilai mutlak lebih besar dari satu disebut elastis; kurang dari satu disebut inelastis. Nilai satu adalah elastisitas satuan."
+            ]
+          },
+          {
+            "title": "Metode titik tengah",
+            "paragraphs": [
+              "Metode titik tengah memakai rata-rata harga dan rata-rata kuantitas sebagai pembagi perubahan, sehingga basis persentasenya sama saat arah perbandingan dibalik.",
+              "Rumus besarnya |(ΔQ/Q rata-rata)/(ΔP/P rata-rata)|. Pastikan rata-rata dan perubahan harga tidak nol."
+            ]
+          },
+          {
+            "title": "Titik tengah dan perkiraan lokal",
+            "paragraphs": [
+              "Metode titik tengah membandingkan dua keadaan menggunakan rata-rata sebagai dasar persentase. Elastisitas titik mengukur kepekaan pada satu titik kurva; nilainya tidak selalu sama dengan elastisitas titik tengah di antara dua keadaan.",
+              "Jika kurva permintaan Q(P) terdiferensialkan dan Q tidak nol, besar elastisitas titik adalah |(dQ/dP) × (P/Q)| pada titik tersebut. Untuk kurva yang halus dan perubahan harga kecil, rasio persentase dengan dasar nilai awal yang konsisten dapat memperkirakan elastisitas titik."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Harga naik dari 10 ke 20, kuantitas turun dari 60 ke 40. Berapa besar elastisitas titik tengah?",
+          "explanation": "Perubahan relatif kuantitas = −20/50 = −0,4; perubahan relatif harga = 10/15 = 2/3. Nilai mutlak rasionya 0,6."
+        },
+        "pitfalls": [
+          "Jangan mencampur persentase titik tengah dengan persentase berbasis nilai awal.",
+          "Elastisitas titik dan titik tengah tidak selalu sama."
+        ]
+      },
+      "practiceIds": [
+        "osn-ekonomi",
+        "kurasi-osn-elastisitas"
+      ],
+      "references": [
+        "osn-2026",
+        "belajar-elastisitas"
       ]
     },
     {
@@ -24873,6 +26919,42 @@
           "how": "Strategi mengubah skala menjadi kilometer per sentimeter sebelum mengalikan jarak.",
           "why": "Pada 1 : 250.000, 1 cm di peta mewakili 250.000 cm di lapangan, yaitu 2,5 km."
         }
+      ],
+      "lesson": {
+        "goals": [
+          "Membaca skala dan mengubah jarak pada peta ke jarak lapangan."
+        ],
+        "sections": [
+          {
+            "title": "Makna skala",
+            "paragraphs": [
+              "Skala 1 : n menyatakan satu satuan jarak peta mewakili n satuan yang sama di lapangan. Skala numerik berlaku untuk ukuran peta sebagaimana diterbitkan.",
+              "Pada perbandingan skala, penyebut lebih kecil berarti skala lebih besar dan biasanya detail lebih besar pada cakupan lebih sempit."
+            ]
+          },
+          {
+            "title": "Konversi dan keterbatasan",
+            "paragraphs": [
+              "Kalikan panjang pada peta dengan penyebut skala dalam satuan yang sama, lalu ubah 100.000 cm menjadi 1 km.",
+              "Jarak garis lurus pada peta belum tentu sama dengan jarak rute jalan yang berkelok."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jarak peta 3 cm pada skala 1 : 100.000. Berapa jarak lurus sebenarnya?",
+          "explanation": "3 × 100.000 cm = 300.000 cm = 3 km."
+        },
+        "pitfalls": [
+          "Samakan satuan sebelum menghitung.",
+          "Skala numerik berubah jika gambar peta diperbesar atau diperkecil."
+        ]
+      },
+      "practiceIds": [
+        "osn-geografi",
+        "latihan-osn-osn-map-distance-1"
+      ],
+      "references": [
+        "osn-2026"
       ]
     },
     {
@@ -24910,6 +26992,1873 @@
           ],
           "how": "Strategi menyusun ulang persamaan selisih waktu dengan laju P dan S yang diberikan.",
           "why": "1/3,5 − 1/6 = 5/42, sehingga Δt = 5d/42 dan d = 42Δt/5 = 8,4Δt."
+        }
+      ],
+      "lesson": {
+        "goals": [
+          "Memperkirakan jarak sumber gempa dari selisih tiba gelombang P dan S dalam model sederhana."
+        ],
+        "sections": [
+          {
+            "title": "Gelombang P dan S",
+            "paragraphs": [
+              "Gelombang P umumnya lebih cepat daripada gelombang S dalam medium yang sama, sehingga tiba lebih dahulu pada stasiun. Gelombang S tidak merambat melalui fluida.",
+              "Dalam model satu lintasan dan kecepatan konstan, waktu tempuh t = d/v."
+            ]
+          },
+          {
+            "title": "Selisih waktu",
+            "paragraphs": [
+              "Jika P dan S dilepaskan bersamaan dan menempuh jarak sama, Δt = tS − tP = d(1/vS − 1/vP). Persamaan ini memberi jarak, bukan arah sumber.",
+              "Kecepatan gelombang nyata berubah menurut lapisan Bumi; lokasi episenter umumnya memerlukan informasi beberapa stasiun."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Untuk vP = 8 km/s, vS = 4 km/s dan selisih tiba 10 s, berapa jarak modelnya?",
+          "explanation": "10 = d(1/4 − 1/8) = d/8, jadi d = 80 km."
+        },
+        "pitfalls": [
+          "Satu stasiun dan selisih waktu saja tidak menentukan arah episenter.",
+          "Jangan menganggap kecepatan gelombang nyata selalu tetap pada seluruh lintasan."
+        ]
+      },
+      "practiceIds": [
+        "osn-kebumian",
+        "latihan-osn-osn-seismic-1"
+      ],
+      "references": [
+        "osn-2026"
+      ]
+    },
+    {
+      "id": "osn-materi-geometri",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Geometri: lingkaran dan kesebangunan",
+      "summary": "Pelajari sudut pada lingkaran dan hubungan panjang dengan luas.",
+      "theory": [
+        "Sudut keliling pada busur yang sama setengah sudut pusat.",
+        "Pada bangun sebangun, rasio luas adalah kuadrat rasio sisi."
+      ],
+      "quick": [
+        "Identifikasi busur atau pasangan sisi bersesuaian sebelum menghitung."
+      ],
+      "quickCondition": "Kesebangunan harus dibuktikan atau diberikan dan busur yang dibandingkan sama.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menerapkan sudut pusat, sudut keliling, dan skala luas pada bangun sebangun."
+        ],
+        "sections": [
+          {
+            "title": "Sudut pada lingkaran",
+            "paragraphs": [
+              "Sudut pusat dibentuk oleh dua jari-jari. Sudut keliling berpuncak di lingkaran dan dibentuk oleh dua tali busur.",
+              "Untuk busur yang sama, sudut keliling berukuran setengah sudut pusat yang menghadap busur tersebut."
+            ]
+          },
+          {
+            "title": "Kesebangunan",
+            "paragraphs": [
+              "Bangun sebangun memiliki sudut bersesuaian sama dan rasio sisi bersesuaian tetap. Jika panjang dikali k, luas dikali k².",
+              "Tentukan korespondensi titik dan pastikan perbandingan kecil terhadap besar tidak terbalik."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Dua bangun sebangun memiliki rasio panjang 1 : 2. Jika luas kecil 3 cm², berapa luas besar?",
+          "explanation": "Rasio luas 1² : 2² = 1 : 4; luas besar 3 × 4 = 12 cm²."
+        },
+        "pitfalls": [
+          "Sisi dikali k, tetapi luas dikali k².",
+          "Pastikan sudut yang dibandingkan menghadap busur yang sama."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-geom-sudut",
+        "belajar-osn-geom-sebangun"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tentukan busur yang sama atau sisi bersesuaian lebih dulu.",
+          "why": "Sudut keliling adalah setengah sudut pusat untuk busur yang sama; pada bangun sebangun, luas berubah menurut kuadrat faktor panjang.",
+          "speech": "Identifikasi busur yang sama untuk membandingkan sudut pusat dan sudut keliling. Untuk bangun sebangun, cocokkan sisi yang bersesuaian, lalu kuadratkan faktor panjang untuk memperoleh faktor luas."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-aljabar",
+      "collection": "osn",
+      "subject": "Matematika",
+      "title": "Aljabar: identitas dan hubungan akar",
+      "summary": "Gunakan pengembangan bentuk kuadrat untuk menghubungkan jumlah, hasil kali, dan selisih.",
+      "theory": [
+        "(a + b)² = a² + 2ab + b².",
+        "(a − b)² = (a + b)² − 4ab."
+      ],
+      "quick": [
+        "Tulis identitas, lalu masukkan jumlah dan hasil kali."
+      ],
+      "quickCondition": "Untuk pecahan 1/x, x harus tidak nol.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Mengembangkan identitas kuadrat dan menyatakan besaran baru dari informasi yang diketahui."
+        ],
+        "sections": [
+          {
+            "title": "Identitas penting",
+            "paragraphs": [
+              "Untuk bilangan real a dan b, (a + b)² = a² + 2ab + b² dan (a − b)² = a² − 2ab + b². Identitas ini mengikuti sifat distributif.",
+              "Maka a² + b² = (a + b)² − 2ab dan (a − b)² = (a + b)² − 4ab."
+            ]
+          },
+          {
+            "title": "Menerapkan informasi",
+            "paragraphs": [
+              "Baca apakah yang diminta selisih bertanda, nilai mutlak selisih, atau kuadratnya; dari kuadrat saja tanda selisih belum diketahui.",
+              "Untuk bentuk 1/x pastikan x tidak nol. Substitusikan data setelah bentuk identitas tepat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika a + b = 5 dan ab = 4, berapa a² + b²?",
+          "explanation": "a² + b² = 5² − 2 × 4 = 17."
+        },
+        "pitfalls": [
+          "Jangan lupa suku silang 2ab saat menguadratkan jumlah.",
+          "Akar dari selisih kuadrat memberi nilai mutlak, bukan langsung tanda selisih."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-aljabar-identitas",
+        "belajar-osn-aljabar-selisih"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Pilih identitas yang melibatkan jumlah dan hasil kali, lalu substitusikan.",
+          "why": "Pengembangan kuadrat memberi (a − b)² = (a + b)² − 4ab; hasil kali dan jumlah cukup untuk menentukan kuadrat selisih.",
+          "speech": "Kembangkan kuadrat jumlah dan kuadrat selisih. Selisih kedua hasil itu adalah empat kali hasil kali a dan b. Karena itu, kuadrat selisih dapat dihitung dari kuadrat jumlah dikurangi empat kali hasil kali."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-energi",
+      "collection": "osn",
+      "subject": "Fisika",
+      "title": "Usaha dan kekekalan energi",
+      "summary": "Susun neraca energi dan jelaskan kapan energi mekanik tetap.",
+      "theory": [
+        "K = ½mv²; U gravitasi = mgh; U pegas = ½kx².",
+        "Energi mekanik tetap jika kerja gaya nonkonservatif nol."
+      ],
+      "quick": [
+        "Samakan energi awal dan akhir setelah memeriksa gaya yang bekerja."
+      ],
+      "quickCondition": "Medan gravitasi dianggap seragam dan tidak ada kehilangan energi pada soal ideal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Memakai energi kinetik, potensial gravitasi, dan pegas dalam model tanpa rugi."
+        ],
+        "sections": [
+          {
+            "title": "Bentuk energi",
+            "paragraphs": [
+              "Energi kinetik translasi K = ½mv². Dekat permukaan Bumi dengan g konstan, energi potensial gravitasi relatif adalah U = mgh. Pegas ideal memiliki U = ½kx².",
+              "Nilai energi potensial bergantung pada titik nol yang dipilih, tetapi perubahan energinya relevan untuk kerja."
+            ]
+          },
+          {
+            "title": "Menyusun neraca",
+            "paragraphs": [
+              "Jika hanya gaya konservatif bekerja, K awal + U awal = K akhir + U akhir. Dengan gesekan atau gaya nonkonservatif lain, sertakan kerja atau perubahan energi lain.",
+              "Tentukan keadaan awal dan akhir serta ubah seluruh satuan menjadi SI sebelum menyelesaikan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Benda 2 kg berada 3 m di atas acuan; gunakan g = 10 m/s². Berapa energi potensialnya?",
+          "explanation": "U = mgh = 2 × 10 × 3 = 60 J relatif terhadap acuan yang dipilih."
+        },
+        "pitfalls": [
+          "Kekekalan energi total tidak berarti energi mekanik selalu tetap.",
+          "Kelajuan menggunakan akar nonnegatif setelah v² diperoleh."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-energi-jatuh",
+        "belajar-osn-energi-pegas"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Setarakan energi mekanik awal dan akhir setelah memeriksa gaya.",
+          "why": "Jika tidak ada kerja nonkonservatif, penurunan energi potensial sama dengan kenaikan energi kinetik; bentuk setiap energi mengikuti kondisi sistem.",
+          "speech": "Periksa terlebih dahulu apakah ada kerja gaya nonkonservatif. Jika tidak ada, energi mekanik awal sama dengan energi mekanik akhir. Gunakan bentuk energi gerak, gravitasi atau pegas yang sesuai dengan sistem."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-buffer",
+      "collection": "osn",
+      "subject": "Kimia",
+      "title": "Larutan penyangga asam lemah",
+      "summary": "Pahami kesetimbangan dan gunakan perbandingan asam–basa konjugasi.",
+      "theory": [
+        "pH = pKa + log₁₀([A⁻]/[HA]) dalam pendekatan penyangga yang sesuai.",
+        "Kapasitas penyangga terbatas."
+      ],
+      "quick": [
+        "Bandingkan konsentrasi basa konjugasi dengan asam pada volume yang sama."
+      ],
+      "quickCondition": "Model ideal tidak berlaku tanpa memeriksa komposisi dan perubahan setelah reaksi.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menafsirkan komponen dan menghitung pH penyangga ideal."
+        ],
+        "sections": [
+          {
+            "title": "Komponen penyangga",
+            "paragraphs": [
+              "Penyangga asam biasanya terdiri dari asam lemah HA dan basa konjugasinya A⁻ dalam jumlah bermakna. Pasangan ini dapat merespons penambahan kecil asam atau basa.",
+              "Penyangga tidak mempertahankan pH secara mutlak: kapasitasnya terbatas dan berubah jika penambahan terlalu besar."
+            ]
+          },
+          {
+            "title": "Menghitung pH",
+            "paragraphs": [
+              "Dari Ka = [H⁺][A⁻]/[HA], hubungan Henderson–Hasselbalch dapat ditulis pH = pKa + log₁₀([A⁻]/[HA]).",
+              "Dalam pendekatan yang sesuai, kedua konsentrasi setelah pencampuran harus dihitung pada volume yang sama; koreksi diperlukan jika asumsi ideal tidak terpenuhi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Penyangga ideal memiliki pKa 5 dan [A⁻] sama dengan [HA]. Berapa pH?",
+          "explanation": "Rasio 1 dan log₁₀(1) = 0, sehingga pH = 5."
+        },
+        "pitfalls": [
+          "Jangan membalik rasio basa konjugasi terhadap asam.",
+          "Penambahan asam/basa mengubah jumlah komponen sebelum pH dihitung ulang."
+        ]
+      },
+      "practiceIds": [
+        "latihan-osn-osn-buffer-1",
+        "latihan-osn-osn-buffer-2"
+      ],
+      "references": [
+        "osn-2026",
+        "chem-open"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung perbandingan basa konjugasi terhadap asam setelah reaksi.",
+          "why": "Pada volume yang sama, perbandingan konsentrasi sama dengan perbandingan jumlah mol; logaritma rasio ditambahkan ke pKa dalam pendekatan penyangga.",
+          "speech": "Setelah memperhitungkan reaksi, bandingkan jumlah basa konjugasi dengan jumlah asam. Pada volume yang sama, rasio mol sama dengan rasio konsentrasi. Tambahkan logaritma rasio itu pada p K a sesuai pendekatan penyangga."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-ekologi",
+      "collection": "osn",
+      "subject": "Biologi",
+      "title": "Ekologi: aliran energi dan eksperimen",
+      "summary": "Hubungkan tingkat trofik dan keterampilan merancang perbandingan.",
+      "theory": [
+        "Energi yang diteruskan bergantung pada efisiensi transfer yang diasumsikan.",
+        "Perbandingan yang baik mengendalikan faktor lain dan menggunakan ulangan."
+      ],
+      "quick": [
+        "Kalikan energi awal dengan efisiensi tiap tahap; identifikasi variabel pada eksperimen."
+      ],
+      "quickCondition": "Efisiensi dan desain percobaan mengikuti asumsi pada soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menghitung perpindahan energi berdasarkan asumsi dan mengenali kontrol percobaan."
+        ],
+        "sections": [
+          {
+            "title": "Aliran energi",
+            "paragraphs": [
+              "Produsen menyimpan sebagian energi dalam biomassa; konsumen memperoleh sebagian energi dengan memakan organisme lain. Sebagian energi berpindah ke lingkungan melalui proses kehidupan.",
+              "Efisiensi perpindahan berbeda-beda. Jika suatu soal memberikan 10%, gunakan angka itu hanya sebagai asumsi model soal."
+            ]
+          },
+          {
+            "title": "Membandingkan perlakuan",
+            "paragraphs": [
+              "Eksperimen yang baik membandingkan kelompok dengan perlakuan berbeda, mengendalikan faktor lain, dan memiliki ulangan. Variabel terikat adalah hasil yang diukur.",
+              "Kesimpulan dibatasi oleh rancangan, ukuran sampel, dan kondisi yang benar-benar diuji."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika produsen menyimpan 1.000 kJ dan transfer ke konsumen primer diasumsikan 30%, berapa energi yang diterima?",
+          "explanation": "Konsumen primer menerima 0,30 × 1.000 = 300 kJ dalam model tersebut."
+        },
+        "pitfalls": [
+          "Jangan menganggap efisiensi 10% sebagai hukum pasti seluruh ekosistem.",
+          "Korelasi atau satu hasil pengamatan tidak otomatis membuktikan sebab."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-ekologi-energi",
+        "belajar-osn-ekologi-percobaan"
+      ],
+      "references": [
+        "osn-2026",
+        "bio-open"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Kalikan energi dengan efisiensi pada tiap perpindahan dan kendalikan variabel eksperimen.",
+          "why": "Setiap tingkat hanya menerima fraksi energi sebelumnya; faktor lain yang dikendalikan dan ulangan membantu mengisolasi pengaruh perlakuan.",
+          "speech": "Untuk energi, kalikan jumlah pada tingkat sebelumnya dengan efisiensi yang diberikan pada setiap perpindahan. Untuk eksperimen, ubah perlakuan yang diuji, kendalikan faktor lain dan lakukan ulangan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-graf",
+      "collection": "osn",
+      "subject": "Informatika",
+      "title": "Graf: pohon dan pencarian lintasan",
+      "summary": "Kenali simpul, sisi, pohon, dan lintasan terpendek pada graf tak berbobot.",
+      "theory": [
+        "Pohon terhubung tanpa siklus dan memiliki n − 1 sisi.",
+        "BFS mencari jarak jumlah sisi minimum pada graf tak berbobot."
+      ],
+      "quick": [
+        "Gambar lapisan BFS atau cek sifat pohon sebelum memakai rumus."
+      ],
+      "quickCondition": "Graf pohon tidak berarah; BFS jarak sisi diasumsikan tanpa bobot.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Membedakan graf pohon dan menggunakan BFS untuk jumlah sisi minimum."
+        ],
+        "sections": [
+          {
+            "title": "Bahasa graf",
+            "paragraphs": [
+              "Graf terdiri dari simpul dan sisi. Graf tak berarah memiliki sisi tanpa arah; graf terhubung memiliki lintasan antara setiap pasangan simpul.",
+              "Pohon adalah graf tak berarah yang terhubung dan tidak memiliki siklus; pohon dengan n simpul mempunyai n − 1 sisi."
+            ]
+          },
+          {
+            "title": "BFS untuk jarak",
+            "paragraphs": [
+              "Breadth-first search (BFS) menjelajahi simpul per lapisan jarak memakai antrean. Pada graf tak berbobot, lapisan pertama kali ditemukan menyatakan jumlah sisi minimum dari awal.",
+              "Pada graf berbobot sembarang, jumlah sisi minimum belum tentu bobot minimum; gunakan algoritma yang sesuai dengan bobot."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Pohon memiliki 6 simpul. Berapa banyak sisinya?",
+          "explanation": "Sifat pohon memberi 6 − 1 = 5 sisi."
+        },
+        "pitfalls": [
+          "Graf dengan n − 1 sisi saja belum tentu pohon tanpa informasi keterhubungan.",
+          "BFS biasa tidak menyelesaikan lintasan bobot minimum pada semua graf berbobot."
+        ]
+      },
+      "practiceIds": [
+        "kurasi-osn-tree",
+        "belajar-osn-graf-jarak"
+      ],
+      "references": [
+        "osn-2026",
+        "toki-silabus",
+        "toki-arsip"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan sifat pohon atau susun simpul menurut lapisan BFS.",
+          "why": "Pohon dengan n simpul mempunyai n − 1 sisi; pada graf tak berbobot, lapisan BFS menunjukkan jumlah sisi minimum dari simpul awal.",
+          "speech": "Pada pohon yang terhubung tanpa siklus, jumlah sisi satu kurang dari jumlah simpul. Pada graf tak berbobot, pencarian melebar menjelajahi simpul berdasarkan lapisan jarak minimum."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-kepler",
+      "collection": "osn",
+      "subject": "Astronomi",
+      "title": "Orbit dan hukum Kepler ketiga",
+      "summary": "Bandingkan periode dan sumbu semimayor untuk dua orbit.",
+      "theory": [
+        "Untuk bintang yang sama dan massa planet diabaikan, T² ∝ a³.",
+        "Periode adalah akar positif dari rasio kuadrat periode."
+      ],
+      "quick": [
+        "Hitung (a₂/a₁)^(3/2) setelah memeriksa pusat orbit."
+      ],
+      "quickCondition": "Gunakan sumbu semimayor dan pusat yang sama; massa planet diabaikan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menafsirkan rasio periode orbit dari hukum Kepler ketiga."
+        ],
+        "sections": [
+          {
+            "title": "Orbit dan periode",
+            "paragraphs": [
+              "Sumbu semimayor a adalah setengah sumbu terpanjang elips orbit. Periode T adalah waktu satu putaran.",
+              "Untuk dua planet bermassa jauh lebih kecil daripada bintang pusat yang sama, T² berbanding dengan a³."
+            ]
+          },
+          {
+            "title": "Memakai rasio",
+            "paragraphs": [
+              "Tulis (T₂/T₁)² = (a₂/a₁)³, lalu ambil akar positif karena periode bernilai positif.",
+              "Gunakan sumbu semimayor, bukan jarak sesaat benda dari bintang. Untuk pusat atau massa sistem berbeda, konstanta perbandingan perlu diperhatikan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika a₂/a₁ = 4/9, berapa T₂/T₁?",
+          "explanation": "(4/9)^(3/2) = (2/3)³ = 8/27."
+        },
+        "pitfalls": [
+          "Periode berbanding dengan a^(3/2), bukan a³.",
+          "Syarat bintang pusat yang sama dan massa planet kecil harus diperhatikan."
+        ]
+      },
+      "practiceIds": [
+        "kurasi-osn-kepler",
+        "belajar-osn-kepler"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Ambil akar positif rasio pangkat tiga sumbu semimayor.",
+          "why": "Dari (T₂/T₁)² = (a₂/a₁)³ dan periode positif, diperoleh T₂/T₁ = (a₂/a₁)^(3/2).",
+          "speech": "Rasio kuadrat periode sama dengan rasio sumbu semimayor pangkat tiga. Karena periode positif, ambil akar positif sehingga rasio periode sama dengan rasio sumbu semimayor pangkat tiga per dua."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-pasar",
+      "collection": "osn",
+      "subject": "Ekonomi",
+      "title": "Pasar: permintaan dan penawaran",
+      "summary": "Cari titik keseimbangan dan bedakan pergeseran dengan gerak pada kurva.",
+      "theory": [
+        "Keseimbangan model terjadi saat Qd = Qs.",
+        "Faktor selain harga dapat menggeser kurva permintaan."
+      ],
+      "quick": [
+        "Samakan kedua fungsi atau gambar perpotongan kurva sebelum dan sesudah perubahan."
+      ],
+      "quickCondition": "Penawaran tetap dan menaik; faktor lain tetap sesuai soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menentukan titik keseimbangan dan mengidentifikasi dampak pergeseran permintaan."
+        ],
+        "sections": [
+          {
+            "title": "Keseimbangan",
+            "paragraphs": [
+              "Kurva permintaan menghubungkan harga dengan jumlah yang diminta, sedangkan kurva penawaran menghubungkan harga dengan jumlah yang ditawarkan, dengan faktor lain tetap.",
+              "Keseimbangan model terjadi saat Qd = Qs. Masukkan harga yang diperoleh kembali ke salah satu persamaan untuk memeriksa kuantitas."
+            ]
+          },
+          {
+            "title": "Pergeseran kurva",
+            "paragraphs": [
+              "Perubahan harga barang itu sendiri menimbulkan gerak sepanjang kurva. Perubahan faktor lain seperti pendapatan untuk barang normal dapat menggeser permintaan.",
+              "Dengan penawaran menaik yang tetap, permintaan bergeser ke kanan menghasilkan harga dan kuantitas keseimbangan baru lebih tinggi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika Qd = 12 − P dan Qs = 2 + P, tentukan harga keseimbangan.",
+          "explanation": "12 − P = 2 + P memberi 2P = 10 sehingga P = 5, dengan kuantitas 7."
+        },
+        "pitfalls": [
+          "Jangan menyebut kenaikan harga sebagai penyebab pergeseran kurva permintaan yang sama.",
+          "Arah akibat bergantung pada asumsi kurva lain dan jenis barang."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-pasar-ekuilibrium",
+        "belajar-osn-pasar-geser"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Samakan fungsi atau bandingkan titik potong kurva.",
+          "why": "Kesetimbangan adalah titik Qd = Qs; pergeseran permintaan mengubah titik potong dengan penawaran tetap.",
+          "speech": "Samakan jumlah yang diminta dan ditawarkan untuk mencari titik keseimbangan. Jika permintaan bergeser dan penawaran tetap, bandingkan titik potong lama dan baru."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-spasial",
+      "collection": "osn",
+      "subject": "Geografi",
+      "title": "Informasi geospasial dan kependudukan",
+      "summary": "Gabungkan lapisan peta dan baca kepadatan secara hati-hati.",
+      "theory": [
+        "Irisan memenuhi semua syarat yang dibandingkan.",
+        "Kepadatan rata-rata = populasi/luas wilayah."
+      ],
+      "quick": [
+        "Tentukan kata “dan” atau “atau”; untuk kepadatan, bagi populasi dengan luas dan cek satuan."
+      ],
+      "quickCondition": "Analisis peta bergantung pada kualitas dan kesesuaian data masukan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Mengidentifikasi irisan lapisan dan menghitung kepadatan wilayah."
+        ],
+        "sections": [
+          {
+            "title": "Lapisan geospasial",
+            "paragraphs": [
+              "Sistem informasi geografis dapat menyimpan berbagai lapisan seperti kemiringan dan risiko banjir. Irisan dua lapisan memberikan wilayah yang memenuhi kedua kondisi; gabungan memberikan wilayah yang memenuhi setidaknya salah satu.",
+              "Hasil analisis memerlukan sistem koordinat yang sesuai, resolusi memadai, serta pemeriksaan kualitas dan tahun data."
+            ]
+          },
+          {
+            "title": "Kepadatan penduduk",
+            "paragraphs": [
+              "Kepadatan rata-rata = jumlah penduduk dibagi luas wilayah. Nilai rata-rata menyembunyikan perbedaan sebaran di dalam wilayah.",
+              "Bandingkan wilayah menggunakan satuan dan definisi luas yang konsisten, serta perhatikan tahun data."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Wilayah 30 km² berpenduduk 3.000 orang. Berapa kepadatan rata-ratanya?",
+          "explanation": "3.000/30 = 100 jiwa/km²."
+        },
+        "pitfalls": [
+          "Irisan dan gabungan menjawab pertanyaan yang berbeda.",
+          "Kepadatan rata-rata tidak berarti penduduk tersebar merata."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-geo-overlay",
+        "belajar-osn-geo-populasi"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan irisan untuk “dan”, gabungan untuk “atau”, atau bagi populasi dengan luas.",
+          "why": "Irisan mensyaratkan keanggotaan di kedua lapisan; kepadatan membandingkan jumlah penduduk dengan luas yang memakai satuan konsisten.",
+          "speech": "Kata dan berarti wilayah harus memenuhi kedua syarat, sehingga gunakan irisan. Untuk kepadatan rata-rata, bagi jumlah penduduk dengan luas dan sertakan satuan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "osn-materi-tektonik",
+      "collection": "osn",
+      "subject": "Kebumian",
+      "title": "Tektonik dan siklus batuan",
+      "summary": "Kenali batas lempeng dan perubahan batuan sebagai bagian sistem Bumi.",
+      "theory": [
+        "Subduksi adalah penunjaman lempeng pada batas konvergen.",
+        "Pemadatan dan sementasi endapan dapat membentuk batuan sedimen."
+      ],
+      "quick": [
+        "Identifikasi arah gerak lempeng atau proses perubahan material."
+      ],
+      "quickCondition": "Model umum ini tidak menggantikan pengamatan kondisi lokal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Membedakan proses konvergen dan menjelaskan salah satu jalur siklus batuan."
+        ],
+        "sections": [
+          {
+            "title": "Gerak lempeng",
+            "paragraphs": [
+              "Pada batas konvergen lempeng bergerak saling mendekat; subduksi terjadi ketika satu lempeng menunjam di bawah lempeng lain. Batas divergen berkaitan dengan lempeng saling menjauh, sedangkan transform berkaitan dengan pergeseran mendatar.",
+              "Tipe batas membantu memahami pola gempa dan vulkanisme, tetapi bahaya lokal perlu dinilai dengan data setempat."
+            ]
+          },
+          {
+            "title": "Perubahan batuan",
+            "paragraphs": [
+              "Batuan dapat melapuk, diangkut, dan diendapkan. Endapan yang mengalami pemadatan dan sementasi dapat menjadi batuan sedimen.",
+              "Batuan juga dapat mengalami perubahan akibat panas dan tekanan atau melebur lalu membeku; jalurnya tidak harus satu urutan melingkar yang tetap."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Apa nama batas tempat dua lempeng saling menjauh?",
+          "explanation": "Batas divergen: kedua lempeng bergerak saling menjauh."
+        },
+        "pitfalls": [
+          "Batas konvergen tidak selalu menghasilkan pola yang sama pada setiap jenis lempeng.",
+          "Siklus batuan memiliki banyak jalur, bukan satu urutan wajib."
+        ]
+      },
+      "practiceIds": [
+        "belajar-osn-bumi-subduksi",
+        "belajar-osn-bumi-siklus"
+      ],
+      "references": [
+        "osn-2026"
+      ],
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cocokkan arah lempeng atau proses pembentukan endapan dengan konsepnya.",
+          "why": "Penunjaman pada batas konvergen disebut subduksi; endapan yang dipadatkan dan disementasi dapat membentuk batuan sedimen.",
+          "speech": "Pada batas konvergen dengan lempeng yang menunjam, prosesnya disebut subduksi. Endapan yang mengalami pemadatan dan sementasi dapat menjadi batuan sedimen."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-pu",
+      "collection": "ptn",
+      "subject": "Penalaran Umum",
+      "title": "Penalaran umum: premis, pola, dan kuantitas",
+      "summary": "Bedakan kesimpulan pasti dari dugaan pola, lalu latih hubungan kuantitatif.",
+      "theory": [
+        "P → Q dan bukan Q menghasilkan bukan P.",
+        "Pola induktif memerlukan asumsi tentang kelanjutannya."
+      ],
+      "quick": [
+        "Nyatakan premis dan uji apakah pilihan selalu mengikuti premis."
+      ],
+      "quickCondition": "Kesimpulan logis berlaku di bawah premis dan asumsi yang dinyatakan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Memeriksa deduksi, pola induktif, dan hubungan bilangan."
+        ],
+        "sections": [
+          {
+            "title": "Deduksi dan premis",
+            "paragraphs": [
+              "Deduksi menurunkan kesimpulan yang harus benar jika premis benar. Dari P → Q dan bukan Q, simpulkan bukan P; tetapi dari Q saja tidak dapat disimpulkan P.",
+              "Dalam tes, ikuti premis soal meskipun belum diketahui apakah premis berlaku di dunia nyata."
+            ]
+          },
+          {
+            "title": "Induksi dan kuantitas",
+            "paragraphs": [
+              "Induksi mencari pola dari contoh dan menghasilkan dugaan yang masuk akal; lebih dari satu pola dapat cocok jika aturan tidak dibatasi.",
+              "Pada masalah kuantitatif, tulis hubungan antarangka, satuan, dan asumsi sebelum memilih operasi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika hujan, halaman basah. Halaman tidak basah. Apa simpulan dari premis?",
+          "explanation": "Dengan modus tollens, hujan tidak terjadi menurut premis tersebut."
+        },
+        "pitfalls": [
+          "Jangan membalik implikasi: Q tidak membuktikan P.",
+          "Pola terbatas tidak selalu menentukan satu aturan tanpa asumsi."
+        ]
+      },
+      "practiceIds": [
+        "snbt-pu-deduksi",
+        "snbt-pu-pola",
+        "snbt-pu-jadwal"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tulis hubungan antar-premis lalu uji apakah pilihan selalu mengikutinya.",
+          "why": "Jika P mengakibatkan Q dan Q salah, P tidak dapat benar; pola induktif memerlukan asumsi kelanjutan.",
+          "speech": "Jika P mengakibatkan Q, dan Q tidak benar, maka P juga tidak benar. Untuk pola induktif, jelaskan asumsi bahwa pola berlanjut sebelum menyimpulkan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-ppu",
+      "collection": "ptn",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "title": "Memahami makna dan hubungan gagasan",
+      "summary": "Gunakan konteks kalimat untuk menafsirkan kosakata, rujukan, dan hubungan gagasan.",
+      "theory": [
+        "Makna kata dan rujukan ditentukan dengan konteks.",
+        "Hubungan gagasan dapat berupa alasan, akibat, atau pertentangan."
+      ],
+      "quick": [
+        "Baca kalimat di sekitar kata dan cari pilihan yang tidak menambah informasi."
+      ],
+      "quickCondition": "Makna bisa berbeda dalam konteks lain.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menafsirkan kata dan rujukan berdasarkan konteks bacaan."
+        ],
+        "sections": [
+          {
+            "title": "Makna dalam konteks",
+            "paragraphs": [
+              "Satu kata dapat memiliki beberapa makna. Baca kalimat sebelum dan sesudahnya, lalu pilih arti yang sesuai dengan topik dan hubungan kalimat.",
+              "Untuk kata atau frasa rujukan, cari unsur sebelumnya yang sesuai secara makna dan tata bahasa."
+            ]
+          },
+          {
+            "title": "Hubungan gagasan",
+            "paragraphs": [
+              "Kata penghubung seperti namun, karena, dan sehingga memberi petunjuk hubungan pertentangan, alasan, atau akibat.",
+              "Keterbatasan bukti mengurangi kekuatan generalisasi, tetapi tidak otomatis membuktikan klaim sebaliknya."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“Program berlanjut setiap tahun; kegiatan itu mendapat dukungan warga.” Apa rujukan “kegiatan itu”?",
+          "explanation": "Rujukannya adalah program yang berlanjut setiap tahun."
+        },
+        "pitfalls": [
+          "Jangan memilih arti berdasarkan satu kata tanpa membaca kalimat.",
+          "Keterbatasan bukti tidak sama dengan bukti bahwa klaim salah."
+        ]
+      },
+      "practiceIds": [
+        "snbt-ppu-konteks",
+        "snbt-ppu-rujukan",
+        "snbt-ppu-hubungan"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Cari kata rujukan dan petunjuk hubungan di kalimat sekitarnya.",
+          "why": "Makna kata, rujukan, dan hubungan gagasan ditentukan oleh kecocokannya dengan konteks, bukan satu kata yang berdiri sendiri.",
+          "speech": "Baca kalimat di sekitar kata atau rujukan. Cocokkan pilihan dengan keseluruhan konteks dan hindari menambahkan informasi yang tidak didukung."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-pbm",
+      "collection": "ptn",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "title": "Menata dan memperbaiki tulisan",
+      "summary": "Pilih kalimat efektif dan susun paragraf yang runtut.",
+      "theory": [
+        "Pemilihan, penataan, dan perbaikan gagasan membentuk bagian keterampilan menulis.",
+        "Kata rujukan dan penanda urutan membantu menata paragraf."
+      ],
+      "quick": [
+        "Periksa kalimat sebelum dan sesudah bagian yang diperbaiki."
+      ],
+      "quickCondition": "Pilihan harus mempertahankan maksud dan konteks bacaan.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Memilih, menata, dan memperbaiki gagasan berdasarkan isi bacaan."
+        ],
+        "sections": [
+          {
+            "title": "Kalimat efektif",
+            "paragraphs": [
+              "Kalimat efektif menyampaikan gagasan secara jelas dan hemat tanpa menghilangkan informasi penting. Periksa hubungan subjek-predikat, pilihan kata, dan pengulangan yang tidak perlu.",
+              "Penanda jamak seperti “para” umumnya tidak perlu digabung dengan pengulangan kata benda yang bermakna jamak."
+            ]
+          },
+          {
+            "title": "Urutan dan penghubung",
+            "paragraphs": [
+              "Urutan paragraf dapat dikenali dari kronologi, hubungan umum-khusus, atau rujukan yang harus memiliki acuan sebelumnya.",
+              "Pilih penghubung sebab-akibat, pertentangan, atau penambahan sesuai makna kedua kalimat."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Perbaiki “Para murid-murid membaca buku.”",
+          "explanation": "“Para murid membaca buku” menghindari dua penanda jamak yang tidak diperlukan."
+        },
+        "pitfalls": [
+          "Penghematan kata tidak boleh menghilangkan makna penting.",
+          "Jangan menyusun paragraf hanya dari urutan nomor tanpa melihat rujukan."
+        ]
+      },
+      "practiceIds": [
+        "snbt-pbm-ringkas",
+        "snbt-pbm-urutan",
+        "snbt-pbm-konjungsi"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Baca konteks sebelum memilih urutan atau memperbaiki kalimat.",
+          "why": "Penanda rujukan dan urutan membantu menata gagasan, sementara perbaikan harus menjaga maksud bacaan.",
+          "speech": "Cari kata rujukan dan penanda urutan untuk menyusun gagasan. Periksa kalimat sebelumnya dan sesudahnya agar perbaikan tetap mempertahankan maksud bacaan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-pk",
+      "collection": "ptn",
+      "subject": "Pengetahuan Kuantitatif",
+      "title": "Bilangan, data, dan peluang",
+      "summary": "Bangun fondasi aljabar dan tafsirkan data serta peluang sederhana.",
+      "theory": [
+        "Rata-rata = jumlah data/banyak data.",
+        "Peluang tanpa pengembalian memperbarui jumlah objek tersisa."
+      ],
+      "quick": [
+        "Catat jumlah data atau ruang sampel sebelum menghitung."
+      ],
+      "quickCondition": "Rasio kejadian terhadap seluruh hasil berlaku bila setiap hasil sama mungkin; tanpa pengembalian, jumlah tersisa berubah.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menyelesaikan persamaan sederhana dan menghitung rata-rata serta peluang."
+        ],
+        "sections": [
+          {
+            "title": "Bilangan dan persamaan",
+            "paragraphs": [
+              "Persamaan menyatakan dua ruas bernilai sama. Menambah atau mengurangi bilangan yang sama, atau mengalikan atau membagi dengan bilangan yang sama bukan nol, pada kedua ruas menghasilkan persamaan ekuivalen.",
+              "Rata-rata aritmetika diperoleh dari jumlah data dibagi banyak data. Nilai ekstrem dapat memengaruhi rata-rata."
+            ]
+          },
+          {
+            "title": "Peluang",
+            "paragraphs": [
+              "Untuk hasil yang sama mungkin, peluang suatu kejadian = banyak hasil yang memenuhi dibagi banyak seluruh hasil.",
+              "Jika pengambilan tanpa pengembalian, komposisi berubah setelah pengambilan pertama sehingga peluang berikutnya perlu diperbarui."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Tiga data adalah 2, 4, dan 6. Berapa rata-ratanya?",
+          "explanation": "(2 + 4 + 6)/3 = 4."
+        },
+        "pitfalls": [
+          "Pembagi rata-rata adalah jumlah data, bukan jumlah kategori.",
+          "Tanpa pengembalian, peluang pengambilan kedua umumnya berubah."
+        ]
+      },
+      "practiceIds": [
+        "snbt-pk-rata",
+        "snbt-pk-aljabar",
+        "snbt-pk-peluang"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Catat jumlah data atau ruang sampel dan perbarui sisa objek.",
+          "why": "Rata-rata membagi total dengan banyak data; pengambilan tanpa pengembalian mengubah banyak objek yang tersisa untuk tahap berikutnya.",
+          "speech": "Rata-rata didapat dengan membagi jumlah seluruh data dengan banyak data. Untuk peluang tanpa pengembalian, perbarui jumlah objek yang tersisa setelah setiap pengambilan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-lbi",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Indonesia",
+      "title": "Literasi: menemukan dan mengevaluasi informasi",
+      "summary": "Baca teks, simpulkan secara terbatas, dan nilai bukti yang relevan.",
+      "theory": [
+        "Ide utama merangkum isi, bukan menambahkan klaim.",
+        "Simpulan dan bukti harus sesuai cakupan data."
+      ],
+      "quick": [
+        "Tandai klaim, data, dan pembatas sebelum membandingkan pilihan."
+      ],
+      "quickCondition": "Generalisasi harus didukung oleh rancangan dan cakupan data.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menemukan gagasan utama dan membedakan simpulan yang didukung dari klaim berlebihan."
+        ],
+        "sections": [
+          {
+            "title": "Memahami bacaan",
+            "paragraphs": [
+              "Cari topik, gagasan yang menyatukan rincian, dan tujuan teks. Ide utama tidak harus mengulang satu kalimat; ia harus sesuai dengan keseluruhan bacaan.",
+              "Tandai data, cakupan sampel, dan kata pembatas seperti sebagian atau pada waktu tertentu."
+            ]
+          },
+          {
+            "title": "Menyimpulkan dan menilai",
+            "paragraphs": [
+              "Simpulan harus mengikuti informasi; jangan memperluas hasil satu sampel menjadi kepastian semua orang tanpa dasar.",
+              "Untuk menilai suatu klaim, cari bukti yang mengukur hal terkait dan pembanding yang relevan. Data observasi saja belum otomatis membuktikan sebab."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika 8 dari 10 peserta survei membaca buku, apa simpulan yang aman?",
+          "explanation": "Sebagian besar peserta survei membaca buku; hasil itu belum tentu mewakili seluruh populasi."
+        },
+        "pitfalls": [
+          "Bedakan “sebagian besar responden” dari “semua orang”.",
+          "Informasi yang tidak disebutkan tidak boleh dianggap pasti."
+        ]
+      },
+      "practiceIds": [
+        "snbt-lbi-utama",
+        "snbt-lbi-simpulan",
+        "snbt-lbi-bukti"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tandai klaim, bukti dan pembatas sebelum memilih simpulan.",
+          "why": "Ide utama merangkum informasi yang tersedia; pembatas sampel dan konteks mencegah simpulan melampaui data.",
+          "speech": "Tandai klaim, data dan pembatasnya. Pilih gagasan yang merangkum isi, dan jangan memperluas simpulan melebihi cakupan data."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "snbt-materi-lbe",
+      "collection": "ptn",
+      "subject": "Literasi Bahasa Inggris",
+      "title": "English literacy: meaning in context",
+      "summary": "Read a short passage, identify references, and separate evidence from assumptions.",
+      "theory": [
+        "Main ideas combine the passage’s central information.",
+        "Pronoun references and inferences are bounded by context."
+      ],
+      "quick": [
+        "Locate the supporting sentence and reject choices that add unsupported claims."
+      ],
+      "quickCondition": "The interpretation must be supported by the given passage.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menemukan gagasan utama, rujukan, dan inferensi dari teks berbahasa Inggris."
+        ],
+        "sections": [
+          {
+            "title": "Read for structure",
+            "paragraphs": [
+              "Identify who or what the passage discusses, the main action, and words that signal contrast or cause such as “however” and “because”.",
+              "For an unfamiliar word, use nearby sentences before reaching for a dictionary; check whether the proposed meaning fits the context."
+            ]
+          },
+          {
+            "title": "Reference and inference",
+            "paragraphs": [
+              "Pronouns such as “it” refer to a noun or idea that fits both grammar and meaning. An inference must be supported by the text, not merely possible.",
+              "Distinguish a prediction from an observed event and avoid extending one observation to a larger group without evidence."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "“The garden has a new tank. It collects rainwater.” What does “it” refer to?",
+          "explanation": "“It” refers to the new tank; the tank collects rainwater."
+        },
+        "pitfalls": [
+          "A forecast does not guarantee an event happened.",
+          "A pronoun must agree with its referent and make sense in context."
+        ]
+      },
+      "practiceIds": [
+        "snbt-lbe-main",
+        "snbt-lbe-reference",
+        "snbt-lbe-inference"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Find supporting sentences and reject unsupported claims.",
+          "why": "The main idea, pronoun reference, and inference must fit the whole passage rather than add information not given.",
+          "speech": "Temukan kalimat pendukung dalam bacaan berbahasa Inggris. Pastikan gagasan utama dan rujukan kata sesuai konteks, lalu singkirkan pilihan yang menambahkan klaim tanpa dukungan."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "conditionSpeech": "Interpretasi harus didukung oleh bacaan yang diberikan."
+    },
+    {
+      "id": "snbt-materi-pm",
+      "collection": "ptn",
+      "subject": "Penalaran Matematika",
+      "title": "Penalaran matematika dalam konteks",
+      "summary": "Ubah situasi menjadi model, hitung, dan tafsirkan kembali hasilnya.",
+      "theory": [
+        "Rumusan, penggunaan, dan interpretasi adalah bagian dari pemodelan matematika.",
+        "Laju tetap menghasilkan hubungan linear pada konteks yang sesuai."
+      ],
+      "quick": [
+        "Tetapkan variabel dan satuan, lalu periksa kembali solusi pada konteks."
+      ],
+      "quickCondition": "Model dan laju dianggap berlaku sesuai asumsi dalam soal.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Merumuskan model, menyelesaikan, serta mengevaluasi hasil dalam konteks."
+        ],
+        "sections": [
+          {
+            "title": "Dari cerita ke model",
+            "paragraphs": [
+              "Tentukan besaran yang ditanyakan, variabel, satuan, data, dan batasan. Misalnya, volume awal ditambah laju tetap dikali waktu dapat ditulis V(t) = V₀ + rt.",
+              "Untuk membandingkan dua biaya, nyatakan keduanya dalam satuan sama dan samakan bila mencari titik biaya yang sama."
+            ]
+          },
+          {
+            "title": "Menggunakan dan menafsirkan",
+            "paragraphs": [
+              "Selesaikan model dengan operasi yang sah, lalu kembalikan hasil ke satuan dan kondisi awal. Periksa apakah hasil masuk akal, misalnya jarak tidak negatif.",
+              "Pada diskon dan biaya tambahan, perhatikan bagian yang didiskon dan urutan operasi."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Tabungan awal 10 ribu ditambah 5 ribu per minggu. Berapa setelah 4 minggu?",
+          "explanation": "Modelnya S = 10 + 5t dalam ribu rupiah; S(4) = 30 ribu rupiah."
+        },
+        "pitfalls": [
+          "Jangan menjumlahkan besaran dengan satuan berbeda.",
+          "Jawaban matematika harus memenuhi batas dan pertanyaan dalam cerita."
+        ]
+      },
+      "practiceIds": [
+        "snbt-pm-tangki",
+        "snbt-pm-tarif",
+        "snbt-pm-diskon"
+      ],
+      "references": [
+        "snbt-2026",
+        "snbt-info"
+      ],
+      "track": "snbt-2026",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Tetapkan variabel dan satuan, buat model, lalu periksa hasil dalam konteks.",
+          "why": "Pada laju tetap, perubahan bertambah secara linear; hasil model harus memenuhi kondisi dan satuan pada masalah.",
+          "speech": "Tetapkan variabel dan satuan. Pada laju tetap, nyatakan perubahan sebagai laju dikali waktu. Selesaikan persamaan, lalu periksa hasil terhadap kondisi cerita."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "kelas-x-materi-linear",
+      "collection": "sma",
+      "subject": "Matematika",
+      "title": "Persamaan linear satu variabel",
+      "summary": "Bangun persamaan ekuivalen dan periksa solusi melalui substitusi.",
+      "theory": [
+        "Menambah atau mengurangi bilangan yang sama, atau mengalikan atau membagi dengan bilangan bukan nol, pada kedua ruas menghasilkan persamaan ekuivalen.",
+        "Substitusi kembali dapat memeriksa solusi."
+      ],
+      "quick": [
+        "Gunakan operasi invers dan periksa hasil."
+      ],
+      "quickCondition": "Perkalian dan pembagian kedua ruas hanya dengan bilangan bukan nol; gunakan operasi yang dapat dibalik.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menyelesaikan persamaan linear dengan operasi yang menjaga kesetaraan."
+        ],
+        "sections": [
+          {
+            "title": "Persamaan sebagai keseimbangan",
+            "paragraphs": [
+              "Persamaan menyatakan nilai dua ruas sama. Menambah atau mengurangi bilangan yang sama pada kedua ruas menjaga kesetaraan.",
+              "Mengalikan atau membagi kedua ruas dengan bilangan yang sama bukan nol menghasilkan persamaan ekuivalen."
+            ]
+          },
+          {
+            "title": "Memeriksa solusi",
+            "paragraphs": [
+              "Pisahkan variabel melalui operasi invers. Setelah mendapatkan nilai, masukkan kembali ke persamaan awal untuk memeriksa.",
+              "Jika soal berbentuk cerita, pastikan nilai solusi juga sesuai batas konteks."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Selesaikan 4x − 3 = 9.",
+          "explanation": "Tambah 3 pada kedua ruas menjadi 4x = 12, lalu bagi 4: x = 3. Cek 4 × 3 − 3 = 9."
+        },
+        "pitfalls": [
+          "Lakukan operasi yang sama pada kedua ruas.",
+          "Jangan membagi atau mengalikan kedua ruas dengan nol; perkalian nol dapat menghilangkan informasi."
+        ]
+      },
+      "practiceIds": [
+        "latihan-sma-x-x-linear-1",
+        "latihan-sma-x-x-linear-2"
+      ],
+      "references": [
+        "belajar-linear"
+      ],
+      "grade": "X",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Gunakan operasi invers pada kedua ruas dan uji solusi.",
+          "why": "Menambah nilai yang sama atau membagi dengan nilai bukan nol menjaga kesetaraan; substitusi memeriksa persamaan awal.",
+          "speech": "Menambah atau mengurangi bilangan yang sama pada kedua ruas menjaga ekuivalensi. Mengalikan atau membagi dengan bilangan yang sama hanya aman untuk ekuivalensi jika bilangan itu tidak nol. Periksa hasil pada persamaan awal."
+        }
+      ],
+      "comparisonDepth": "summary",
+      "conditionSpeech": "Perkalian atau pembagian kedua ruas harus menggunakan bilangan yang sama dan bukan nol."
+    },
+    {
+      "id": "kelas-xi-materi-fungsi",
+      "collection": "sma",
+      "subject": "Matematika",
+      "title": "Komposisi fungsi",
+      "summary": "Ikuti urutan fungsi dalam dan luar pada suatu masukan.",
+      "theory": [
+        "f(g(x)) berarti menghitung g dahulu lalu memasukkan hasilnya ke f.",
+        "Domain komposisi harus memungkinkan kedua operasi."
+      ],
+      "quick": [
+        "Kerjakan fungsi dalam terlebih dahulu."
+      ],
+      "quickCondition": "Nilai fungsi dalam harus berada dalam domain fungsi luar.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menentukan nilai fungsi komposisi sesuai urutan operasi."
+        ],
+        "sections": [
+          {
+            "title": "Apa itu fungsi?",
+            "paragraphs": [
+              "Fungsi memasangkan setiap masukan dalam domain dengan tepat satu keluaran. Penulisan f(x) menunjukkan keluaran fungsi f pada masukan x.",
+              "Pada komposisi f(g(x)), hasil g(x) menjadi masukan bagi f; urutan fungsi memengaruhi hasil."
+            ]
+          },
+          {
+            "title": "Langkah menghitung",
+            "paragraphs": [
+              "Hitung nilai fungsi di dalam tanda kurung lebih dahulu, lalu masukkan hasilnya ke fungsi luar.",
+              "Periksa apakah hasil fungsi dalam termasuk domain fungsi luar."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika f(x) = x + 2 dan g(x) = 3x, berapa f(g(2))?",
+          "explanation": "g(2) = 6, lalu f(6) = 8."
+        },
+        "pitfalls": [
+          "f(g(x)) tidak selalu sama dengan g(f(x)).",
+          "Periksa domain pada fungsi yang memiliki pembatas, seperti penyebut atau akar."
+        ]
+      },
+      "practiceIds": [
+        "latihan-sma-xi-xi-composition-1",
+        "latihan-sma-xi-xi-composition-2"
+      ],
+      "references": [
+        "belajar-komposisi"
+      ],
+      "grade": "XI",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Hitung fungsi dalam terlebih dahulu, lalu masukkan hasil ke fungsi luar.",
+          "why": "Pada f(g(x)), keluaran g menjadi masukan f dan harus termasuk domain f.",
+          "speech": "Pada f dari g dari x, hitung g terlebih dahulu. Gunakan hasilnya sebagai masukan fungsi f dan pastikan hasil g termasuk domain fungsi f."
+        }
+      ],
+      "comparisonDepth": "summary"
+    },
+    {
+      "id": "kelas-xii-materi-turunan",
+      "collection": "sma",
+      "subject": "Matematika",
+      "title": "Turunan polinom",
+      "summary": "Pelajari turunan sebagai laju perubahan dan aturan pangkat.",
+      "theory": [
+        "Turunan xⁿ adalah nxⁿ⁻¹ untuk pangkat positif.",
+        "Turunan jumlah adalah jumlah turunan."
+      ],
+      "quick": [
+        "Turunkan setiap suku sebelum memasukkan nilai x."
+      ],
+      "quickCondition": "Aturan yang digunakan di sini adalah aturan turunan polinom.",
+      "source": {
+        "kind": "original",
+        "exam": null,
+        "year": null,
+        "name": "Contoh orisinal CerdasKu AI",
+        "url": null,
+        "license": null,
+        "rights": null,
+        "review": "draft"
+      },
+      "lesson": {
+        "goals": [
+          "Menghitung turunan polinom dan mengevaluasinya pada sebuah titik."
+        ],
+        "sections": [
+          {
+            "title": "Gagasan turunan",
+            "paragraphs": [
+              "Turunan pada suatu titik menyatakan laju perubahan sesaat dan kemiringan garis singgung ketika turunan ada.",
+              "Untuk pangkat bilangan bulat positif, turunan xⁿ adalah nxⁿ⁻¹; turunan konstanta adalah nol."
+            ]
+          },
+          {
+            "title": "Aturan pada polinom",
+            "paragraphs": [
+              "Turunkan setiap suku, kalikan dengan koefisiennya, lalu jumlahkan. Untuk nilai di x = a, substitusi dilakukan setelah fungsi turunan dibentuk.",
+              "Satuan turunan mengikuti satuan keluaran dibagi satuan masukan dalam konteks terapan."
+            ]
+          }
+        ],
+        "example": {
+          "prompt": "Jika f(x) = 3x² + 1, berapa f′(1)?",
+          "explanation": "f′(x) = 6x, sehingga f′(1) = 6."
+        },
+        "pitfalls": [
+          "Turunan konstanta adalah nol, bukan konstanta itu sendiri.",
+          "Bedakan nilai fungsi f(a) dari nilai turunannya f′(a)."
+        ]
+      },
+      "practiceIds": [
+        "latihan-sma-xii-xii-derivative-1",
+        "latihan-sma-xii-xii-derivative-2"
+      ],
+      "references": [
+        "belajar-turunan"
+      ],
+      "grade": "XII",
+      "comparison": [
+        {
+          "general": [
+            0,
+            1
+          ],
+          "quick": [
+            0
+          ],
+          "how": "Turunkan setiap suku dengan aturan pangkat, lalu substitusi titik.",
+          "why": "Turunan jumlah adalah jumlah turunan; turunan x berpangkat n adalah n kali x berpangkat n − 1 untuk pangkat positif.",
+          "speech": "Turunkan setiap suku polinom. Kalikan koefisien dengan pangkat dan kurangi pangkat satu, lalu jumlahkan. Jika diminta nilai pada titik tertentu, substitusikan titik setelah membentuk fungsi turunan."
+        }
+      ],
+      "comparisonDepth": "summary"
+    }
+  ],
+  "references": [
+    {
+      "id": "osn-2026",
+      "title": "Puspresnas · Adendum Panduan OSN SMA 2026",
+      "url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf",
+      "note": "Panduan resmi; ringkasan sekunder menyebut silabus mulai halaman 58. Lampiran belum diverifikasi penuh; periksa panduan tahun yang diikuti."
+    },
+    {
+      "id": "osn-ringkasan",
+      "title": "Tirto · Ringkasan materi sembilan cabang OSN SMA 2026",
+      "url": "https://tirto.id/link-unduh-kumpulan-materi-silabus-osn-sma-2026-pdf-hqCC",
+      "note": "Ringkasan pendukung; rujuk panduan resmi untuk rincian."
+    },
+    {
+      "id": "toki-silabus",
+      "title": "IA TOKI · Silabus OSN Informatika 2026",
+      "url": "https://osn.toki.id/OSN2026/silabus",
+      "note": "Rincian Informatika dari Ikatan Alumni Tim Olimpiade Komputer Indonesia."
+    },
+    {
+      "id": "toki-arsip",
+      "title": "IA TOKI · Arsip soal Informatika menurut tahun",
+      "url": "https://osn.toki.id/arsip",
+      "note": "Tautan keluar ke arsip; naskah tidak disalin ke CerdasKu dan hak penggunaan kembali belum diverifikasi."
+    },
+    {
+      "id": "snbt-2026",
+      "title": "SNPMB · Kerangka UTBK-SNBT 2026",
+      "url": "https://snpmb.id/fr/",
+      "note": "Acuan tujuh subtes dan deskripsi kemampuan 2026. Periksa pengumuman tahun pendaftaranmu."
+    },
+    {
+      "id": "snbt-info",
+      "title": "SNPMB · Informasi umum UTBK-SNBT",
+      "url": "https://snpmb.id/utbk-snbt/informasi-umum",
+      "note": "Informasi resmi dan pembaruan ketentuan seleksi."
+    },
+    {
+      "id": "umptn-sejarah",
+      "title": "Arsip Universitas Indonesia · Seleksi masuk dari masa ke masa",
+      "url": "https://arsip.ui.ac.id/seleksi-masuk-ui-dari-masa-ke-masa/",
+      "note": "UMPTN historis 1989–2001 berbeda dari UTBK-SNBT."
+    },
+    {
+      "id": "belajar-linear",
+      "title": "OpenStax · Persamaan linear satu variabel",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable",
+      "note": "Penjelasan konsep berbahasa Inggris; penempatan kelas dapat berbeda."
+    },
+    {
+      "id": "bio-open",
+      "title": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/1-introduction",
+      "note": "Buku referensi biologi berbahasa Inggris."
+    },
+    {
+      "id": "chem-open",
+      "title": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/books/chemistry-2e/pages/1-introduction",
+      "note": "Buku referensi kimia berbahasa Inggris."
+    },
+    {
+      "id": "umptn-2001-penerbit",
+      "title": "Bintang Wahyu · Indeks materi UMPTN 2001",
+      "url": "https://bintangwahyu.com/katalog/utbk-sbmptn/",
+      "note": "Daftar penerbit, bukan arsip resmi; tautan pihak ketiga dan hak penggunaan ulang naskah belum diverifikasi."
+    },
+    {
+      "id": "belajar-komposisi",
+      "title": "OpenStax · Komposisi fungsi",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/3-4-composition-of-functions",
+      "note": "Penjelasan konsep berbahasa Inggris; penempatan kelas dapat berbeda."
+    },
+    {
+      "id": "belajar-turunan",
+      "title": "OpenStax · Aturan turunan",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+      "note": "Penjelasan konsep berbahasa Inggris; penempatan kelas dapat berbeda."
+    },
+    {
+      "id": "belajar-elastisitas",
+      "title": "OpenStax · Elastisitas harga permintaan",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply",
+      "note": "Bacaan eksternal berbahasa Inggris; periksa lisensi sebelum menggunakan ulang isi."
+    }
+  ],
+  "curricula": [
+    {
+      "id": "osn-sma-2026",
+      "collection": "osn",
+      "title": "Peta sembilan cabang OSN SMA 2026",
+      "description": "Ini peta topik pilihan, bukan silabus lengkap. Materi dan latihan di aplikasi baru mencakup sebagian topik; tes praktik, pengamatan, pemrograman, dan uraian belum disimulasikan. Periksa panduan tahun kompetisimu.",
+      "references": [
+        "osn-2026",
+        "osn-ringkasan",
+        "toki-silabus",
+        "toki-arsip"
+      ],
+      "areas": [
+        {
+          "subject": "Matematika",
+          "topics": [
+            "Aljabar",
+            "Geometri",
+            "Kombinatorika",
+            "Teori bilangan"
+          ]
+        },
+        {
+          "subject": "Fisika",
+          "topics": [
+            "Kinematika dan dinamika",
+            "Rotasi dan gravitasi",
+            "Termofisika",
+            "Listrik dan magnet"
+          ]
+        },
+        {
+          "subject": "Kimia",
+          "topics": [
+            "Struktur dan ikatan",
+            "Stoikiometri dan kesetimbangan",
+            "Kimia organik",
+            "Praktikum dan analisis"
+          ]
+        },
+        {
+          "subject": "Informatika",
+          "topics": [
+            "Pemrograman dan logika",
+            "Pencarian, pengurutan dan rekursi",
+            "Struktur data, graf dan tree",
+            "Strategi algoritma dan geometri"
+          ]
+        },
+        {
+          "subject": "Biologi",
+          "topics": [
+            "Sel dan molekuler",
+            "Fisiologi tumbuhan dan hewan",
+            "Genetika dan evolusi",
+            "Ekologi, etologi dan biosistematika",
+            "Praktikum dan analisis data"
+          ]
+        },
+        {
+          "subject": "Astronomi",
+          "topics": [
+            "Astrofisika dasar dan tata surya",
+            "Koordinat dan pengamatan",
+            "Estimasi, statistik dan galat"
+          ]
+        },
+        {
+          "subject": "Ekonomi",
+          "topics": [
+            "Ekonomi mikro dan makro",
+            "Kebijakan fiskal dan moneter",
+            "Nilai tukar dan ekonomi internasional",
+            "Lingkungan, pembangunan dan ketimpangan"
+          ]
+        },
+        {
+          "subject": "Kebumian",
+          "topics": [
+            "Bumi sebagai sistem dinamis",
+            "Identifikasi dan analisis sistem Bumi",
+            "Interaksi dan siklus sistem Bumi"
+          ]
+        },
+        {
+          "subject": "Geografi",
+          "topics": [
+            "Iklim dan bencana",
+            "Sumber daya dan lingkungan",
+            "Kependudukan, kota dan ekonomi",
+            "Perpetaan dan informasi geospasial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snbt-2026",
+      "collection": "ptn",
+      "title": "Peta UTBK-SNBT 2026",
+      "description": "Kerangka SNPMB 2026 memuat empat subtes TPS dan tiga tes literasi/penalaran. Contoh di aplikasi baru sebagian, bukan simulasi resmi atau prediksi soal. Ketentuan 2027 dapat berubah; lihat pengumuman SNPMB.",
+      "references": [
+        "snbt-2026",
+        "snbt-info",
+        "umptn-sejarah"
+      ],
+      "areas": [
+        {
+          "subject": "Penalaran Umum",
+          "topics": [
+            "Induktif",
+            "Deduktif",
+            "Kuantitatif"
+          ]
+        },
+        {
+          "subject": "Pengetahuan dan Pemahaman Umum",
+          "topics": [
+            "Makna kata dalam konteks",
+            "Hubungan kata dan gagasan"
+          ]
+        },
+        {
+          "subject": "Pemahaman Bacaan dan Menulis",
+          "topics": [
+            "Memilih, menata, dan memperbaiki gagasan"
+          ]
+        },
+        {
+          "subject": "Pengetahuan Kuantitatif",
+          "topics": [
+            "Bilangan dan aljabar",
+            "Geometri dan pengukuran",
+            "Data dan peluang"
+          ]
+        },
+        {
+          "subject": "Literasi Bahasa Indonesia",
+          "topics": [
+            "Menemukan, menafsirkan, dan menilai informasi dalam teks"
+          ]
+        },
+        {
+          "subject": "Literasi Bahasa Inggris",
+          "topics": [
+            "Memahami dan mengevaluasi teks berbahasa Inggris dalam konteks"
+          ]
+        },
+        {
+          "subject": "Penalaran Matematika",
+          "topics": [
+            "Merumuskan masalah kontekstual",
+            "Menggunakan matematika",
+            "Menafsirkan dan mengevaluasi hasil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umptn-historis",
+      "collection": "ptn",
+      "title": "Peta UMPTN historis · contoh 2001",
+      "description": "UMPTN berlangsung 1989–2001 dan mengenal kelompok IPA, IPS, serta IPC. Peta ini hanya contoh bidang yang tercantum dalam indeks penerbit tahun 2001, bukan silabus lengkap atau ketentuan SNBT. Latihan mapel dalam aplikasi adalah soal orisinal, bukan arsip UMPTN.",
+      "references": [
+        "umptn-sejarah",
+        "umptn-2001-penerbit"
+      ],
+      "areas": [
+        {
+          "subject": "Kelompok ujian historis",
+          "topics": [
+            "IPA",
+            "IPS",
+            "IPC (campuran)"
+          ]
+        },
+        {
+          "subject": "Kemampuan dasar (sebagian)",
+          "topics": [
+            "Matematika Dasar",
+            "Bahasa Indonesia"
+          ]
+        },
+        {
+          "subject": "Kemampuan IPA (indeks 2001)",
+          "topics": [
+            "Matematika",
+            "Fisika",
+            "Kimia",
+            "Biologi",
+            "IPA Terpadu"
+          ]
         }
       ]
     }
