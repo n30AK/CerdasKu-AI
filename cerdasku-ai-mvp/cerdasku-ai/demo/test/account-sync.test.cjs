@@ -323,3 +323,33 @@ test('oversized guest snapshot is rejected before any partial or misleading impo
   assert.equal(Object.keys(snapshot.questions).length, ids.length);
   assert.equal(Object.keys(snapshot.activity).length, 2601); // includes the original attempt day
 });
+
+test('synthetic PostgreSQL byte boundary imports exactly 131072 bytes, not one byte more', async () => {
+  // Golden sizes are cross-checked by supabase/tests/catalog_import_jsonb_size_checks.sql.
+  const snapshot = P.empty(), ids = [];
+  for (let i=1; i<=627; i++) {
+    const id = `question-example-${String(i).padStart(8,'0')}`; ids.push(id);
+    snapshot.questions[id] = {attempts:1, correct:1, firstCorrect:true, lastAttempt:'2026-12-05', nextReview:'2026-12-06'};
+  }
+  for (let i=0; i<2579; i++) snapshot.activity[new Date(Date.UTC(2010,0,1+i)).toISOString().slice(0,10)] = 1;
+  snapshot.activity['2010-01-01'] = 100000000; // Artificial count for an exact byte boundary.
+  assert.equal(Buffer.byteLength(JSON.stringify(snapshot)), 119012);
+  assert.equal(Buffer.byteLength(postgresJsonText(snapshot)), 131072);
+  const s = server(), accepted = fullCatalogueClient(s,ids);
+  await accepted.signIn('a@example.test','pass');
+  assert.equal(accepted.importGuest(snapshot), true);
+  assert.equal(accepted.view().pending, 1);
+  await accepted.sync();
+  assert.equal(s.db.size, 1);
+  assert.equal(accepted.view().progress.activity['2010-01-01'], 100000000);
+
+  const t = server(), rejected = fullCatalogueClient(t,ids);
+  await rejected.signIn('a@example.test','pass');
+  snapshot.activity['2010-01-01'] = 1000000000;
+  assert.equal(Buffer.byteLength(JSON.stringify(snapshot)), 119013);
+  assert.equal(Buffer.byteLength(postgresJsonText(snapshot)), 131073);
+  assert.throws(() => rejected.importGuest(snapshot), /terlalu besar/i);
+  assert.equal(rejected.view().pending, 0);
+  assert.equal(rejected.view().canImport, true);
+  assert.equal(t.db.size, 0);
+});
