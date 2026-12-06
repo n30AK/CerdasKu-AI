@@ -204,20 +204,32 @@ test('validator rejects missing explanations, duplicate and out-of-range step li
   assert.match(validateCatalog(sample).join('\n'), /at least one relationship/);
 });
 
-test('web and Android expose clearly labelled platform TTS separately from optional recordings', () => {
+test('Nara image is shared by web and Android and both expose a local tutor', () => {
+  const project = path.resolve(__dirname, '../..');
+  const web = fs.readFileSync(path.join(project, 'demo/assets/nara-tutor.jpg'));
+  const android = fs.readFileSync(path.join(project, 'android/app/src/main/res/drawable/nara_tutor.jpg'));
+  assert.deepEqual(web, android);
+  assert.ok(web.length > 1000);
+  const native = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/NaraScreen.kt'), 'utf8');
+  assert.match(native, /R\.drawable\.nara_tutor/);
+  assert.match(native, /NaraMemoryStore/);
+  assert.match(native, /playTutor/);
+  assert.doesNotMatch(native, /Rekaman tambahan/);
+});
+
+test('web and Android expose platform TTS without the removed extra-recording UI', () => {
   const project = path.resolve(__dirname, '../..');
   const comparison = fs.readFileSync(path.join(project, 'demo/comparison-ui.js'), 'utf8');
   const speech = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/SpeechNarration.kt'), 'utf8');
-  const humanAudio = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/HumanAudio.kt'), 'utf8');
+  const comparisonView = fs.readFileSync(path.join(project, 'android/app/src/main/java/id/cerdasku/ui/ComparisonView.kt'), 'utf8');
   const manifest = fs.readFileSync(path.join(project, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
   assert.match(comparison, /SpeechSynthesisUtterance/);
   assert.match(comparison, /suara sintetis Bahasa Indonesia/);
   assert.match(speech, /TextToSpeech/);
   assert.match(speech, /Locale\("id", "ID"\)/);
   assert.match(manifest, /android\.intent\.action\.TTS_SERVICE/);
-  assert.match(comparison, /Rekaman tambahan \(opsional\)/);
-  assert.match(humanAudio, /ActivityResultContracts\.OpenDocument/);
-  assert.match(humanAudio, /uri\.scheme != "content"/);
+  assert.doesNotMatch(comparison, /Rekaman tambahan \(opsional\)/);
+  assert.doesNotMatch(comparisonView, /HumanAudioControls/);
 });
 
 test('detailed quadratic derivations explain factor expansion, coefficients, identity and answer for every variant', () => {

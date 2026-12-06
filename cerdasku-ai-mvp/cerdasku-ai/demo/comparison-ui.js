@@ -122,7 +122,6 @@
       ? item.conditionSpeech.trim() : item.quickCondition;
     const stageCount = 1 + general.length + quick.length + Math.max(1, links.length) + 1;
     const motionOff = reducedMotion();
-    const hasBundle = ['general', 'quick'].some(side => bundledRecording(item, side, general, quick, links));
     const detailed = item.comparisonDepth === 'detailed' && links.length >= 2 &&
       links.length === item.comparison?.length && links.every(link => typeof link.speech === 'string' && link.speech.trim() && link.speech.length <= 2000);
     return `<section class="comparison" data-compare-id="${esc(item.id)}" data-links="${esc(JSON.stringify(links))}" data-speech-condition="${esc(conditionSpeech)}" data-stage="0" data-scope="${scope === 'materi' ? 'materi' : 'soal'}" aria-label="Perbandingan dua cara">
@@ -132,7 +131,6 @@
       ${speechHtml(links, conditionSpeech, detailed, answer)}${explanationHtml(links, detailed)}
       <div class="compare-caption" role="status" aria-live="polite"><strong class="compare-stage-title">Mulai dari ${scope === 'materi' ? 'materi' : 'soal'}</strong><span class="compare-stage-body">Ikuti kedua cara, lalu perhatikan hubungan dan batas berlakunya.</span></div>
       <div class="compare-controls"><button type="button" data-compare-action="previous" aria-label="Langkah sebelumnya" disabled>← Kembali</button><button type="button" class="compare-play" data-compare-action="play" ${motionOff ? 'disabled' : ''}>▶ Putar animasi</button><button type="button" data-compare-action="next" aria-label="Langkah berikutnya">Lanjut →</button></div><p class="compare-motion-note">${motionOff ? 'Gerak dikurangi aktif. Gunakan Kembali dan Lanjut untuk mengikuti langkah.' : 'Putar, jeda, atau pindah langkah secara manual.'}</p>
-      <details class="compare-recordings"><summary>Rekaman tambahan (opsional)</summary><div class="compare-recordings-content"><div class="compare-recordings-heading"><span aria-hidden="true">🎧</span><div><h4>Rekaman yang disediakan sendiri</h4><p>${hasBundle ? 'Dengarkan rekaman bawaan atau pilih berkas sendiri untuk tiap cara.' : 'Belum ada rekaman bawaan. TTS di atas tidak memerlukan rekaman.'}</p></div></div>${audioHtml(item, 'general', general, quick, links)}${audioHtml(item, 'quick', general, quick, links)}<small>Berkas pilihan tetap di perangkat selama halaman terbuka dan tidak diunggah. Penanda waktu hanya tersedia untuk rekaman bawaan yang memilikinya.</small></div></details>
       <small class="compare-footnote">Hubungan langkah adalah draf pembelajaran dan tetap perlu ditinjau guru.</small></section>`;
   }
 

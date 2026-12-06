@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js'].map(name => [
+const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js', 'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();
@@ -21,7 +21,7 @@ class DemoResources extends ResourceLoader {
   }
 }
 
-async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false, setupSpeech = null, setupFetch = null } = {}) {
+async function openDemo(t, { saved = {}, sessionSaved = {}, now = timestamp(2026, 12, 5), blockedStorage = false, reduceMotion = false, setupSpeech = null, setupFetch = null } = {}) {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error));
@@ -39,6 +39,7 @@ async function openDemo(t, { saved = {}, now = timestamp(2026, 12, 5), blockedSt
       window.scrollTo = () => {};
       window.confirm = () => true;
       window.matchMedia = query => ({ matches: reduceMotion && query.includes('prefers-reduced-motion'), media: query });
+      for (const [key, value] of Object.entries(sessionSaved)) window.sessionStorage.setItem(key, value);
       if (setupSpeech) setupSpeech(window);
       if (setupFetch) window.fetch = setupFetch;
       if (blockedStorage) {
@@ -665,46 +666,13 @@ test('animation is opt-in, can be paused, and stops on navigation', async t => {
   assert.equal(clears, 2);
 });
 
-test('selected audio stays local and scoped to a question and side; replacement and removal revoke URLs', async t => {
+test('comparison keeps TTS but no longer shows extra recording controls', async t => {
   const dom = await openDemo(t);
-  const revoked = [];
-  let counter = 0;
-  dom.window.URL.createObjectURL = () => `blob:recording-${++counter}`;
-  dom.window.URL.revokeObjectURL = url => revoked.push(url);
   click(dom, '#sideNav [data-view="ptn"]');
-  const first = dom.window.document.querySelector('.bank-question .comparison');
-  assert.match(first.textContent, /Belum ada rekaman bawaan/);
-  assert.equal(first.querySelectorAll('audio:not([hidden])').length, 0);
-  const general = first.querySelector('input[data-human-audio="general"]');
-  const audioFile = new dom.window.File(['audio'], 'narator.mp3', { type: 'audio/mpeg' });
-  Object.defineProperty(general, 'files', { configurable: true, value: [audioFile] });
-  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  assert.equal(first.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-1');
-  assert.equal(first.querySelector('audio[data-human-player="quick"]').hidden, true);
-  const other = dom.window.document.querySelectorAll('.bank-question .comparison')[1];
-  assert.equal(other.querySelector('audio[data-human-player="general"]').hidden, true);
-
-  const invalid = new dom.window.File(['not audio'], 'not-audio.txt', { type: 'text/plain' });
-  Object.defineProperty(general, 'files', { configurable: true, value: [invalid] });
-  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  assert.match(first.querySelector('.compare-audio-status').textContent, /valid/);
-  assert.equal(first.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-1');
-  assert.deepEqual(revoked, []);
-  Object.defineProperty(general, 'files', { configurable: true, value: [audioFile] });
-  general.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  assert.deepEqual(revoked, ['blob:recording-1']);
-
-  // Re-rendering restores the same local URL only for this exact question and side.
-  click(dom, '[data-bank-action="select"][data-question-id="ptn-kuadrat"][data-option="0"]');
-  const restored = dom.window.document.querySelector('.bank-question .comparison');
-  assert.equal(restored.querySelector('audio[data-human-player="general"]').getAttribute('src'), 'blob:recording-2');
-  assert.equal(restored.querySelector('audio[data-human-player="quick"]').hidden, true);
-  restored.querySelector('audio').dispatchEvent(new dom.window.Event('error'));
-  assert.match(restored.querySelector('.compare-audio-status').textContent, /tidak dapat diputar/);
-  restored.querySelector('[data-audio-remove="general"]').click();
-  assert.deepEqual(revoked, ['blob:recording-1', 'blob:recording-2']);
-  assert.equal(restored.querySelector('audio').hidden, true);
-  assert.match(restored.querySelector('.compare-audio-status').textContent, /Belum tersedia/);
+  const comparison = dom.window.document.querySelector('.bank-question .comparison');
+  assert.ok(comparison.querySelector('.compare-tts'));
+  assert.equal(comparison.querySelector('input[type="file"]'), null);
+  assert.doesNotMatch(comparison.textContent, /Rekaman tambahan/);
 });
 
 test('OSN material relationships highlight the authored theory and strategy together', async t => {
@@ -721,104 +689,6 @@ test('OSN material relationships highlight the authored theory and strategy toge
   assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
   assert.ok(comparison.querySelector('.compare-general .compare-step:nth-child(3)').classList.contains('compare-step-active'));
   assert.ok(comparison.querySelector('.compare-quick .compare-step:first-child').classList.contains('compare-step-active'));
-});
-
-// Timed playback tests use metadata fixtures only, not recordings presented as human speech.
-function timedFixture() {
-  return {
-    itemId: 'ptn-kuadrat', side: 'general', voiceOrigin: 'human', narrator: 'Narator <uji>',
-    license: 'Izin <uji>', rights: 'Hak uji', transcript: 'Transkrip <img src=x onerror=alert(1)>',
-    review: { status: 'verified', reviewer: 'Peninjau tes', reviewedAt: '2026-12-05' },
-    file: 'human-audio/test.wav', durationMs: 10000,
-    cues: [{ atMs: 0, stage: 'intro' }, { atMs: 1000, stage: 'general', index: 0 },
-      { atMs: 3000, stage: 'quick', index: 1 }, { atMs: 5000, stage: 'link', index: 0 },
-      { atMs: 8000, stage: 'condition' }],
-  };
-}
-
-test('bundled recording cues follow playback and seeks; manual steps pause following and local overrides are separate', async t => {
-  const dom = await openDemo(t);
-  dom.window.CerdasKuHumanAudio.recordings.push(timedFixture());
-  let revoked = [];
-  dom.window.URL.createObjectURL = () => 'blob:local-fixture';
-  dom.window.URL.revokeObjectURL = url => revoked.push(url);
-  click(dom, '#sideNav [data-view="ptn"]');
-  const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
-  const audio = comparison.querySelector('audio[data-human-player="general"]');
-  const transcript = comparison.querySelector('.compare-transcript');
-  assert.equal(audio.getAttribute('src'), '../content/human-audio/test.wav');
-  assert.equal(comparison.querySelector('audio[data-human-player="quick"]').hidden, true);
-  assert.equal(transcript.querySelector('img'), null);
-  assert.match(transcript.textContent, /<img src=x/);
-  assert.match(transcript.textContent, /Narator <uji>/);
-  assert.equal(dom.window.document.querySelectorAll('.bank-question .comparison')[1].querySelector('audio').hidden, true);
-  let time = 0;
-  Object.defineProperty(audio, 'duration', { configurable: true, get: () => 10 });
-  Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => time });
-  audio.dispatchEvent(new dom.window.Event('play'));
-  time = 1.2; audio.dispatchEvent(new dom.window.Event('timeupdate'));
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
-  time = 3.1; audio.dispatchEvent(new dom.window.Event('timeupdate'));
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara cepat · langkah 2/);
-  time = 5.2; audio.dispatchEvent(new dom.window.Event('seeked'));
-  assert.equal(comparison.querySelectorAll('.compare-panel-active').length, 2);
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Hubungan kedua cara/);
-  comparison.querySelector('[data-compare-action="next"]').click();
-  const manualStage = comparison.dataset.stage;
-  time = 8.2; audio.dispatchEvent(new dom.window.Event('timeupdate'));
-  assert.equal(comparison.dataset.stage, manualStage, 'manual stepping stops following until playback is resumed');
-  audio.dispatchEvent(new dom.window.Event('play'));
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Periksa batas berlaku/);
-  time = 1.1; audio.dispatchEvent(new dom.window.Event('seeked'));
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
-
-  const input = comparison.querySelector('input[data-human-audio="general"]');
-  Object.defineProperty(input, 'files', { configurable: true, value: [new dom.window.File(['dummy'], 'local.wav', { type: 'audio/wav' })] });
-  input.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  assert.equal(audio.getAttribute('src'), 'blob:local-fixture');
-  assert.equal(transcript.hidden, true);
-  assert.match(comparison.querySelector('.compare-sync-note').textContent, /manual/);
-  audio.dispatchEvent(new dom.window.Event('play'));
-  time = 5.5; audio.dispatchEvent(new dom.window.Event('timeupdate'));
-  assert.match(comparison.querySelector('.compare-stage-title').textContent, /Cara umum · langkah 1/);
-  comparison.querySelector('[data-audio-remove="general"]').click();
-  assert.deepEqual(revoked, ['blob:local-fixture']);
-  assert.equal(audio.getAttribute('src'), '../content/human-audio/test.wav');
-  assert.equal(transcript.hidden, false);
-});
-
-test('bad timing or reduced motion never drives automatically highlighted steps', async t => {
-  for (const mode of ['mismatch', 'invalid-cue', 'reduce-motion']) {
-    const dom = await openDemo(t, { reduceMotion: mode === 'reduce-motion' });
-    const recording = timedFixture();
-    if (mode === 'invalid-cue') recording.cues[1].index = 999;
-    dom.window.CerdasKuHumanAudio.recordings.push(recording);
-    click(dom, '#sideNav [data-view="ptn"]');
-    const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
-    const audio = comparison.querySelector('audio[data-human-player="general"]');
-    Object.defineProperty(audio, 'duration', { configurable: true, get: () => mode === 'mismatch' ? 30 : 10 });
-    Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => 5.1 });
-    audio.dispatchEvent(new dom.window.Event('play'));
-    audio.dispatchEvent(new dom.window.Event('timeupdate'));
-    assert.equal(comparison.dataset.stage, '0', mode);
-    if (mode === 'mismatch') assert.match(comparison.querySelector('.compare-sync-note').textContent, /Durasi.*tidak cocok/);
-    if (mode === 'invalid-cue') assert.match(comparison.querySelector('.compare-sync-note').textContent, /Belum ada penanda/);
-    if (mode === 'reduce-motion') assert.equal(comparison.querySelector('[data-compare-action="play"]').disabled, true);
-    comparison.querySelector('[data-compare-action="next"]').click();
-    assert.equal(comparison.dataset.stage, '1', 'manual controls remain available');
-  }
-});
-
-test('unsafe bundled paths are not rendered as audio sources', async t => {
-  const dom = await openDemo(t);
-  const recording = timedFixture();
-  recording.file = 'https://example.test/track.mp3';
-  dom.window.CerdasKuHumanAudio.recordings.push(recording);
-  click(dom, '#sideNav [data-view="ptn"]');
-  const comparison = dom.window.document.querySelector('.comparison[data-compare-id="ptn-kuadrat"]');
-  assert.equal(comparison.querySelector('audio').hidden, true);
-  assert.equal(comparison.querySelector('audio').hasAttribute('src'), false);
-  assert.match(comparison.textContent, /Belum ada rekaman bawaan/);
 });
 
 test('catalogue attempts persist, enter the review queue and reschedule the exact question', async t => {
@@ -965,8 +835,8 @@ function fakeSpeech(voices = [{ lang: 'id-ID', name: 'Suara uji', localService: 
     pause() { this.pauses++; },
     resume() { this.resumes++; },
     cancel() { this.cancels++; },
-    addEventListener(name, handler) { listeners[name] = handler; },
-    voicesChanged() { listeners.voiceschanged?.(); },
+    addEventListener(name, handler) { (listeners[name] ||= []).push(handler); },
+    voicesChanged() { for (const handler of listeners.voiceschanged || []) handler(); },
     install(window) {
       window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
       Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
@@ -1079,7 +949,7 @@ test('TTS is honest about unavailable voices, asynchronous installation, errors 
   assert.doesNotMatch(synth.utterances.at(-1).text, /x kuadrat dikurangi 7/);
 });
 
-test('TTS stops on manual navigation, another card, recording playback and hidden page; stale callbacks are ignored', async t => {
+test('TTS stops on manual navigation, another card and hidden page; stale callbacks are ignored', async t => {
   const synth = fakeSpeech();
   const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
   click(dom, '#sideNav [data-view="ptn"]');
@@ -1098,11 +968,6 @@ test('TTS stops on manual navigation, another card, recording playback and hidde
   secondUtterance.onend();
   assert.equal(synth.utterances.length, afterSwitch);
 
-  speechButton(el, 'play').click();
-  const beforeRecording = synth.cancels;
-  el.querySelector('audio').dispatchEvent(new dom.window.Event('play'));
-  assert.equal(synth.cancels, beforeRecording + 1);
-  assert.match(el.querySelector('.compare-tts-status').textContent, /rekaman diputar/);
   speechButton(el, 'play').click();
   const beforeHidden = synth.cancels;
   Object.defineProperty(dom.window.document, 'hidden', { value: true, configurable: true });
@@ -1281,4 +1146,153 @@ test('new detailed linear derivation uses its authored Indonesian TTS and keeps 
   assert.match(synth.utterances[0].text,/Kurangi b dari kedua ruas/i);
   synth.utterances[0].onstart(); synth.utterances[0].onend();
   assert.match(synth.utterances[1].text,/Bagi kedua ruas dengan a yang tidak nol/i);
+});
+
+function sendNara(dom, text) {
+  const input = dom.window.document.querySelector('#chatInput');
+  input.value = text;
+  dom.window.document.querySelector('#chatForm').dispatchEvent(new dom.window.Event('submit', { bubbles:true, cancelable:true }));
+}
+const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+
+test('Nara adapts local explanations to a reversible preference and remembers only on this device', async t => {
+  const dom = await openDemo(t);
+  click(dom, '.subject:nth-child(2)');
+  clickButton(dom, 'Tanya AI Tutor');
+  assert.ok(dom.window.document.querySelector('.nara-hero-image'));
+  click(dom, '[data-nara-format="bertahap"]');
+  clickButton(dom, 'Jelaskan soal ini');
+  let answer = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.match(answer, /1\. Dari keadaan diam/);
+  assert.match(answer, /3 s/);
+  click(dom, '[data-nara-format="latihan"]');
+  clickButton(dom, 'Jelaskan soal ini');
+  answer = [...dom.window.document.querySelectorAll('#chatMessages .msg.ai')].at(-1).textContent;
+  assert.match(answer, /Sebelum melihat seluruh jawaban/);
+  assert.doesNotMatch(answer, /persamaan kuadrat/);
+  sendNara(dom, 'Saya mau analogi');
+  assert.equal(dom.window.document.querySelector('[data-nara-format="analogi"]').getAttribute('aria-pressed'), 'true');
+  assert.match(dom.window.document.querySelector('.nara-preference-note').textContent, /permintaanmu/);
+  click(dom, '#naraPersonalize');
+  sendNara(dom, 'Saya ingin latihan');
+  assert.equal(dom.window.document.querySelector('[data-nara-format="analogi"]').getAttribute('aria-pressed'), 'true');
+  const key = 'cerdasku-nara-v1:guest';
+  const saved = dom.window.localStorage.getItem(key);
+  const again = await openDemo(t, { saved:{[key]:saved} });
+  click(again, '#sideNav [data-view="tutor"]');
+  assert.match(again.window.document.querySelector('#chatMessages').textContent, /Saya mau analogi/);
+  assert.equal(again.window.document.querySelector('[data-nara-format="analogi"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(again.window.document.querySelector('#naraOnline').checked, false);
+  click(again, '#naraForget');
+  assert.equal(again.window.localStorage.getItem(key), null);
+  assert.doesNotMatch(again.window.document.querySelector('#chatMessages').textContent, /Saya mau analogi/);
+  assert.equal(again.window.document.querySelector('[data-nara-format="campuran"]').getAttribute('aria-pressed'), 'true');
+});
+
+test('Nara gives honest local progress and literacy guidance, and deletion warns when storage is unavailable', async t => {
+  const dom = await openDemo(t, { blockedStorage:true });
+  click(dom, '#sideNav [data-view="tutor"]');
+  assert.match(dom.window.document.querySelector('.nara-memory').textContent, /tab ini/);
+  clickButton(dom, 'Lihat progres');
+  assert.match(dom.window.document.querySelector('#chatMessages').textContent, /Belum ada percobaan/);
+  clickButton(dom, 'Cek literasi');
+  assert.match(dom.window.document.querySelector('#chatMessages').textContent, /belum dapat melakukan riset internet/);
+  click(dom, '#naraForget');
+  assert.match(dom.window.document.querySelector('#toast').textContent, /mungkin belum terhapus/);
+});
+
+test('Nara voice selection is opt-in, handles new Indonesian voices, and stops on navigation', async t => {
+  const synth = fakeSpeech([{ lang:'en-US', name:'English', localService:true }]);
+  const dom = await openDemo(t, { setupSpeech: window => synth.install(window) });
+  Object.defineProperty(dom.window.document, 'hidden', { value:false, configurable:true });
+  click(dom, '#sideNav [data-view="tutor"]');
+  assert.equal(dom.window.document.querySelector('#naraVoiceToggle').checked, false);
+  assert.equal(dom.window.document.querySelector('#naraVoicePreview').disabled, true);
+  assert.match(dom.window.document.querySelector('#tutorVoiceStatus').textContent, /Belum ada suara Indonesia/);
+  synth.voices.push({ lang:'id-ID', name:'Suara lokal', voiceURI:'local-id', localService:true },
+    { lang:'id-ID', name:'Suara daring', voiceURI:'cloud-id', localService:false });
+  synth.voicesChanged();
+  assert.equal(dom.window.document.querySelector('#naraVoicePreview').disabled, false);
+  let select = dom.window.document.querySelector('#naraVoice');
+  select.value = 'cloud-id'; select.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+  click(dom, '#naraVoicePreview');
+  assert.equal(synth.utterances.at(-1).voice.voiceURI, 'cloud-id');
+  synth.utterances.at(-1).onstart();
+  assert.match(dom.window.document.querySelector('#tutorVoiceStatus').textContent, /sedang berbicara/);
+  click(dom, '#naraVoiceToggle');
+  sendNara(dom, 'Jelaskan persamaan kuadrat dengan sederhana');
+  assert.match(synth.utterances.at(-1).text, /x²/);
+  assert.equal(synth.utterances.at(-1).voice.voiceURI, 'cloud-id');
+  const before = synth.cancels;
+  click(dom, '#sideNav [data-view="home"]');
+  assert.ok(synth.cancels > before);
+  const count = synth.utterances.length;
+  synth.utterances.at(-1).onend();
+  assert.equal(synth.utterances.length, count, 'stale callbacks do not restart speech');
+});
+
+test('online AI requires an account and explicit opt-in, then sends a limited same-origin request', async t => {
+  const guest = await openDemo(t, {setupFetch: () => { throw new Error('guest must not contact AI'); }});
+  click(guest, '#sideNav [data-view="tutor"]');
+  click(guest, '#naraOnline');
+  assert.equal(guest.window.document.querySelector('#naraOnline').checked, false);
+  assert.match(guest.window.document.querySelector('#toast').textContent, /Masuk akun/);
+
+  const id = '11111111-1111-4111-8111-111111111111';
+  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, user:{id,email:'test@example.test'}});
+  const requests = [];
+  const fetcher = async (url, options = {}) => {
+    if (url === '/api/tutor') {
+      requests.push({url, options});
+      return {ok:true, json:async () => ({answer:'Jawaban <img src=x>', model_used:true, agents:['tutor','research','fake'], sources:['<sumber>']})};
+    }
+    return {ok:true, status:200, text:async () => '[]'};
+  };
+  const dom = await openDemo(t, {sessionSaved:{'cerdasku-account-session-v1':session}, setupFetch:fetcher});
+  click(dom, '#sideNav [data-view="tutor"]');
+  dom.window.confirm = () => false;
+  click(dom, '#naraOnline');
+  assert.equal(dom.window.document.querySelector('#naraOnline').checked, false);
+  dom.window.confirm = () => true;
+  click(dom, '#naraOnline');
+  sendNara(dom, 'Tolong riset persamaan');
+  for (let i=0; i<10 && !dom.window.document.querySelector('#chatMessages').textContent.includes('Jawaban <img'); i++) await tick();
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, '/api/tutor');
+  assert.equal(requests[0].options.headers.Authorization, 'Bearer sample-access');
+  assert.equal(requests[0].options.credentials, 'omit');
+  assert.equal(requests[0].options.redirect, 'error');
+  const body = JSON.parse(requests[0].options.body);
+  assert.deepEqual(Object.keys(body).sort(), ['active_question','history','practice','preference','question'].sort());
+  assert.equal(body.question, 'Tolong riset persamaan');
+  assert.equal(requests[0].options.body.includes('sample-refresh'), false);
+  const messages = dom.window.document.querySelector('#chatMessages');
+  assert.equal(messages.querySelector('img'), null);
+  assert.match(messages.textContent, /AI generatif.*research/);
+  assert.match(messages.textContent, /<sumber>/);
+  assert.doesNotMatch(messages.textContent, /fake/);
+});
+
+test('an in-flight AI answer cannot leak after sign-out switches the Nara memory scope', async t => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, user:{id,email:'test@example.test'}});
+  let release, entered;
+  const started = new Promise(resolve => {entered = resolve;});
+  const pending = new Promise(resolve => {release = resolve;});
+  const fetcher = async (url) => {
+    if (url === '/api/tutor') { entered(); await pending; return {ok:true, json:async () => ({answer:'Jawaban rahasia akun A', model_used:true})}; }
+    return {ok:true, status:200, text:async () => url.includes('/logout') ? '' : '[]'};
+  };
+  const dom = await openDemo(t, {sessionSaved:{'cerdasku-account-session-v1':session}, setupFetch:fetcher});
+  click(dom, '#sideNav [data-view="tutor"]');
+  click(dom, '#naraOnline');
+  sendNara(dom, 'Pesan pribadi akun A');
+  await started;
+  await dom.window.signOutAccount();
+  const text = () => dom.window.document.querySelector('#chatMessages').textContent;
+  assert.doesNotMatch(text(), /pribadi akun A/);
+  assert.equal(dom.window.document.querySelector('#naraOnline').checked, false);
+  release(); await tick(); await tick();
+  assert.doesNotMatch(text(), /rahasia akun A|pribadi akun A/);
+  assert.match(dom.window.localStorage.getItem(`cerdasku-nara-v1:account:${id}`), /Pesan pribadi akun A/);
 });
