@@ -186,8 +186,7 @@ jobs:
             adb shell wm size 320x640
             adb shell wm density 160
             adb shell settings put system font_scale 1.3
-            cd cerdasku-ai-mvp/cerdasku-ai/android
-            bash -c 'set -o pipefail; gradle :app:connectedDebugAndroidTest --no-daemon 2>&1 | tee "$RUNNER_TEMP/android-ui.log"'
+            cd cerdasku-ai-mvp/cerdasku-ai/android && bash -c 'set -o pipefail; gradle :app:connectedDebugAndroidTest --no-daemon 2>&1 | tee "$RUNNER_TEMP/android-ui.log"'
       - name: Annotate instrumented test failures
         if: failure()
         run: |
