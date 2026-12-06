@@ -185,10 +185,15 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         if (guest.questions.isEmpty()) { update("Belum ada progres tamu untuk diimpor."); return }
         val questions = JSONObject()
         guest.questions.forEach { (id, count) ->
-            questions.put(id, JSONObject().put("attempts", count.attempts).put("correct", count.correct)
+            if (id in knownIds) questions.put(id, JSONObject().put("attempts", count.attempts).put("correct", count.correct)
                 .put("firstCorrect", count.firstCorrect).put("lastAttempt", JSONObject.NULL).put("nextReview", JSONObject.NULL))
         }
+        if (questions.length() == 0) { update("Belum ada progres tamu yang cocok dengan katalog untuk diimpor."); return }
         val payload = JSONObject().put("version", 2).put("questions", questions).put("activity", JSONObject()).put("importedLegacy", false)
+        if (!importSnapshotFits(payload.toString())) {
+            update("Ringkasan progres tamu terlalu besar untuk diimpor. Tidak ada data yang diimpor; progres tamu sesi tetap ada.")
+            return
+        }
         val row = JSONObject().put("user_id", active.userId).put("event_id", active.userId).put("kind", "import")
             .put("question_id", JSONObject.NULL).put("correct", JSONObject.NULL).put("day", JSONObject.NULL)
             .put("occurred_at", isoMillis.format(Instant.now())).put("payload", payload)

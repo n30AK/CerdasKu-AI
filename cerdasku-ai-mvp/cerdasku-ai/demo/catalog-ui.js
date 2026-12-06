@@ -4,6 +4,8 @@
 
   const data = root.CerdasKuExamBank || { questions: [], materials: [], references: [], curricula: [] };
   const pageSize = 12;
+  // A standalone file has no /studio/ server route; keep the simulation reachable.
+  const studioHref = () => root.location?.protocol === 'file:' ? '../admin-dashboard/index.html' : '/studio/';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);
@@ -88,11 +90,11 @@
   function filtersHtml(collection, filters) {
     const subjectOptions = subjects(collection, filters).map(subject => `<option value="${escape(subject)}" ${filters.subject === subject ? 'selected' : ''}>${escape(subject)}</option>`).join('');
     const yearOptions = years(collection).map(year => `<option value="${year}" ${filters.year === String(year) ? 'selected' : ''}>${year}</option>`).join('');
-    const gradeOrYear = collection === 'sma'
+    const gradeOrYear = collection === 'literacy' ? '' : collection === 'sma'
       ? `<label>Kelas<select data-bank-filter="grade" aria-label="Kelas" onchange="setCatalogFilter('sma','grade',this.value)"><option value="all">Semua kelas</option>${['X','XI','XII'].map(grade => `<option value="${grade}" ${filters.grade === grade ? 'selected' : ''}>Kelas ${grade}</option>`).join('')}</select></label>`
       : `<label>Tahun soal<select data-bank-filter="year" aria-label="Tahun soal" onchange="setCatalogFilter('${collection}','year',this.value)"><option value="all">Semua tahun</option><option value="example" ${filters.year === 'example' ? 'selected' : ''}>Contoh tanpa tahun</option>${yearOptions}</select></label>`;
     const track = collection === 'ptn' ? `<label>Jalur<select data-bank-filter="track" aria-label="Jalur PTN" onchange="setCatalogFilter('ptn','track',this.value)">${[['all','Semua jalur'],['snbt','Subtes SNBT 2026'],['mapel','Latihan mapel umum']].map(([value,label]) => `<option value="${value}" ${(filters.track || 'all') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label>` : '';
-    return `<div class="soft-card bank-filters">${track}${gradeOrYear}<label>${collection === 'ptn' ? 'Subtes / mata pelajaran' : 'Mata pelajaran'}<select data-bank-filter="subject" aria-label="Mata pelajaran" onchange="setCatalogFilter('${collection}','subject',this.value)"><option value="all">Semua ${collection === 'ptn' ? 'subtes / mapel' : 'mapel'}</option>${subjectOptions}</select></label><label>Status latihan<select data-bank-filter="status" aria-label="Status latihan" onchange="setCatalogFilter('${collection}','status',this.value)">${[['all','Semua soal'],['new','Belum dicoba'],['tried','Sudah dicoba'],['due','Siap diulang']].map(([value,label]) => `<option value="${value}" ${(filters.status || 'all') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><form class="bank-search" onsubmit="event.preventDefault();setCatalogQuery('${collection}',this.elements.query.value)"><input name="query" value="${escape(filters.query || '')}" maxlength="120" aria-label="Cari topik atau soal" placeholder="Cari materi, topik, atau soal…"><button class="btn-outline" type="submit">Cari</button></form><button type="button" class="inline-link bank-clear" onclick="clearCatalogFilters('${collection}')">Atur ulang filter</button></div>`;
+    return `<div class="soft-card bank-filters">${track}${gradeOrYear}<label>${collection === 'ptn' ? 'Subtes / mata pelajaran' : collection === 'literacy' ? 'Kategori bacaan' : 'Mata pelajaran'}<select data-bank-filter="subject" aria-label="${collection === 'literacy' ? 'Kategori bacaan' : 'Mata pelajaran'}" onchange="setCatalogFilter('${collection}','subject',this.value)"><option value="all">Semua ${collection === 'ptn' ? 'subtes / mapel' : collection === 'literacy' ? 'kategori' : 'mapel'}</option>${subjectOptions}</select></label><label>Status latihan<select data-bank-filter="status" aria-label="Status latihan" onchange="setCatalogFilter('${collection}','status',this.value)">${[['all','Semua soal'],['new','Belum dicoba'],['tried','Sudah dicoba'],['due','Siap diulang']].map(([value,label]) => `<option value="${value}" ${(filters.status || 'all') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><form class="bank-search" onsubmit="event.preventDefault();setCatalogQuery('${collection}',this.elements.query.value)"><input name="query" value="${escape(filters.query || '')}" maxlength="120" aria-label="Cari topik atau soal" placeholder="Cari materi, topik, atau soal…"><button class="btn-outline" type="submit">Cari</button></form><button type="button" class="inline-link bank-clear" onclick="clearCatalogFilters('${collection}')">Atur ulang filter</button></div>`;
   }
 
   function questionHtml(q, answers, savedProgress) {
@@ -121,7 +123,7 @@
   }
 
   function materialLabel(m) {
-    return m.collection === 'osn' ? 'OSN' : m.collection === 'ptn' ? (m.track === 'snbt-2026' ? 'SNBT 2026' : 'Mapel umum') : `Kelas ${m.grade}`;
+    return m.collection === 'osn' ? 'OSN' : m.collection === 'ptn' ? (m.track === 'snbt-2026' ? 'SNBT 2026' : 'Mapel umum') : m.collection === 'literacy' ? 'Bacaan' : `Kelas ${m.grade}`;
   }
 
   // Keep authored ordering, but do not show broken or unrelated links even if data is malformed.
@@ -142,7 +144,7 @@
     const lesson = m.lesson;
     const related = relatedQuestions(m);
     const comparison = root.CerdasKuComparison.render({ ...m, general: m.theory }, { generalTitle: 'Landasan teori', quickTitle: 'Strategi ringkas', scope: 'materi' });
-    const label = m.collection === 'osn' ? 'OSN SMA' : m.collection === 'ptn' ? (m.track === 'snbt-2026' ? 'PERSIAPAN SNBT 2026' : 'LATIHAN MAPEL UMUM') : `KELAS ${m.grade}`;
+    const label = m.collection === 'osn' ? 'OSN SMA' : m.collection === 'ptn' ? (m.track === 'snbt-2026' ? 'PERSIAPAN SNBT 2026' : 'LATIHAN MAPEL UMUM') : m.collection === 'literacy' ? 'RUANG BACA' : `KELAS ${m.grade}`;
     return `<button class="lesson-back inline-link" type="button" data-bank-action="materials">← Kembali ke daftar materi &amp; soal</button>
       <div class="page-head lesson-head" id="lessonHeading" tabindex="-1"><div><div class="eyebrow">${escape(label)} · ${escape(m.subject)}</div><h1>${escape(m.title)}</h1><p>${escape(m.summary)}</p><p class="bank-source">${escape(sourceInfo(m.source, 'material'))}${sourceLink(m.source)}</p></div></div>
       <section class="soft-card lesson-content" aria-labelledby="lessonGoals"><div class="lesson-kicker">01 · PAHAMI KONSEPNYA</div><h2 id="lessonGoals">Setelah belajar, kamu bisa</h2><ul>${lesson.goals.map(goal => `<li>${escape(goal)}</li>`).join('')}</ul>
@@ -160,10 +162,13 @@
     if (active) return renderLesson(active, answers, savedProgress);
     const osn = collection === 'osn';
     const school = collection === 'sma';
+    const reading = collection === 'literacy';
     const questions = filterQuestions(collection, filters, savedProgress);
     const materials = filterMaterials(collection, filters);
     const licensedCount = data.questions.filter(q => q.collection === collection && q.source.kind === 'licensed').length;
-    const notice = school
+    const notice = reading
+      ? 'Bacaan dan latihan adalah contoh orisinal draf, belum ditinjau guru. Rujukan adalah bacaan lanjutan, bukan bukti bahwa isinya telah diverifikasi.'
+      : school
       ? 'Materi dan soal kelas ini adalah contoh orisinal, masih draf dan belum ditinjau guru. Cakupan baru sebagian; penempatan kelas dapat berbeda menurut kurikulum sekolah.'
       : collection === 'ptn'
         ? 'Subtes SNBT merujuk kerangka 2026. UMPTN adalah ujian historis (1989–2001), bukan nama atau format SNBT. Latihan mapel umum bukan subtes SNBT 2026. Contoh orisinal bukan soal resmi; periksa sumber dan status tinjauan pada tiap kartu.'
@@ -176,17 +181,22 @@
     const tried = questions.filter(q => savedProgress?.questions?.[q.id]?.attempts > 0).length;
     const range = questions.length ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, questions.length)} dari ${questions.length}` : '0 soal';
     const pagination = pages > 1 ? `<div class="bank-pagination"><button class="btn-outline" onclick="setCatalogPage('${collection}',${page - 1})" ${page === 1 ? 'disabled' : ''}>← Sebelumnya</button><span>Halaman ${page} dari ${pages}</span><button class="btn-outline" onclick="setCatalogPage('${collection}',${page + 1})" ${page === pages ? 'disabled' : ''}>Berikutnya →</button></div>` : '';
-    const title = school ? 'Materi & latihan kelas X, XI & XII' : osn ? 'Materi & soal OSN' : 'Persiapan PTN: SNBT & mapel';
-    const eyebrow = school ? 'BELAJAR BERDASARKAN KELAS' : osn ? 'OLIMPIADE SAINS NASIONAL' : 'PERSIAPAN SELEKSI MASUK PTN';
-    return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>Pelajari konsep, coba soal terkait, lalu buka pembahasan dan strategi.</p></div></div>
-    <div class="bank-notice"><strong>Sumber dan status materi</strong><p>${escape(notice)}</p></div>
+    const materialPages = Math.max(1, Math.ceil(materials.length / pageSize));
+    const materialPage = Math.max(1, Math.min(materialPages, Number.isInteger(filters.materialPage) ? filters.materialPage : 1));
+    const visibleMaterials = materials.slice((materialPage - 1) * pageSize, materialPage * pageSize);
+    const materialPagination = materialPages > 1 ? `<nav class="bank-pagination" aria-label="Halaman materi"><button class="btn-outline" onclick="setCatalogMaterialPage('${collection}',${materialPage - 1})" ${materialPage === 1 ? 'disabled' : ''}>← Sebelumnya</button><span>Materi ${materialPage} dari ${materialPages}</span><button class="btn-outline" onclick="setCatalogMaterialPage('${collection}',${materialPage + 1})" ${materialPage === materialPages ? 'disabled' : ''}>Berikutnya →</button></nav>` : '';
+    const title = reading ? 'Ruang literasi' : school ? 'Materi & latihan kelas X, XI & XII' : osn ? 'Materi & soal OSN' : 'Persiapan PTN: SNBT & mapel';
+    const eyebrow = reading ? 'BACA SINGKAT · PAHAM LEBIH DALAM' : school ? 'BELAJAR BERDASARKAN KELAS' : osn ? 'OLIMPIADE SAINS NASIONAL' : 'PERSIAPAN SELEKSI MASUK PTN';
+    const featured = reading ? `<div class="soft-card literacy-spot"><span class="tag">CONTOH PEMBUKA</span><h2>Jangan mudah percaya judul: membaca informasi secara kritis</h2><p>Bedakan klaim, bukti, dan opini. Periksa sumber, data, dan penjelasan alternatif sebelum menarik kesimpulan.</p><button class="btn-primary" onclick="startPractice(3)">Uji pemahaman →</button> <span class="lesson-hint">Pembahasan memiliki TTS jika suara tersedia.</span><details class="reading-expansion" data-preserve-open="literacy-strategy"><summary>Ringkasan strategi belajar</summary><p>Tentukan satu tujuan kecil. Coba mengingat atau menjawab tanpa melihat catatan, lalu bandingkan dengan penjelasan. Catat satu bagian yang perlu diperbaiki dan rencanakan pengulangan.</p><small>Contoh edukasi, belum ditinjau guru.</small></details></div><section id="studioMaterials" class="studio-materials"><div class="section-head"><h2>Materi dari Studio pilot</h2><span class="studio-pilot-label">SERVER PILOT</span></div><p class="studio-feed-status" data-studio-status>Memuat materi yang diterbitkan…</p><div data-studio-list></div><a href="${studioHref()}" class="studio-link">Buka dashboard admin Studio ↗</a><p class="studio-feed-status">Studio terpisah dari katalog contoh di bawah. Mode server perlu disiapkan operator; simulasi tidak menerbitkan materi.</p></section>` : '';
+    return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${reading ? `${data.materials.filter(m => m.collection === 'literacy').length} bacaan contoh · cari topik, baca konsep, dan coba latihan terkait.` : 'Pelajari konsep, coba soal terkait, lalu buka pembahasan dan strategi.'}</p>${reading ? '<a class="reading-jump btn-outline" href="#bankMaterials">Jelajahi bacaan ↓</a>' : ''}</div></div>
+    ${featured}<div class="bank-notice"><strong>Sumber dan status materi</strong><p>${escape(notice)}</p></div>
     ${syllabusHtml(collection)}${filtersHtml(collection, filters)}
-    <p class="filter-note">Filter ${school ? 'status hanya untuk soal' : 'tahun dan status hanya untuk soal'}; materi mengikuti ${collection === 'ptn' ? 'jalur, ' : ''}${school ? 'kelas, ' : ''}mapel dan pencarian.</p>
+    <p class="filter-note">Filter ${school || reading ? 'status hanya untuk soal' : 'tahun dan status hanya untuk soal'}; materi mengikuti ${collection === 'ptn' ? 'jalur, ' : ''}${school ? 'kelas, ' : ''}${reading ? 'kategori' : 'mapel'} dan pencarian.</p>
     <div class="catalog-jump"><a href="#bankMaterials">Lihat materi ↓</a><a href="#bankQuestions">Langsung ke soal ↓</a></div>
-    <div class="section-head bank-heading" id="bankMaterials" tabindex="-1"><div><h2>Materi belajar</h2><p class="lesson-hint">Setiap materi berisi penjelasan dan latihan topik terkait.</p></div><span>${materials.length} materi</span></div><div class="bank-list material-grid">${materials.length ? materials.map(materialHtml).join('') : '<p class="bank-empty">Belum ada materi untuk filter ini; soal yang sesuai tetap dapat dicari di bawah.</p>'}</div>
+    <div class="section-head bank-heading" id="bankMaterials" tabindex="-1"><div><h2>${reading ? 'Jelajahi bacaan' : 'Materi belajar'}</h2><p class="lesson-hint">Setiap materi berisi penjelasan, contoh, dan latihan topik terkait.</p></div><span aria-live="polite">${materials.length} ${reading ? 'bacaan' : 'materi'}</span></div><div class="bank-list material-grid">${visibleMaterials.length ? visibleMaterials.map(materialHtml).join('') : '<p class="bank-empty">Belum ada materi untuk filter ini; soal yang sesuai tetap dapat dicari di bawah.</p>'}</div>${materialPagination}
     <div class="section-head bank-heading" id="bankQuestions" tabindex="-1"><h2>${osn ? 'Soal latihan OSN' : 'Kumpulan soal'}</h2><span aria-live="polite">${questions.length} soal · ${tried} sudah dicoba · ${range}</span></div><div class="bank-list">${visible.length ? visible.map(q => questionHtml(q, answers, savedProgress)).join('') : '<p class="bank-empty">Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.</p>'}</div>${pagination}
     <div class="demo-note">Percobaan bank masuk XP dan jadwal pengulangan contoh; pilihan pada kartu bertahan selama halaman terbuka. Progres tamu lokal; progres akun dapat disinkronkan. Contoh perlu review guru.</div>`;
   }
 
-  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials, relatedQuestions, sourceInfo, pageSize };
+  root.CerdasKuCatalogUI = { render, subjects, years, filterQuestions, filterMaterials, relatedQuestions, sourceInfo, studioHref, pageSize };
 })(window);

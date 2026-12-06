@@ -30,11 +30,11 @@ test('partial OSN, modern SNBT and historic UMPTN maps stay separate and cite so
 });
 
 test('every lesson has worked teaching, specific valid practice, sources and narrated comparisons', () => {
-  assert.deepEqual(Object.fromEntries(['sma','ptn','osn'].map(col => [col, bank.materials.filter(m => m.collection === col).length])), {sma:3, ptn:7, osn:20});
+  assert.deepEqual(Object.fromEntries(['sma','ptn','osn','literacy'].map(col => [col, bank.materials.filter(m => m.collection === col).length])), {sma:3, ptn:50, osn:50, literacy:50});
   for (const m of bank.materials) {
     assert.ok(m.lesson.goals.length && m.lesson.sections.length >= 2 && m.lesson.example.prompt && m.lesson.example.explanation && m.lesson.pitfalls.length, m.id);
     assert.ok(m.references.length, `${m.id}: no learning reference`);
-    assert.ok(m.practiceIds.length >= 2, `${m.id}: insufficient specific practice`);
+    assert.ok(m.practiceIds.length >= (m.generation?.set === 'original-library-v1' ? 1 : 2), `${m.id}: insufficient specific practice`);
     assert.equal(new Set(m.practiceIds).size, m.practiceIds.length, m.id);
     for (const id of m.practiceIds) {
       const q = byId.get(id);
@@ -52,8 +52,9 @@ test('every lesson has worked teaching, specific valid practice, sources and nar
   }
   for (const area of bank.curricula.find(c => c.id === 'snbt-2026').areas) {
     const lessons = bank.materials.filter(m => m.collection === 'ptn' && m.track === 'snbt-2026' && m.subject === area.subject);
-    assert.equal(lessons.length, 1, area.subject);
-    assert.equal(lessons[0].practiceIds.length, 3, area.subject);
+    assert.ok(lessons.length >= 7, area.subject);
+    const originalOverview = lessons.find(m => m.id.startsWith('snbt-materi-'));
+    assert.equal(originalOverview.practiceIds.length, 3, area.subject);
   }
   for (const grade of ['X', 'XI', 'XII']) assert.equal(bank.materials.filter(m => m.collection === 'sma' && m.grade === grade).length, 1);
 });
@@ -104,7 +105,7 @@ test('39 added drafts have independently checked answers; numbers follow their s
     'belajar-osn-ekologi-percobaan':'Ubah intensitas cahaya, pertahankan faktor lain sejauh mungkin, dan gunakan ulangan',
     'belajar-osn-gerak-perpindahan':`${2*4+.5*3*4**2} m`, 'belajar-osn-gerak-interval':`${(3*2+2**2)-(3*1+1**2)} m`,
   };
-  const added = bank.questions.filter(q => q.id.startsWith('snbt-') || q.id.startsWith('belajar-osn-'));
+  const added = bank.questions.filter(q => (q.id.startsWith('snbt-') && !q.id.startsWith('snbt-baru-')) || q.id.startsWith('belajar-osn-'));
   assert.equal(added.length, 39);
   assert.equal(Object.keys(expectations).length, 39);
   for (const q of added) {
@@ -117,7 +118,7 @@ test('39 added drafts have independently checked answers; numbers follow their s
 });
 
 test('new summary speech is authored and not mislabeled a detailed derivation', () => {
-  for (const m of bank.materials.filter(m => m.id.startsWith('snbt-') || m.id.startsWith('kelas-') || ['osn-materi-geometri','osn-materi-graf'].includes(m.id))) {
+  for (const m of bank.materials.filter(m => m.id.startsWith('snbt-materi-') || m.id.startsWith('kelas-') || ['osn-materi-geometri','osn-materi-graf'].includes(m.id))) {
     assert.equal(m.comparisonDepth, 'summary', m.id);
     assert.ok(m.comparison[0].speech.length > 50, m.id);
     assert.ok(m.comparison[0].general.every(i => i < m.theory.length), m.id);

@@ -13,6 +13,27 @@
   const PAGE_SIZE = 250;
   const BATCH_SIZE = 100;
 
+  // PostgreSQL jsonb::text inserts a space after structural commas and colons.
+  // Normalized snapshots contain only ASCII IDs/dates, safe integers and flags;
+  // count UTF-8 bytes as well so an unusually large import is rejected before
+  // it can be silently dropped locally or refused by the server constraint.
+  function importSnapshotFits(snapshot) {
+    const json = JSON.stringify(snapshot);
+    if (json.length > 130000) return false;
+    let quoted = false, escaped = false, spaces = 0, bytes = 0;
+    for (const char of json) {
+      const code = char.codePointAt(0);
+      bytes += code <= 0x7f ? 1 : code <= 0x7ff ? 2 : code <= 0xffff ? 3 : 4;
+      if (quoted) {
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') quoted = false;
+      } else if (char === '"') quoted = true;
+      else if (char === ',' || char === ':') spaces++;
+    }
+    return bytes + spaces <= 131072;
+  }
+
   function createClient(options) {
     const { progress: P, questionIds, storage, sessionStorage, config, fetch: fetcher,
       crypto: random, onChange = () => {}, now = () => Date.now() } = options;
@@ -370,6 +391,7 @@
       if (!session || !pulled || view().imported) throw new Error('Sinkronkan akun terlebih dahulu; impor tamu hanya sekali per akun.');
       const cleaned = P.normalize(snapshot, questionIds);
       if (!Object.keys(cleaned.questions).length && !Object.keys(cleaned.activity).length) throw new Error('Belum ada progres tamu untuk diimpor.');
+      if (!importSnapshotFits(cleaned)) throw new Error('Ringkasan progres tamu terlalu besar untuk diimpor. Tidak ada data yang diimpor; progres tamu tetap tersimpan.');
       const row = { user_id: session.user.id, event_id: session.user.id, kind: 'import', question_id: null, correct: null,
         day: null, occurred_at: new Date(now()).toISOString(), payload: cleaned };
       const saved = remember(session.user.id, row, false);

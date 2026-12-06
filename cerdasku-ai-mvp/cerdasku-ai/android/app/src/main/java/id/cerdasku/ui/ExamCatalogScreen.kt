@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -217,6 +219,9 @@ fun ExamCatalogScreen(
     onTutor: (QuestionTrick) -> Unit,
     onAttempt: (String, Boolean) -> Unit,
     progress: SessionProgress,
+    requestedMaterialId: String? = null,
+    onRequestedMaterialConsumed: () -> Unit = {},
+    onFeaturedPractice: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val catalog = remember(context) { runCatching { loadExamCatalog(context) }.getOrNull() }
@@ -232,10 +237,24 @@ fun ExamCatalogScreen(
     val osn = collection == "osn"
     val school = collection == "sma"
     val ptn = collection == "ptn"
+    val reading = collection == "literacy"
 
     if (catalog == null) {
         Text("Katalog belum tersedia. Pastikan aset exam-bank.json ikut dibangun.", color = CatalogMuted, modifier = Modifier.padding(20.dp))
         return
+    }
+    // A library selection may target a screen already held in the back stack.
+    // Consume it exactly once, even when this catalogue retains earlier filters.
+    LaunchedEffect(requestedMaterialId, collection) {
+        if (requestedMaterialId != null) {
+            if (catalog.materials.any { it.id == requestedMaterialId && it.collection == collection }) {
+                activeMaterialId = requestedMaterialId
+                subject = "Semua"; grade = "Semua kelas"; year = "Semua tahun"
+                track = "Semua jalur"; status = "Semua soal"; query = ""
+                listState.scrollToItem(0)
+            }
+            onRequestedMaterialConsumed()
+        }
     }
     val activeMaterial = catalog.materials.find { it.id == activeMaterialId && it.collection == collection }
     fun closeLesson() {
@@ -249,7 +268,7 @@ fun ExamCatalogScreen(
         val questionsById = catalog.questions.associateBy { it.id }
         val related = ids.mapNotNull { questionsById[it] }
         LazyColumn(
-            state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp),
+            state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp).testTag("lesson-list"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "lesson-back") { TextButton(onClick = { closeLesson() }) { Text("← Kembali ke daftar materi & soal", color = CatalogPurple, fontWeight = FontWeight.Bold) } }
@@ -281,6 +300,7 @@ fun ExamCatalogScreen(
 
     val allQuestions = catalog.questions.filter { it.collection == collection }
     val allMaterials = catalog.materials.filter { it.collection == collection }
+    val questionTargets = remember(catalog, collection) { allQuestions.map { it.linkTarget() } }
     val subjects = (allQuestions.filter { (!ptn || catalogTrackMatches(track, it.track)) && (!school || grade == "Semua kelas" || it.grade == grade) }.map { it.subject } +
         allMaterials.filter { (!ptn || catalogTrackMatches(track, it.track)) && (!school || grade == "Semua kelas" || it.grade == grade) }.map { it.subject }).distinct().sorted()
     val years = allQuestions.mapNotNull { it.source.year }.distinct().sortedDescending().map { it.toString() }
@@ -303,24 +323,40 @@ fun ExamCatalogScreen(
                 item.lesson.sections.flatMap { listOf(it.title) + it.paragraphs }).any { it.contains(search, ignoreCase = true) })
     }
     val curricula = catalog.curricula.filter { it.collection == collection }
-    // Header, notice, curriculum cards, search, filters, material title, then cards/empty state.
-    val questionHeadingIndex = 2 + curricula.size + 2 + 1 + maxOf(1, filteredMaterials.size)
+    // Header, optional feature, notice, curriculum cards, search and filters precede the material heading.
+    val materialHeadingIndex = 2 + curricula.size + 2 + if (reading && onFeaturedPractice != null) 1 else 0
+    val questionHeadingIndex = materialHeadingIndex + 1 + maxOf(1, filteredMaterials.size)
     val hasLicensed = allQuestions.any { it.source.kind == "licensed" }
 
     LazyColumn(
-        state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp),
+        state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp).testTag("catalog-list"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "catalog-header") {
             Column {
                 Spacer(Modifier.height(6.dp))
-                Text(if (school) "BELAJAR BERDASARKAN KELAS" else if (osn) "OLIMPIADE SAINS NASIONAL" else "PERSIAPAN SELEKSI MASUK PTN", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
-                Text(if (school) "Materi & latihan kelas X, XI & XII" else if (osn) "Materi & soal OSN" else "Persiapan PTN: SNBT & mapel", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-                Text("Pelajari konsep, coba soal terkait, lalu buka pembahasan dan strategi.", color = CatalogMuted, fontSize = 12.sp)
+                Text(if (reading) "BACA SINGKAT · PAHAM LEBIH DALAM" else if (school) "BELAJAR BERDASARKAN KELAS" else if (osn) "OLIMPIADE SAINS NASIONAL" else "PERSIAPAN SELEKSI MASUK PTN", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                Text(if (reading) "Ruang literasi" else if (school) "Materi & latihan kelas X, XI & XII" else if (osn) "Materi & soal OSN" else "Persiapan PTN: SNBT & mapel", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                Text(if (reading) "${catalog.materials.count { it.collection == "literacy" }} bacaan contoh · cari topik, baca konsep, lalu coba latihan." else "Pelajari konsep, coba soal terkait, lalu buka pembahasan dan strategi.", color = CatalogMuted, fontSize = 12.sp)
+                if (reading) TextButton(onClick = { scope.launch { listState.animateScrollToItem(materialHeadingIndex) } }) {
+                    Text("Jelajahi bacaan ↓", color = CatalogPurple, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        if (reading && onFeaturedPractice != null) item(key = "literacy-featured") {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAE8)), shape = RoundedCornerShape(20.dp)) {
+                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("CONTOH PEMBUKA", color = Color(0xFF846A28), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("Jangan mudah percaya judul: membaca informasi secara kritis", color = CatalogInk, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text("Bedakan klaim, bukti, dan opini. Periksa sumber, data, dan penjelasan alternatif sebelum menyimpulkan.", color = CatalogMuted, fontSize = 12.sp, lineHeight = 19.sp)
+                    TextButton(onClick = onFeaturedPractice) { Text("Uji pemahaman", color = CatalogPurple, fontWeight = FontWeight.Bold) }
+                }
             }
         }
         item(key = "catalog-notice") {
-            val notice = if (school) {
+            val notice = if (reading) {
+                "Bacaan dan latihan adalah contoh orisinal draf, belum ditinjau guru. Rujukan adalah bacaan lanjutan, bukan bukti verifikasi. Materi Studio pilot hanya tersedia pada web yang terhubung."
+            } else if (school) {
                 "Materi dan soal ini contoh orisinal draf, belum ditinjau guru. Cakupan baru sebagian; penempatan kelas dapat berbeda menurut sekolah."
             } else if (ptn) {
                 "Subtes SNBT merujuk kerangka 2026. UMPTN historis (1989–2001) berbeda dari SNBT. Latihan mapel umum bukan subtes SNBT 2026. Contoh orisinal bukan soal resmi; periksa sumber dan status tinjauan tiap kartu."
@@ -336,7 +372,7 @@ fun ExamCatalogScreen(
         item(key = "catalog-search") {
             OutlinedTextField(
                 value = query, onValueChange = { query = it.take(120); onClearContext() },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("catalog-search"), singleLine = true,
                 label = { Text("Cari materi, topik, atau soal") },
             )
         }
@@ -350,15 +386,15 @@ fun ExamCatalogScreen(
                     Text("Kelas", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     CatalogFilterRow(listOf("Semua kelas", "X", "XI", "XII"), grade) { grade = it; subject = "Semua"; onClearContext() }
                 }
-                Text(if (ptn) "Subtes / mata pelajaran" else "Mata pelajaran", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(if (reading) "Kategori bacaan" else if (ptn) "Subtes / mata pelajaran" else "Mata pelajaran", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 CatalogFilterRow(listOf("Semua") + subjects, subject) { subject = it; onClearContext() }
-                if (!school) {
+                if (!school && !reading) {
                     Text("Tahun soal", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     CatalogFilterRow(listOf("Semua tahun", "Contoh") + years, year) { year = it; onClearContext() }
                 }
                 Text("Status latihan", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 CatalogFilterRow(listOf("Semua soal", "Belum dicoba", "Sudah dicoba"), status) { status = it; onClearContext() }
-                Text(if (school) "Filter status hanya untuk soal; materi mengikuti kelas, mapel dan pencarian." else if (ptn) "Filter tahun dan status hanya untuk soal; materi mengikuti jalur, mapel dan pencarian." else "Filter tahun dan status hanya untuk soal; materi mengikuti mapel dan pencarian.", color = CatalogMuted, fontSize = 10.sp, lineHeight = 15.sp)
+                Text(if (reading) "Filter status hanya untuk soal; bacaan mengikuti kategori dan pencarian." else if (school) "Filter status hanya untuk soal; materi mengikuti kelas, mapel dan pencarian." else if (ptn) "Filter tahun dan status hanya untuk soal; materi mengikuti jalur, mapel dan pencarian." else "Filter tahun dan status hanya untuk soal; materi mengikuti mapel dan pencarian.", color = CatalogMuted, fontSize = 10.sp, lineHeight = 15.sp)
                 TextButton(onClick = { subject = "Semua"; grade = "Semua kelas"; year = "Semua tahun"; track = "Semua jalur"; status = "Semua soal"; query = ""; onClearContext() }) {
                     Text("Atur ulang filter", color = CatalogPurple, fontSize = 11.sp)
                 }
@@ -367,16 +403,74 @@ fun ExamCatalogScreen(
                 }
             }
         }
-        item(key = "material-title") { CatalogSectionTitle("Materi belajar", "${filteredMaterials.size} materi") }
+        item(key = "material-title") { CatalogSectionTitle(if (reading) "Jelajahi bacaan" else "Materi belajar", if (reading) "${filteredMaterials.size} bacaan" else "${filteredMaterials.size} materi") }
         if (filteredMaterials.isEmpty()) item(key = "material-empty") { CatalogEmpty("Belum ada materi untuk filter ini; soal yang cocok tetap tersedia di bawah.") }
         items(filteredMaterials, key = { "material-${it.id}" }) { item ->
-            val linkedCount = linkedPracticeIds(item.linkTarget(), item.practiceIds, allQuestions.map { it.linkTarget() }).size
+            val linkedCount = linkedPracticeIds(item.linkTarget(), item.practiceIds, questionTargets).size
             CatalogMaterialCard(item, linkedCount) { activeMaterialId = item.id; onClearContext(); scope.launch { listState.scrollToItem(0) } }
         }
         item(key = "question-title") { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal · ${filteredQuestions.count { (progress.questions[it.id]?.attempts ?: 0) > 0 }} dicoba") }
         if (filteredQuestions.isEmpty()) item(key = "question-empty") { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
         items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick, onTutor, onAttempt, progress.questions[item.id]?.attempts ?: 0) }
         item(key = "catalog-footer") { Text("Percobaan masuk progres contoh. Progres tamu bersifat sesi; progres akun dapat disinkronkan. Jadwal ulang belum ditampilkan di Android. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
+    }
+}
+
+/** Searchable strategies are anchored to real materials and their practice, not invented answers. */
+@Composable
+fun TrickLibraryScreen(onOpenLesson: (String, String) -> Unit, onPractice: () -> Unit) {
+    val context = LocalContext.current
+    val catalog = remember(context) { runCatching { loadExamCatalog(context) }.getOrNull() }
+    var query by rememberSaveable { mutableStateOf("") }
+    var collection by rememberSaveable { mutableStateOf("Semua jalur") }
+    val routes = mapOf("Kelas" to "sma", "PTN / SNBT" to "ptn", "OSN" to "osn", "Baca" to "literacy")
+    if (catalog == null) {
+        Text("Pustaka trik belum tersedia. Pastikan aset katalog ikut dibangun.", color = CatalogMuted, modifier = Modifier.padding(20.dp))
+        return
+    }
+    val search = query.trim()
+    val items = catalog.materials.filter { item ->
+        (collection == "Semua jalur" || routes[collection] == item.collection) &&
+            (search.isEmpty() || (listOf(item.subject, item.title, item.summary, item.quickCondition) + item.quick)
+                .any { it.contains(search, ignoreCase = true) })
+    }
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp).testTag("trick-list"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item(key = "tricks-title") {
+            Column(Modifier.padding(top = 8.dp)) {
+                Text("PUSTAKA STRATEGI", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                Text("Trik cepat terkait", color = CatalogInk, fontWeight = FontWeight.ExtraBold, fontSize = 23.sp)
+                Text("Pilih strategi berdasarkan materi; periksa batas berlakunya. Buka materinya untuk latihan dan TTS jika tersedia.", color = CatalogMuted, fontSize = 12.sp, lineHeight = 18.sp)
+                TextButton(onClick = onPractice) { Text("Pilih soal latihan", color = CatalogPurple) }
+            }
+        }
+        item(key = "tricks-search") {
+            OutlinedTextField(value = query, onValueChange = { query = it.take(120) }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("trick-search"), label = { Text("Cari konsep atau strategi") })
+        }
+        item(key = "tricks-filters") {
+            Column {
+                Text("Jalur", color = CatalogMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                CatalogFilterRow(listOf("Semua jalur") + routes.keys.toList(), collection) { collection = it }
+                CatalogSectionTitle("Pustaka strategi & trik", "${items.size} strategi")
+            }
+        }
+        if (items.isEmpty()) item(key = "tricks-empty") { CatalogEmpty("Tidak ada strategi yang cocok. Coba kata atau jalur lain.") }
+        items(items, key = { "trick-${it.id}" }) { item ->
+            val label = routes.entries.firstOrNull { it.value == item.collection }?.key ?: item.collection
+            Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("$label · ${item.subject}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text(item.title, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(item.quick.joinToString(" "), color = CatalogInk, fontSize = 12.sp, lineHeight = 19.sp)
+                    Text("Batas: ${item.quickCondition}", color = Color(0xFF80651B), fontSize = 11.sp, lineHeight = 17.sp)
+                    Text(if (item.source.review == "verified") "Materi ditinjau" else "Contoh draf · belum ditinjau guru", color = CatalogMuted, fontSize = 10.sp)
+                    TextButton(onClick = { onOpenLesson(item.collection, item.id) }, modifier = Modifier.testTag("trick-${item.id}")) {
+                        Text("Buka materi & latihan →", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                }
+            }
+        }
+        item(key = "tricks-footer") { CatalogEmpty("Strategi perlu disesuaikan dengan soal; contoh orisinal ini bukan soal resmi.") }
     }
 }
 
@@ -427,7 +521,7 @@ private fun CatalogSourceInfo(source: CatalogSource, material: Boolean = false) 
 
 private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
     subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,
-    origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; else -> "OSN" },
+    origin = when (collection) { "sma" -> "Latihan"; "ptn" -> "UMPTN"; "literacy" -> "Baca"; else -> "OSN" },
     id = id, general = general, answerText = "$answer. ${options.getOrNull(answer.firstOrNull()?.minus('A') ?: -1).orEmpty()}",
     links = links, comparisonDepth = comparisonDepth, conditionSpeech = conditionSpeech, answerSpeech = answerSpeech,
 )
@@ -438,7 +532,7 @@ private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioControll
     var selected by rememberSaveable(item.id) { mutableIntStateOf(-1) }
     var checked by rememberSaveable(item.id) { mutableStateOf(false) }
     val answerIndex = item.answer.firstOrNull()?.minus('A') ?: -1
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
+    Card(modifier = Modifier.testTag("question-${item.id}"), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Text("${item.subject}${item.grade?.let { " · Kelas $it" } ?: ""} · ${item.topic}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             if (item.collection == "ptn") Text(if (item.track == "snbt-2026") "Latihan subtes SNBT" else "Mapel umum · bukan subtes SNBT 2026", color = CatalogMuted, fontSize = 10.sp)
@@ -491,7 +585,7 @@ private fun CatalogQuestionCard(item: CatalogQuestion, audio: HumanAudioControll
 
 @Composable
 private fun CatalogMaterialCard(item: CatalogMaterial, linkedCount: Int, onOpen: () -> Unit) {
-    val label = when (item.collection) { "osn" -> "OSN"; "ptn" -> if (item.track == "snbt-2026") "SNBT 2026" else "Mapel umum"; else -> "Kelas ${item.grade}" }
+    val label = when (item.collection) { "osn" -> "OSN"; "ptn" -> if (item.track == "snbt-2026") "SNBT 2026" else "Mapel umum"; "literacy" -> "Bacaan"; else -> "Kelas ${item.grade}" }
     val review = if (item.source.review == "verified") "Ditinjau" else "Draf"
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -500,14 +594,14 @@ private fun CatalogMaterialCard(item: CatalogMaterial, linkedCount: Int, onOpen:
             Text(item.title, color = CatalogInk, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text(item.summary, color = CatalogMuted, fontSize = 12.sp, lineHeight = 18.sp)
             Text("Materi belajar · $linkedCount soal terkait · $review", color = CatalogPurple, fontSize = 10.sp, modifier = Modifier.padding(top = 8.dp))
-            TextButton(onClick = onOpen) { Text("Buka materi dan latihan →", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+            TextButton(onClick = onOpen, modifier = Modifier.testTag("material-${item.id}")) { Text("Buka materi dan latihan →", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 12.sp) }
         }
     }
 }
 
 @Composable
 private fun CatalogLessonContent(item: CatalogMaterial) {
-    val label = when (item.collection) { "osn" -> "OSN SMA"; "ptn" -> if (item.track == "snbt-2026") "PERSIAPAN SNBT 2026" else "LATIHAN MAPEL UMUM"; else -> "KELAS ${item.grade}" }
+    val label = when (item.collection) { "osn" -> "OSN SMA"; "ptn" -> if (item.track == "snbt-2026") "PERSIAPAN SNBT 2026" else "LATIHAN MAPEL UMUM"; "literacy" -> "RUANG BACA"; else -> "KELAS ${item.grade}" }
     Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(18.dp)) {
             Text("$label · ${item.subject}", color = CatalogPurple, fontWeight = FontWeight.Bold, fontSize = 10.sp)
