@@ -25,6 +25,10 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 ### Pengalaman guru/admin
 Analitik topik, daftar siswa yang perlu dukungan, pengelolaan materi dan bank soal, antrian review, serta pemantauan kualitas agen. Soal buatan AI tetap draf sampai diverifikasi manusia.
 
+## Status peluncuran
+
+Logo burung hantu 3D terpilih digunakan sebagai identitas web dan Android. Penguatan akun/API dan penghapusan cache lokal tetap merupakan batas prototipe, bukan persetujuan rilis. Lihat [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) untuk gerbang keamanan, akun, privasi anak, review guru, perangkat dan distribusi. Pemulihan kata sandi dan penghapusan akun cloud mandiri belum tersedia.
+
 ## Struktur workspace
 
 ```text

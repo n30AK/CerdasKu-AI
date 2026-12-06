@@ -234,7 +234,10 @@ private fun CerdasKuApp() {
                         "Akun" -> PracticeAccountScreen(
                             account = account, guest = guestSession,
                             onAuthenticate = accountModel::authenticate, onSync = accountModel::sync,
-                            onImport = { accountModel.importGuest(guestSession) }, onSignOut = accountModel::signOut,
+                            onImport = { accountModel.importGuest(guestSession) }, onSignOut = { clearLocal ->
+                                val naraRemoved = if (clearLocal && account.userId != null) naraStore.forget(account.userId).durable else true
+                                accountModel.signOut(clearLocal, naraRemoved)
+                            },
                             onBack = { selectedTab = "Progres" },
                         )
                         else -> ProgressScreen(progress = session, signedIn = account.signedIn, onAccount = { selectedTab = "Akun" })
@@ -253,9 +256,12 @@ private fun TopBar(xp: Int, onGuide: () -> Unit, onTutor: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(38.dp).background(Ink, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                Text("C", color = Color.White, fontWeight = FontWeight.Black, fontSize = 21.sp)
-            }
+            Image(
+                painterResource(R.drawable.cerdasku_logo),
+                contentDescription = null, // The adjacent application name already identifies the brand.
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)),
+            )
             Spacer(Modifier.width(9.dp))
             Column {
                 Text("CerdasKu AI", color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

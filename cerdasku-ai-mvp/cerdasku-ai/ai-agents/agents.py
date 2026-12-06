@@ -12,13 +12,14 @@ import os
 import re
 from dataclasses import dataclass
 from datetime import date, timedelta
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Annotated, Literal
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException
 from openai import AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -340,6 +341,28 @@ async def root() -> RedirectResponse:
     return RedirectResponse('/demo/')
 
 
-# For local evaluation the API can serve the demo on the same origin. A
-# production reverse proxy should serve an audited static build over HTTPS.
-app.mount('/demo', StaticFiles(directory=ROOT / 'demo', html=True), name='demo')
+# For local evaluation the API can serve the demo on the same origin. Only the
+# runtime entry points and media are public: test fixtures, node_modules, build
+# scripts, dotfiles and accidental local configuration are not served. A
+# production reverse proxy must use its own audited allowlist and HTTPS.
+DEMO_FILES = frozenset({
+    '.', 'index.html', 'manifest.webmanifest', 'design.css', 'comparison.css',
+    'progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js',
+    'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js',
+    'comparison-ui.js', 'catalog-ui.js',
+})
+DEMO_MEDIA = frozenset({'.png', '.jpg', '.jpeg', '.webp', '.ico'})
+
+
+class PublicDemoFiles(StaticFiles):
+    async def get_response(self, path, scope):
+        parts = PurePosixPath(path).parts
+        media = (len(parts) >= 2 and parts[0] == 'assets' and
+                 all(not part.startswith('.') for part in parts) and
+                 PurePosixPath(path).suffix.lower() in DEMO_MEDIA)
+        if path not in DEMO_FILES and not media:
+            raise HTTPException(status_code=404)
+        return await super().get_response(path, scope)
+
+
+app.mount('/demo', PublicDemoFiles(directory=ROOT / 'demo', html=True), name='demo')

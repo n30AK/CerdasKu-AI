@@ -21,7 +21,7 @@ class ConfigTests(unittest.TestCase):
     def test_auth_configuration_accepts_only_hosted_supabase_publishable_key(self):
         with patch.dict(os.environ, {"SUPABASE_URL": "https://project.supabase.co", "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_public123"}, clear=True):
             self.assertEqual(security.auth_config(), ("https://project.supabase.co", "sb_publishable_public123"))
-            for url in ("http://project.supabase.co", "https://other.example", "https://project.supabase.co/path", "https://user@project.supabase.co", "https://project.supabase.co:abc"):
+            for url in ("http://project.supabase.co", "https://other.example", "https://nested.project.supabase.co", "https://project.supabase.co.evil.test", "https://project.supabase.co/path", "https://user@project.supabase.co", "https://project.supabase.co:abc"):
                 with patch.dict(os.environ, {"SUPABASE_URL": url}):
                     self.assertIsNone(security.auth_config())
             with patch.dict(os.environ, {"SUPABASE_PUBLISHABLE_KEY": "sb_secret_never"}):
@@ -63,6 +63,7 @@ class VerificationTests(unittest.IsolatedAsyncioTestCase):
 class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         security.limiter = security.RollingLimiter()
+        security.auth_slots = asyncio.Semaphore(10)
         security.slots = asyncio.Semaphore(3)
         self.client = httpx.AsyncClient(transport=httpx.ASGITransport(app=agents.app), base_url="http://testserver")
 
@@ -80,6 +81,59 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await self.client.post("/api/tutor", json=BODY, headers=HEADERS)).status_code, 503)
         # Legacy endpoints are behind the same gate, not a bypass around Nara.
         self.assertEqual((await self.client.post("/api/ask", json={"question": "halo"})).status_code, 401)
+
+    async def test_private_response_headers_and_public_static_allowlist(self):
+        for url in ("/demo/", "/demo/index.html", "/demo/design.css", "/demo/manifest.webmanifest", "/demo/assets/icons/icon-96.png"):
+            response = await self.client.get(url)
+            self.assertEqual(response.status_code, 200, url)
+            self.assertEqual(response.headers["x-content-type-options"], "nosniff")
+            self.assertEqual(response.headers["referrer-policy"], "no-referrer")
+            csp = response.headers["content-security-policy"]
+            self.assertIn("object-src 'none'", csp)
+            self.assertIn("connect-src 'self' https://*.supabase.co", csp)
+            self.assertNotIn("frame-ancestors", csp, "local preview must remain embeddable")
+        for url in ("/demo/test/demo.test.cjs", "/demo/scripts/generate-bank.cjs", "/demo/package-lock.json",
+                    "/demo/node_modules/jsdom/package.json", "/demo/.env", "/demo/assets/.env.png"):
+            self.assertEqual((await self.client.get(url)).status_code, 404, url)
+        self.assertIn("application/manifest+json", (await self.client.get("/demo/manifest.webmanifest")).headers["content-type"])
+        auth_error = await self.client.post("/api/tutor", json=BODY)
+        self.assertEqual(auth_error.status_code, 401)
+        self.assertEqual(auth_error.headers["cache-control"], "private, no-store")
+        with patch.object(security, "verify_access_token", AsyncMock(return_value=USER_ID)), patch.object(agents, "client", None):
+            success = await self.client.post("/api/tutor", json=BODY, headers=HEADERS)
+            invalid = await self.client.post("/api/tutor", json={**BODY, "user_id": USER_ID}, headers=HEADERS)
+            large = await self.client.post("/api/tutor", content=b"x" * (security.MAX_BODY_BYTES + 1), headers=HEADERS)
+        for response, status in ((success, 200), (invalid, 422), (large, 413)):
+            self.assertEqual(response.status_code, status)
+            self.assertEqual(response.headers["cache-control"], "private, no-store")
+
+    async def test_unauthenticated_requests_are_rejected_before_streaming_body(self):
+        async def must_not_read():
+            raise AssertionError("unauthenticated body was read")
+            yield b"unused"
+        with patch.object(security, "verify_access_token", AsyncMock(return_value=None)) as verify:
+            missing = await self.client.post("/api/tutor", content=must_not_read(), headers={"Content-Type": "application/json"})
+            invalid = await self.client.post("/api/tutor", content=must_not_read(), headers=HEADERS)
+        self.assertEqual(missing.status_code, 401)
+        self.assertEqual(invalid.status_code, 401)
+        self.assertEqual(verify.await_count, 1)
+
+    async def test_auth_verification_concurrency_and_timeout_fail_closed(self):
+        security.auth_slots = asyncio.Semaphore(0)
+        with patch.object(security, "verify_access_token", AsyncMock(return_value=USER_ID)) as verify:
+            response = await self.client.post("/api/tutor", json=BODY, headers=HEADERS)
+            self.assertEqual(response.status_code, 429)
+            verify.assert_not_awaited()
+        security.auth_slots = asyncio.Semaphore(1)
+        async def slow_auth(_token):
+            await asyncio.sleep(1)
+            return USER_ID
+        with patch.object(security, "AUTH_TIMEOUT", 0.01), patch.object(security, "verify_access_token", side_effect=slow_auth):
+            response = await self.client.post("/api/tutor", json=BODY, headers=HEADERS)
+            self.assertEqual(response.status_code, 503)
+        self.assertFalse(security.auth_slots.locked(), "a timed-out auth check releases its slot")
+        with patch.object(security, "verify_access_token", AsyncMock(return_value=USER_ID)), patch.object(agents, "client", None):
+            self.assertEqual((await self.client.post("/api/tutor", json=BODY, headers=HEADERS)).status_code, 200)
 
     async def test_origin_body_and_validation_are_bounded(self):
         with patch.object(security, "verify_access_token", AsyncMock(return_value=USER_ID)):
@@ -151,6 +205,50 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Jatuh bebas", calls[-1][1])
         self.assertEqual(calls[0][2]["max_tokens"], 320)
         self.assertEqual(calls[-1][2]["max_tokens"], 650)
+
+
+class BodyLimitTests(unittest.IsolatedAsyncioTestCase):
+    async def test_stream_is_coalesced_and_bounded_by_fragments_and_time(self):
+        calls, sent = [], []
+
+        async def app(scope, receive, send):
+            calls.append(await receive())
+            await send({"type": "http.response.start", "status": 200, "headers": []})
+            await send({"type": "http.response.body", "body": b"ok"})
+
+        async def send(message):
+            sent.append(message)
+
+        scope = {"type": "http", "path": "/api/tutor"}
+        chunks = iter([{"type": "http.request", "body": b"ab", "more_body": True},
+                       {"type": "http.request", "body": b"cd", "more_body": False}])
+        async def receive_chunks():
+            return next(chunks)
+        await security.BodyLimitMiddleware(app, limit=4, max_chunks=4, timeout=1)(scope, receive_chunks, send)
+        self.assertEqual(calls, [{"type": "http.request", "body": b"abcd", "more_body": False}])
+        self.assertEqual(sent[0]["status"], 200)
+
+        calls.clear(); sent.clear()
+        async def empty_fragments():
+            return {"type": "http.request", "body": b"", "more_body": True}
+        await security.BodyLimitMiddleware(app, limit=4, max_chunks=3, timeout=1)(scope, empty_fragments, send)
+        self.assertFalse(calls)
+        self.assertEqual(sent[0]["status"], 413)
+
+        calls.clear(); sent.clear()
+        async def slow_body():
+            await asyncio.sleep(1)
+            return {"type": "http.request", "body": b"{}", "more_body": False}
+        await security.BodyLimitMiddleware(app, timeout=0.01)(scope, slow_body, send)
+        self.assertFalse(calls)
+        self.assertEqual(sent[0]["status"], 408)
+
+        calls.clear(); sent.clear()
+        async def disconnected():
+            return {"type": "http.disconnect"}
+        await security.BodyLimitMiddleware(app)(scope, disconnected, send)
+        self.assertFalse(calls)
+        self.assertFalse(sent)
 
 
 class ProviderContractTests(unittest.IsolatedAsyncioTestCase):

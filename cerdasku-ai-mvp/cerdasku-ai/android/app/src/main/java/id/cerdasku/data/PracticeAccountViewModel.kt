@@ -197,15 +197,31 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         sync()
     }
 
-    fun signOut() {
+    private fun clearAccountCache(userId: String): Boolean {
+        accountCacheKeys(memory.keys, userId).forEach { memory.remove(it) }
+        return runCatching {
+            val editor = preferences.edit()
+            accountCacheKeys(preferences.all.keys, userId).forEach { editor.remove(it) }
+            editor.commit() && accountCacheKeys(preferences.all.keys, userId).isEmpty()
+        }.getOrDefault(false)
+    }
+
+    fun signOut(clearLocal: Boolean = false, naraRemoved: Boolean = true) {
         val previous = session ?: return
+        // Invalidate and cancel the old sync before removing its cache. All sync
+        // continuations also check the generation before writing account data.
         generation++; val signOutGeneration = generation
         syncJob?.cancel(); syncJob = null
         session = null; pulled = false; syncAgain = false
-        update("Keluar lokal. Cache akun tetap terpisah untuk masuk kembali.", busy = false, syncing = false)
+        val cacheRemoved = !clearLocal || clearAccountCache(previous.userId)
+        val message = if (!cacheRemoved || !naraRemoved)
+            "Sebagian data lokal mungkin belum terhapus. Hapus data aplikasi di pengaturan perangkat. Data cloud tidak dihapus."
+        else if (clearLocal) "Keluar lokal; cache progres dan Nara akun ini dihapus. Data cloud tetap ada."
+        else "Keluar lokal. Cache akun tetap terpisah untuk masuk kembali."
+        update(message, busy = false, syncing = false)
         viewModelScope.launch {
             val revoked = runCatching { SupabaseRest.signOutSession(previous.accessToken) }.isSuccess
-            if (!revoked && generation == signOutGeneration && session == null) update("Keluar lokal berhasil, tetapi sesi server belum berhasil dicabut.")
+            if (!revoked && generation == signOutGeneration && session == null) update(state.status + " Sesi server belum berhasil dicabut.")
         }
     }
 

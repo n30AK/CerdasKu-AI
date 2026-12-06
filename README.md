@@ -4,7 +4,7 @@
 
 > **Status: MVP prototype.** Web dan Android dapat mencoba Nara dalam mode contoh lokal. AI generatif web bersifat opsional dan memerlukan akun, backend satu origin, serta model yang dikonfigurasi; belum diuji dengan penyedia nyata. API kini memiliki gerbang Auth dan batas dasar per proses, tetapi belum siap produksi. Dashboard admin masih demo lokal. Tidak ada jaminan prestasi.
 
-Tampilan siswa menggunakan identitas CerdasKu orisinal dan pola kartu/progres umum, dengan panduan awal opsional dan navigasi seluler. Ilustrasi beranda dibuat untuk proyek ini; aset atau kode Justinmind/TrackTV tidak disalin. Akun email Supabase dan sinkronisasi progres latihan contoh tersedia secara opsional; mode tamu tetap terpisah. Verifikasi email memerlukan penyiapan domain/SMTP sebelum penggunaan umum.
+Tampilan siswa menggunakan identitas CerdasKu orisinal, logo burung hantu 3D pilihan, dan pola kartu/progres umum, dengan panduan awal opsional dan navigasi seluler. Ilustrasi beranda dibuat untuk proyek ini; aset atau kode Justinmind/TrackTV tidak disalin. Akun email Supabase dan sinkronisasi progres latihan contoh tersedia secara opsional; mode tamu tetap terpisah. Verifikasi email memerlukan penyiapan domain/SMTP sebelum penggunaan umum.
 
 ## Kejutan produk: belajar seperti naik level
 
@@ -109,11 +109,13 @@ CI menjalankan tes web, tes API dan build Android pada pull request; lihat `.git
 
 Router memilih hingga dua spesialis riset, literasi, progres, atau trik berdasarkan permintaan, lalu tutor menyusun jawaban dengan model yang dikonfigurasi. Riset hanya memakai basis pengetahuan lokal draf; progres bersumber dari hitungan latihan yang dilaporkan klien. Hasil model tetap dapat keliru dan memerlukan review guru. Model tidak dilatih ulang dari riwayat; preferensi hanya pilihan yang dapat berubah, bukan diagnosis.
 
-**Penting:** API memverifikasi sesi melalui Supabase Auth dan menerapkan batas ukuran/rate bersifat per proses. Ini belum cukup untuk produksi: masih diperlukan gateway, kuota terdistribusi dan pembatasan biaya, moderasi, HTTPS, perlindungan data anak, kebijakan retensi/penghapusan, serta audit keamanan. Kunci LLM hanya di backend; jangan taruh di APK atau web.
+**Penting:** API memverifikasi sesi melalui Supabase Auth dan menerapkan batas ukuran/rate bersifat per proses. Pilihan keluar dengan hapus lokal tidak menghapus akun atau data cloud. Ini belum cukup untuk produksi: masih diperlukan gateway, kuota terdistribusi dan pembatasan biaya, moderasi, HTTPS, perlindungan data anak, kebijakan retensi/penghapusan, serta audit keamanan. Kunci LLM hanya di backend; jangan taruh di APK atau web.
 
 ## Tentang pengetahuan dan hak cipta
 
 Tidak aman maupun realistis untuk “menanamkan seluruh internet” tanpa seleksi: konten dapat berhak cipta, tidak akurat, usang, atau tidak sesuai usia/kurikulum. Knowledge base saat ini berisi contoh ringkas. Untuk produksi, gunakan kurikulum resmi yang relevan, materi berlisensi terbuka, atau konten buatan tim; catat URL, lisensi, jenjang, tanggal tinjau, dan reviewer. Tampilkan sumber dan tandai jawaban AI yang belum tervalidasi.
+
+Checklist yang dapat ditindaklanjuti dan hambatan peluncuran ada di [`cerdasku-ai-mvp/cerdasku-ai/RELEASE_CHECKLIST.md`](cerdasku-ai-mvp/cerdasku-ai/RELEASE_CHECKLIST.md). Belum ada pemulihan sandi atau penghapusan akun cloud mandiri.
 
 ## Tahapan produk
 

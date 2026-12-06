@@ -18,8 +18,16 @@
       crypto: random, onChange = () => {}, now = () => Date.now() } = options;
     const knownIds = new Set(questionIds);
     const memory = new Map();
-    const validConfig = /^https:\/\/[^/]+$/.test(config?.url || '') &&
-      /^sb_publishable_[A-Za-z0-9_-]+$/.test(config?.publishableKey || '');
+    // Credentials must only go to a hosted Supabase project, never an arbitrary
+    // URL, embedded userinfo, redirect target, or a service-role/secret key.
+    let projectUrl = null;
+    try {
+      const url = new URL(config?.url || '');
+      if (url.protocol === 'https:' && /^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) &&
+          !url.username && !url.password && !url.port && url.pathname === '/' && !url.search && !url.hash &&
+          /^sb_publishable_[A-Za-z0-9_-]{1,256}$/.test(config?.publishableKey || '')) projectUrl = url.origin;
+    } catch (_) { /* A malformed configuration must fail closed. */ }
+    const validConfig = !!projectUrl;
     let session = null, inFlight = null, refreshing = null, pulled = false, resyncRequested = false, authenticating = false, status = 'Mode tamu di perangkat ini.';
     let durable = !!storage;
 
@@ -135,25 +143,39 @@
           typeof data.refresh_token !== 'string' || !data.refresh_token) throw new Error('Sesi akun tidak lengkap.');
       const expiry = Number(data.expires_at) || Math.floor(now() / 1000) + Number(data.expires_in || 3600);
       return { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: expiry,
-        user: { id: id.toLowerCase(), email: String(data.user.email || '') } };
+        project_url: projectUrl, user: { id: id.toLowerCase(), email: String(data.user.email || '') } };
     }
     function saveSession() {
       try {
-        if (session) sessionStorage?.setItem(SESSION_KEY, JSON.stringify(session));
-        else sessionStorage?.removeItem(SESSION_KEY);
-      } catch (_) { /* Session remains only in memory. */ }
+        if (!sessionStorage) return false;
+        if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        else {
+          sessionStorage.removeItem(SESSION_KEY);
+          return sessionStorage.getItem(SESSION_KEY) === null;
+        }
+        return true;
+      } catch (_) { return false; } // The session may exist only in memory or removal may have failed.
     }
     try {
       const saved = sessionStorage?.getItem(SESSION_KEY);
-      if (saved) { session = parseSession(JSON.parse(saved)); status = 'Memuat progres akun…'; }
-    } catch (_) { saveSession(); }
+      if (saved) {
+        const data = JSON.parse(saved);
+        // Old sessions without a project binding are discarded once. Never send
+        // a previously stored token to a different configured project.
+        if (!validConfig || data.project_url !== projectUrl) throw new Error('Different project');
+        session = parseSession(data); status = 'Memuat progres akun…';
+      }
+    } catch (_) {
+      session = null;
+      if (!saveSession()) status = 'Sesi lama tidak dapat dihapus dari penyimpanan tab; hapus data situs di browser.';
+    }
 
     async function request(path, { method = 'GET', token, body, prefer } = {}) {
       if (!validConfig) throw new Error('Konfigurasi akun belum tersedia.');
       let response;
       try {
-        response = await fetcher(`${config.url}${path}`, {
-          method,
+        response = await fetcher(`${projectUrl}${path}`, {
+          method, redirect: 'error', credentials: 'omit', cache: 'no-store',
           headers: { apikey: config.publishableKey, Authorization: `Bearer ${token || config.publishableKey}`,
             Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
             ...(prefer ? { Prefer: prefer } : {}) },
@@ -225,13 +247,45 @@
       }
       return { signedIn };
     }
-    async function signOut() {
+    function clearAccountCache(userId) {
+      const prefix = `${PREFIX}${userId.toLowerCase()}:`;
+      for (const k of [...memory.keys()]) if (k.startsWith(prefix)) memory.delete(k);
+      try {
+        if (!storage) return false;
+        // Collect keys before deleting; removing during indexed iteration would
+        // skip entries. Do not touch guest or any other account's data.
+        const keys = [];
+        for (let i = 0; i < storage.length; i++) {
+          const k = storage.key(i);
+          if (k?.startsWith(prefix)) keys.push(k);
+        }
+        for (const k of keys) storage.removeItem(k);
+        for (let i = 0; i < storage.length; i++) if (storage.key(i)?.startsWith(prefix)) return false;
+        return true;
+      } catch (_) { return false; }
+    }
+
+    async function signOut({ clearCache = false } = {}) {
       const previous = session;
-      session = null; pulled = false; inFlight = null; resyncRequested = false; saveSession();
-      status = 'Mode tamu di perangkat ini. Cache akun tersimpan terpisah.'; notify();
-      if (!previous) return true;
-      try { await request('/auth/v1/logout?scope=local', { method: 'POST', token: previous.access_token }); return true; }
-      catch (_) { return false; }
+      // Invalidate in-flight sync/refresh before deleting cached events. Their
+      // completions check identity and cannot write the old account back here.
+      session = null; pulled = false; inFlight = null; resyncRequested = false;
+      const sessionRemoved = saveSession();
+      const cacheRemoved = !clearCache || !previous || clearAccountCache(previous.user.id);
+      status = !sessionRemoved ? 'Sesi lokal tidak dapat dihapus sepenuhnya. Hapus data situs di browser.'
+        : !cacheRemoved ? 'Cache akun tidak dapat dihapus sepenuhnya. Hapus data situs di browser.'
+          : clearCache ? 'Keluar lokal; cache progres akun di tab/browser ini dihapus. Data cloud tetap ada.'
+            : 'Mode tamu di perangkat ini. Cache akun tersimpan terpisah.';
+      notify();
+      let serverRevoked = true;
+      if (previous) {
+        try { await request('/auth/v1/logout?scope=local', { method: 'POST', token: previous.access_token }); }
+        catch (_) { serverRevoked = false; }
+      }
+      if (!serverRevoked && !session) {
+        status += ' Sesi server belum berhasil dicabut.'; notify();
+      }
+      return { serverRevoked, sessionRemoved, cacheRemoved };
     }
 
     async function pull(current, token) {
