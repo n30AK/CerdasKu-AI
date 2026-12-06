@@ -492,8 +492,11 @@ function naraSwitchScope(userId) {
   if (naraMemory) naraMemory.setScope(userId);
 }
 function naraAnswer(text, source = 'lokal', metadata = {}) {
+  const focused = document.activeElement;
+  const returnFocus = state.view === 'tutor' && (focused === document.body || focused?.closest?.('#chatForm, .chat-suggestions'));
   naraMemory.append('ai', text, source, metadata);
   naraRefresh();
+  if (returnFocus) document.getElementById('chatInput')?.focus({preventScroll:true});
   if (state.view === 'tutor' && !document.hidden && naraMemory.view().voiceEnabled) {
     window.CerdasKuComparison.stopAll();
     window.CerdasKuTutorSpeech.speak(text, naraMemory.view().voiceId);

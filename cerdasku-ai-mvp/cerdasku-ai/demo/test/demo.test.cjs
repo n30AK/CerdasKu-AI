@@ -1151,6 +1151,7 @@ test('new detailed linear derivation uses its authored Indonesian TTS and keeps 
 function sendNara(dom, text) {
   const input = dom.window.document.querySelector('#chatInput');
   input.value = text;
+  input.focus();
   dom.window.document.querySelector('#chatForm').dispatchEvent(new dom.window.Event('submit', { bubbles:true, cancelable:true }));
 }
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -1171,6 +1172,7 @@ test('Nara adapts local explanations to a reversible preference and remembers on
   assert.match(answer, /Sebelum melihat seluruh jawaban/);
   assert.doesNotMatch(answer, /persamaan kuadrat/);
   sendNara(dom, 'Saya mau analogi');
+  assert.equal(dom.window.document.activeElement.id, 'chatInput', 'keyboard focus returns to the composer');
   assert.equal(dom.window.document.querySelector('[data-nara-format="analogi"]').getAttribute('aria-pressed'), 'true');
   assert.match(dom.window.document.querySelector('.nara-preference-note').textContent, /permintaanmu/);
   click(dom, '#naraPersonalize');
