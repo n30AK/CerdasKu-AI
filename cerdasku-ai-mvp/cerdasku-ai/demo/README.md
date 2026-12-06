@@ -71,6 +71,21 @@ Pemetaan `comparison` bersifat opsional untuk soal/materi baru; jangan mencocokk
 
 Soal/materi arsip hanya boleh ditambahkan setelah izin penggunaan diperiksa. Untuk sumber `licensed`, catat nama ujian (`exam`), tahun bilangan bulat, nama dan URL HTTPS sumber, lisensi (`license`), bukti atau keterangan hak pakai (`rights`), serta status review (`draft` atau `verified`). Status `verified` juga memerlukan nama peninjau (`reviewer`) dan tanggal tinjauan (`reviewedAt`, format YYYY-MM-DD). Validasi otomatis memeriksa kelengkapan metadata, **bukan** keabsahan izin atau kebenaran pembahasan. Minta guru memeriksa soal, kunci, dan kedua metode sebelum publikasi. Jangan menyalin soal berhak cipta tanpa izin. Bangun ulang aplikasi Android setelah katalog berubah.
 
+### Antrean review dan gerbang metadata katalog
+
+Dari direktori `demo`:
+
+```bash
+npm run review:catalog                      # ringkasan per jalur/jenis
+node scripts/catalog-review.cjs --csv > review-katalog.csv  # inventaris untuk reviewer
+node scripts/catalog-review.cjs --json       # termasuk daftar kesalahan struktur
+npm run check:release-catalog               # exit 1 jika draf/error/katalog kosong
+```
+
+Pada pemeriksaan sekarang, seluruh **780 entri** (627 soal + 153 materi) masih draf; gerbang terakhir memang gagal sampai metadata review lengkap. CSV adalah ekspor inventaris, **bukan** mekanisme impor/approval otomatis; simpan penugasan dan catatan review sesuai kebijakan organisasi, tanpa data siswa. Rumus spreadsheet dalam sel dinetralkan. Guru memeriksa konten, jawaban, kedua cara, batas, sumber, naskah suara dan kesesuaian usia; perbaikan dilakukan pada sumber generator yang sesuai, lalu tinjau ulang. Hanya setelah review nyata catat `source.review = "verified"`, `source.reviewer`, dan `source.reviewedAt` pada entri katalog, jalankan generator/check di atas dan bangun ulang web/Android. Untuk konten generated, review dipertahankan hanya bila kontennya tidak berubah.
+
+Gerbang ini hanya memeriksa status dan struktur katalog yang dibundel. Nama/tanggal bukan bukti review, kebenaran atau hak pakai; ia tidak mencakup soal latihan singkat, klaim kurikulum, teks UI, keluaran AI, konten Studio, atau persetujuan hukum. Jangan menafsirkannya sebagai sertifikasi atau izin peluncuran.
+
 ## Progres dan pengulangan
 
 - Jawaban benar atau salah di **Latihan singkat** dan ketiga bank soal dicatat di browser. Akurasi total adalah persentase jawaban benar dari seluruh percobaan, bukan ukuran penguasaan materi; rincian per soal di grafik khusus empat soal latihan singkat. Pilihan jawaban itu sendiri tidak disimpan dalam riwayat.
@@ -94,6 +109,10 @@ Form akun menyediakan **Tampilkan/Sembunyikan**, **Kirim ulang email verifikasi*
 **Belum diuji end-to-end:** sender bawaan terbatas pada alamat anggota tim proyek dan sekitar dua email/jam. Pengelola perlu memastikan halaman callback terbit pada HTTPS tepercaya, Site URL menunjuk ke halaman itu, dan SMTP khusus dikonfigurasi sebelum penggunaan umum. Lihat langkah `../supabase/README.md`; minta ulang email setelah konfigurasi karena tautan lama dapat memuat alamat localhost. Tes browser memakai Auth tiruan, bukan email/login nyata. Sesi/skrip sisi browser masih rentan jika situs mengalami XSS; gunakan HTTPS, pengamanan aplikasi dan kebijakan privasi sebelum penggunaan siswa nyata.
 
 Progres katalog ini dilaporkan klien dan dapat diubah; bukan nilai resmi, bukan `profiles.xp`, dan tidak menggantikan RPC penilaian server `submit_answer`. Jangan gunakan untuk seleksi atau pengukuran penguasaan. Lihat `../supabase/README.md` untuk RLS, retensi, dan batasan keamanan.
+
+## Kebijakan keamanan browser
+
+Halaman siswa memakai `app.js` eksternal dan delegasi aksi, bukan inline script/handler. Meta CSP pada hosting statis dan header FastAPI melarang inline script (`script-src 'self'`); Chromium diuji memblokir contoh injeksi script dan handler. Halaman statis juga meminta `no-referrer`. Ini pertahanan berlapis, **bukan** audit XSS: CSS masih memerlukan `'unsafe-inline'`, koneksi masih mengizinkan subdomain `*.supabase.co`, dan token di `sessionStorage` tetap dapat dicuri jika skrip tepercaya dikompromikan. `frame-ancestors`, `no-store`, dan header keamanan lainnya harus dikonfigurasi pada hosting/gateway produksi; meta CSP tidak mendukung semua header tersebut. Setelah migrasi ke domain/proyek lain, tinjau ulang asal yang diizinkan dan uji pada browser target. Dukungan `file:` telah diuji hanya di Chromium; akun memerlukan HTTPS atau localhost.
 
 ## Tes
 

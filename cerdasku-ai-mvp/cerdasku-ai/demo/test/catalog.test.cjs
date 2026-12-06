@@ -31,8 +31,8 @@ test('shared catalogue is valid, browser copy is identical, and both solution me
 });
 
 test('catalogue IDs do not collide with short-practice IDs shared by web and Android', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const block = html.match(/const questions=\[([\s\S]*?)\];\nconst navItems=/);
+  const app = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
+  const block = app.match(/const questions=\[([\s\S]*?)\];\nconst navItems=/);
   assert.ok(block);
   const shortIds = [...block[1].matchAll(/\bid:'([a-z0-9-]+)'/g)].map(match => match[1]);
   assert.ok(shortIds.length >= 3);

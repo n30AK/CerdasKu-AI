@@ -11,6 +11,8 @@
     "build:audio": "node scripts/generate-audio.cjs",
     "check:audio": "node scripts/generate-audio.cjs --check",
     "audio:fingerprint": "node scripts/audio-fingerprint.cjs",
+    "review:catalog": "node scripts/catalog-review.cjs",
+    "check:release-catalog": "node scripts/catalog-review.cjs --enforce",
     "test": "npm run check:examples && npm run check:library && npm run check:catalog && npm run check:audio && node --test test/*.test.cjs",
     "build:library": "node scripts/expand-library.cjs",
     "check:library": "node scripts/expand-library.cjs --check"

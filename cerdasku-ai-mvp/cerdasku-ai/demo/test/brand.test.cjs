@@ -92,7 +92,7 @@ test('chosen owl is used by both desktop/mobile branding and browser/install ico
 });
 
 test('Nara uses a proportionate circular portrait and small decorative avatars on web and Android', () => {
-  const html = read(demo, 'index.html').toString('utf8');
+  const html = read(demo, 'index.html').toString('utf8') + read(demo, 'app.js').toString('utf8');
   const tutor = read(demo, 'tutor-ui.js').toString('utf8');
   const css = read(demo, 'design.css').toString('utf8');
   for (const cls of ['coach-avatar', 'tutor-avatar']) {

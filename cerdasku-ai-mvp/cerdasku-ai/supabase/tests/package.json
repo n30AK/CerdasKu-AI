@@ -1,0 +1,15 @@
+{
+  "name": "cerdasku-supabase-isolation-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline PostgreSQL RLS regression tests with synthetic accounts",
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.16"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

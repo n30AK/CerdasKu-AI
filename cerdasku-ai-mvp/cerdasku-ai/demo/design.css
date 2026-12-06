@@ -300,3 +300,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* Make the expanded reading catalogue reachable before the featured card. */
 .reading-jump { display:inline-flex; margin-top:12px; min-height:42px; align-items:center; text-decoration:none; }
+
+/* This public prototype is not yet approved for real student data. */
+.prototype-notice { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; padding:10px clamp(20px,4vw,52px); background:#fff6d8; border-bottom:1px solid #ead799; color:#4d3c13; font-size:12px; line-height:1.45; }
+.prototype-notice strong { color:#684c00; font-size:11px; letter-spacing:.02em; }

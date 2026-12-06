@@ -5,16 +5,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const {pathToFileURL} = require('node:url');
 const puppeteer = require('puppeteer-core');
 const root = path.resolve(__dirname,'../..');
 const prefix = '/CerdasKu-AI/cerdasku-ai-mvp/cerdasku-ai/';
 const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/manifest+json'};
 
-async function serve() {
+async function serve(observe=()=>{}) {
   const server=http.createServer(async(req,res)=>{
+    observe(req);
     try {
       const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
       if (!pathname.startsWith(prefix)) { res.writeHead(404).end(); return; }
+      if (pathname === `${prefix}demo/csp-eval-probe.js`) {
+        // Serve a same-origin script: DevTools-injected evaluation can bypass
+        // CSP's unsafe-eval restriction and would give a misleading result.
+        res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'});
+        res.end("try { eval('window.cspProbe = true'); } catch (_) { window.evalWasBlocked = true; } window.evalProbeDone = true;");
+        return;
+      }
       const relative=pathname.slice(prefix.length) + (pathname.endsWith('/') ? 'index.html' : '');
       const file=path.resolve(root,relative);
       if (!file.startsWith(root+path.sep)) { res.writeHead(403).end(); return; }
@@ -110,4 +119,60 @@ test('static callback refuses framed recovery before contacting Auth',async()=>{
     assert.ok(frame); assert.equal(await frame.$eval('#recoveryForm',f=>f.hidden),true);
     assert.equal(await frame.evaluate(()=>location.hash),'');
   } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});
+
+test('student page enforces script CSP while its controls still work',async()=>{
+  const referrers=[];
+  const server=await serve(request=>{ if (request.url.endsWith('/progress.js')) referrers.push(request.headers.referer); }); let browser;
+  try {
+    browser=await browserStart();
+    const page=await browser.newPage(), pageErrors=[];
+    page.on('pageerror', error=>pageErrors.push(error.message));
+    const origin=`http://127.0.0.1:${server.address().port}`;
+    await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+    await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
+    assert.ok(referrers.length >= 1);
+    assert.ok(referrers.every(value=>value === undefined), 'static assets should not receive a referrer');
+    await page.tap('#mobileMore');
+    await page.tap('#mobileMenu [data-view="account"]');
+    await page.waitForSelector('#accountForm');
+    await page.tap('.password-toggle');
+    assert.equal(await page.$eval('#accountPassword',e=>e.type),'text');
+    await page.tap('#mobileNav [data-view="tutor"]');
+    await page.waitForSelector('.chat-suggestions .suggestion');
+    await page.tap('.chat-suggestions .suggestion');
+    assert.match(await page.$eval('#chatMessages',e=>e.textContent),/persamaan kuadrat/i);
+
+    // Simulate an HTML injection: neither an inline script element nor an
+    // inline handler may execute, even though both nodes enter the document.
+    await page.evaluate(()=>{
+      window.cspProbe = false; window.cspViolations = [];
+      document.addEventListener('securitypolicyviolation',e=>window.cspViolations.push(e.violatedDirective));
+      const script=document.createElement('script'); script.textContent='window.cspProbe = true'; document.body.appendChild(script);
+      const button=document.createElement('button'); button.setAttribute('onclick','window.cspProbe = true');
+      document.body.appendChild(button); button.click();
+      const external=document.createElement('script'); external.src='csp-eval-probe.js'; document.body.appendChild(external);
+    });
+    await page.waitForFunction(()=>window.cspViolations.length >= 3 && window.evalProbeDone, {timeout:5000});
+    assert.equal(await page.evaluate(()=>window.cspProbe),false);
+    assert.equal(await page.evaluate(()=>window.evalWasBlocked),true);
+    const violations=await page.evaluate(()=>window.cspViolations);
+    assert.ok(violations.every(v=>v.startsWith('script-src')));
+    assert.deepEqual(pageErrors,[]);
+  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});
+
+test('bundled demo still opens from a file URL in Chromium',async()=>{
+  let browser;
+  try {
+    browser=await browserStart();
+    const page=await browser.newPage(), errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.setViewport({width:1200,height:800});
+    await page.goto(pathToFileURL(path.join(root,'demo/index.html')).href,{waitUntil:'load'});
+    await page.click('#sideNav [data-view="practice"]');
+    await page.waitForSelector('.question-text');
+    assert.match(await page.$eval('#view h1',node=>node.textContent),/Latihan/);
+    assert.deepEqual(errors,[]);
+  } finally { if(browser) await browser.close(); }
 });
