@@ -88,12 +88,20 @@ begin
     or has_table_privilege('authenticated','public.catalog_practice_events','delete') then
     raise exception 'Unexpected personal data privileges';
   end if;
-  if has_function_privilege('authenticated','public.handle_new_user()','execute')
-    or has_function_privilege('authenticated','public.update_topic_progress()','execute')
-    or has_function_privilege('anon','public.handle_new_user()','execute')
-    or has_function_privilege('anon','public.update_topic_progress()','execute') then
-    raise exception 'Unexpected trigger function execute privileges';
-  end if;
+  foreach api_role in array array['anon','authenticated'] loop
+    if has_function_privilege(api_role,'public.handle_new_user()','execute')
+      or has_function_privilege(api_role,'public.update_topic_progress()','execute')
+      or has_function_privilege(api_role,'public.update_student_streak()','execute') then
+      raise exception 'Unexpected trigger function execute privileges';
+    end if;
+  end loop;
+  -- NOINHERIT does not necessarily prevent SET ROLE. A role that owns a table
+  -- could disable its RLS or otherwise bypass the effective-grant checks.
+  if exists (
+    select 1 from pg_catalog.pg_auth_members m
+    join pg_catalog.pg_roles api on api.oid = m.member
+    where api.rolname in ('anon','authenticated')
+  ) then raise exception 'Unexpected API-role membership'; end if;
 end
 $checks$;
 select 'PASS: post-hardening metadata and privilege checks' as result;

@@ -100,6 +100,24 @@ test('migration removes global staff access and dangerous API-role grants withou
   await db.exec('begin');
   await assert.rejects(db.exec(hardening), /membership in an RLS-bypassing role/);
   await db.exec('rollback; revoke service_role from authenticated');
+  // A NOINHERIT membership can still SET ROLE to a non-BYPASSRLS table owner.
+  // Effective privileges alone do not catch that path to disabling/bypassing RLS.
+  await db.exec(`create role accidental_owner nologin;
+                 alter table public.profiles owner to accidental_owner;
+                 grant accidental_owner to authenticated with inherit false`);
+  assert.equal((await db.query("select pg_has_role('authenticated','accidental_owner','usage') as inherited")).rows[0].inherited, false);
+  await as(db, 'authenticated', ids.bob, async () => {
+    await db.exec('set role accidental_owner');
+    assert.equal((await rows(db, 'profiles', 'id')).length, 4, 'table owners bypass RLS after SET ROLE');
+  });
+  await db.exec('begin');
+  await assert.rejects(db.exec(hardening), /Unexpected API-role membership/);
+  await db.exec(`rollback;
+                 revoke accidental_owner from authenticated;
+                 alter table public.profiles owner to postgres;
+                 drop role accidental_owner`);
+  assert.equal((await as(db, 'authenticated', ids.teacher, () => rows(db, 'profiles', 'id'))).length, 4,
+    'the rejected atomic migration must not leave partial policies');
   await db.exec(hardening);
   // Future migrations must not silently undo these protections either.
   for (const file of followups) await db.exec(await fs.readFile(path.join(migrations, file), 'utf8'));
@@ -208,6 +226,20 @@ test('migration removes global staff access and dangerous API-role grants withou
       assert.deepEqual(await rows(db, 'profiles', 'id'), [ids.admin]);
       await assert.rejects(db.query("insert into public.catalog_practice_events (user_id,event_id,kind,question_id,correct,day,occurred_at) values ($1,$2,'attempt','test-question',true,current_date,now())", [ids.bob, randomUUID()]), /row.level security/i);
     });
+  });
+  await t.test('metadata checks reject trigger-function grants and NOINHERIT role membership', async () => {
+    const checks = await fs.readFile(path.join(__dirname, 'post_hardening_security_checks.sql'), 'utf8');
+    for (const name of ['handle_new_user', 'update_topic_progress', 'update_student_streak']) {
+      for (const role of ['anon', 'authenticated']) {
+        await db.exec(`grant execute on function public.${name}() to ${role}`);
+        await assert.rejects(db.exec(checks), /Unexpected trigger function execute privileges/);
+        await db.exec(`rollback; revoke execute on function public.${name}() from ${role}`);
+      }
+    }
+    await db.exec('create role dormant_member nologin; grant dormant_member to anon with inherit false');
+    await assert.rejects(db.exec(checks), /Unexpected API-role membership/);
+    await db.exec('rollback; revoke dormant_member from anon; drop role dormant_member');
+    await db.exec(checks);
   });
   await t.test('metadata checks reject a weakened boundary even if its name is unchanged', async () => {
     await db.exec('alter policy "profiles owner boundary" on public.profiles using (true)');

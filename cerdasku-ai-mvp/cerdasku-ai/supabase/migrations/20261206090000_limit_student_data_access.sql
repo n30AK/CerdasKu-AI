@@ -166,5 +166,13 @@ begin
       raise exception 'Unexpected inherited trigger function privilege';
     end if;
   end loop;
+  -- Effective-grant checks alone miss NOINHERIT memberships. An API role may
+  -- still SET ROLE to a table owner or another privileged role, so require no
+  -- direct memberships at all (which also rules out transitive membership).
+  if exists (
+    select 1 from pg_catalog.pg_auth_members m
+    join pg_catalog.pg_roles api on api.oid = m.member
+    where api.rolname in ('anon','authenticated')
+  ) then raise exception 'Unexpected API-role membership'; end if;
 end
 $effective_grants$;
