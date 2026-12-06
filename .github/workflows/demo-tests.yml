@@ -112,6 +112,20 @@ jobs:
                   assert apk.getinfo(f'assets/{name}').compress_type == ZIP_STORED, f'{name} must support openFd'
           print(f"APK contains the shared catalogue, manifest, silent test fixture, and {len(manifest['recordings'])} uncompressed narration files.")
           PY
+      - name: Verify launcher and brand resources in the compiled APK
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+          apk = Path('app/build/outputs/apk/debug/app-debug.apk')
+          aapt = Path(os.environ['ANDROID_HOME']) / 'build-tools/35.0.0/aapt'
+          badging = subprocess.check_output([str(aapt), 'dump', 'badging', str(apk)], text=True)
+          resources = subprocess.check_output([str(aapt), 'dump', 'resources', str(apk)], text=True)
+          assert re.search(r"application: label='CerdasKu AI'.*icon='[^']+'", badging), 'Application label/icon missing from APK'
+          for name in ('mipmap/ic_launcher', 'mipmap/ic_launcher_round', 'mipmap/ic_launcher_foreground', 'drawable/cerdasku_logo'):
+              assert name in resources, f'{name} missing from compiled resources'
+          print('APK declares a launcher icon and includes the adaptive, round and in-app brand resources.')
+          PY
       - name: Upload debug APK for device testing
         uses: actions/upload-artifact@v4
         with:

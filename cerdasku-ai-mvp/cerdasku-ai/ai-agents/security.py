@@ -15,43 +15,97 @@ from urllib.parse import urlsplit
 
 import httpx
 from fastapi import FastAPI, Request
+from starlette.datastructures import MutableHeaders
 from starlette.responses import JSONResponse
 
 MAX_BODY_BYTES = 32 * 1024
+MAX_BODY_CHUNKS = 1024
+BODY_READ_TIMEOUT = 10.0
+
+
+class BodyLimitExceeded(Exception):
+    pass
 
 
 class BodyLimitMiddleware:
-    """Limit the actual streamed body, even if Content-Length is absent or false."""
+    """Bound streamed bytes, fragment count and read time, without trusting Content-Length."""
 
-    def __init__(self, app, limit: int = MAX_BODY_BYTES):
-        self.app, self.limit = app, limit
+    def __init__(self, app, limit: int = MAX_BODY_BYTES, max_chunks: int = MAX_BODY_CHUNKS,
+                 timeout: float = BODY_READ_TIMEOUT):
+        self.app, self.limit, self.max_chunks, self.timeout = app, limit, max_chunks, timeout
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or not scope.get("path", "").startswith("/api/"):
             return await self.app(scope, receive, send)
-        chunks, total = [], 0
-        while True:
-            message = await receive()
-            if message["type"] == "http.disconnect":
-                return
-            if message["type"] != "http.request":
-                continue
-            total += len(message.get("body", b""))
-            if total > self.limit:
-                response = JSONResponse({"detail": "Badan permintaan terlalu besar."}, status_code=413)
-                return await response(scope, receive, send)
-            chunks.append(message)
-            if not message.get("more_body", False):
-                break
-        iterator = iter(chunks)
+
+        async def read_body():
+            body = bytearray()
+            for _ in range(self.max_chunks):
+                message = await receive()
+                if message["type"] == "http.disconnect":
+                    return None
+                if message["type"] != "http.request":
+                    continue
+                chunk = message.get("body", b"")
+                if len(body) + len(chunk) > self.limit:
+                    raise BodyLimitExceeded()
+                body.extend(chunk)
+                if not message.get("more_body", False):
+                    return bytes(body)
+            # A flood of tiny or empty fragments is also bounded.
+            raise BodyLimitExceeded()
+
+        try:
+            body = await asyncio.wait_for(read_body(), timeout=self.timeout)
+        except BodyLimitExceeded:
+            return await JSONResponse({"detail": "Badan permintaan terlalu besar atau terfragmentasi."}, status_code=413)(scope, receive, send)
+        except asyncio.TimeoutError:
+            return await JSONResponse({"detail": "Waktu membaca permintaan habis."}, status_code=408)(scope, receive, send)
+        if body is None:  # Client disconnected.
+            return
+        replayed = False
 
         async def replay():
-            try:
-                return next(iterator)
-            except StopIteration:
-                return await receive()
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {"type": "http.request", "body": body, "more_body": False}
+            return await receive()
 
         await self.app(scope, replay, send)
+
+
+class SecurityHeadersMiddleware:
+    """Protect authenticated API responses from caches; add basic browser headers."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        path = scope.get("path", "")
+
+        async def guarded_send(message):
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["Referrer-Policy"] = "no-referrer"
+                if path.startswith("/api/"):
+                    headers["Cache-Control"] = "private, no-store"
+                if path == "/demo" or path.startswith("/demo/"):
+                    # Inline handlers still exist, so this CSP is partial defense,
+                    # not protection against every XSS. No frame-ancestors rule:
+                    # the local preview intentionally embeds the demo in an iframe.
+                    headers["Content-Security-Policy"] = (
+                        "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+                        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                        "media-src 'self' blob:; connect-src 'self' https://*.supabase.co; "
+                        "object-src 'none'; base-uri 'none'; form-action 'self'"
+                    )
+            await send(message)
+
+        await self.app(scope, receive, guarded_send)
 
 
 class RollingLimiter:
@@ -79,6 +133,10 @@ class RollingLimiter:
 
 
 limiter = RollingLimiter()
+# Bound concurrent remote Auth checks as well as model work. These limits are
+# per process, so a shared gateway is still required before public exposure.
+AUTH_TIMEOUT = 6.0
+auth_slots = asyncio.Semaphore(10)
 # One API request can execute several model calls; this bounds requests, not
 # provider-wide spend. Keep one worker unless a shared gateway enforces quotas.
 slots = asyncio.Semaphore(3)
@@ -90,7 +148,7 @@ def auth_config() -> tuple[str, str] | None:
     try:
         parsed = urlsplit(url)
         host = parsed.hostname or ""
-        if (parsed.scheme != "https" or not host.endswith(".supabase.co") or
+        if (parsed.scheme != "https" or not re.fullmatch(r"[a-z0-9-]+\.supabase\.co", host) or
                 parsed.username or parsed.password or parsed.port not in (None, 443) or
                 parsed.path or parsed.query or parsed.fragment or
                 not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]{1,256}", key)):
@@ -126,6 +184,10 @@ async def verify_access_token(token: str) -> str | None:
 
 
 def install_security(app: FastAPI) -> None:
+    # Body reading is inside the auth/IP gate: unauthenticated clients are
+    # rejected before they can hold an unbounded body reader or model slot.
+    app.add_middleware(BodyLimitMiddleware)
+
     @app.middleware("http")
     async def protect_api(request: Request, call_next):
         if not request.url.path.startswith("/api/"):
@@ -147,10 +209,15 @@ def install_security(app: FastAPI) -> None:
         scheme, separator, token = authorization.partition(" ")
         if not separator or scheme.lower() != "bearer" or not token or len(token) > 8192 or " " in token:
             return JSONResponse({"detail": "Masuk akun terlebih dahulu."}, status_code=401)
+        if auth_slots.locked():
+            return JSONResponse({"detail": "Verifikasi akun sedang sibuk. Coba lagi nanti."}, status_code=429)
+        await auth_slots.acquire()
         try:
-            user_id = await verify_access_token(token)
-        except AuthUnavailable:
+            user_id = await asyncio.wait_for(verify_access_token(token), timeout=AUTH_TIMEOUT)
+        except (AuthUnavailable, asyncio.TimeoutError):
             return JSONResponse({"detail": "Verifikasi akun belum tersedia."}, status_code=503)
+        finally:
+            auth_slots.release()
         if not user_id:
             return JSONResponse({"detail": "Sesi akun tidak valid."}, status_code=401)
         if not limiter.allow("user:" + user_id, 6, 60) or slots.locked():
@@ -163,5 +230,5 @@ def install_security(app: FastAPI) -> None:
         finally:
             slots.release()
 
-    # Registered last so body limiting occurs outside the request middleware.
-    app.add_middleware(BodyLimitMiddleware)
+    # The outermost layer also covers auth, timeout and size-limit failures.
+    app.add_middleware(SecurityHeadersMiddleware)

@@ -14,7 +14,7 @@ import java.util.UUID
 object SupabaseRest {
     private val baseUrl: String get() = BuildConfig.SUPABASE_URL.trimEnd('/')
     private val anonKey: String get() = BuildConfig.SUPABASE_ANON_KEY
-    val isConfigured: Boolean get() = baseUrl.startsWith("https://") && anonKey.isNotBlank()
+    val isConfigured: Boolean get() = isHostedSupabaseOrigin(baseUrl) && anonKey.isNotBlank()
 
     data class Subject(val id: String, val name: String, val icon: String, val color: String)
     data class Question(
@@ -43,6 +43,8 @@ object SupabaseRest {
         check(isConfigured) { "Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di local.properties." }
         val connection = (URL("$baseUrl$path").openConnection() as HttpURLConnection).apply {
             requestMethod = method
+            // Do not forward credentials, tokens or account data to a redirect target.
+            instanceFollowRedirects = false
             connectTimeout = 12_000
             readTimeout = 15_000
             setRequestProperty("apikey", anonKey)

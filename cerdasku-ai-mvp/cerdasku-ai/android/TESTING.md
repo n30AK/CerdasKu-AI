@@ -15,7 +15,7 @@ The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and ins
 
 | Area | Steps and expected result |
 |---|---|
-| Navigation/layout | Try 320 dp and a larger phone, rotation, large font and TalkBack. Open all banks, filters, a material, two-column comparison, Progres and Akun. No clipped controls; accessible names and selected filters are clear. |
+| Navigation/layout | Check the owl launcher icon on multiple launcher masks and densities, then try 320 dp and a larger phone, rotation, large font and TalkBack. Open all banks, filters, a material, two-column comparison, Progres and Akun. No clipped controls; accessible names and selected filters are clear. |
 | Guest | Answer a short question and a bank question. Counts and XP reflect actual attempts; no data is uploaded before login. Kill/reopen: guest session is not promised to persist. |
 | Account separation | Answer as guest, then log into A; the guest's selected/checked answers must not appear as A's. Answer as A, sync, log out, and log into B. B must not see A's selections, cache or events; guest history is not imported automatically. |
 | Explicit import | After initial sync, import guest data once, confirm it remains in the guest session and appears once in A. Repeat login/retry and verify no duplication; imported Android guest counts have no invented dates. |
@@ -26,6 +26,7 @@ The repository CI runs `:app:testDebugUnitTest` and `:app:assembleDebug` and ins
 | TTS available | Install/enable an Indonesian voice in Android TTS settings. Open a detailed linear, quadratic or OSN material and tap Dengarkan. **Listen** for Indonesian pronunciation, formula clarity, answer and conditions; check start/pause/resume/stop and manual step highlights. |
 | TTS unavailable | Disable/remove Indonesian voice or use an engine without it. A clear status is shown, no unrelated language is presented as Indonesian, and text remains readable. Install a voice and retry. |
 | Lifecycle/audio | During playback, navigate, background/foreground, rotate and start other media. Check no overlapping speech; Android resume repeats the current segment. Test with animations disabled and headphones/speaker. |
+| Local deletion | With separate guest/A/B test data and pending offline work, cancel then confirm **Keluar & hapus data lokal** for A. A's progress cache and local Nara memory should be gone; guest, B, and server data should remain. Relogin to A: already-synced cloud progress can return. Simulate deletion failure and verify a warning. |
 | Safety | Confirm password is not retained in preferences or logs; account tokens are memory-only. Note device-side progress is modifiable and must not be treated as a grade. |
 
 For each finding include exact steps and expected/actual behavior; never claim a pass for unperformed audible or device tests. Teacher review of all educational content is separate from software testing.

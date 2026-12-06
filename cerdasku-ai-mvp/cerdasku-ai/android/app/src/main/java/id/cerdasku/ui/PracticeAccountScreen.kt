@@ -44,7 +44,7 @@ fun PracticeAccountScreen(
     onAuthenticate: (String, String, Boolean) -> Unit,
     onSync: () -> Unit,
     onImport: () -> Unit,
-    onSignOut: () -> Unit,
+    onSignOut: (Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
     var signup by rememberSaveable { mutableStateOf(false) }
@@ -53,6 +53,7 @@ fun PracticeAccountScreen(
     var password by remember { mutableStateOf("") }
     var confirmImport by remember { mutableStateOf(false) }
     var confirmLogout by remember { mutableStateOf(false) }
+    var clearLocalOnLogout by remember { mutableStateOf(false) }
 
     if (confirmImport) AlertDialog(
         onDismissRequest = { confirmImport = false }, title = { Text("Impor progres tamu?") },
@@ -61,13 +62,16 @@ fun PracticeAccountScreen(
         dismissButton = { TextButton(onClick = { confirmImport = false }) { Text("Batal") } },
     )
     if (confirmLogout) AlertDialog(
-        onDismissRequest = { confirmLogout = false }, title = { Text("Keluar dari akun?") },
+        onDismissRequest = { confirmLogout = false },
+        title = { Text(if (clearLocalOnLogout) "Keluar & hapus data lokal?" else "Keluar dari akun?") },
         text = {
-            val cacheNote = if (account.durable) "Cache tetap tersimpan terpisah di perangkat untuk akun ini; masuk kembali untuk mencoba lagi."
-                else "Perubahan mungkin hanya tersimpan di memori aplikasi. Jangan tutup aplikasi; masuk kembali untuk mencoba lagi."
+            val cacheNote = if (clearLocalOnLogout)
+                "Cache progres dan percakapan Nara akun ini akan dihapus dari perangkat ini. Perubahan yang belum terkirim akan hilang. Akun dan data cloud, profil tamu, serta perangkat lain tidak dihapus."
+            else if (account.durable) "Cache tetap tersimpan terpisah di perangkat untuk akun ini; masuk kembali untuk mencoba lagi."
+            else "Perubahan mungkin hanya tersimpan di memori aplikasi. Jangan tutup aplikasi; masuk kembali untuk mencoba lagi."
             Text("${account.pending} perubahan menunggu sinkronisasi. $cacheNote")
         },
-        confirmButton = { TextButton(onClick = { confirmLogout = false; onSignOut() }) { Text("Keluar") } },
+        confirmButton = { TextButton(onClick = { confirmLogout = false; onSignOut(clearLocalOnLogout) }) { Text("Keluar") } },
         dismissButton = { TextButton(onClick = { confirmLogout = false }) { Text("Batal") } },
     )
 
@@ -99,8 +103,9 @@ fun PracticeAccountScreen(
                         Text(account.email, color = Muted, fontSize = 12.sp)
                         Text("${account.progress.attempts} jawaban akun · ${account.pending} menunggu sinkron", color = Ink, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         Button(onClick = onSync, enabled = !account.syncing, modifier = Modifier.fillMaxWidth()) { Text(if (account.syncing) "Menyelaraskan…" else "Sinkronkan sekarang") }
-                        TextButton(onClick = { confirmLogout = true }) { Text("Keluar akun", color = Purple) }
-                        Text("Latihan offline tersimpan terpisah dan dikirim saat sinkronisasi berhasil. Sesi login hanya di memori: setelah aplikasi ditutup, masuk kembali dengan akun yang sama.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp)
+                        TextButton(onClick = { clearLocalOnLogout = false; confirmLogout = true }) { Text("Keluar akun", color = Purple) }
+                        TextButton(onClick = { clearLocalOnLogout = true; confirmLogout = true }) { Text("Keluar & hapus data lokal", color = Purple) }
+                        Text("Keluar biasa menyimpan cache untuk percobaan ulang. Hapus lokal juga menghapus percakapan Nara akun ini, bukan akun atau data cloud. Sesi login hanya di memori.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp)
                     }
                     Text(account.status, color = Ink, fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
                     if (!account.durable) Text("Penyimpanan perangkat tidak tersedia; jangan tutup aplikasi sebelum tersinkron.", color = Color(0xFF9B4525), fontSize = 11.sp)

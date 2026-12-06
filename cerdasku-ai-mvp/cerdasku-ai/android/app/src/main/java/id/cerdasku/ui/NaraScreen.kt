@@ -2,6 +2,7 @@ package id.cerdasku.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,9 +13,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -94,8 +97,9 @@ fun NaraScreen(
                         Text("Halo, aku Nara!", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
                         Text("Lihat, dengarkan, dan coba ingat kembali bersama.", color = Color(0xFFE4E0EF), fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 6.dp))
                     }
+                    Spacer(Modifier.width(12.dp))
                     Image(painterResource(R.drawable.nara_tutor), contentDescription = "Nara, burung hantu tutor dengan buku", contentScale = ContentScale.Crop,
-                        modifier = Modifier.padding(start = 12.dp).size(115.dp).clip(RoundedCornerShape(16.dp)))
+                        modifier = Modifier.size(108.dp).clip(CircleShape).border(2.dp, Color(0xFFF5D474), CircleShape))
                 }
             }
         }

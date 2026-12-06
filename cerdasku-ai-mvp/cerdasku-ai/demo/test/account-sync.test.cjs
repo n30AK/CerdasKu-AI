@@ -80,7 +80,7 @@ test('offline queue survives logout and relogin, remains account-scoped, and ret
   await c.signIn('a@example.test','pass');
   s.offline(); c.record('q-one', false, '2026-12-05'); c.record('q-one', true, '2026-12-05');
   await c.sync(); assert.equal(c.view().pending, 2); assert.match(c.view().status, /Koneksi/);
-  assert.equal(await c.signOut(), false);
+  assert.deepEqual(await c.signOut(), {serverRevoked:false, sessionRemoved:true, cacheRemoved:true});
   assert.equal(c.view().signedIn, false); assert.equal(sessionStorage.getItem(SESSION_KEY), null);
   s.online(); await c.signIn('b@example.test','pass');
   assert.equal(stat(c).attempts, 0, 'another account must never see A cache');
@@ -118,7 +118,7 @@ test('an answer recorded while upload is in flight triggers another sync, rather
 
 test('refreshes session without retaining password; pagination and server errors are handled', async () => {
   const s=server(), store=new Storage(), ss=new Storage(), {c}=client(s,store,ss);
-  const old={access_token:'old',refresh_token:`refresh-${A}`,expires_at:1,user:{id:A,email:'a@example.test'}};
+  const old={access_token:'old',refresh_token:`refresh-${A}`,expires_at:1,project_url:config.url,user:{id:A,email:'a@example.test'}};
   ss.setItem(SESSION_KEY, JSON.stringify(old));
   const restored=client(s,store,ss).c;
   for (let i=0;i<510;i++) {
@@ -165,7 +165,7 @@ test('a failed local write stays in memory, warns, and can still be uploaded', a
 
 test('tutor and progress share a single refresh and never return an old account token after logout', async () => {
   const s = server(), ss = new Storage();
-  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, user:{id:A,email:'a@example.test'} }));
+  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, project_url:config.url, user:{id:A,email:'a@example.test'} }));
   const original = s.fetch;
   let release, entered;
   const blocked = new Promise(resolve => { release = resolve; });
@@ -183,7 +183,7 @@ test('tutor and progress share a single refresh and never return an old account 
   await assert.rejects(c.tutorToken(), /Masuk/);
 
   // A refresh that completes after sign-out must not hand the old token to tutor.
-  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, user:{id:A,email:'a@example.test'} }));
+  ss.setItem(SESSION_KEY, JSON.stringify({ access_token:'old', refresh_token:`refresh-${A}`, expires_at:1, project_url:config.url, user:{id:A,email:'a@example.test'} }));
   let finish, started;
   const paused = new Promise(resolve => { finish = resolve; });
   const begun = new Promise(resolve => { started = resolve; });
@@ -192,4 +192,86 @@ test('tutor and progress share a single refresh and never return an old account 
   const stale = restored.tutorToken();
   await begun; await restored.signOut(); finish();
   await assert.rejects(stale, /berubah/);
+});
+
+test('credentials use only the configured hosted Supabase origin and refuse redirects', async () => {
+  const s = server(), calls = [];
+  const fetcher = async (url, options) => { calls.push({url, options}); return s.fetch(url, options); };
+  const make = cfg => createClient({ progress:P, questionIds:['q-one'], storage:new Storage(), sessionStorage:new Storage(),
+    config:cfg, fetch:fetcher, crypto });
+  for (const url of ['http://example.supabase.co', 'https://other.example', 'https://example.supabase.co.evil.test',
+    'https://user@example.supabase.co', 'https://example.supabase.co:444', 'https://example.supabase.co/path',
+    'https://example.supabase.co?redirect=https://evil.test', 'not a URL']) {
+    const c = make({...config, url});
+    assert.equal(c.view().configured, false, url);
+    await assert.rejects(c.signIn('a@example.test', 'password'), /Konfigurasi/);
+  }
+  const secret = make({...config, publishableKey:'sb_secret_not_public'});
+  assert.equal(secret.view().configured, false);
+  await assert.rejects(secret.signUp('a@example.test','password'), /Konfigurasi/);
+  assert.equal(calls.length, 0, 'invalid configuration never transmits a password');
+  const good = make({...config, url:config.url + '/'});
+  await good.signIn('a@example.test','password');
+  assert.ok(calls.length >= 2);
+  for (const call of calls) {
+    assert.ok(call.url.startsWith(config.url + '/'));
+    assert.equal(call.options.redirect, 'error');
+    assert.equal(call.options.credentials, 'omit');
+    assert.equal(call.options.cache, 'no-store');
+  }
+});
+
+test('a saved session is bound to its project and old or cross-project sessions are discarded', async () => {
+  const s = server(), shared = new Storage(), tab = new Storage();
+  const first = client(s, shared, tab).c;
+  await first.signIn('a@example.test', 'password');
+  assert.equal(JSON.parse(tab.getItem(SESSION_KEY)).project_url, config.url);
+  assert.equal(client(s, shared, tab).c.view().userId, A, 'same project can restore');
+  const before = s.requests.length;
+  const other = createClient({ progress:P, questionIds:['q-one'], storage:shared, sessionStorage:tab,
+    config:{...config, url:'https://other.supabase.co'}, fetch:s.fetch, crypto });
+  assert.equal(other.view().signedIn, false);
+  assert.equal(tab.getItem(SESSION_KEY), null);
+  await assert.rejects(other.tutorToken(), /Masuk/);
+  assert.equal(s.requests.length, before, 'no old token is sent to the new project');
+  tab.setItem(SESSION_KEY, JSON.stringify({access_token:'old', refresh_token:'old', expires_at:9999999999, user:{id:A}}));
+  assert.equal(client(s, shared, tab).c.view().signedIn, false, 'unbound legacy session requires a new login');
+  assert.equal(tab.getItem(SESSION_KEY), null);
+});
+
+test('logout and local deletion leave guest and other accounts alone, even when upload finishes later', async () => {
+  const s = server(), storage = new Storage(), tab = new Storage();
+  const {c} = client(s, storage, tab);
+  await c.signIn('b@example.test', 'password');
+  c.record('q-two',true,'2026-12-05'); await c.sync(); await c.signOut();
+  const otherKeys = [...storage.map.keys()].filter(k => k.startsWith(`${PREFIX}${B}:`));
+  storage.setItem('guest-data','keep');
+  await c.signIn('a@example.test', 'password');
+  let release, entered;
+  const blocked = new Promise(resolve => { release=resolve; });
+  const reached = new Promise(resolve => { entered=resolve; });
+  s.gatePost(async () => { s.gatePost(null); entered(); await blocked; });
+  c.record('q-one',true,'2026-12-05');
+  const pending = c.sync(); await reached;
+  const result = await c.signOut({clearCache:true});
+  assert.deepEqual(result, {serverRevoked:true, sessionRemoved:true, cacheRemoved:true});
+  release(); await pending;
+  assert.equal([...storage.map.keys()].filter(k => k.startsWith(`${PREFIX}${A}:`)).length, 0, 'old sync cannot recreate cleared cache');
+  assert.deepEqual([...storage.map.keys()].filter(k => k.startsWith(`${PREFIX}${B}:`)), otherKeys);
+  assert.equal(storage.getItem('guest-data'), 'keep');
+  assert.equal(tab.getItem(SESSION_KEY), null);
+  assert.equal(c.view().signedIn,false);
+});
+
+test('logout reports failed session or event removal rather than claiming privacy was completed', async () => {
+  const s = server(), storage = new Storage(), tab = new Storage(), {c} = client(s, storage, tab);
+  await c.signIn('a@example.test','password');
+  c.record('q-one',false,'2026-12-05');
+  storage.removeItem = () => { throw new Error('blocked'); };
+  tab.removeItem = () => { throw new Error('blocked'); };
+  const result = await c.signOut({clearCache:true});
+  assert.deepEqual(result, {serverRevoked:true, sessionRemoved:false, cacheRemoved:false});
+  assert.ok(tab.getItem(SESSION_KEY), 'old stored session remains if removal fails');
+  assert.match(c.view().status, /tidak dapat dihapus/);
+  assert.equal(c.view().signedIn,false, 'current in-memory identity was cleared');
 });

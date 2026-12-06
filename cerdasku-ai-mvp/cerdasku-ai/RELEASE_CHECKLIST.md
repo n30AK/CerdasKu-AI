@@ -1,0 +1,49 @@
+# Gerbang menuju peluncuran CerdasKu
+
+**Status: prototipe untuk demo internal dengan data fiktif, belum siap untuk pelajar sungguhan atau peluncuran publik.** Checklist ini adalah rencana kerja, bukan sertifikasi keamanan. Simpan bukti pengujian (versi/commit, tanggal, perangkat, hasil dan penanggung jawab) tanpa kata sandi, token, isi percakapan, atau data siswa.
+
+## Yang sudah ada dan batasnya
+
+- Logo burung hantu pilihan digunakan di web, favicon/manifest, header Android dan resource launcher adaptive/round; CI memeriksa resource APK debug. Bentuk ikon pada launcher Android nyata dan instalasi web masih perlu dicoba. Manifest bukan bukti bahwa aplikasi bisa diinstal atau bekerja offline pada semua browser; belum ada service worker.
+- Akun opsional dan sinkronisasi event contoh diuji dengan server simulasi. Pemeriksaan metadata RLS/grant read-only di `supabase/tests/read_only_security_checks.sql` lulus pada proyek terhubung; tes SQL sintetis sebelumnya memakai rollback. Ini **bukan** bukti login, alur HTTP RLS semua peran, atau sinkronisasi lintas perangkat nyata.
+- API menolak tanpa Auth, membatasi request secara **per proses**, menghindari redirect kredensial, menambahkan `no-store` untuk API dan CSP parsial saat demo dilayani backend. CSP masih mengizinkan inline script; tidak mencegah semua XSS. Jangan mengekspos server pengembangan sebagai produksi.
+- Pilihan **Keluar & hapus data lokal** menghapus cache progres dan memori Nara untuk akun aktif di perangkat tersebut setelah konfirmasi. Antrean yang belum terkirim dapat hilang. Ini **tidak** menghapus akun/data cloud, data tamu atau data perangkat lain; tab web lain dapat menyimpan ulang cache. Kegagalan hapus/pencabutan sesi ditampilkan.
+- Katalog masih 504 soal dan 30 materi contoh orisinal **draf**. UMPTN historis, SNBT 2026 dan OSN tetap berbeda; bukan arsip soal resmi atau silabus lengkap. TTS adalah suara sintetis perangkat, bukan rekaman manusia.
+
+## Wajib sebelum pilot dengan pelajar sungguhan
+
+### 1. Domain, akun dan email — pemilik produk / admin Supabase
+
+- [ ] Pilih domain HTTPS dan hosting tetap. Atur `site_url` dan allowlist redirect yang tepat di Auth; jangan memakai localhost, wildcard luas, atau domain yang belum dikendalikan.
+- [ ] Siapkan dan verifikasi SMTP/transaksional, alamat pengirim, domain, dan pengiriman email. Admin memasukkan rahasia langsung di dashboard penyedia; jangan taruh kredensial dalam Git, APK atau chat.
+- [ ] Implementasikan dan uji **pemulihan kata sandi** yang aman pada web dan Android; saat ini belum tersedia. Uji signup, verifikasi, login, kedaluwarsa, refresh/rotasi, logout online/offline, akun yang belum terverifikasi, dan akun berbeda di dua perangkat dengan akun uji terpisah.
+- [ ] Terapkan kebijakan sandi dan perlindungan signup/rate di **server**, bukan hanya validasi form. Saat pemeriksaan proyek, signup email aktif, minimum sandi Auth 6 karakter dan CAPTCHA tidak aktif; minimum 8 di UI dapat dilewati lewat API. Tinjau pencegahan abuse dan pembatasan email, serta putuskan apakah signup perlu ditutup sampai pilot siap.
+- [ ] Verifikasi alur impor tamu, antrean offline, tab/perangkat bersamaan, konflik dan kegagalan penyimpanan; pastikan pengguna memahami bahwa progres contoh dapat dimodifikasi dan bukan nilai resmi.
+
+### 2. Privasi dan keamanan anak — pemilik produk / penasihat hukum / keamanan
+
+- [ ] Rancang dan uji **penghapusan akun dan data cloud mandiri**: otorisasi, konfirmasi, sesi, data terkait, penyedia, backup, retensi, bukti penyelesaian dan kanal dukungan. Hapus lokal bukan penghapusan akun. Jangan gunakan data siswa sebelum prosedur tersedia.
+- [ ] Tulis kebijakan privasi dan retensi yang sesuai yurisdiksi, usia, persetujuan orang tua/wali bila diperlukan, penanganan permintaan penghapusan, serta pembatasan pengumpulan data. Tinjau penyedia AI/TTS, retensi, lokasi pemrosesan, kontrak dan cara melaporkan konten tidak aman.
+- [ ] Audit RLS dan hak seluruh tabel/fungsi dengan akun siswa A/B, guru, admin, anon dan server; tes akses lintas akun melalui HTTP dengan token nyata. Saat ini `guru` dan `admin` dianggap staf global dan dapat membaca profil/progres serta mengelola konten tanpa batas sekolah: desain izin per sekolah sebelum memakai data nyata.
+- [ ] Lakukan audit keamanan aplikasi/XSS, dependency/secret scanning dan uji penetrasi. Web memakai penyimpanan lokal tanpa enkripsi; token berada di `sessionStorage` dan rentan jika terjadi XSS. Tambahkan CSP yang lebih ketat setelah inline script/handler dihapus; terapkan header dan allowlist juga di hosting produksi.
+
+### 3. AI dan operasi — penanggung jawab infrastruktur
+
+- [ ] Pasang gateway HTTPS dengan batas ukuran, rate, concurrency dan budget yang **atomik serta terdistribusi**, pengaturan proxy tepercaya, pemantauan biaya, alarm dan pemutus layanan. Batas prototipe hilang saat restart dan tidak dibagi antar-worker.
+- [ ] Siapkan moderasi masukan/keluaran, respons aman untuk anak, penanganan insiden dan review manusia. Uji penyedia model dengan akun uji dan persetujuan; Android masih memakai jawaban lokal. Jangan menjanjikan jawaban selalu benar atau pencarian internet.
+- [ ] Siapkan environment terpisah, rahasia server, backup, uji pemulihan, deployment/rollback, pemantauan ketersediaan dan log minimum tanpa token, kata sandi atau isi chat. Periksa pengaturan dan praktik retensi proxy maupun penyedia.
+
+### 4. Materi, aksesibilitas dan perangkat — guru / QA
+
+- [ ] Guru meninjau isi, kunci, pembahasan, peta silabus dan naskah TTS setiap materi/soal; dokumentasikan reviewer, tanggal dan perbaikan. Periksa izin setiap sumber dan arsip sebelum penggunaan ulang.
+- [ ] Jalankan `demo` `npm test`, tes API dan CI Android pada commit rilis. Ikuti `android/TESTING.md`: uji launcher dengan beberapa bentuk ikon, layar kecil/rotasi/font besar/TalkBack, offline/retry, dan suara Indonesia nyata termasuk pelafalan rumus. Catat kegagalan dan perbaikan, bukan hanya build.
+- [ ] Uji instalasi web/ikon, navigasi, keyboard/screen reader dan akun pada browser/perangkat target melalui domain HTTPS. Evaluasi kebutuhan offline web dan service worker secara terpisah.
+
+### 5. Rilis Android dan operasional toko — pemilik produk
+
+- [ ] Tentukan application ID, versi/versionCode dan nama; buat AAB release, kelola signing key atau Play App Signing dengan aman, dan uji upgrade serta pemulihan. APK CI adalah **debug**, bukan release bertanda tangan.
+- [ ] Siapkan identitas toko, dukungan, kebijakan privasi, data safety, persyaratan anak dan pengujian distribusi sesuai kebijakan toko **pada waktu rilis**. Mulai dari pengujian terbatas setelah gerbang di atas disetujui.
+
+## Keputusan/input yang masih dibutuhkan
+
+Domain HTTPS yang dikuasai, penyedia email/SMTP dan administrator yang dapat mengonfigurasinya; pemilik kebijakan anak/privasi dan prosedur penghapusan; guru/reviewer konten; perangkat Android dan browser target; pilihan penyedia/model dan anggaran bila AI daring akan dipakai; serta akun dan pengaturan distribusi/signing toko. Jangan mengirim rahasia melalui percakapan ini.

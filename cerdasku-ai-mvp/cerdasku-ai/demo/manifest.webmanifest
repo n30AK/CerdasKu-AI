@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "CerdasKu AI — Ruang Belajar",
+  "short_name": "CerdasKu AI",
+  "description": "Ruang belajar, latihan dan tutor Nara dalam mode contoh.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#f7ca4d",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

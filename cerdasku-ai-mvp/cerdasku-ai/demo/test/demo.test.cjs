@@ -1173,6 +1173,27 @@ function sendNara(dom, text) {
 }
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 
+test('brand and Nara portraits render with the selected owl and accessible labels', async t => {
+  const dom = await openDemo(t), doc = dom.window.document;
+  for (const cls of ['brandmark', 'topbar-mark']) {
+    const image = doc.querySelector(`.${cls}`);
+    assert.equal(image.getAttribute('src'), 'assets/icons/icon-96.png');
+    assert.equal(image.alt, '', 'adjacent CerdasKu AI text names the brand');
+  }
+  for (const cls of ['coach-avatar', 'tutor-avatar']) {
+    const image = doc.querySelector(`.${cls}`);
+    assert.equal(image.getAttribute('src'), 'assets/nara-tutor.jpg');
+    assert.equal(image.alt, '', 'adjacent Nara text names the avatar');
+  }
+  click(dom, '#sideNav [data-view="tutor"]');
+  const portrait = doc.querySelector('.nara-hero-image');
+  assert.equal(portrait.getAttribute('src'), 'assets/nara-tutor.jpg');
+  assert.equal(portrait.alt, 'Nara, burung hantu tutor dengan buku');
+  assert.equal(portrait.width, portrait.height);
+  assert.equal(dom.window.getComputedStyle(portrait).borderRadius, '50%');
+  assert.equal(dom.window.getComputedStyle(doc.querySelector('.nara-avatar')).borderRadius, '50%');
+});
+
 test('Nara adapts local explanations to a reversible preference and remembers only on this device', async t => {
   const dom = await openDemo(t);
   click(dom, '.subject:nth-child(2)');
@@ -1268,7 +1289,7 @@ test('online AI requires an account and explicit opt-in, then sends a limited sa
   assert.match(guest.window.document.querySelector('#toast').textContent, /Masuk akun/);
 
   const id = '11111111-1111-4111-8111-111111111111';
-  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, user:{id,email:'test@example.test'}});
+  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, project_url:'https://fjofliedfngkipqotbhn.supabase.co', user:{id,email:'test@example.test'}});
   const requests = [];
   const fetcher = async (url, options = {}) => {
     if (url === '/api/tutor') {
@@ -1304,7 +1325,7 @@ test('online AI requires an account and explicit opt-in, then sends a limited sa
 
 test('an in-flight AI answer cannot leak after sign-out switches the Nara memory scope', async t => {
   const id = '11111111-1111-4111-8111-111111111111';
-  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, user:{id,email:'test@example.test'}});
+  const session = JSON.stringify({access_token:'sample-access', refresh_token:'sample-refresh', expires_at:timestamp(2026,12,5)/1000+3600, project_url:'https://fjofliedfngkipqotbhn.supabase.co', user:{id,email:'test@example.test'}});
   let release, entered;
   const started = new Promise(resolve => {entered = resolve;});
   const pending = new Promise(resolve => {release = resolve;});
@@ -1518,4 +1539,49 @@ test('opening and returning from a lesson scrolls the actionable controls clear 
   assert.equal(doc.activeElement, opener);
   assert.equal(dom.window.getComputedStyle(opener).getPropertyValue('scroll-margin-top'), '90px');
   assert.match(dom.window.getComputedStyle(opener).getPropertyValue('scroll-margin-bottom'), /90px.*safe-area-inset-bottom/);
+});
+
+test('logout with local deletion confirms scope, clears only this account, and leaves the cloud untouched', async t => {
+  const id = '11111111-1111-4111-8111-111111111111', other = '22222222-2222-4222-8222-222222222222';
+  const eventId = '33333333-3333-4333-8333-333333333333';
+  const event = userId => JSON.stringify({ synced:true, row:{user_id:userId,event_id:eventId,kind:'attempt',
+    question_id:'math-quadratic',correct:true,day:'2026-12-05',occurred_at:'2026-12-05T10:00:00.000Z',payload:null} });
+  const nara = text => JSON.stringify({version:1,messages:[{role:'user',text}]});
+  const key = userId => `cerdasku-account-event-v1:${userId}:${eventId}`;
+  const saved = {
+    [P.STORAGE_KEY]:JSON.stringify(P.empty()), [key(id)]:event(id), [key(other)]:event(other),
+    [`cerdasku-nara-v1:account:${id}`]:nara('Account A'), [`cerdasku-nara-v1:account:${other}`]:nara('Account B'),
+    'cerdasku-nara-v1:guest':nara('Guest'), unrelated:'keep',
+  };
+  const session = JSON.stringify({access_token:'access',refresh_token:'refresh',expires_at:timestamp(2026,12,5)/1000+3600,
+    project_url:'https://fjofliedfngkipqotbhn.supabase.co', user:{id,email:'test@example.test'}});
+  const requests = [];
+  const fetcher = async (url, options = {}) => {
+    requests.push({url,method:options.method});
+    return {ok:true,status:200,text:async () => url.includes('/logout') ? '' : '[]'};
+  };
+  const dom = await openDemo(t, {saved, sessionSaved:{'cerdasku-account-session-v1':session}, setupFetch:fetcher});
+  const doc = dom.window.document;
+  click(dom, '#sideNav [data-view="account"]');
+  for (let i=0;i<20 && doc.querySelector('.account-actions .btn-primary')?.disabled;i++) await new Promise(r=>setTimeout(r,5));
+  let warning = '';
+  dom.window.confirm = message => { warning = message; return false; };
+  click(dom, '[onclick="signOutAccount(true)"]');
+  assert.match(warning, /akan hilang jika belum terkirim/);
+  assert.match(warning, /cloud.*tidak dihapus/);
+  assert.ok(doc.querySelector('[onclick="signOutAccount(true)"]'), 'cancel keeps the session');
+  dom.window.confirm = () => true;
+  click(dom, '[onclick="signOutAccount(true)"]');
+  for (let i=0;i<20 && !doc.querySelector('#accountForm');i++) await new Promise(r=>setTimeout(r,5));
+  assert.equal(dom.window.localStorage.getItem(key(id)), null);
+  assert.equal(dom.window.localStorage.getItem(`cerdasku-nara-v1:account:${id}`), null);
+  assert.ok(dom.window.localStorage.getItem(key(other)));
+  assert.ok(dom.window.localStorage.getItem(`cerdasku-nara-v1:account:${other}`));
+  assert.ok(dom.window.localStorage.getItem('cerdasku-nara-v1:guest'));
+  assert.ok(dom.window.localStorage.getItem(P.STORAGE_KEY));
+  assert.equal(dom.window.localStorage.getItem('unrelated'), 'keep');
+  assert.equal(dom.window.sessionStorage.getItem('cerdasku-account-session-v1'), null);
+  assert.ok(requests.some(r => r.url.includes('/logout')));
+  assert.ok(requests.every(r => r.method !== 'DELETE'), 'this is not cloud account deletion');
+  await new Promise(r => setTimeout(r, 20));
 });
