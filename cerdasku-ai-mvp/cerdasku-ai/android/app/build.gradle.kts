@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -17,7 +18,7 @@ fun escaped(value: String): String = value.replace("\\", "\\\\").replace("\"", "
 // when accidentally supplied through local.properties; RLS protects data.
 val publicProjectKey = localProperties.getProperty("SUPABASE_ANON_KEY", "sb_publishable_FjkgZ9lcl6BVGARlNKjOHw_Adx3rREZ")
 val jwtPayload = runCatching {
-    String(java.util.Base64.getUrlDecoder().decode(publicProjectKey.split('.').getOrNull(1) ?: ""), Charsets.UTF_8)
+    String(Base64.getUrlDecoder().decode(publicProjectKey.split('.').getOrNull(1) ?: ""), Charsets.UTF_8)
 }.getOrDefault("")
 require(!publicProjectKey.startsWith("sb_secret_") && !Regex("\"role\"\\s*:\\s*\"service_role\"").containsMatchIn(jwtPayload)) {
     "SUPABASE_ANON_KEY must be a public publishable/anon key, never a service-role or secret key."
