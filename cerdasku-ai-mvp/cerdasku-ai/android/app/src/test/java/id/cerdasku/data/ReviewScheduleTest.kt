@@ -52,7 +52,8 @@ class ReviewScheduleTest {
             // JUnit takes the message first: assertEquals(message, expected, actual).
             assertEquals("day=$day", "2026-12-08", replay.questions.getValue("ptn-jatuh").lastAttempt)
             assertEquals("day=$day", "2026-12-11", replay.questions.getValue("ptn-jatuh").nextReview)
-            assertEquals("day=$day", 2L, replay.attempts)
+            // undated + dated + this replay = three attempts; the day stays unchanged.
+            assertEquals("day=$day", 3L, replay.attempts)
             assertEquals("day=$day", mapOf("2026-12-08" to 1), replay.activity)
         }
         // Strict parsing rejects impossible days instead of normalising them, and
