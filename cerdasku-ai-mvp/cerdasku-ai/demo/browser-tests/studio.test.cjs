@@ -118,58 +118,44 @@ test('simulated editorial journey requires three human roles, persists locally, 
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 });
 
-// Puppeteer can hand CDP an out-of-range touch id after many taps in one page.
-// Only that environment-level CDP error is retried, and assertions/navigation
-// stay inside the retried block deliberately: a real regression must still fail.
-const CDP_TOUCH_GLITCH = /out of valid range/i;
-
-async function withGestureRetry(work, attempts = 3) {
-  for (let attempt = 0; ; attempt += 1) {
-    try { return await work(); }
-    catch (error) {
-      if (attempt + 1 >= attempts || !CDP_TOUCH_GLITCH.test(String(error && error.message))) throw error;
-      await new Promise(resolve => setTimeout(resolve, 250));
-    }
-  }
-}
-
+// This viewport sweep only asserts that layouts and simulation labels survive on
+// narrow screens, so it clicks instead of tapping: touch emulation is exercised
+// in mobile-navigation.test.cjs, and repeated CDP touches eventually hit a
+// puppeteer touch-id limit unrelated to the app.
 test('simulation labels analytics, AI template and certificate; layouts remain usable on narrow screens', async () => {
   const {server,requests,origin} = await serve(), browser = await browserStart();
   const page = await browser.newPage(), errors = [];
   page.on('pageerror',error=>errors.push(error.message));
+  const click = async selector => {
+    await page.$eval(selector,node=>node.scrollIntoView({block:'nearest',inline:'nearest'}));
+    await page.click(selector);
+  };
   try {
-    await withGestureRetry(async () => {
-      for (const viewport of [{width:320,height:568},{width:390,height:844},{width:640,height:320}]) {
-        await page.setViewport({...viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
-        await page.goto(`${origin}/studio/`,{waitUntil:'networkidle0'});
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,JSON.stringify(viewport));
-        for (const destination of ['analytics','assistant','certificate','governance','content']) {
-          const selector = `#mainNav [data-page="${destination}"]`;
-          await page.$eval(selector,node=>node.scrollIntoView({block:'nearest',inline:'nearest'}));
-          await page.tap(selector);
-          assert.equal(await page.$eval(selector,n=>n.getAttribute('aria-current')),'page');
-          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,`${destination} ${JSON.stringify(viewport)}`);
-        }
-        await page.$eval('#mainNav [data-page="analytics"]',node=>node.scrollIntoView({inline:'nearest'}));
-        await page.tap('#mainNav [data-page="analytics"]');
-        assert.match(await page.$eval('#pageContent',n=>n.textContent),/Seluruh angka.*simulasi/i);
-        assert.ok(await page.$('svg[role="img"][aria-label*="Simulasi"]'));
-        await page.$eval('#mainNav [data-page="assistant"]',node=>node.scrollIntoView({inline:'nearest'}));
-        await page.tap('#mainNav [data-page="assistant"]');
-        await page.tap('#assistantForm button[type="submit"]');
-        assert.match(await page.$eval('.assistant-result',n=>n.textContent),/TEMPLATE MANUAL · BUKAN AI/);
-        await page.$eval('#mainNav [data-page="certificate"]',node=>node.scrollIntoView({inline:'nearest'}));
-        await page.tap('#mainNav [data-page="certificate"]');
-        assert.match(await page.$eval('.certificate',n=>n.textContent),/CONTOH.*BELUM DITERBITKAN/);
-        assert.match(await page.$eval('#pageContent',n=>n.textContent),/bukan ijazah/i);
-        await page.$eval('#mainNav [data-page="content"]',node=>node.scrollIntoView({inline:'nearest'}));
-        await page.tap('#mainNav [data-page="content"]');
-        await page.tap('[data-action="create"]');
-        const layout = await page.$eval('#modal',node=>{const r=node.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
-        assert.ok(layout.left>=0 && layout.right<=viewport.width && layout.top>=0 && layout.bottom<=viewport.height,JSON.stringify({viewport,layout}));
-        await page.tap('[data-action="close-dialog"]');
+    for (const viewport of [{width:320,height:568},{width:390,height:844},{width:640,height:320}]) {
+      await page.setViewport({...viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+      await page.goto(`${origin}/studio/`,{waitUntil:'networkidle0'});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,JSON.stringify(viewport));
+      for (const destination of ['analytics','assistant','certificate','governance','content']) {
+        const selector = `#mainNav [data-page="${destination}"]`;
+        await click(selector);
+        assert.equal(await page.$eval(selector,n=>n.getAttribute('aria-current')),'page');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,`${destination} ${JSON.stringify(viewport)}`);
       }
-    });
+      await click('#mainNav [data-page="analytics"]');
+      assert.match(await page.$eval('#pageContent',n=>n.textContent),/Seluruh angka.*simulasi/i);
+      assert.ok(await page.$('svg[role="img"][aria-label*="Simulasi"]'));
+      await click('#mainNav [data-page="assistant"]');
+      await click('#assistantForm button[type="submit"]');
+      assert.match(await page.$eval('.assistant-result',n=>n.textContent),/TEMPLATE MANUAL · BUKAN AI/);
+      await click('#mainNav [data-page="certificate"]');
+      assert.match(await page.$eval('.certificate',n=>n.textContent),/CONTOH.*BELUM DITERBITKAN/);
+      assert.match(await page.$eval('#pageContent',n=>n.textContent),/bukan ijazah/i);
+      await click('#mainNav [data-page="content"]');
+      await click('[data-action="create"]');
+      const layout = await page.$eval('#modal',node=>{const r=node.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
+      assert.ok(layout.left>=0 && layout.right<=viewport.width && layout.top>=0 && layout.bottom<=viewport.height,JSON.stringify({viewport,layout}));
+      await click('[data-action="close-dialog"]');
+    }
     assert.equal(requests.filter(r=>r.url.startsWith('/api/studio/')).length,0);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

@@ -33,6 +33,7 @@ class ReviewScheduleTest {
     @Test
     fun aMissingOrImpossibleDayKeepsTheExistingScheduleInsteadOfResettingIt() {
         val scheduled = SessionProgress().record("ptn-jatuh", false, "2026-12-08")
+        assertEquals("2026-12-09", scheduled.questions.getValue("ptn-jatuh").nextReview)
         val unknown = scheduled.record("ptn-jatuh", true)
         // A replayed answer without a trustworthy day keeps the earlier schedule.
         assertEquals("2026-12-08", unknown.questions.getValue("ptn-jatuh").lastAttempt)
