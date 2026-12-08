@@ -48,10 +48,11 @@ class ReviewScheduleTest {
         // Replayed or impossible days keep the earlier day and the earlier schedule.
         for (day in listOf(null, "2026-02-30", "2026-13-01", "nonsense")) {
             val replay = dated.record("ptn-jatuh", false, day)
-            assertEquals("2026-12-08", replay.questions.getValue("ptn-jatuh").lastAttempt, "day=$day")
-            assertEquals("2026-12-11", replay.questions.getValue("ptn-jatuh").nextReview, "day=$day")
-            assertEquals(2L, replay.attempts, "day=$day")
-            assertEquals(mapOf("2026-12-08" to 1), replay.activity, "day=$day")
+            // JUnit takes the message first: assertEquals(message, expected, actual).
+            assertEquals("day=$day", "2026-12-08", replay.questions.getValue("ptn-jatuh").lastAttempt)
+            assertEquals("day=$day", "2026-12-11", replay.questions.getValue("ptn-jatuh").nextReview)
+            assertEquals("day=$day", 2L, replay.attempts)
+            assertEquals("day=$day", mapOf("2026-12-08" to 1), replay.activity)
         }
         assertNull(ReviewSchedule.parse("2026-02-30"))
         assertNull(ReviewSchedule.parse("2026-13-01"))
