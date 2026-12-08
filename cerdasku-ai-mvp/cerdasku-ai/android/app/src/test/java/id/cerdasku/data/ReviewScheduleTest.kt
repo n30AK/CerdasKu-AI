@@ -31,24 +31,28 @@ class ReviewScheduleTest {
     }
 
     @Test
-    fun aMissingOrImpossibleDayKeepsTheExistingScheduleInsteadOfResettingIt() {
-        val scheduled = SessionProgress().record("ptn-jatuh", false, "2026-12-08")
-        assertEquals("2026-12-09", scheduled.questions.getValue("ptn-jatuh").nextReview)
-        val unknown = scheduled.record("ptn-jatuh", true)
-        // Every call site supplies a local day; an answer with no day (old queued
-        // events, imports) still counts, but the earlier schedule is not reset.
-        assertEquals("2026-12-08", unknown.questions.getValue("ptn-jatuh").lastAttempt)
-        assertNull(unknown.questions.getValue("ptn-jatuh").nextReview)
-        assertEquals(2L, unknown.attempts)
-        assertEquals(1, unknown.activity.size)
-        // An impossible calendar day is still a real attempt: it is counted, but it
-        // neither advances the schedule nor creates a chart entry.
-        val impossible = scheduled.record("ptn-jatuh", true, "2026-02-30")
-        assertEquals(2L, impossible.attempts)
-        assertEquals("2026-12-08", impossible.questions.getValue("ptn-jatuh").lastAttempt,
-            "an impossible day must not be normalised to 28 February")
-        assertNull(impossible.questions.getValue("ptn-jatuh").nextReview)
-        assertEquals(1, impossible.activity.size)
+    fun anAnswerWithNoTrustworthyDayCountsButNeverMovesTheSchedule() {
+        // First answer with no day at all: counted, but nothing is scheduled.
+        val undated = SessionProgress().record("ptn-jatuh", false, null)
+        assertNull(undated.questions.getValue("ptn-jatuh").lastAttempt)
+        assertNull(undated.questions.getValue("ptn-jatuh").nextReview)
+        assertEquals(1L, undated.attempts)
+        assertTrue(undated.activity.isEmpty())
+
+        // A real day schedules the next review.
+        val dated = undated.record("ptn-jatuh", true, "2026-12-08")
+        assertEquals("2026-12-08", dated.questions.getValue("ptn-jatuh").lastAttempt)
+        assertEquals("2026-12-11", dated.questions.getValue("ptn-jatuh").nextReview)
+        assertEquals(mapOf("2026-12-08" to 1), dated.activity)
+
+        // Replayed or impossible days keep the earlier day and the earlier schedule.
+        for (day in listOf(null, "2026-02-30", "2026-13-01", "nonsense")) {
+            val replay = dated.record("ptn-jatuh", false, day)
+            assertEquals("2026-12-08", replay.questions.getValue("ptn-jatuh").lastAttempt, "day=$day")
+            assertEquals("2026-12-11", replay.questions.getValue("ptn-jatuh").nextReview, "day=$day")
+            assertEquals(2L, replay.attempts, "day=$day")
+            assertEquals(mapOf("2026-12-08" to 1), replay.activity, "day=$day")
+        }
         assertNull(ReviewSchedule.parse("2026-02-30"))
         assertNull(ReviewSchedule.parse("2026-13-01"))
         assertNull(ReviewSchedule.parse("nonsense"))
