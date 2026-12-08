@@ -35,7 +35,8 @@ data class SessionProgress(
         if (!validId.matches(id)) return this
         val previous = questions[id] ?: SessionCounts(0, 0)
         if (previous.attempts == Int.MAX_VALUE) return this
-        // A missing or impossible attempt day never resets an existing schedule.
+        // A missing or impossible attempt day is still counted as an attempt, but
+        // it never advances or resets the stored schedule.
         val todayKey = dayKey(today)
         val next = SessionCounts(
             previous.attempts + 1,
