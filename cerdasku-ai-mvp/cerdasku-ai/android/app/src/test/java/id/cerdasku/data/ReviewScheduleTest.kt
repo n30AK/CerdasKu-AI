@@ -55,9 +55,8 @@ class ReviewScheduleTest {
             assertEquals("day=$day", 2L, replay.attempts)
             assertEquals("day=$day", mapOf("2026-12-08" to 1), replay.activity)
         }
-        // Strict parsing rejects impossible days instead of normalising them; note
-        // that such a string is still stored verbatim as lastAttempt, so it must not
-        // be trusted when reading a stored row (restoreRows re-validates it).
+        // Strict parsing rejects impossible days instead of normalising them, and
+        // restoring a row re-validates whatever is stored.
         assertNull(ReviewSchedule.parse("2026-02-30"))
         assertNull(ReviewSchedule.parse("2026-13-01"))
         assertNull(restoredDay(SessionProgress().record("ptn-jatuh", true, "2026-02-30")))

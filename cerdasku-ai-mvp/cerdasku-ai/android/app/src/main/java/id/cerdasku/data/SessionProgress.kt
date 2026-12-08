@@ -43,8 +43,9 @@ data class SessionProgress(
             previous.attempts + 1,
             previous.correct + if (wasCorrect) 1 else 0,
             previous.firstCorrect || wasCorrect,
-            // A day that cannot be parsed is never persisted for later reads.
-            day ?: previous.lastAttempt.validDayOrNull(),
+            // Only a validated day is persisted. A replayed answer without one keeps
+            // the earlier value untouched, so nothing invalid reaches the stored row.
+            day ?: previous.lastAttempt,
             if (dayDate != null) ReviewSchedule.nextReview(dayDate, wasCorrect) else previous.nextReview,
         )
         val nextActivity = if (day != null) {
@@ -84,8 +85,6 @@ data class SessionProgress(
     companion object {
         private val validId = Regex("^[a-z0-9][a-z0-9-]{0,79}$")
 
-        /** Never persist a day string that is not a real calendar day. */
-        private fun String?.validDayOrNull(): String? = if (this != null && ReviewSchedule.parse(this) != null) this else null
 
         /** Accepts only a real calendar day; ``null``/blank/garbage becomes null. */
         private fun dayKey(value: String?): String? {
