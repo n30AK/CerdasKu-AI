@@ -16,7 +16,7 @@ CerdasKu tidak hanya memberi materi. Setiap sesi dirancang dalam putaran singkat
 - **Dua cara berdampingan**: langkah umum dan cepat disorot, lalu hubungan, alasan, dan batas berlaku ditampilkan; semua pemetaan contoh masih memerlukan review guru.
 - **Nara, tutor interaktif**: ilustrasi burung hantu, pilihan format yang dapat berubah, suara sintetis pilihan perangkat, pertanyaan mengingat, dan memori lokal yang bisa dihapus. Respons lokal terbatas; AI daring web memerlukan konfigurasi dan persetujuan.
 - **Literasi dan suara**: penjelasan asal trik dapat dibacakan dengan text-to-speech (TTS) bahasa Indonesia dari browser/perangkat; tidak perlu menyiapkan rekaman. Ketersediaan suara bergantung pada perangkat.
-- **Pengulangan berjeda di web**: jadwal contoh berdasarkan jawaban; Android belum menampilkan jadwal ini.
+- **Pengulangan berjeda di web dan Android**: jawaban salah dijadwalkan besok, jawaban benar tiga hari kemudian; Android menampilkan tiga soal jatuh tempo dan grafik aktivitas 7 hari dengan tanggal perangkat.
 - **Bank kelas X–XII**: masing-masing 90 contoh soal, filter kelas/mapel, dan tiga materi matematika (satu per kelas).
 - **PTN & SNBT**: 157 soal contoh, terdiri dari 64 contoh pada tujuh subtes SNBT 2026 dan 93 latihan mapel umum, serta 50 materi SNBT ringkas. Peta UMPTN bersifat historis; arsip soal resmi belum tersedia.
 - **OSN**: 150 contoh latihan pengantar–menengah dan 50 materi ringkas pada sembilan bidang. Peta hanya ringkasan; praktikum, pemrograman dan uraian belum disimulasikan.
@@ -90,7 +90,7 @@ Tes web memerlukan Node.js 18+. Tes web mencakup progres, sinkronisasi dengan se
 **Project yang diberikan sudah dipasangi tujuh migrasi awal dan data contoh**; migrasi pembatasan akses terbaru belum diterapkan (lihat `supabase/README.md` dan `supabase/migrations/`). Skema menyembunyikan kunci jawaban dari query siswa langsung. Siswa mengambil prompt lewat RPC `get_question_for_student`, lalu jawaban diperiksa server-side oleh `submit_answer`. Tinjau RLS dan uji dengan akun siswa/guru/admin sebelum data nyata dipakai.
 
 ### 2) Android
-Buka folder `android/` di Android Studio (JDK 17, Android SDK 35) lalu jalankan aplikasi. Akun opsional menyinkronkan progres katalog contoh; sesi login disimpan hanya di memori. Android belum menampilkan jadwal ulang atau riwayat harian. Lihat panduan pengujian perangkat di `android/TESTING.md`.
+Buka folder `android/` di Android Studio (JDK 17, Android SDK 35) lalu jalankan aplikasi. Akun opsional menyinkronkan progres katalog contoh; sesi login disimpan hanya di memori. Android menampilkan jadwal ulang dan grafik harian dari tanggal perangkat; jadwal belum disinkronkan sebagai data terpisah. Lihat panduan pengujian perangkat di `android/TESTING.md`.
 
 ### 3) Multi-Agent API
 

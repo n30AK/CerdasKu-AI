@@ -412,7 +412,7 @@ fun ExamCatalogScreen(
         item(key = "question-title") { CatalogSectionTitle(if (osn) "Soal latihan OSN" else "Kumpulan soal", "${filteredQuestions.size} soal · ${filteredQuestions.count { (progress.questions[it.id]?.attempts ?: 0) > 0 }} dicoba") }
         if (filteredQuestions.isEmpty()) item(key = "question-empty") { CatalogEmpty("Belum ada soal untuk filter tersebut. Coba pilihan lain atau tambahkan arsip berizin.") }
         items(filteredQuestions, key = { "question-${it.id}" }) { item -> CatalogQuestionCard(item, audio, onContext, onTrick, onTutor, onAttempt, progress.questions[item.id]?.attempts ?: 0) }
-        item(key = "catalog-footer") { Text("Percobaan masuk progres contoh. Progres tamu bersifat sesi; progres akun dapat disinkronkan. Jadwal ulang belum ditampilkan di Android. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
+        item(key = "catalog-footer") { Text("Percobaan masuk progres contoh. Progres tamu bersifat sesi; progres akun dapat disinkronkan. Jadwal ulang dan grafik 7 hari ada di halaman Progres dengan tanggal perangkat ini. Contoh perlu review guru.", color = CatalogMuted, fontSize = 10.sp, modifier = Modifier.padding(vertical = 12.dp)) }
     }
 }
 
@@ -518,6 +518,14 @@ private fun CatalogSourceInfo(source: CatalogSource, material: Boolean = false) 
         TextButton(onClick = { runCatching { uriHandler.openUri(url) } }) { Text("Lihat sumber", color = CatalogPurple, fontSize = 11.sp) }
     }
 }
+
+/**
+ * Look up one offline catalogue question by ID, for "review this again" links.
+ * Returns the question and its short topic label (e.g. "MATEMATIKA · Aljabar").
+ */
+fun findCatalogTrick(context: Context, id: String): Pair<QuestionTrick, String>? = runCatching {
+    loadExamCatalog(context).questions.firstOrNull { it.id == id }?.let { it.asTrick() to "${it.subject} · ${it.topic}" }
+}.getOrNull()
 
 private fun CatalogQuestion.asTrick(): QuestionTrick = QuestionTrick(
     subject = subject, topic = topic, prompt = prompt, steps = quick, condition = quickCondition,

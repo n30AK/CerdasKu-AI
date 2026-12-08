@@ -7,7 +7,7 @@ const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
 const P = require('../progress.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const scripts = Object.fromEntries(['progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js', 'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'catalog-ui.js', 'studio-feed.js', 'app.js'].map(name => [
+const scripts = Object.fromEntries(['offline.js', 'progress.js', 'supabase-config.js', 'account-sync.js', 'tutor-memory.js', 'tutor-speech.js', 'tutor-ui.js', 'exam-bank.js', 'human-audio.js', 'comparison-ui.js', 'comparison.css', 'design.css', 'base.css', 'catalog-ui.js', 'studio-feed.js', 'app.js'].map(name => [
   name, fs.readFileSync(path.join(__dirname, '..', name)),
 ]));
 const timestamp = (year, month, day) => new Date(year, month - 1, day, 12).getTime();

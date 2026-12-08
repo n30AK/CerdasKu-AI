@@ -79,6 +79,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.cerdasku.data.DemoQuestion
+import id.cerdasku.data.ReviewSchedule
 import id.cerdasku.data.SessionProgress
 import id.cerdasku.data.PracticeAccountViewModel
 import id.cerdasku.data.sampleQuestions
@@ -86,6 +87,7 @@ import id.cerdasku.ui.AppNavigation
 import id.cerdasku.ui.AppNavigationState
 import id.cerdasku.ui.ComparisonView
 import id.cerdasku.ui.ExamCatalogScreen
+import id.cerdasku.ui.findCatalogTrick
 import id.cerdasku.ui.TrickLibraryScreen
 import id.cerdasku.ui.HumanAudioController
 import id.cerdasku.ui.NaraMemoryStore
@@ -133,7 +135,10 @@ private fun CerdasKuApp() {
     val account = accountModel.state
     val session = if (account.signedIn) account.progress else guestSession
     val recordAttempt: (String, Boolean) -> Unit = { id, correct ->
-        if (accountModel.state.signedIn) accountModel.record(id, correct) else guestSession = guestSession.record(id, correct)
+        // Guest progress lives only in this session, but the local day is still
+        // stored in memory so the 7-day chart and review dates are not invented.
+        val today = java.time.LocalDate.now().toString()
+        if (accountModel.state.signedIn) accountModel.record(id, correct) else guestSession = guestSession.record(id, correct, today)
     }
     // Never carry a guest's or another account's selected answers into a new identity.
     // A fresh tab holder also drops the previous identity's saved catalogue selections.
@@ -289,7 +294,25 @@ private fun CerdasKuApp() {
                             },
                             onBack = { navigate("Progres") },
                         )
-                        "Progres" -> ProgressScreen(progress = session, signedIn = account.signedIn, onAccount = { navigate("Akun") })
+                        "Progres" -> ProgressScreen(
+                            progress = session, signedIn = account.signedIn,
+                            knownIds = accountModel.knownQuestionIds,
+                            onStartReview = { id ->
+                                // Reopen the short practice when it matches, otherwise
+                                // open the same question from the offline catalogue.
+                                val index = sampleQuestions.indexOfFirst { it.id == id }
+                                if (index >= 0) {
+                                    openShortPractice(index)
+                                } else {
+                                    val catalog = id.let { findCatalogTrick(appContext, it) }
+                                    if (catalog != null) {
+                                        activeTrick = catalog.first
+                                        navigate("Latihan")
+                                    }
+                                }
+                            },
+                            onAccount = { navigate("Akun") },
+                        )
                         else -> Text("Halaman tidak tersedia. Pilih menu untuk melanjutkan.", modifier = Modifier.padding(18.dp), color = Muted)
                     }
                 }
@@ -696,7 +719,27 @@ private fun TrickScreen(context: QuestionTrick?, onBack: () -> Unit, onBrowse: (
 }
 
 @Composable
-private fun ProgressScreen(progress: SessionProgress, signedIn: Boolean, onAccount: () -> Unit) {
+private fun ProgressScreen(
+    progress: SessionProgress,
+    signedIn: Boolean,
+    knownIds: Set<String>,
+    onStartReview: (String) -> Unit,
+    onAccount: () -> Unit,
+) {
+    val today = java.time.LocalDate.now()
+    val context = LocalContext.current.applicationContext
+    val activity = ReviewSchedule.activity(progress.activity, today)
+    val streak = ReviewSchedule.streak(progress.activity, today)
+    val queue = ReviewSchedule.dueItems(progress.questions.mapNotNull { (id, counts) -> counts.nextReview?.let { id to it } }.toMap(), knownIds, today, limit = 3)
+    // Topic labels come from the bundled catalogue; unknown IDs stay visible.
+    val labels = remember(queue) {
+        queue.associate { entry ->
+            entry.id to (runCatching { findCatalogTrick(context, entry.id)?.second }.getOrNull()
+                ?: sampleQuestions.firstOrNull { it.id == entry.id }?.topic
+                ?: entry.id)
+        }
+    }
+    val knownAnswers = progress.questions.keys
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Column {
@@ -723,11 +766,86 @@ private fun ProgressScreen(progress: SessionProgress, signedIn: Boolean, onAccou
             }
         }
         item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatCard("$streak", "Hari beruntun", "🔥", Modifier.weight(1f))
+                StatCard("${activity.total}", "Jawaban 7 hari", "📅", Modifier.weight(1f))
+            }
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
+                Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                    Text("Aktivitas 7 hari terakhir", color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text("Jumlah jawaban per hari menurut tanggal perangkat. Bukan nilai resmi.", color = Muted, fontSize = 10.sp, lineHeight = 15.sp, modifier = Modifier.padding(top = 4.dp))
+                    Spacer(Modifier.height(14.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+                        activity.days.forEach { (day, count) ->
+                            val isToday = day == today.toString()
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(if (count == 0) "·" else "$count", color = Muted, fontSize = 9.sp)
+                                Spacer(Modifier.height(4.dp))
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height((6 + if (activity.max == 0) 0 else (count * 46 / activity.max)).dp)
+                                        .background(if (isToday) Purple else Color(0xFFDCD9FF), RoundedCornerShape(6.dp))
+                                        .testTag("activity-$day"),
+                                )
+                                Spacer(Modifier.height(5.dp))
+                                Text(shortWeekday(day), color = if (isToday) Purple else Muted, fontSize = 8.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E8)), shape = RoundedCornerShape(20.dp)) {
+                Column(Modifier.padding(17.dp)) {
+                    Text("🔁 Ulangi yang mulai terlupa", color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    if (queue.isEmpty()) {
+                        Text(
+                            if (progress.attempts == 0L) "Belum ada soal yang dijadwalkan. Jawab beberapa soal dulu, lalu kembali ke sini."
+                            else "Tidak ada soal yang jatuh tempo. Jawaban yang belum tepat dijadwalkan besok, jawaban benar tiga hari kemudian.",
+                            color = Muted, fontSize = 11.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 6.dp),
+                        )
+                    } else {
+                        Text("Maksimal tiga soal. Jatuh tempo diurutkan lebih dulu.", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
+                        queue.forEach { entry ->
+                            Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(labels[entry.id] ?: entry.id, color = Ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        if (entry.due) "Jatuh tempo ${entry.dueDate}" else "Dijadwalkan ${entry.dueDate}",
+                                        color = Muted, fontSize = 10.sp,
+                                    )
+                                }
+                                TextButton(onClick = { onStartReview(entry.id) }) {
+                                    Text(if (entry.due) "Kerjakan →" else "Lihat →", color = Purple, fontSize = 11.sp)
+                                }
+                            }
+                        }
+                        if (queue.none { it.due }) {
+                            Text("Belum ada yang jatuh tempo hari ini; pratinjau di atas hanya jadwal terdekat.", color = Muted, fontSize = 9.sp, modifier = Modifier.padding(top = 6.dp))
+                        }
+                    }
+                }
+            }
+        }
+        item {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE7F6F1)), shape = RoundedCornerShape(20.dp)) {
                 Column(Modifier.padding(17.dp)) {
                     Text("✨ Catatan untukmu", color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Spacer(Modifier.height(6.dp))
-                    Text(if (signedIn) "XP contoh diberikan sekali untuk jawaban benar pertama. Hasil dapat disinkronkan, tetapi bukan nilai resmi. Riwayat harian dan jadwal ulang belum ditampilkan di Android. Soal perlu ditinjau guru." else "XP contoh diberikan sekali untuk jawaban benar pertama. Progres tamu hanya untuk sesi ini dan dapat hilang saat aplikasi ditutup. Soal perlu ditinjau guru.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                    Text(
+                        buildString {
+                            append("XP contoh diberikan sekali untuk jawaban benar pertama. ")
+                            if (signedIn) append("Jadwal memakai tanggal lokal saat jawaban dicatat; jawaban dari antrean offline memakai tanggal sinkronisasi sehingga urutannya bisa berbeda. ")
+                            else append("Progres tamu hanya untuk sesi ini dan dapat hilang saat aplikasi ditutup; jadwal tidak diunggah. ")
+                            append("Tanggal dan jumlah percobaan perangkat ini dapat berbeda dengan web. Soal perlu ditinjau guru.")
+                        },
+                        color = Muted, fontSize = 12.sp, lineHeight = 18.sp,
+                    )
+                    if (knownAnswers.isEmpty()) Text("Belum ada soal yang dicoba di perangkat ini.", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(top = 6.dp))
                     TextButton(onClick = onAccount) { Text(if (signedIn) "Kelola akun dan sinkronisasi →" else "Masuk atau buat akun (opsional) →", color = Purple) }
                 }
             }
@@ -735,3 +853,8 @@ private fun ProgressScreen(progress: SessionProgress, signedIn: Boolean, onAccou
         item { Spacer(Modifier.height(8.dp)) }
     }
 }
+
+/** Short Indonesian weekday label for a stored yyyy-MM-dd day, without a network call. */
+private fun shortWeekday(day: String): String = runCatching {
+    java.time.LocalDate.parse(day).dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale("id", "ID"))
+}.getOrDefault("·").removeSuffix(".")

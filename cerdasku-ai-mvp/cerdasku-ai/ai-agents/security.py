@@ -94,14 +94,19 @@ class SecurityHeadersMiddleware:
                 if path.startswith("/api/"):
                     headers["Cache-Control"] = "private, no-store"
                 if path == "/demo" or path.startswith("/demo/"):
-                    # Scripts and handlers live in same-origin files, but inline
-                    # styles remain. This is defense in depth, not an XSS audit.
-                    # The local preview intentionally embeds the demo in an iframe.
+                    # Scripts, handlers and styles live in same-origin files, so
+                    # neither inline code nor style attributes are allowed. This
+                    # is defense in depth, not an XSS audit. The local preview
+                    # intentionally embeds the demo in an iframe, so
+                    # frame-ancestors is left to the hosting gateway.
                     headers["Content-Security-Policy"] = (
-                        "default-src 'self'; script-src 'self'; "
-                        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                        "default-src 'self'; script-src 'self'; style-src 'self'; "
+                        "style-src-attr 'none'; img-src 'self' data:; "
                         "media-src 'self' blob:; connect-src 'self' https://*.supabase.co; "
                         "object-src 'none'; base-uri 'none'; form-action 'self'"
+                    )
+                    headers["Permissions-Policy"] = (
+                        "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
                     )
                 if path in ("/demo/auth-callback.html", "/demo/auth-callback.js"):
                     # This page handles one-time Auth tokens. Unlike the demo,
@@ -122,6 +127,9 @@ class SecurityHeadersMiddleware:
                         "object-src 'none'; base-uri 'none'; form-action 'self'"
                     )
                 if path in ("/studio-status", "/published/materials"):
+                    headers["Cache-Control"] = "no-store"
+                if path == "/demo/sw.js":
+                    # A cached worker script would keep an old cache policy alive.
                     headers["Cache-Control"] = "no-store"
             await send(message)
 

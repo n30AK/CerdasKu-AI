@@ -56,6 +56,9 @@ class SessionProgressTest {
         assertEquals(30, combined.xp)
         assertEquals(null, combined.accuracy("old-question"))
         assertTrue(combined.questions.getValue("old-question").firstCorrect)
+        // Legacy rows had no day; nothing may be invented for them.
+        assertEquals(null, combined.questions.getValue("old-question").nextReview)
+        assertEquals(null, combined.questions.getValue("old-question").lastAttempt)
         assertEquals(combined, SessionProgress.restoreRows(combined.saveRows()))
         val repeated = combined.record("old-question", true)
         assertEquals(30, repeated.xp)

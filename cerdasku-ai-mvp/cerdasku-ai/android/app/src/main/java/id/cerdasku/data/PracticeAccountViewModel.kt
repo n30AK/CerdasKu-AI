@@ -43,6 +43,8 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
     private var pulled = false
     private var syncJob: Job? = null
     private var syncAgain = false
+    /** Catalogue IDs the account may record; exposed for review filtering only. */
+    val knownQuestionIds: Set<String> get() = knownIds
     private val knownIds: Set<String> = runCatching {
         val json = application.assets.open("exam-bank.json").bufferedReader().use { JSONObject(it.readText()) }
         val questions = json.getJSONArray("questions")
@@ -127,7 +129,9 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         }
         entries.filter { it.row.optString("kind") == "attempt" }.forEach { item ->
             val id = item.row.optString("question_id")
-            if (id in knownIds) result = result.record(id, item.row.optBoolean("correct"))
+            // Events are replayed in queue order, so the stored local day is
+            // reused when present. Pre-existing events had no day recorded.
+            if (id in knownIds) result = result.record(id, item.row.optBoolean("correct"), item.row.optString("day").ifBlank { null })
         }
         return result
     }
@@ -188,12 +192,12 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         }
     }
 
-    fun record(questionId: String, correct: Boolean) {
+    fun record(questionId: String, correct: Boolean, day: String = LocalDate.now().toString()) {
         val active = session ?: return
         if (questionId !in knownIds) return
         val row = JSONObject().put("user_id", active.userId).put("event_id", UUID.randomUUID().toString())
             .put("kind", "attempt").put("question_id", questionId).put("correct", correct)
-            .put("day", LocalDate.now().toString()).put("occurred_at", isoMillis.format(Instant.now())).put("payload", JSONObject.NULL)
+            .put("day", day).put("occurred_at", isoMillis.format(Instant.now())).put("payload", JSONObject.NULL)
         val saved = store(active.userId, listOf(row), false)
         update(if (saved) "Ada latihan yang menunggu sinkronisasi." else "Progres hanya di memori sampai tersinkron; jangan tutup aplikasi.")
         sync()
@@ -206,7 +210,8 @@ class PracticeAccountViewModel(application: Application) : AndroidViewModel(appl
         val questions = JSONObject()
         guest.questions.forEach { (id, count) ->
             if (id in knownIds) questions.put(id, JSONObject().put("attempts", count.attempts).put("correct", count.correct)
-                .put("firstCorrect", count.firstCorrect).put("lastAttempt", JSONObject.NULL).put("nextReview", JSONObject.NULL))
+                .put("firstCorrect", count.firstCorrect)
+                .put("lastAttempt", count.lastAttempt ?: JSONObject.NULL).put("nextReview", count.nextReview ?: JSONObject.NULL))
         }
         if (questions.length() == 0) { update("Belum ada progres tamu yang cocok dengan katalog untuk diimpor."); return }
         val payload = JSONObject().put("version", 2).put("questions", questions).put("activity", JSONObject()).put("importedLegacy", false)
