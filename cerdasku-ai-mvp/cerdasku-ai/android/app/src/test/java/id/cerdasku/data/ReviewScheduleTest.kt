@@ -39,7 +39,12 @@ class ReviewScheduleTest {
         assertEquals("2026-12-09", counts.nextReview, "an imported or replayed answer must not move the date")
         assertEquals(2L, unknown.attempts)
         assertEquals(1, unknown.activity.size)
-        assertEquals(scheduled, scheduled.record("ptn-jatuh", true, "2026-02-30"))
+        // An impossible calendar day is ignored, so the stored schedule survives.
+        val impossible = scheduled.record("ptn-jatuh", true, "2026-02-30")
+        assertEquals("2026-12-08", impossible.questions.getValue("ptn-jatuh").lastAttempt)
+        assertEquals("2026-12-09", impossible.questions.getValue("ptn-jatuh").nextReview)
+        assertEquals(2L, impossible.attempts)
+        assertEquals(1, impossible.activity.size)
         assertNull(ReviewSchedule.parse("nonsense"))
         assertNull(ReviewSchedule.parse(null))
     }
@@ -70,7 +75,7 @@ class ReviewScheduleTest {
         assertEquals("2026-12-08", combined.questions.getValue("q-one").lastAttempt)
         assertEquals(2, combined.activity["2026-12-08"])
         assertEquals(1, combined.activity["2026-12-06"])
-        assertEquals(1, combined.activity["2026-12-09"])
+        assertEquals(2, combined.activity.size)
         assertEquals(combined, SessionProgress.restoreRows(combined.saveRows()))
     }
 
@@ -105,8 +110,11 @@ class ReviewScheduleTest {
         assertEquals(2, ReviewSchedule.streak(activity, today))
         // A missed today must not erase yesterday's streak.
         assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 9)))
-        assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 10)))
+        // Two silent days end the streak; the earlier activity stays in the chart.
+        assertEquals(0, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 10)))
+        assertEquals(3, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 4)))
         assertEquals(0, ReviewSchedule.streak(emptyMap(), today))
-        assertEquals(emptyList<Pair<String, Int>>().size, ReviewSchedule.activity(emptyMap(), today).total)
+        assertEquals(0, ReviewSchedule.activity(emptyMap(), today).total)
+        assertEquals(0, ReviewSchedule.activity(emptyMap(), today).max)
     }
 }

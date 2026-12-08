@@ -86,9 +86,9 @@ self.addEventListener('install', event => {
     const cache = await caches.open(SHELL_CACHE);
     // addAll fails the whole install if one file is missing; add individually so
     // a single renamed asset does not silently disable offline mode.
-    await Promise.all(SHELL_ASSETS.map(async asset => {
+    await Promise.all(SHELL_ASSETS.map(async assetName => {
       try {
-        const request = new Request(new URL(asset, self.registration.scope), { cache: 'reload' });
+        const request = new Request(new URL(assetName, self.registration.scope), { cache: 'reload' });
         const response = await fetch(request);
         // Never store an auth/error page as the offline shell.
         if (response.ok && response.type === 'basic') await cache.put(request, response);

@@ -181,35 +181,59 @@ test('the student shell loads with a strict CSP and no inline style fallback',as
   const server=await serve(); let browser;
   try {
     browser=await browserStart();
-    const page=await browser.newPage(), errors=[];
-    const violations=[];
+    const page=await browser.newPage(), errors=[], cspErrors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    page.on('console',msg=>{ if(msg.type()==='error'&&/Content Security Policy|Refused to/.test(msg.text())) violations.push(msg.text()); });
-    await page.evaluateOnNewDocument(()=>{
-      window.__styleViolations=[];
-      document.addEventListener('securitypolicyviolation',e=>window.__styleViolations.push(`${e.effectiveDirective||e.violatedDirective} ${e.blockedURI||''}`.trim()));
-    });
+    page.on('console',msg=>{ if(msg.type()==='error'&&/Content Security Policy|Refused to/.test(msg.text())) cspErrors.push(msg.text()); });
     const origin=`http://127.0.0.1:${server.address().port}`;
     await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
     await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
-    await page.waitForSelector('.hero h1');
-    // Progress bars must still be sized by real CSS classes, not style attributes.
-    const width=await page.$eval('.mini-bar i',node=>getComputedStyle(node).width);
-    assert.notEqual(width,'0px','quantised width classes must still apply');
-    await page.evaluate(()=>{
+    await page.waitForSelector('#heroTitle');
+    // Rendering itself must not need inline styles, and progress bars must still
+    // be sized by the quantised utility classes.
+    const rendered=await page.evaluate(()=>({
+      styled:[...document.querySelectorAll('[style]')].map(node=>node.outerHTML.slice(0,80)),
+      bars:[...document.querySelectorAll('.mini-bar i, .goal-meter i')].map(node=>({
+        cls:node.className, width:getComputedStyle(node).width,
+      })),
+    }));
+    assert.deepEqual(rendered.styled,[],'no rendered element may carry a style attribute');
+    assert.ok(rendered.bars.length>=1,'progress bars are rendered');
+    assert.ok(rendered.bars.every(bar=>/^fill-\d+$/.test(bar.cls)),'bars use quantised classes: '+JSON.stringify(rendered.bars));
+    // A quantised class must win over the component's own default width.
+    const painted=await page.evaluate(()=>{
+      const box=document.createElement('div');
+      box.className='goal-meter';
+      const bar=document.createElement('i');
+      bar.className='fill-40';
+      box.appendChild(bar);
+      document.body.appendChild(box);
+      const width=bar.getBoundingClientRect().width;
+      const full=box.getBoundingClientRect().width;
+      box.remove();
+      return {width,full};
+    });
+    assert.ok(painted.full>0);
+    assert.ok(Math.abs(painted.width/painted.full-0.4)<0.03,`fill-40 must paint 40% (got ${painted.width}/${painted.full})`);
+    assert.deepEqual(cspErrors,[],'the unmodified page raises no CSP error');
+
+    // Simulate an HTML injection: a style attribute and an inline <style> must
+    // both be refused under style-src 'self' + style-src-attr 'none'.
+    const violations=await page.evaluate(async()=>{
+      const seen=[];
+      document.addEventListener('securitypolicyviolation',e=>seen.push((e.effectiveDirective||e.violatedDirective||'').toString()));
       const probe=document.createElement('div');
       probe.setAttribute('style','width:123px');
-      probe.className='mini-bar-probe';
       document.body.appendChild(probe);
       const sheet=document.createElement('style');
-      sheet.textContent='.mini-bar-probe{height:7px}';
+      sheet.textContent='.csp-inline-probe{height:7px}';
       document.body.appendChild(sheet);
+      const deadline=Date.now()+5000;
+      while(seen.length<2&&Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,50));
+      return {seen,painted:getComputedStyle(probe).width};
     });
-    await page.waitForFunction(()=>window.__styleViolations.length>=2,{timeout:5000});
-    const styleViolations=await page.evaluate(()=>window.__styleViolations);
-    assert.ok(styleViolations.some(v=>v.startsWith('style-src-attr')),'style attributes are refused: '+styleViolations.join(' | '));
-    assert.ok(styleViolations.some(v=>v.startsWith('style-src')&&!v.startsWith('style-src-attr')),'inline <style> is refused: '+styleViolations.join(' | '));
-    assert.deepEqual(violations,[]);
+    assert.ok(violations.seen.includes('style-src-attr'),'style attributes are refused: '+violations.seen.join(' | '));
+    assert.ok(violations.seen.some(v=>v==='style-src'||v==='style-src-elem'),'inline <style> is refused: '+violations.seen.join(' | '));
+    assert.notEqual(violations.painted,'123px','the blocked attribute must not take effect');
     assert.deepEqual(errors,[]);
   } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 });
@@ -218,29 +242,26 @@ test('the demo keeps working offline after the worker has cached the shell',asyn
   const server=await serve(); let browser;
   try {
     browser=await browserStart();
-    // The shell fetch must survive a 4s worker timeout, so this test runs offline
-    // reloads without slowing the other suites.
     const page=await browser.newPage(), errors=[];
+    // Offline reloads go through the worker's short network timeout.
     page.setDefaultTimeout(45000);
     page.on('pageerror',error=>errors.push(error.message));
     const origin=`http://127.0.0.1:${server.address().port}`;
     await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
     await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
     await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:20000});
-    const notice=await page.evaluate(()=>window.CerdasKuOffline.start());
-    assert.equal(notice.saved,true,'the shell must be cached before going offline');
+    const online=await page.evaluate(()=>window.CerdasKuOffline.start());
+    assert.equal(online.saved,true,'the shell must be cached before going offline');
+
     // Reload fully from the worker with the network stack switched off.
     await page.setOfflineMode(true);
     await page.reload({waitUntil:'load'});
-    await page.waitForSelector('.hero h1');
+    await page.waitForSelector('#heroTitle');
     assert.match(await page.$eval('#heroTitle',node=>node.textContent),/Mulai dari satu soal/);
-    const offlineHint=await page.evaluate(()=>window.CerdasKuOffline.offlineNotice(true));
-    assert.match(offlineHint,/Mode offline/);
-    // Navigation still renders from cache: the mobile menu opens offline.
-    await page.evaluate(()=>window.CerdasKuOffline.start());
-    assert.deepEqual(errors,[]);
+    assert.match(await page.evaluate(()=>window.CerdasKuOffline.offlineNotice(true)),/Mode offline/);
+    // The cached page stays interactive: the mobile menu still opens offline.
     await page.tap('#mobileMore');
-    assert.equal(await page.$eval('#mobileMenu',node=>node.hidden),false,'the cached page stays interactive offline');
+    assert.equal(await page.$eval('#mobileMenu',node=>node.hidden),false);
     await page.setOfflineMode(false);
     assert.deepEqual(errors,[]);
   } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
