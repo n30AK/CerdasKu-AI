@@ -27,6 +27,15 @@ The Site URL and deployed callback do not configure SMTP. Until email delivery i
 
 The web `demo/supabase-config.js` and Android build defaults contain only the project's **publishable** key, which is public by design. The service-role/secret key and LLM keys must never be placed in browser code, APKs, Git or logs. The web stores tokens in tab-scoped `sessionStorage`; Android keeps them in memory only. Both retain a separate local event cache per account by default; an explicit logout option clears the active account’s local cache and Nara memory, not cloud data, guest data, or other devices. Unsent changes can be lost. Web sessions are bound to the project origin; legacy unbound sessions require a fresh login. Logging out while offline may remove the local session without revoking the server session. Use HTTPS, harden against XSS, monitor abuse and rate limits, and test production session/recovery behavior.
 
+## Pre-deployment package (still not applied)
+
+Two additions make the proposed migration reviewable without touching the connected project:
+
+- `tests/pre_deployment_inventory.sql` — read-only. Lists API roles that could bypass RLS, any `anon`/`authenticated` role membership (including `NOINHERIT`, which is usable via `SET ROLE`), the grants the migration will revoke, and the foreign keys that can block auth-user deletion. Run it before anything else; non-empty blocks 1–2 are stop signs. `tests/preflight.test.cjs` proves it still runs and still reports those conditions.
+- `DEPLOYMENT_RUNBOOK.md` — ordered pre-flight, offline rehearsal, backup **and restore** check, staging verification, rollback rehearsal, production window and residual risks.
+
+**This workspace's Supabase connector points at a different organisation's project (`PT-Axioma-Nusantara`), which is not CerdasKu.** No connector action applied, and none should apply, these statements to it. The CerdasKu project (`fjofliedfngkipqotbhn`) has no valid connector credential here, so deployment remains a manual, owner-approved step.
+
 ## Read-only regression checks
 
 Run `tests/read_only_security_checks.sql` as a trusted project operator against the intended project. It opens a read-only transaction and asserts RLS flags and selected effective grants, including denial of direct role/XP updates; it passed against the connected project during development. It does not inspect learner records and is **not** a substitute for HTTP/RLS tests as different users. No live database settings or schema were changed by this check.

@@ -176,3 +176,72 @@ test('bundled demo still opens from a file URL in Chromium',async()=>{
     assert.deepEqual(errors,[]);
   } finally { if(browser) await browser.close(); }
 });
+
+test('the student shell loads with a strict CSP and no inline style fallback',async()=>{
+  const server=await serve(); let browser;
+  try {
+    browser=await browserStart();
+    const page=await browser.newPage(), errors=[];
+    const violations=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('console',msg=>{ if(msg.type()==='error'&&/Content Security Policy|Refused to/.test(msg.text())) violations.push(msg.text()); });
+    await page.evaluateOnNewDocument(()=>{
+      window.__styleViolations=[];
+      document.addEventListener('securitypolicyviolation',e=>window.__styleViolations.push(`${e.effectiveDirective||e.violatedDirective} ${e.blockedURI||''}`.trim()));
+    });
+    const origin=`http://127.0.0.1:${server.address().port}`;
+    await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+    await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
+    await page.waitForSelector('.hero h1');
+    // Progress bars must still be sized by real CSS classes, not style attributes.
+    const width=await page.$eval('.mini-bar i',node=>getComputedStyle(node).width);
+    assert.notEqual(width,'0px','quantised width classes must still apply');
+    await page.evaluate(()=>{
+      const probe=document.createElement('div');
+      probe.setAttribute('style','width:123px');
+      probe.className='mini-bar-probe';
+      document.body.appendChild(probe);
+      const sheet=document.createElement('style');
+      sheet.textContent='.mini-bar-probe{height:7px}';
+      document.body.appendChild(sheet);
+    });
+    await page.waitForFunction(()=>window.__styleViolations.length>=2,{timeout:5000});
+    const styleViolations=await page.evaluate(()=>window.__styleViolations);
+    assert.ok(styleViolations.some(v=>v.startsWith('style-src-attr')),'style attributes are refused: '+styleViolations.join(' | '));
+    assert.ok(styleViolations.some(v=>v.startsWith('style-src')&&!v.startsWith('style-src-attr')),'inline <style> is refused: '+styleViolations.join(' | '));
+    assert.deepEqual(violations,[]);
+    assert.deepEqual(errors,[]);
+  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});
+
+test('the demo keeps working offline after the worker has cached the shell',async()=>{
+  const server=await serve(); let browser;
+  try {
+    browser=await browserStart();
+    // The shell fetch must survive a 4s worker timeout, so this test runs offline
+    // reloads without slowing the other suites.
+    const page=await browser.newPage(), errors=[];
+    page.setDefaultTimeout(45000);
+    page.on('pageerror',error=>errors.push(error.message));
+    const origin=`http://127.0.0.1:${server.address().port}`;
+    await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+    await page.goto(`${origin}${prefix}demo/`,{waitUntil:'load'});
+    await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:20000});
+    const notice=await page.evaluate(()=>window.CerdasKuOffline.start());
+    assert.equal(notice.saved,true,'the shell must be cached before going offline');
+    // Reload fully from the worker with the network stack switched off.
+    await page.setOfflineMode(true);
+    await page.reload({waitUntil:'load'});
+    await page.waitForSelector('.hero h1');
+    assert.match(await page.$eval('#heroTitle',node=>node.textContent),/Mulai dari satu soal/);
+    const offlineHint=await page.evaluate(()=>window.CerdasKuOffline.offlineNotice(true));
+    assert.match(offlineHint,/Mode offline/);
+    // Navigation still renders from cache: the mobile menu opens offline.
+    await page.evaluate(()=>window.CerdasKuOffline.start());
+    assert.deepEqual(errors,[]);
+    await page.tap('#mobileMore');
+    assert.equal(await page.$eval('#mobileMenu',node=>node.hidden),false,'the cached page stays interactive offline');
+    await page.setOfflineMode(false);
+    assert.deepEqual(errors,[]);
+  } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+});

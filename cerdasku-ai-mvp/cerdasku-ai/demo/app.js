@@ -78,7 +78,16 @@ function recordPracticeAttempt(id, correct) {
   scheduleAccountSync();
   return result;
 }
-window.addEventListener('online', () => { if (accountView.signedIn) account.sync(); });
+window.addEventListener('online', () => { if (accountView.signedIn) account.sync(); renderStatusOnly(); });
+window.addEventListener('offline', renderStatusOnly);
+function renderStatusOnly() {
+  // Only the status span changes, so scroll position, focus and the extra text
+  // or buttons that share the note stay untouched.
+  for (const span of document.querySelectorAll('.storage-note')) span.textContent = storageMessage();
+}
+if (window.CerdasKuOffline) {
+  window.CerdasKuOffline.start().then(result => { offlineCached = Boolean(result && result.saved); renderStatusOnly(); });
+}
 function todayKey() { return progress.dateKey(new Date()); }
 function stats() { return progress.summary(state.progress, todayKey()); }
 function queue() { return progress.reviewQueue(state.progress, questionIds, todayKey()); }
@@ -90,7 +99,14 @@ function saveProgress() {
   }
   return state.storageAvailable;
 }
+let offlineCached = false;
+function offlineMessage() {
+  const api = window.CerdasKuOffline;
+  return api ? api.offlineNotice(offlineCached) : '';
+}
 function storageMessage() {
+  const offline = offlineMessage();
+  if (offline) return offline;
   if (accountView.signedIn) return accountView.durable
     ? `Progres contoh tersimpan untuk akun ini; ${accountView.pending} perubahan menunggu sinkronisasi.`
     : 'Penyimpanan browser tidak tersedia; progres hanya di memori sampai tersinkron.';
@@ -100,6 +116,16 @@ function storageMessage() {
 }
 function formatDate(key) {
   return progress.parseDate(key).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+}
+// Strict CSP forbids both inline <style> and style attributes, so bar widths are
+// expressed as a small set of quantised utility classes instead.
+function fillClass(percent) {
+  const step = Math.min(100, Math.max(0, Math.round((Number(percent) || 0) / 5) * 5));
+  return `fill-${step}`;
+}
+function barClass(percent) {
+  const step = Math.min(80, Math.max(0, Math.round((Number(percent) || 0) / 10) * 10));
+  return `bar-${step}`;
 }
 function shortDay(key) {
   return progress.parseDate(key).toLocaleDateString('id-ID', {weekday:'short'}).replace('.', '');
@@ -222,12 +248,12 @@ function renderHome(){
   <div class="home-grid"><section aria-labelledby="subjectsTitle"><div class="section-head"><div><span class="section-kicker">LATIHAN SINGKAT</span><h2 id="subjectsTitle">Lanjutkan belajar</h2></div><button data-action="view" data-arg="sma">Semua mapel <span aria-hidden="true">→</span></button></div><p class="section-description">Pilih soal contoh untuk mulai. Angka menunjukkan akurasi pada soal tersebut.</p><div class="subject-grid">${subjects.map(item => {
     const accuracy = questionAccuracy(questions[item.index].id);
     const label = accuracy === null ? 'Belum dicoba' : `${accuracy}% akurat`;
-    return `<button class="soft-card subject" data-action="practice" data-arg="${item.index}"><span class="subject-cover cover-${item.cover}" aria-hidden="true"><span>${item.symbol}</span></span><span class="subject-body"><span class="subject-topic">SOAL CONTOH</span><strong>${item.name}</strong><small>${item.detail}</small><span class="subject-progress"><span class="mini-bar" aria-hidden="true"><i style="width:${accuracy || 0}%"></i></span><b>${label}</b></span></span><span class="subject-arrow" aria-hidden="true">→</span></button>`;
+    return `<button class="soft-card subject" data-action="practice" data-arg="${item.index}"><span class="subject-cover cover-${item.cover}" aria-hidden="true"><span>${item.symbol}</span></span><span class="subject-body"><span class="subject-topic">SOAL CONTOH</span><strong>${item.name}</strong><small>${item.detail}</small><span class="subject-progress"><span class="mini-bar" aria-hidden="true"><i class="${fillClass(accuracy || 0)}"></i></span><b>${label}</b></span></span><span class="subject-arrow" aria-hidden="true">→</span></button>`;
   }).join('')}</div></section>
-  <aside class="right-stack" aria-label="Ringkasan dan bantuan"><div class="section-head"><div><span class="section-kicker">SEDIKIT DEMI SEDIKIT</span><h2>Langkah minggu ini</h2></div></div><div class="soft-card goal-card"><div class="goal-top"><strong>Target 7 hari terakhir</strong><span>${target} / 5</span></div><p>Jawaban yang sudah dicoba</p><div class="goal-meter" role="progressbar" aria-label="Target tujuh hari terakhir" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${target}"><i style="width:${targetPercent}%"></i></div><div class="goal-note"><span>Setiap usaha berarti</span><span>${targetPercent}%</span></div><button class="inline-link" data-action="view" data-arg="progress">Lihat progres <span aria-hidden="true">→</span></button></div>
+  <aside class="right-stack" aria-label="Ringkasan dan bantuan"><div class="section-head"><div><span class="section-kicker">SEDIKIT DEMI SEDIKIT</span><h2>Langkah minggu ini</h2></div></div><div class="soft-card goal-card"><div class="goal-top"><strong>Target 7 hari terakhir</strong><span>${target} / 5</span></div><p>Jawaban yang sudah dicoba</p><div class="goal-meter" role="progressbar" aria-label="Target tujuh hari terakhir" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${target}"><i class="${fillClass(targetPercent)}"></i></div><div class="goal-note"><span>Setiap usaha berarti</span><span>${targetPercent}%</span></div><button class="inline-link" data-action="view" data-arg="progress">Lihat progres <span aria-hidden="true">→</span></button></div>
   <div class="soft-card review-card"><div class="card-label">PENGULANGAN</div><h3>Waktunya mengulang</h3><p>${due.length ? `${due.length} soal siap diulang.` : 'Belum ada soal yang perlu diulang hari ini.'}</p>${due.length ? `<button class="btn-outline" data-action="review">Mulai pengulangan →</button>` : `<button class="inline-link" data-action="view" data-arg="progress">Lihat jadwal <span aria-hidden="true">→</span></button>`}</div>
   <button class="quick-card tutor-promo" data-action="view" data-arg="tutor"><img class="tutor-avatar" src="assets/nara-tutor.jpg" width="41" height="41" alt=""><span><small>TEMAN BELAJAR · DEMO</small><strong>Belajar bareng Nara</strong><span>Tanya tentang soal yang sedang kamu pelajari.</span></span><b aria-hidden="true">↗</b></button>
-  <div class="soft-card streak-card"><div class="section-head" style="margin:0"><h2>7 hari terakhir</h2><span class="streak-mark">✦</span></div><div class="streak-days">${totals.days.map(day=>`<div class="streak-day ${day.attempts ? 'done' : ''}" title="${formatDate(day.date)}: ${day.attempts} jawaban"><i>${day.attempts ? '✓' : '·'}</i>${shortDay(day.date)}</div>`).join('')}</div></div></aside></div><div class="demo-note">Prototype CerdasKu AI · ${storageMessage()}</div>`;
+  <div class="soft-card streak-card"><div class="section-head flush"><h2>7 hari terakhir</h2><span class="streak-mark">✦</span></div><div class="streak-days">${totals.days.map(day=>`<div class="streak-day ${day.attempts ? 'done' : ''}" title="${formatDate(day.date)}: ${day.attempts} jawaban"><i>${day.attempts ? '✓' : '·'}</i>${shortDay(day.date)}</div>`).join('')}</div></div></aside></div><div class="demo-note">Prototype CerdasKu AI · <span class="storage-note">${storageMessage()}</span></div>`;
 }
 function reviewedCatalogQuestion() {
   return state.reviewBankId ? catalogQuestions.find(q => q.id === state.reviewBankId) : null;
@@ -333,7 +359,7 @@ function renderPractice() {
   return `<div class="page-head"><div><div class="eyebrow">BELAJAR DENGAN LATIHAN</div><h1>${state.reviewMode ? 'Ulangi latihan' : 'Latihan soal'}</h1><p>Coba dulu sendiri. Pembahasan akan muncul setelah kamu menjawab.</p></div></div>
   <div class="practice-bank-links"><span>Latihan lebih banyak:</span> <button class="btn-outline" data-action="view" data-arg="sma">Kelas X–XII</button> <button class="btn-outline" data-action="view" data-arg="ptn">PTN / SNBT</button> <button class="btn-outline" data-action="view" data-arg="osn">OSN</button> <button class="btn-outline" data-action="view" data-arg="literacy">Baca &amp; latihan</button></div>
   <div class="practice-layout"><section class="soft-card quiz-card"><div class="quiz-meta"><span class="tag">${esc(q.subject)} · ${state.reviewMode ? 'PENGULANGAN' : 'LATIHAN LOKAL'}</span><span class="timer">${bank ? 'Soal bank' : `${questions.length} soal contoh`}</span></div>
-  ${bank ? `<div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">BANK ${esc(bank.collection.toUpperCase())} &nbsp;·&nbsp; ${esc(q.topic)}</div><p class="bank-source">${esc(window.CerdasKuCatalogUI.sourceInfo(bank.source))}</p>` : `<div class="quiz-progress"><i style="width:${((state.index+1)/questions.length)*100}%"></i></div><div style="font-size:9px;color:#9aa1b0;margin-bottom:10px">SOAL ${state.index+1} DARI ${questions.length} &nbsp;·&nbsp; ${esc(q.topic)}</div>`}
+  ${bank ? `<div class="quiz-meta-line">BANK ${esc(bank.collection.toUpperCase())} &nbsp;·&nbsp; ${esc(q.topic)}</div><p class="bank-source">${esc(window.CerdasKuCatalogUI.sourceInfo(bank.source))}</p>` : `<div class="quiz-progress"><i class="${fillClass((state.index+1)/questions.length*100)}"></i></div><div class="quiz-meta-line">SOAL ${state.index+1} DARI ${questions.length} &nbsp;·&nbsp; ${esc(q.topic)}</div>`}
   <h2 class="question-text">${esc(q.question)}</h2><div>${q.options.map((option,i) => {
     let cls = 'option';
     if (state.selected === i) cls += ' selected';
@@ -344,8 +370,8 @@ function renderPractice() {
   ${state.checked ? `<div class="explanation ${state.selected===q.answer?'good':'try'}" role="status"><strong>${feedback}</strong><b>🔁 Jadwal ulang:</b> ${formatDate(state.reviewDate)}</div>${window.CerdasKuComparison.render(activePracticeQuestion())}` : ''}
   <div class="quiz-actions"><button class="btn-outline" data-action="practice-trick">Lihat trik terkait</button>${state.checked ? `<button class="btn-primary" data-action="next-question">${state.reviewMode && !remainingReviews ? 'Selesai pengulangan' : 'Soal berikutnya →'}</button>` : `<button class="btn-primary" ${state.selected<0?'disabled':''} data-action="check-answer">Periksa jawaban</button>`}</div></section>
   <aside class="quiz-side"><div class="soft-card side-info"><h3>🧭 Progres sesi</h3><p>Satu jawaban jadi satu langkah lebih dekat ke paham. Kamu bisa mengulang sesuka hati.</p>${bank ? '<p>Ini soal bank yang waktunya diulang.</p>' : `<div class="mini-question-map">${questions.map((_,i)=>`<span class="${i===state.index?'current':''}">${i+1}</span>`).join('')}</div>`}</div>
-  <div class="soft-card side-info" style="background:#f1fff8;border-color:#e0f3e9"><h3>🌱 Ingat</h3><p>Jawaban salah bukan kegagalan—itu petunjuk topik mana yang perlu dilatih. Baca pembahasannya, lalu coba lagi.</p></div><div class="soft-card side-info"><h3>Butuh bantuan?</h3><p>Buka tutor dengan konteks soal ini.</p><button class="btn-outline" style="margin-top:12px" data-action="practice-tutor">Tanya AI Tutor</button></div><div class="soft-card side-info"><h3>Latihan lebih banyak</h3><p>Jelajahi soal kelas X, XI, dan XII, atau menu PTN/SNBT dan OSN.</p><button class="btn-outline" style="margin-top:12px" data-action="view" data-arg="sma">Buka bank kelas X–XII</button></div></aside></div>
-  <div class="demo-note">Soal dan penilaian ini merupakan contoh lokal, bukan hasil AI langsung. ${storageMessage()}</div>`;
+  <div class="soft-card side-info tip"><h3>🌱 Ingat</h3><p>Jawaban salah bukan kegagalan—itu petunjuk topik mana yang perlu dilatih. Baca pembahasannya, lalu coba lagi.</p></div><div class="soft-card side-info"><h3>Butuh bantuan?</h3><p>Buka tutor dengan konteks soal ini.</p><button class="btn-outline spaced" data-action="practice-tutor">Tanya AI Tutor</button></div><div class="soft-card side-info"><h3>Latihan lebih banyak</h3><p>Jelajahi soal kelas X, XI, dan XII, atau menu PTN/SNBT dan OSN.</p><button class="btn-outline spaced" data-action="view" data-arg="sma">Buka bank kelas X–XII</button></div></aside></div>
+  <div class="demo-note">Soal dan penilaian ini merupakan contoh lokal, bukan hasil AI langsung. <span class="storage-note">${storageMessage()}</span></div>`;
 }
 function selectAnswer(index) {
   if (state.checked || !Number.isInteger(index) || index < 0 || index >= currentPracticeQuestion().options.length) return;
@@ -399,7 +425,7 @@ function nextQuestion() {
 function renderTricks(){
   const q = state.activeQuestion;
   if (q) return `<div class="page-head"><div><div class="eyebrow">TRIK UNTUK SOAL AKTIF</div><h1>Trik cepat terkait</h1><p>Trik berikut berasal dari soal yang sedang kamu pelajari, bukan contoh dari topik lain.</p></div></div><section class="soft-card bank-card"><div class="bank-meta"><span class="tag">${esc(q.subject)}</span><span>${esc(q.topic)}</span></div><h3>${esc(q.prompt)}</h3><div class="bank-actions"><button class="btn-outline" data-action="return-question">Kembali ke soal</button> <button class="btn-outline" data-action="clear-question">Jelajahi trik umum</button></div>${window.CerdasKuComparison.render(q)}</section><div class="demo-note">Ini pembahasan lokal untuk soal yang ditampilkan. Periksa kondisi dan satuannya.</div>`;
-  return `<div class="page-head"><div><div class="eyebrow">PINTAR STRATEGI, KUASAI KONSEP</div><h1>Trik cepat</h1><p>Bukan jalan pintas ajaib—tapi cara ringkas yang tetap masuk akal.</p></div><button class="btn-outline" data-action="focus-tricks">☷ Filter topik</button></div><div class="bank-notice"><strong>Belum ada soal aktif</strong><p>Contoh umum di bawah bukan jawaban untuk soal tertentu. Pilih soal dari latihan untuk melihat trik yang sesuai.</p><button class="btn-outline" data-action="view" data-arg="sma">Pilih soal latihan</button></div><div class="trick-grid"><div class="soft-card trick-main"><div><span class="tag">🔢 MATEMATIKA · ALJABAR</span><h2>Jumlah & hasil kali akar</h2><p>Gunakan hubungan koefisien untuk memeriksa akar tanpa mengembangkan langkah panjang. Cocok untuk persamaan kuadrat bentuk umum.</p><div style="display:flex;gap:8px;align-items:center;margin-top:13px"><button class="btn-primary" data-action="practice" data-arg="0">Coba soal serupa →</button><span style="font-size:10px;color:#667088">Pembahasan memiliki TTS jika suara tersedia.</span></div></div><div class="formula-board"><div class="formula">x₁ + x₂ = −b/a<br>x₁ × x₂ = c/a<small>untuk ax² + bx + c = 0</small></div><div class="example">Contoh: x² − 5x + 6 → akar 2 dan 3</div></div></div><div class="soft-card trick-card"><div class="emoji">⚛️</div><h3>Gerak jatuh bebas</h3><p>Mulai dari benda diam: t = √(2h/g). Periksa satuan sebelum menghitung, dan jangan gunakan bila ada kecepatan awal.</p><button class="tiny-link" data-action="practice" data-arg="1">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">🧬</div><h3>Kotak Punnett 2 × 2</h3><p>Tulis gamet kedua induk di sisi tabel, lalu gabungkan alel. Pisahkan rasio genotipe dan fenotipe.</p><button class="tiny-link" data-action="practice" data-arg="2">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">📊</div><h3>Median data tunggal</h3><p>Urutkan data dulu. Banyak data ganjil: ambil yang di tengah. Genap: rata-ratakan dua data tengah.</p><button class="tiny-link" data-action="open-material" data-arg="bacaan-materi-mean-median">Lihat langkah →</button></div><div class="soft-card trick-card"><div class="emoji">🧠</div><h3>Literasi: klaim vs bukti</h3><p>Tandai klaim utama, cari bukti, lalu cek sumber. Korelasi tidak otomatis berarti sebab-akibat.</p><button class="tiny-link" data-action="view" data-arg="literacy">Baca ringkasan →</button></div></div><div class="demo-note">Setiap trik perlu disesuaikan dengan kondisi soal. Periksa asumsi dan satuan.</div>${renderTrickLibrary()}`}
+  return `<div class="page-head"><div><div class="eyebrow">PINTAR STRATEGI, KUASAI KONSEP</div><h1>Trik cepat</h1><p>Bukan jalan pintas ajaib—tapi cara ringkas yang tetap masuk akal.</p></div><button class="btn-outline" data-action="focus-tricks">☷ Filter topik</button></div><div class="bank-notice"><strong>Belum ada soal aktif</strong><p>Contoh umum di bawah bukan jawaban untuk soal tertentu. Pilih soal dari latihan untuk melihat trik yang sesuai.</p><button class="btn-outline" data-action="view" data-arg="sma">Pilih soal latihan</button></div><div class="trick-grid"><div class="soft-card trick-main"><div><span class="tag">🔢 MATEMATIKA · ALJABAR</span><h2>Jumlah & hasil kali akar</h2><p>Gunakan hubungan koefisien untuk memeriksa akar tanpa mengembangkan langkah panjang. Cocok untuk persamaan kuadrat bentuk umum.</p><div class="trick-action-row"><button class="btn-primary" data-action="practice" data-arg="0">Coba soal serupa →</button><span class="trick-hint">Pembahasan memiliki TTS jika suara tersedia.</span></div></div><div class="formula-board"><div class="formula">x₁ + x₂ = −b/a<br>x₁ × x₂ = c/a<small>untuk ax² + bx + c = 0</small></div><div class="example">Contoh: x² − 5x + 6 → akar 2 dan 3</div></div></div><div class="soft-card trick-card"><div class="emoji">⚛️</div><h3>Gerak jatuh bebas</h3><p>Mulai dari benda diam: t = √(2h/g). Periksa satuan sebelum menghitung, dan jangan gunakan bila ada kecepatan awal.</p><button class="tiny-link" data-action="practice" data-arg="1">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">🧬</div><h3>Kotak Punnett 2 × 2</h3><p>Tulis gamet kedua induk di sisi tabel, lalu gabungkan alel. Pisahkan rasio genotipe dan fenotipe.</p><button class="tiny-link" data-action="practice" data-arg="2">Latihan topik ini →</button></div><div class="soft-card trick-card"><div class="emoji">📊</div><h3>Median data tunggal</h3><p>Urutkan data dulu. Banyak data ganjil: ambil yang di tengah. Genap: rata-ratakan dua data tengah.</p><button class="tiny-link" data-action="open-material" data-arg="bacaan-materi-mean-median">Lihat langkah →</button></div><div class="soft-card trick-card"><div class="emoji">🧠</div><h3>Literasi: klaim vs bukti</h3><p>Tandai klaim utama, cari bukti, lalu cek sumber. Korelasi tidak otomatis berarti sebab-akibat.</p><button class="tiny-link" data-action="view" data-arg="literacy">Baca ringkasan →</button></div></div><div class="demo-note">Setiap trik perlu disesuaikan dengan kondisi soal. Periksa asumsi dan satuan.</div>${renderTrickLibrary()}`}
 function renderTrickLibrary() {
   const {collection, query} = state.trickFilters;
   const items = window.CerdasKuExamBank.materials.filter(item => (collection === 'all' || item.collection === collection)
@@ -573,7 +599,6 @@ function renderProgress() {
   const scheduled = queue();
   const due = scheduled.filter(item => item.due);
   const maxDay = Math.max(1, ...totals.days.map(day => day.attempts));
-  const subjectColors = ['#6558e8','#16a0b9','#69ae73','#ed8b62'];
   const tracks = [
     {id:'practice', label:'Latihan singkat', items:questions},
     {id:'sma', label:'Kelas X–XII', items:catalogQuestions.filter(q => q.collection === 'sma')},
@@ -583,15 +608,15 @@ function renderProgress() {
   return `<div class="page-head"><div><div class="eyebrow">SETIAP USAHA ADA ARTINYA</div><h1>Progres belajarmu</h1><p>Lihat usahamu dan pilih langkah berikutnya.</p></div>${accountView.signedIn ? '' : `<button class="btn-outline" data-action="reset-progress">Hapus progres tamu</button>`}</div>
   <div class="progress-scope"><div><b>${accountView.signedIn ? 'Progres akun' : 'Progres tamu'}</b><span>${accountView.signedIn ? esc(accountView.status) : 'Tersimpan di browser ini; akun bersifat opsional.'}</span></div><button class="btn-outline" data-action="view" data-arg="account">${accountView.signedIn ? 'Kelola sinkronisasi' : 'Kenali akun'}</button></div>
   <div class="progress-top"><div class="soft-card progress-card"><span class="label">XP terkumpul</span><b>✦ ${totals.xp}</b><small>10 XP untuk jawaban benar pertama per soal</small></div><div class="soft-card progress-card"><span class="label">Hari aktif beruntun</span><b>🔥 ${totals.streak} hari</b><small>Istirahat juga bagian dari belajar</small></div><div class="soft-card progress-card"><span class="label">${accountView.signedIn ? 'Akurasi latihan akun' : 'Akurasi latihan lokal'}</span><b>${totals.accuracy === null ? '—' : totals.accuracy + '%'}</b><small>${totals.correct} benar dari ${totals.attempts} jawaban</small></div></div>
-  <div class="progress-columns"><div class="soft-card chart-card"><h3>Aktivitas latihan</h3><p>Jumlah jawaban dalam 7 hari terakhir</p><div class="bars">${totals.days.map(day => `<div class="bar-wrap" title="${formatDate(day.date)}: ${day.attempts} jawaban" aria-label="${formatDate(day.date)}: ${day.attempts} jawaban"><span class="bar-count">${day.attempts}</span><div class="bar ${day.date===todayKey()?'active':''}" style="height:${day.attempts ? Math.max(5, Math.round(day.attempts/maxDay*80)) : 0}%"></div><span class="bar-day">${shortDay(day.date)}</span></div>`).join('')}</div></div>
+  <div class="progress-columns"><div class="soft-card chart-card"><h3>Aktivitas latihan</h3><p>Jumlah jawaban dalam 7 hari terakhir</p><div class="bars">${totals.days.map(day => `<div class="bar-wrap" title="${formatDate(day.date)}: ${day.attempts} jawaban" aria-label="${formatDate(day.date)}: ${day.attempts} jawaban"><span class="bar-count">${day.attempts}</span><div class="bar ${barClass(day.attempts ? Math.max(5, Math.round(day.attempts/maxDay*80)) : 0)} ${day.date===todayKey()?'active':''}"></div><span class="bar-day">${shortDay(day.date)}</span></div>`).join('')}</div></div>
   <div class="soft-card chart-card"><h3>Akurasi per soal latihan singkat</h3><p>${accountView.signedIn ? 'Berdasarkan latihan contoh pada akun ini' : 'Berdasarkan jawaban di browser ini'}, bukan pengukuran penguasaan.</p>${questions.map((q,i) => {
     const accuracy = questionAccuracy(q.id);
-    return `<div class="mastery-row"><div class="mastery-head"><b>${q.subject}</b><span>${accuracy === null ? 'Belum dicoba' : accuracy+'%'}</span></div><div class="mastery-progress"><i style="width:${accuracy || 0}%;background:${subjectColors[i]}"></i></div></div>`;
+    return `<div class="mastery-row"><div class="mastery-head"><b>${q.subject}</b><span>${accuracy === null ? 'Belum dicoba' : accuracy+'%'}</span></div><div class="mastery-progress"><i class="${fillClass(accuracy || 0)}" data-tone="${i}"></i></div></div>`;
   }).join('')}</div></div>
   <section class="progress-tracks" aria-labelledby="trackHeading"><div class="section-head"><div><span class="section-kicker">LANGKAH SELANJUTNYA</span><h2 id="trackHeading">Jelajahi progres per jalur</h2></div></div><p>Jumlah soal unik yang pernah dicoba, bukan ukuran penguasaan.</p><div class="progress-track-grid">${tracks.map(track => {
     const count = track.items.filter(q => state.progress.questions[q.id]?.attempts > 0).length;
     const percent = track.items.length ? Math.round(count / track.items.length * 100) : 0;
-    return `<button class="soft-card progress-track" data-action="view" data-arg="${track.id}"><span>${esc(track.label)}</span><b>${count} <small>/ ${track.items.length} soal</small></b><div class="progress-track-meter" role="progressbar" aria-label="${esc(track.label)}: ${count} dari ${track.items.length} soal dicoba" aria-valuemin="0" aria-valuemax="${track.items.length}" aria-valuenow="${count}"><i style="width:${percent}%"></i></div><small>Buka jalur <span aria-hidden="true">→</span></small></button>`;
+    return `<button class="soft-card progress-track" data-action="view" data-arg="${track.id}"><span>${esc(track.label)}</span><b>${count} <small>/ ${track.items.length} soal</small></b><div class="progress-track-meter" role="progressbar" aria-label="${esc(track.label)}: ${count} dari ${track.items.length} soal dicoba" aria-valuemin="0" aria-valuemax="${track.items.length}" aria-valuenow="${count}"><i class="${fillClass(percent)}"></i></div><small>Buka jalur <span aria-hidden="true">→</span></small></button>`;
   }).join('')}</div></section>
   <section class="soft-card review-card review-section"><h3>🔁 Jadwal pengulangan</h3><p>Jawaban yang belum tepat diulang mulai besok; jawaban benar dijadwalkan 3 hari kemudian. Jadwal fleksibel dan tidak menghukum jika terlewat.</p>
   ${scheduled.length ? `<div class="review-list">${scheduled.map(item => {
@@ -601,7 +626,7 @@ function renderProgress() {
   }).join('')}</div>` : '<p class="review-empty">Jawab soal pertama untuk membuat jadwal pengulangan.</p>'}
   ${due.length ? `<button class="btn-primary" data-action="review">Ulangi ${due.length} soal →</button>` : ''}</section>
   ${state.progress.importedLegacy ? '<div class="demo-note">Progres lama diimpor: XP dari soal yang benar dipertahankan, tetapi tanggal dan riwayat yang dulu tidak tercatat tidak dapat dipulihkan. Angka contoh awal tidak dihitung.</div>' : ''}
-  <div class="demo-note">${storageMessage()} Ini latihan contoh, bukan nilai resmi. <button class="tiny-link" data-action="view" data-arg="account">Akun &amp; sinkronisasi →</button></div>`;
+  <div class="demo-note"><span class="storage-note">${storageMessage()}</span> Ini latihan contoh, bukan nilai resmi. <button class="tiny-link" data-action="view" data-arg="account">Akun &amp; sinkronisasi →</button></div>`;
 }
 function resetProgress() {
   if (accountView.signedIn) { toast('Keluar dulu untuk menghapus progres tamu. Progres akun tidak dihapus.'); return; }

@@ -83,7 +83,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.client.post("/api/ask", json={"question": "halo"})).status_code, 401)
 
     async def test_private_response_headers_and_public_static_allowlist(self):
-        for url in ("/demo/", "/demo/index.html", "/demo/app.js", "/demo/design.css", "/demo/manifest.webmanifest", "/demo/assets/icons/icon-96.png"):
+        for url in ("/demo/", "/demo/index.html", "/demo/app.js", "/demo/design.css", "/demo/base.css", "/demo/sw.js", "/demo/offline.js", "/demo/manifest.webmanifest", "/demo/assets/icons/icon-96.png"):
             response = await self.client.get(url)
             self.assertEqual(response.status_code, 200, url)
             self.assertEqual(response.headers["x-content-type-options"], "nosniff")
@@ -93,11 +93,19 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("connect-src 'self' https://*.supabase.co", csp)
             script_directive = next(part for part in csp.split(';') if part.strip().startswith('script-src '))
             self.assertEqual(script_directive.strip(), "script-src 'self'")
+            style_directive = next(part for part in csp.split(';') if part.strip().startswith('style-src '))
+            self.assertEqual(style_directive.strip(), "style-src 'self'")
+            self.assertNotIn("unsafe-inline", csp, "the demo page has no inline scripts, styles or handlers")
+            self.assertIn("style-src-attr 'none'", csp)
             self.assertNotIn("frame-ancestors", csp, "local preview must remain embeddable")
+            self.assertIn("camera=()", response.headers["permissions-policy"])
         for url in ("/demo/test/demo.test.cjs", "/demo/scripts/generate-bank.cjs", "/demo/package-lock.json",
                     "/demo/node_modules/jsdom/package.json", "/demo/.env", "/demo/assets/.env.png"):
             self.assertEqual((await self.client.get(url)).status_code, 404, url)
         self.assertIn("application/manifest+json", (await self.client.get("/demo/manifest.webmanifest")).headers["content-type"])
+        worker = await self.client.get("/demo/sw.js")
+        self.assertIn("javascript", worker.headers["content-type"])
+        self.assertEqual(worker.headers["cache-control"], "no-store", "a stale worker script would pin an old cache policy")
         for url in ("/demo/auth-callback.html", "/demo/auth-callback.js", "/demo/auth-callback.css"):
             response = await self.client.get(url)
             self.assertEqual(response.status_code, 200, url)
