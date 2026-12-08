@@ -45,8 +45,9 @@ class ReviewScheduleTest {
         assertEquals("2026-12-11", dated.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(mapOf("2026-12-08" to 1), dated.activity)
 
-        // Replayed or impossible days keep the earlier day and the earlier schedule.
-        for (day in listOf(null, "2026-02-30", "2026-13-01", "nonsense")) {
+        // Replayed answers without a usable day (old queue entries, imports) keep the
+        // earlier day and the earlier schedule.
+        for (day in listOf(null, "", "nonsense")) {
             val replay = dated.record("ptn-jatuh", false, day)
             // JUnit takes the message first: assertEquals(message, expected, actual).
             assertEquals("day=$day", "2026-12-08", replay.questions.getValue("ptn-jatuh").lastAttempt)
@@ -54,8 +55,12 @@ class ReviewScheduleTest {
             assertEquals("day=$day", 2L, replay.attempts)
             assertEquals("day=$day", mapOf("2026-12-08" to 1), replay.activity)
         }
+        // Strict parsing rejects impossible days instead of normalising them; note
+        // that such a string is still stored verbatim as lastAttempt, so it must not
+        // be trusted when reading a stored row (restoreRows re-validates it).
         assertNull(ReviewSchedule.parse("2026-02-30"))
         assertNull(ReviewSchedule.parse("2026-13-01"))
+        assertNull(restoredDay(SessionProgress().record("ptn-jatuh", true, "2026-02-30")))
         assertNull(ReviewSchedule.parse("nonsense"))
         assertNull(ReviewSchedule.parse(null))
     }
@@ -131,4 +136,8 @@ class ReviewScheduleTest {
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).total)
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).max)
     }
+
+    /** restoreRows must drop a stored day that is not a real calendar day. */
+    private fun restoredDay(progress: SessionProgress): String? =
+        SessionProgress.restoreRows(progress.saveRows()).questions.getValue("ptn-jatuh").lastAttempt
 }

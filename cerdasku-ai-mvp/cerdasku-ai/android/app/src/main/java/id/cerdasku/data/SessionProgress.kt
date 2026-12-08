@@ -37,17 +37,19 @@ data class SessionProgress(
         if (previous.attempts == Int.MAX_VALUE) return this
         // A missing or impossible attempt day is still counted as an attempt, but
         // it never advances or resets the stored schedule.
-        val todayKey = dayKey(today)
+        val day = dayKey(today)
+        val dayDate = day?.let { LocalDate.parse(it) }
         val next = SessionCounts(
             previous.attempts + 1,
             previous.correct + if (wasCorrect) 1 else 0,
             previous.firstCorrect || wasCorrect,
-            todayKey ?: previous.lastAttempt,
-            if (todayKey != null) ReviewSchedule.nextReview(LocalDate.parse(todayKey), wasCorrect) else previous.nextReview,
+            // A day that cannot be parsed is never persisted for later reads.
+            day ?: previous.lastAttempt.validDayOrNull(),
+            if (dayDate != null) ReviewSchedule.nextReview(dayDate, wasCorrect) else previous.nextReview,
         )
-        val nextActivity = if (todayKey != null) {
-            val current = activity[todayKey] ?: 0
-            if (current == Int.MAX_VALUE) activity else activity + (todayKey to current + 1)
+        val nextActivity = if (day != null) {
+            val current = activity[day] ?: 0
+            if (current == Int.MAX_VALUE) activity else activity + (day to current + 1)
         } else activity
         return copy(questions = questions + (id to next), activity = nextActivity)
     }
@@ -81,6 +83,9 @@ data class SessionProgress(
 
     companion object {
         private val validId = Regex("^[a-z0-9][a-z0-9-]{0,79}$")
+
+        /** Never persist a day string that is not a real calendar day. */
+        private fun String?.validDayOrNull(): String? = if (this != null && ReviewSchedule.parse(this) != null) this else null
 
         /** Accepts only a real calendar day; ``null``/blank/garbage becomes null. */
         private fun dayKey(value: String?): String? {
