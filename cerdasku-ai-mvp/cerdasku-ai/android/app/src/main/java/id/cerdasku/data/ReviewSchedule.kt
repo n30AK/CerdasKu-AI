@@ -1,6 +1,10 @@
 package id.cerdasku.data
 
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
+import java.time.temporal.ChronoField
+import java.time.format.ResolverStyle
 import java.time.format.DateTimeParseException
 
 /**
@@ -37,8 +41,26 @@ object ReviewSchedule {
             today.toString()
         }
 
+    /**
+     * Strict ISO parsing: the default SMART resolver would silently turn
+     * 2026-02-30 into 2026-02-28 and invent a date, so impossible days are
+     * rejected instead. Built from a proleptic YEAR because "yyyy"-style
+     * patterns need an era under STRICT resolving and would reject valid days.
+     */
+    private val strictIso: DateTimeFormatter = DateTimeFormatterBuilder()
+        .appendValue(ChronoField.YEAR, 4)
+        .appendLiteral('-')
+        .appendValue(ChronoField.MONTH_OF_YEAR, 2)
+        .appendLiteral('-')
+        .appendValue(ChronoField.DAY_OF_MONTH, 2)
+        .toFormatter()
+        .withResolverStyle(ResolverStyle.STRICT)
+
     fun parse(date: String?): LocalDate? = try {
-        if (date == null) null else LocalDate.parse(date)
+        // A blank field means "unknown"; STRICT plus explicit checks reject
+        // impossible days such as 2026-02-30 instead of normalising them.
+        if (date == null || date.length != 10 || date.count { it == '-' } != 2) null
+        else LocalDate.parse(date, strictIso)
     } catch (_: DateTimeParseException) {
         null
     }

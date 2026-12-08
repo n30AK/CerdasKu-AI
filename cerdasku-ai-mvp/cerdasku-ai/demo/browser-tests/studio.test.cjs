@@ -125,7 +125,7 @@ async function tapWithRetry(page, selector) {
     await page.tap(selector);
   } catch (error) {
     if (!/out of valid range/i.test(String(error && error.message))) throw error;
-    await page.waitForTimeout(150);
+    await new Promise(resolve => setTimeout(resolve, 150));
     await page.tap(selector);
   }
 }

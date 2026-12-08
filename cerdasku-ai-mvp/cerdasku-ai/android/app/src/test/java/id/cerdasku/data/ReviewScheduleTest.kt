@@ -44,9 +44,12 @@ class ReviewScheduleTest {
         // neither advances the schedule nor creates a chart entry.
         val impossible = scheduled.record("ptn-jatuh", true, "2026-02-30")
         assertEquals(2L, impossible.attempts)
-        assertEquals("2026-02-30", impossible.questions.getValue("ptn-jatuh").lastAttempt)
+        assertEquals("2026-12-08", impossible.questions.getValue("ptn-jatuh").lastAttempt,
+            "an impossible day must not be normalised to 28 February")
         assertEquals("2026-12-09", impossible.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(1, impossible.activity.size)
+        assertNull(ReviewSchedule.parse("2026-02-30"))
+        assertNull(ReviewSchedule.parse("2026-13-01"))
         assertNull(ReviewSchedule.parse("nonsense"))
         assertNull(ReviewSchedule.parse(null))
     }
@@ -114,8 +117,10 @@ class ReviewScheduleTest {
         assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 9)))
         // Two silent days end the streak; the earlier activity stays in the chart.
         assertEquals(0, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 10)))
-        // Counting backwards from a past day only sees activity on or before it.
-        assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 4)))
+        // Counting backwards from a past day only sees activity on or before it:
+        // 4 December is active, 3 December is not.
+        assertEquals(1, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 4)))
+        assertEquals("2026-12-08", ReviewSchedule.parse("2026-12-08").toString())
         assertEquals(0, ReviewSchedule.streak(emptyMap(), today))
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).total)
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).max)
