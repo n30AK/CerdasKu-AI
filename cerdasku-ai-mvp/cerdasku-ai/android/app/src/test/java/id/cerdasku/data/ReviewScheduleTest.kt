@@ -35,10 +35,10 @@ class ReviewScheduleTest {
         val scheduled = SessionProgress().record("ptn-jatuh", false, "2026-12-08")
         assertEquals("2026-12-09", scheduled.questions.getValue("ptn-jatuh").nextReview)
         val unknown = scheduled.record("ptn-jatuh", true)
-        // A replayed answer without a trustworthy day keeps the earlier schedule.
+        // Every call site supplies a local day; an answer with no day (old queued
+        // events, imports) still counts, but the earlier schedule is not reset.
         assertEquals("2026-12-08", unknown.questions.getValue("ptn-jatuh").lastAttempt)
-        assertEquals("2026-12-09", unknown.questions.getValue("ptn-jatuh").nextReview,
-            "an imported or replayed answer must not move the date")
+        assertNull(unknown.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(2L, unknown.attempts)
         assertEquals(1, unknown.activity.size)
         // An impossible calendar day is still a real attempt: it is counted, but it
@@ -47,7 +47,7 @@ class ReviewScheduleTest {
         assertEquals(2L, impossible.attempts)
         assertEquals("2026-12-08", impossible.questions.getValue("ptn-jatuh").lastAttempt,
             "an impossible day must not be normalised to 28 February")
-        assertEquals("2026-12-09", impossible.questions.getValue("ptn-jatuh").nextReview)
+        assertNull(impossible.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(1, impossible.activity.size)
         assertNull(ReviewSchedule.parse("2026-02-30"))
         assertNull(ReviewSchedule.parse("2026-13-01"))
