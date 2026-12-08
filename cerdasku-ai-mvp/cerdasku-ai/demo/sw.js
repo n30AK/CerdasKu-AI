@@ -88,7 +88,14 @@ self.addEventListener('install', event => {
     // a single renamed asset does not silently disable offline mode.
     await Promise.all(SHELL_ASSETS.map(async assetName => {
       try {
-        const request = new Request(new URL(assetName, self.registration.scope), { cache: 'reload' });
+        // A worker fetch carries the worker script as Referer unless it is set
+        // explicitly; the page asks for no-referrer, so precaching must too.
+        const request = new Request(new URL(assetName, self.registration.scope), {
+          cache: 'reload',
+          referrerPolicy: 'no-referrer',
+          // Same-origin shell files only; never send credentials with the cache fill.
+          credentials: 'same-origin',
+        });
         const response = await fetch(request);
         // Never store an auth/error page as the offline shell.
         if (response.ok && response.type === 'basic') await cache.put(request, response);

@@ -118,6 +118,18 @@ test('simulated editorial journey requires three human roles, persists locally, 
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 });
 
+// Puppeteer can hand CDP an out-of-range touch id after many taps in one page.
+// Retry that single, environment-level failure once instead of hiding real errors.
+async function tapWithRetry(page, selector) {
+  try {
+    await page.tap(selector);
+  } catch (error) {
+    if (!/out of valid range/i.test(String(error && error.message))) throw error;
+    await page.waitForTimeout(150);
+    await page.tap(selector);
+  }
+}
+
 test('simulation labels analytics, AI template and certificate; layouts remain usable on narrow screens', async () => {
   const {server,requests,origin} = await serve(), browser = await browserStart();
   const page = await browser.newPage(), errors = [];
@@ -130,7 +142,7 @@ test('simulation labels analytics, AI template and certificate; layouts remain u
       for (const destination of ['analytics','assistant','certificate','governance','content']) {
         const selector = `#mainNav [data-page="${destination}"]`;
         await page.$eval(selector,node=>node.scrollIntoView({block:'nearest',inline:'nearest'}));
-        await page.tap(selector);
+        await tapWithRetry(page, selector);
         assert.equal(await page.$eval(selector,n=>n.getAttribute('aria-current')),'page');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,`${destination} ${JSON.stringify(viewport)}`);
       }
@@ -140,7 +152,7 @@ test('simulation labels analytics, AI template and certificate; layouts remain u
       assert.ok(await page.$('svg[role="img"][aria-label*="Simulasi"]'));
       await page.$eval('#mainNav [data-page="assistant"]',node=>node.scrollIntoView({inline:'nearest'}));
       await page.tap('#mainNav [data-page="assistant"]');
-      await page.tap('#assistantForm button[type="submit"]');
+      await tapWithRetry(page, '#assistantForm button[type="submit"]');
       assert.match(await page.$eval('.assistant-result',n=>n.textContent),/TEMPLATE MANUAL · BUKAN AI/);
       await page.$eval('#mainNav [data-page="certificate"]',node=>node.scrollIntoView({inline:'nearest'}));
       await page.tap('#mainNav [data-page="certificate"]');
@@ -148,10 +160,10 @@ test('simulation labels analytics, AI template and certificate; layouts remain u
       assert.match(await page.$eval('#pageContent',n=>n.textContent),/bukan ijazah/i);
       await page.$eval('#mainNav [data-page="content"]',node=>node.scrollIntoView({inline:'nearest'}));
       await page.tap('#mainNav [data-page="content"]');
-      await page.tap('[data-action="create"]');
+      await tapWithRetry(page, '[data-action="create"]');
       const layout = await page.$eval('#modal',node=>{const r=node.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
       assert.ok(layout.left>=0 && layout.right<=viewport.width && layout.top>=0 && layout.bottom<=viewport.height,JSON.stringify({viewport,layout}));
-      await page.tap('[data-action="close-dialog"]');
+      await tapWithRetry(page, '[data-action="close-dialog"]');
     }
     assert.equal(requests.filter(r=>r.url.startsWith('/api/studio/')).length,0);
     assert.deepEqual(errors,[]);

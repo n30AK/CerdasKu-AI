@@ -44,6 +44,8 @@ test('the service worker never caches API, auth, Studio or cross-origin response
   }
   assert.ok(swSource.includes("request.method !== 'GET'"));
   assert.ok(swSource.includes('ignoreSearch'), 'cached shell lookup ignores query strings');
+  // The page sets no-referrer; precaching must not leak a worker Referer either.
+  assert.ok(swSource.includes("referrerPolicy: 'no-referrer'"), 'precache fetches must withhold the Referer');
 });
 
 test('the shell cache lists every runtime file the student page loads', () => {

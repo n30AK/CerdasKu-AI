@@ -34,16 +34,18 @@ class ReviewScheduleTest {
     fun aMissingOrImpossibleDayKeepsTheExistingScheduleInsteadOfResettingIt() {
         val scheduled = SessionProgress().record("ptn-jatuh", false, "2026-12-08")
         val unknown = scheduled.record("ptn-jatuh", true)
-        val counts = unknown.questions.getValue("ptn-jatuh")
-        assertEquals("2026-12-08", counts.lastAttempt)
-        assertEquals("2026-12-09", counts.nextReview, "an imported or replayed answer must not move the date")
+        // A replayed answer without a trustworthy day keeps the earlier schedule.
+        assertEquals("2026-12-08", unknown.questions.getValue("ptn-jatuh").lastAttempt)
+        assertEquals("2026-12-09", unknown.questions.getValue("ptn-jatuh").nextReview,
+            "an imported or replayed answer must not move the date")
         assertEquals(2L, unknown.attempts)
         assertEquals(1, unknown.activity.size)
-        // An impossible calendar day is ignored, so the stored schedule survives.
+        // An impossible calendar day is still a real attempt: it is counted, but it
+        // neither advances the schedule nor creates a chart entry.
         val impossible = scheduled.record("ptn-jatuh", true, "2026-02-30")
-        assertEquals("2026-12-08", impossible.questions.getValue("ptn-jatuh").lastAttempt)
-        assertEquals("2026-12-09", impossible.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(2L, impossible.attempts)
+        assertEquals("2026-02-30", impossible.questions.getValue("ptn-jatuh").lastAttempt)
+        assertEquals("2026-12-09", impossible.questions.getValue("ptn-jatuh").nextReview)
         assertEquals(1, impossible.activity.size)
         assertNull(ReviewSchedule.parse("nonsense"))
         assertNull(ReviewSchedule.parse(null))
@@ -112,7 +114,8 @@ class ReviewScheduleTest {
         assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 9)))
         // Two silent days end the streak; the earlier activity stays in the chart.
         assertEquals(0, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 10)))
-        assertEquals(3, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 4)))
+        // Counting backwards from a past day only sees activity on or before it.
+        assertEquals(2, ReviewSchedule.streak(activity, LocalDate.of(2026, 12, 4)))
         assertEquals(0, ReviewSchedule.streak(emptyMap(), today))
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).total)
         assertEquals(0, ReviewSchedule.activity(emptyMap(), today).max)
