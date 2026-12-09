@@ -10,6 +10,7 @@ Buka `index.html` bersama aset dan skrip di folder ini untuk mencoba mode tamu. 
 
 `sw.js` hanya menyimpan **kerangka statis** halaman siswa: HTML, CSS (`base.css`, `design.css`, `comparison.css`), skrip, manifest, ikon dan tiga ilustrasi. `offline.js` mendaftarkannya secara best-effort; bila pendaftaran gagal (mis. `file://`, mode privat, browser lama), halaman tetap bekerja online.
 
+- **Status terbit:** kerangka offline ini sudah aktif di GitHub Pages sejak commit `64d4bc6` (build Pages 2026-12-08). Verifikasi hanya memastikan `sw.js`, `base.css` dan halaman termuat di origin itu; cache offline, pembaruan versi dan perilaku perangkat belum diuji pada perangkat nyata.
 - **Tidak pernah masuk cache**: `/api/*`, Auth (`/auth/v1/`), REST, Studio, `auth-callback.html`, semua respons lintas origin, request non-GET, dan URL dengan query. Token di `sessionStorage` tidak disalin ke cache.
 - Strategi: navigasi mencoba jaringan dengan batas ±4 detik lalu jatuh ke kerangka tersimpan; aset statis memakai cache lebih dulu dan memperbarui di latar. Cache versi lama dihapus saat worker baru aktif.
 - Saat offline, catatan status di bawah halaman berubah menjadi *“Mode offline … Sinkronisasi akun dan AI daring menunggu jaringan.”* Kalimat ini tidak pernah mengklaim data sudah tersinkron. Antrean event akun tetap dikelola `account-sync.js` seperti sebelumnya; worker tidak mengirim atau mengubah progres.
