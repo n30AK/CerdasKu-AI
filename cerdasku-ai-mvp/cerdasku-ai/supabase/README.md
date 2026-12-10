@@ -31,10 +31,16 @@ The web `demo/supabase-config.js` and Android build defaults contain only the pr
 
 Two additions make the proposed migration reviewable without touching the connected project:
 
-- `tests/pre_deployment_inventory.sql` — read-only. Lists API roles that could bypass RLS, any `anon`/`authenticated` role membership (including `NOINHERIT`, which is usable via `SET ROLE`), the grants the migration will revoke, and the foreign keys that can block auth-user deletion. Run it before anything else; non-empty blocks 1–2 are stop signs. `tests/preflight.test.cjs` proves it still runs and still reports those conditions.
+- `tests/pre_deployment_inventory.sql` — read-only. Lists API roles that could bypass RLS, the roles `anon`/`authenticated` could `SET ROLE` into (including `NOINHERIT` memberships; the reverse direction — roles that hold the API roles — is block 2b and is expected to be non-empty), the grants the migration will revoke, and the foreign keys that can block auth-user deletion. Run it before anything else; non-empty blocks 1–2 are stop signs. `tests/preflight.test.cjs` proves it still runs, still reports those conditions, and does not flag the expected reverse membership.
 - `DEPLOYMENT_RUNBOOK.md` — ordered pre-flight, offline rehearsal, backup **and restore** check, staging verification, rollback rehearsal, production window and residual risks.
 
-**This workspace's Supabase connector points at a different organisation's project (`PT-Axioma-Nusantara`), which is not CerdasKu.** No connector action applied, and none should apply, these statements to it. The CerdasKu project (`fjofliedfngkipqotbhn`) has no valid connector credential here, so deployment remains a manual, owner-approved step.
+**Audit 2026-12-08 (read-only, see `PROJECT_AUDIT_20261208.md`).** The Supabase connector now resolves to the CerdasKu project only (`fjofliedfngkipqotbhn`); the earlier `PT-Axioma-Nusantara` project is no longer visible. Nothing was written. The audit contradicts one earlier assumption and adds one hard blocker:
+
+- **Blocker (P0):** the migration revokes `SELECT` on `public.subjects` from `authenticated`, but `android/.../data/SupabaseRest.kt` still calls `GET /rest/v1/subjects` with a student token. Applying the migration as written breaks the Android exam catalogue. Either add `grant select on public.subjects to authenticated;` (and re-run the suite) or move Android to the bundled catalogue first. **Do not deploy until one of those is done.**
+- The fail-closed "no role membership" check is stricter than needed but cannot fire on this project: `anon`/`authenticated` hold no memberships; only the reverse direction exists (`postgres`, `authenticator`, `supabase_realtime_admin` hold the API roles). Block 2 of the inventory now lists only the dangerous direction, with the expected reverse direction moved to block 2b as context.
+- Still true today and worth fixing regardless: `anon` holds `TRUNCATE` on 14 tables (RLS does not cover `TRUNCATE`), `handle_new_user()`/`update_topic_progress()` are still executable by `anon` before the migration revokes them, and Auth is not usable for real users (`disable_signup = true`, empty `smtp_host`, `mailer_autoconfirm = false`).
+
+The migration remains a manual, owner-approved step. Keep the general warning: never apply these statements to a project you were not asked to change.
 
 ## Read-only regression checks
 
