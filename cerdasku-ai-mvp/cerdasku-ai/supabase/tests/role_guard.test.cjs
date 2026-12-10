@@ -62,11 +62,16 @@ test('student cannot change role, xp or streak even with table-level UPDATE', as
   t.after(() => db.close());
 
   // Hostile precondition: hand the student everything the paranoid version of
-  // this scenario assumes. Without the trigger all three updates would succeed.
-  await db.exec('grant update on public.profiles to authenticated');
-  await db.exec('grant select, update on public.profiles to authenticated');
+  // this scenario assumes. Without the guard all three updates would succeed, so
+  // the rejection below can only come from the guard. (Re-run the migration
+  // afterwards so the "not executed directly" grant is back in place.)
+  await db.exec('grant all on public.profiles to authenticated');
+  await db.exec(await fs.readFile(
+    path.join(migrations, '20261210120000_protect_profile_privilege_columns.sql'), 'utf8'));
 
   await as(db, 'authenticated', student, async () => {
+    // Assert on the guard's own message so a plain permission error cannot make
+    // this test pass for the wrong reason.
     await assert.rejects(db.query("update public.profiles set role='admin' where id=$1", [student]),
       /client roles cannot change privilege columns/, 'role escalation must be blocked');
     await assert.rejects(db.query('update public.profiles set xp=99999 where id=$1', [student]),
@@ -77,23 +82,22 @@ test('student cannot change role, xp or streak even with table-level UPDATE', as
     const updated = await db.query("update public.profiles set full_name='Nama Baru', school='SMA 1' where id=$1 returning full_name, school", [student]);
     assert.equal(updated.rows[0].full_name, 'Nama Baru');
     assert.equal(updated.rows[0].school, 'SMA 1');
-    // A no-op "update" that leaves the privilege columns untouched is fine.
+    // A normal edit that leaves the privilege columns untouched is fine.
     await db.query("update public.profiles set full_name='Lagi' where id=$1", [student]);
   });
 });
 
-test('the guard does not block owner, service or signup flows', async t => {
+test('the guard does not block owner, service, signup or server-graded flows', async t => {
   const { db, student, other } = await fixture();
   t.after(() => db.close());
 
-  // No client role claim: migrations and trusted jobs must still work.
+  // No client role: migrations and trusted jobs must still work.
   await db.query("update public.profiles set role='guru' where id=$1", [other]);
   assert.equal((await db.query('select role from public.profiles where id=$1', [other])).rows[0].role, 'guru');
 
-  // service_role claim is internal; the guard only watches anon/authenticated.
-  await db.query("select set_config('request.jwt.claim.role','service_role',false)");
+  // service_role is internal; the guard only watches anon/authenticated.
   await db.exec('set role service_role');
-  await db.query("update public.profiles set xp=1234 where id=$1", [student]);
+  await db.query('update public.profiles set xp=1234 where id=$1', [student]);
   await db.exec('reset role');
   assert.equal((await db.query('select xp from public.profiles where id=$1', [student])).rows[0].xp, 1234);
 
@@ -101,6 +105,20 @@ test('the guard does not block owner, service or signup flows', async t => {
   const fresh = randomUUID();
   await db.query('insert into auth.users (id,email) values ($1,$2)', [fresh, 'fresh@example.invalid']);
   assert.equal((await db.query('select role from public.profiles where id=$1', [fresh])).rows[0].role, 'siswa');
+
+  // The regression that made this suite flaky: a student still holding the
+  // 'authenticated' JWT claim calls a SECURITY DEFINER RPC that awards XP and
+  // streak. Filtering on auth.role() instead of current_user blocked this.
+  // The regression that made this suite flaky: a student still holding the
+  // 'authenticated' JWT claim calls submit_answer(), a SECURITY DEFINER RPC that
+  // awards XP. Filtering on auth.role() instead of current_user blocked this.
+  const q = (await db.query('select id, correct_answer from public.questions limit 1')).rows[0];
+  const before = (await db.query('select xp from public.profiles where id=$1', [student])).rows[0].xp;
+  await as(db, 'authenticated', student, async () => {
+    await db.query('select * from public.submit_answer($1,$2::character,0)', [q.id, q.correct_answer]);
+  });
+  const after = (await db.query('select xp from public.profiles where id=$1', [student])).rows[0].xp;
+  assert.equal(after, before + 10, 'server grading must still award XP through its SECURITY DEFINER path');
 });
 
 test('the guard cannot be called as an RPC by clients', async t => {
