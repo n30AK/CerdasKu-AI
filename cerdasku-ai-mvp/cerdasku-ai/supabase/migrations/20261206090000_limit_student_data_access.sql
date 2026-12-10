@@ -55,6 +55,12 @@ end
 $columns$;
 grant select on public.profiles, public.attempts, public.topic_progress,
   public.student_badges to authenticated;
+-- The Android client reads the exam catalogue straight from PostgREST
+-- (GET /rest/v1/subjects in SupabaseRest.kt), so revoking every content table
+-- would break it. Catalogue titles are non-personal shared content and the
+-- existing "read subjects" policy still limits the rows to authenticated users;
+-- nothing else is regranted here.
+grant select on public.subjects to authenticated;
 grant update (full_name, school, grade, avatar_url) on public.profiles to authenticated;
 grant select, insert on public.catalog_practice_events to authenticated;
 -- Trigger functions run through their owning triggers; clients never need to

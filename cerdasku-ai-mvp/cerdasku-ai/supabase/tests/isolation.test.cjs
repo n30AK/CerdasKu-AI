@@ -172,6 +172,18 @@ test('migration removes global staff access and dangerous API-role grants withou
     });
   });
 
+  // Client contract: the Android app reads the catalogue straight from
+  // PostgREST, so a future tightening pass must not revoke this by accident.
+  await t.test('authenticated students can still read the exam catalogue for the Android client', async () => {
+    await as(db, 'authenticated', ids.alice, async () => {
+      const res = await db.query('select id, name from public.subjects');
+      assert.ok(res.rows.length > 0, 'GET /rest/v1/subjects must keep working for authenticated');
+    });
+    await as(db, 'anon', null, async () => {
+      await assert.rejects(db.query('select id from public.subjects'), /permission denied/i);
+    });
+  });
+
   await t.test('catalogue sync, signup trigger, server grading, and staff content access still work', async () => {
     const newUser = randomUUID();
     // Trigger execution must not require the Auth server role to be able to

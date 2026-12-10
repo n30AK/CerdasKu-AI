@@ -32,22 +32,27 @@ belum pernah dilewati pengguna nyata.
 
 ## 2 · Temuan yang mengubah keputusan deploy
 
-### 2.1 (P0) Migrasi akan memutus `/rest/v1/subjects` milik Android
+### 2.1 (P0, sudah diputuskan) Migrasi sempat akan memutus `/rest/v1/subjects` milik Android
 
 `android/app/src/main/java/id/cerdasku/data/SupabaseRest.kt` memanggil
-`GET /rest/v1/subjects?select=id,name,icon,color` dengan token siswa. Migrasi menjalankan
-`revoke all on table public.subjects … from authenticated` dan hanya memberi kembali
-`profiles, attempts, topic_progress, student_badges` serta insert/select `catalog_practice_events`.
+`GET /rest/v1/subjects?select=id,name,icon,color` dengan token siswa. Versi pertama migrasi
+menjalankan `revoke all on table public.subjects … from authenticated` dan hanya memberi kembali
+`profiles, attempts, topic_progress, student_badges` serta `catalog_practice_events`. Katalog ujian
+di aplikasi Android akan langsung gagal `permission denied`. Web tidak terpengaruh karena memakai
+`exam-bank.js` lokal.
 
-Akibatnya katalog ujian di aplikasi Android langsung gagal `permission denied` setelah migrasi.
-Web tidak terpengaruh karena memakai `exam-bank.js` lokal.
+**Keputusan: pertahankan klien, bukan mencabut aksesnya.** `migrations/20261206090000_limit_student_data_access.sql`
+sekarang memberi `grant select on public.subjects to authenticated;` dengan alasan tertulis di
+berkasnya. Ini aman karena:
 
-**Pilihan sebelum deploy (pilih satu, jangan diam-diam):**
+- isi `subjects` adalah konten bersama (judul mapel), bukan data pribadi;
+- policy `read subjects` tetap membatasi baris ke `auth.role() = 'authenticated'`;
+- `anon` tidak mendapat apa pun — tetap `permission denied` untuk semua tabel;
+- tabel konten lain (`topics`, `materials`, `questions`, `quizzes`, `badges`, …) tetap dicabut
+  penuh untuk `authenticated`; hanya `subjects` yang dikembalikan.
 
-1. tambahkan `grant select on public.subjects to authenticated;` ke migrasi, lalu uji ulang suite; atau
-2. pindahkan Android ke bank lokal seperti web dan hapus panggilan itu lebih dulu.
-
-Sampai salah satu dikerjakan, migrasi **tidak boleh** diterapkan ke proyek mana pun.
+Kalau Android kelak pindah ke katalog lokal seperti web, grant ini bisa dicabut lagi dan
+`tests/isolation.test.cjs` akan menunjukkannya sebagai kegagalan yang disengaja.
 
 ### 2.2 (P0) `handle_new_user()` dan `update_topic_progress()` masih bisa dipanggil `anon`
 
@@ -109,9 +114,9 @@ CerdasKu tidak dapat diakses.
 
 ## 5 · Langkah berikutnya, berurutan
 
-1. Putuskan §2.1 (grant `subjects` atau hentikan pemakaiannya di Android). Tanpa ini, jangan deploy.
-2. Terapkan migrasi §2 (revoke `truncate/trigger/references`) — bagian ini aman dan menutup
-   risiko nyata — boleh dipisah dari perubahan kebijakan lain bila perlu.
+1. ~~Putuskan §2.1~~ — selesai: grant `subjects` untuk `authenticated`, dengan tes regresi.
+2. Terapkan migrasi §2 (revoke `truncate/trigger/references` + isolasi data siswa) — bagian ini
+   aman dan menutup risiko nyata — boleh dipisah dari perubahan kebijakan lain bila perlu.
 3. Isi SMTP + buka signup terkontrol, lalu uji satu akun siswa uji dari web dan Android.
 4. Siapkan staging dengan akun sintetis, jalankan `http-isolation-check.cjs` di sana.
 5. Baru pertimbangkan produksi; gerbang lain di `RELEASE_CHECKLIST.md` tetap terbuka.
