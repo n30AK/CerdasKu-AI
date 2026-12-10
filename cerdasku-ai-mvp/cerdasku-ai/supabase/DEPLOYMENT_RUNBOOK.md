@@ -1,6 +1,8 @@
 # Deploying the student-data boundary migration
 
-**Status: prepared, not applied.** `migrations/20261206090000_limit_student_data_access.sql` is the only unreleased migration in this repository. It is **not** applied to any connected project from this workspace. Do not merge-and-apply: merging a pull request does not run this migration, and applying it needs owner approval, a backup, and a staging rehearsal.
+**Status: APPLIED on 2026-12-10.** Both `20261206090000_limit_student_data_access.sql` and `20261210120000_protect_profile_privilege_columns.sql` are deployed to the CerdasKu project; see `DEPLOYMENT_RECORD_20261210.md` for the evidence. This runbook stays as the standing procedure for the next migration (staging project, JWT/HTTP tests, device tests and independent audit are still open).
+
+**Original status note (kept for context):** `migrations/20261206090000_limit_student_data_access.sql` is the only unreleased migration in this repository. It is **not** applied to any connected project from this workspace. Do not merge-and-apply: merging a pull request does not run this migration, and applying it needs owner approval, a backup, and a staging rehearsal.
 
 > A Supabase connector in this workspace points at a **different organisation's project** (`PT-Axioma-Nusantara`). It is not the CerdasKu project (`fjofliedfngkipqotbhn`) and must never receive these statements. Copy nothing from this repository into a project you were not asked to change.
 
