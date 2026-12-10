@@ -4,7 +4,7 @@
 
 **Original status note (kept for context):** `migrations/20261206090000_limit_student_data_access.sql` is the only unreleased migration in this repository. It is **not** applied to any connected project from this workspace. Do not merge-and-apply: merging a pull request does not run this migration, and applying it needs owner approval, a backup, and a staging rehearsal.
 
-> A Supabase connector in this workspace points at a **different organisation's project** (`PT-Axioma-Nusantara`). It is not the CerdasKu project (`fjofliedfngkipqotbhn`) and must never receive these statements. Copy nothing from this repository into a project you were not asked to change.
+> Keep the general rule even though it no longer applies literally: copy nothing from this repository into a project you were not asked to change. (The connector previously resolved to another organisation's project; it now resolves to the CerdasKu project only, and the migrations in this directory were applied there on 2026-12-10.)
 
 ## What the migration changes
 
