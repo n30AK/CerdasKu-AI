@@ -112,6 +112,23 @@ tetapi tetap baca-saja.
 "jangan menyentuh proyek yang bukan target", tetapi jangan jadikan alasan menganggap proyek
 CerdasKu tidak dapat diakses.
 
+## 4b · Bukti yang sudah dikumpulkan untuk deploy
+
+Tiga hal yang sebelumnya hanya berupa niat kini punya bukti yang bisa diperiksa:
+
+| Bukti | Cara | Status |
+|---|---|---|
+| Pemeriksaan metadata pra-deploy | `read_only_security_checks.sql` dijalankan baca-saja pada proyek | **lulus** — RLS, grant tabel event katalog, grant kolom profil, dan grant RPC penilaian semuanya sesuai harapan |
+| Migrasi pada tata letak grant produksi | `tests/production_layout.test.cjs` menyusun ulang grant persis seperti yang terbaca di proyek (bukan perkiraan `default privileges`), lalu menerapkan migrasi asli | **lulus** — termasuk verifikasi fail-closed di dalam migrasi dan `post_hardening_security_checks.sql` |
+| Bukti rollback | `tests/pre_deployment_grants_snapshot.sql` mencetak 29 baris `grant …` siap tempel | **tersedia**, dan tes membuktikan baris itu bisa diputar ulang setelah migrasi |
+
+`isolation.test.cjs` tetap berguna, tetapi ia memakai `default privileges` yang seragam untuk semua tabel. Produksi tidak seragam: `profiles`/`attempts`/`topic_progress` hanya memegang
+`REFERENCES, SELECT, TRIGGER, TRUNCATE`, sedangkan `catalog_practice_events` hanya `INSERT, SELECT`.
+`production_layout.test.cjs` menutup celah itu.
+
+Yang **belum** dibuktikan dan tidak bisa saya buktikan dari sini: JWT nyata lewat PostgREST,
+perilaku perangkat, uji beban, dan pemulihan sungguhan dari `pg_dump` (butuh database target).
+
 ## 5 · Langkah berikutnya, berurutan
 
 1. ~~Putuskan §2.1~~ — selesai: grant `subjects` untuk `authenticated`, dengan tes regresi.
