@@ -1,6 +1,6 @@
 # CerdasKu AI — Supabase
 
-Connected project: **CerdasKu AI** (`fjofliedfngkipqotbhn`, `ap-northeast-1`). The initial schema and seed are followed by student practice RPC/streak migrations and `20261206015029_catalog_practice_sync`. Those seven versions are applied remotely. `20261206090000_limit_student_data_access.sql` is a **proposed local migration, not applied to the connected project**; review and test its intentionally breaking permission changes before deploying. For a fresh test project apply the versioned files **once in order**. `schema.sql` and `seed.sql` are readable snapshots of the initial migrations, not a current all-in-one schema; don't apply them in addition to the versioned initial migrations.
+Connected project: **CerdasKu AI** (`fjofliedfngkipqotbhn`, `ap-northeast-1`). The initial schema and seed are followed by student practice RPC/streak migrations and `20261206015029_catalog_practice_sync`. Those seven versions are applied remotely. `20261206090000_limit_student_data_access.sql` was **applied on 2026-12-10** together with `20261210120000_protect_profile_privilege_columns.sql`; see `DEPLOYMENT_RECORD_20261210.md` for what was verified afterwards. The permission changes are intentionally breaking for staff-wide reads and for any client that relied on anonymous table access. For a fresh test project apply the versioned files **once in order**. `schema.sql` and `seed.sql` are readable snapshots of the initial migrations, not a current all-in-one schema; don't apply them in addition to the versioned initial migrations.
 
 ## Example-catalogue sync
 
@@ -11,6 +11,8 @@ RLS is enabled. Authenticated users can `SELECT` and `INSERT` only rows whose `u
 The migration was deployed to the connected project. A rolled-back SQL test using synthetic, transaction-local auth users checked owner read, duplicate insertion, denial of cross-user reads/writes, and left no test events behind. This tests database policies, **not** the complete browser/Android signup and HTTP flow. Use isolated real test accounts, exercise tokens, expiration, cross-device/offline behavior and all privileged roles before collecting real student data.
 
 ## Auth and deployment
+
+Two operator documents accompany this section: `AUTH_ACTIVATION_RUNBOOK.md` for turning signup, confirmation and recovery on without breaking them (SMTP first, then open signup, then prove the flow end-to-end), and `DEPLOYMENT_RECORD_20261210.md` for what was actually deployed and verified.
 
 The recovery callback is deployed on the project's GitHub Pages and the connected project's Site URL was changed to that HTTPS callback. At last inspection email auth/signup and confirmation were enabled, the custom SMTP was not configured, the server minimum password was six characters and CAPTCHA was disabled. Recheck current dashboard settings before a pilot. The built-in sender is [restricted to project-team addresses and two messages per hour](https://supabase.com/docs/guides/auth/auth-smtp); other addresses cannot reliably register or recover passwords without custom SMTP. The eight-character signup minimum in the client is not a server-side control. Review abuse protections before a pilot. Do not disable email confirmation to work around delivery.
 
@@ -27,7 +29,7 @@ The Site URL and deployed callback do not configure SMTP. Until email delivery i
 
 The web `demo/supabase-config.js` and Android build defaults contain only the project's **publishable** key, which is public by design. The service-role/secret key and LLM keys must never be placed in browser code, APKs, Git or logs. The web stores tokens in tab-scoped `sessionStorage`; Android keeps them in memory only. Both retain a separate local event cache per account by default; an explicit logout option clears the active account’s local cache and Nara memory, not cloud data, guest data, or other devices. Unsent changes can be lost. Web sessions are bound to the project origin; legacy unbound sessions require a fresh login. Logging out while offline may remove the local session without revoking the server session. Use HTTPS, harden against XSS, monitor abuse and rate limits, and test production session/recovery behavior.
 
-## Pre-deployment package (still not applied)
+## Pre-deployment package (applied 2026-12-10)
 
 Two additions make the proposed migration reviewable without touching the connected project:
 
