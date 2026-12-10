@@ -40,11 +40,13 @@ This is not a Supabase test: no real JWT, PostgREST, Storage, network or concurr
 
 ```bash
 pg_dump --schema-only --no-owner "$CERDASKU_DB_URL" > schema-before-$(date +%F).sql
-psql "$CERDASKU_DB_URL" -c "select * from pg_policies where schemaname='public'" > policies-before.tsv
-psql "$CERDASKU_DB_URL" -c "select * from information_schema.role_table_grants where table_schema='public'" > grants-before.tsv
+psql "$CERDASKU_DB_URL" -f supabase/tests/pre_deployment_grants_snapshot.sql \
+  > grants-before-$(date +%F).txt
 ```
 
-Confirm a **restore** of that backup into a scratch database, not just that the dump file exists. A backup nobody restored is not a rollback plan.
+`pre_deployment_grants_snapshot.sql` is read-only (`begin read only` … `rollback`) and prints, in order: table grants with a **paste-ready `grant …` restore line** per table and grantee, column-level grants (a table-level `REVOKE` does not remove those, so replaying only the table grants can leave a client *less* privileged than before), the full policy list with both expressions, and RLS flags plus owners. `tests/snapshot.test.cjs` proves it stays read-only, never crashes on a fresh database, and still prints the restore statement.
+
+A `pg_dump` restores tables and data; it does not restore who was allowed to read them. Confirm a **restore** of that backup into a scratch database, not just that the dump file exists. A backup nobody restored is not a rollback plan.
 
 ## 4 · Staging first
 
@@ -52,8 +54,8 @@ Apply to a separate staging project with synthetic accounts, then:
 
 1. `psql ... -f supabase/tests/post_hardening_security_checks.sql` (metadata must now pass).
 2. Run `node supabase/tests/http-isolation-check.cjs` with the six environment variables described in `README.md`. It is GET-only and needs real tokens — never a service key, never real learner data.
-3. Sign in as student A/B on web and Android, answer a question and confirm sync still works; confirm a `guru` account can no longer read another learner.
-4. Rehearse **rollback**: restore `schema-before-*.sql` (or re-apply `policies-before.tsv` grants) on staging and confirm the old behaviour returns. Then decide whether that old behaviour is acceptable — if not, roll back by restoring, not by silently re-granting.
+3. Sign in as student A/B on web and **on Android**, answer a question and confirm sync still works. Android specifically must still load the exam catalogue (`GET /rest/v1/subjects`) — that call is the reason `subjects` keeps `select` for `authenticated`. Confirm a `guru` account can no longer read another learner.
+4. Rehearse **rollback**: on staging, replay the `grant …` lines from `grants-before-*.txt` and re-create the policies from the same file, then confirm the old behaviour returns. Then decide whether that old behaviour is acceptable — if not, roll back by restoring, not by silently re-granting. Note that the snapshot also lists the *before* grants you may deliberately not want back.
 
 ## 5 · Production window
 
