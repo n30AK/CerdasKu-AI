@@ -23,7 +23,8 @@ psql "$CERDASKU_DB_URL" -f supabase/tests/pre_deployment_inventory.sql > preflig
 psql "$CERDASKU_DB_URL" -f supabase/tests/read_only_security_checks.sql >> preflight-$(date +%F).txt
 ```
 
-Stop and escalate if block 1 (API role bypassing RLS) or block 2 (role membership) is non-empty. Record block 3 (grants to be revoked) and block 4 (foreign keys that can block auth-user deletion) and hand both to the product owner.
+Stop and escalate if block 1 (API role bypassing RLS) or block 2 (a role that `anon`/`authenticated` can `SET ROLE` into) is non-empty. **Block 2b is context, not a stop sign** — it lists the roles that hold the API roles (`postgres`, `authenticator`, `supabase_realtime_admin`), which every Supabase project has, so it is expected to be non-empty.
+ Record block 3 (grants to be revoked) and block 4 (foreign keys that can block auth-user deletion) and hand both to the product owner.
 
 ## 2 · Rehearse offline
 

@@ -69,7 +69,7 @@ test('inventory reports the stop signs instead of hiding them', async t => {
   assert.deepEqual(bypass.rows.map(row => row.rolname), ['authenticated']);
   await db.exec('alter role authenticated nobypassrls');
 
-  // Membership is reported too, including NOINHERIT (usable via SET ROLE).
+  // Membership in the direction that matters: what an API role could SET ROLE to.
   await db.exec('create role staff_owner nologin; grant staff_owner to authenticated with inherit false');
   const members = await db.query(`
     select m.roleid::regrole::text as granted_role, member.rolname as member, m.inherit_option
@@ -78,5 +78,39 @@ test('inventory reports the stop signs instead of hiding them', async t => {
   assert.equal(members.rows.length, 1);
   assert.equal(members.rows[0].member, 'authenticated');
   assert.equal(members.rows[0].inherit_option, false);
+  await db.exec(sql);
+});
+
+// Supabase's own roles hold anon/authenticated (postgres owns them, authenticator
+// switches into them). Block 2 must not report that as a stop sign, otherwise the
+// inventory cries wolf on every real project and the "must be empty" rule gets
+// ignored. Only "API role is a member of something" blocks a deployment.
+test('inventory ignores roles that merely hold the API roles', async t => {
+  const db = await database();
+  t.after(() => db.close());
+  const sql = await fs.readFile(inventory, 'utf8');
+
+  await db.exec(`
+    create role authenticator nologin;
+    create role postgres_role bypassrls;
+    grant anon to authenticator;
+    grant authenticated to postgres_role;
+  `);
+
+  const held = await db.query(`
+    select member.rolname as member from pg_auth_members m
+    join pg_roles member on member.oid = m.member
+    where m.roleid::regrole::text in ('anon','authenticated')
+      and member.rolname not in ('anon','authenticated')`);
+  assert.deepEqual(held.rows.map(row => row.member).sort(), ['authenticator', 'postgres_role'],
+    'block 2b lists holders as context');
+
+  const blocks = await db.query(`
+    select m.roleid::regrole::text as granted_role, member.rolname as member
+    from pg_auth_members m join pg_roles member on member.oid = m.member
+    where member.rolname in ('anon','authenticated')`);
+  assert.equal(blocks.rows.length, 0, 'block 2 stays empty when only holders exist');
+
+  // And the fail-closed check the migration runs agrees: holders are fine.
   await db.exec(sql);
 });

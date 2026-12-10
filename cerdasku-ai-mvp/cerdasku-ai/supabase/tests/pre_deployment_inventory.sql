@@ -7,7 +7,8 @@
 --
 -- It answers "will this migration fail or surprise us?" before anything changes:
 --   1. which API-facing roles could bypass RLS (fail-closed check in the migration);
---   2. who belongs to owner/privileged roles, including NOINHERIT memberships;
+--   2. which roles `anon`/`authenticated` can SET ROLE to, including NOINHERIT
+--      memberships (the fail-closed check rejects any membership at all);
 --   3. which table-level privileges the migration will revoke;
 --   4. which foreign keys can block deleting an auth user.
 -- A non-empty block 1 or block 2 is a stop sign, not a warning to ignore.
@@ -20,12 +21,25 @@ from pg_roles r
 where r.rolname in ('anon', 'authenticated')
   and (r.rolsuper or r.rolbypassrls);
 
--- 2. Role membership for API roles (must be empty)
+-- 2. Roles that can SET ROLE to get past this API role (must be empty).
+--    Only the membership direction "API role is a member of X" matters: that is
+--    what lets a client borrow X's privileges. Roles that are members OF the API
+--    role (postgres, authenticator, supabase_realtime_admin) cannot be reached
+--    from it and are listed separately by block 2b as context, not as a stop sign.
 select m.roleid::regrole as granted_role, member.rolname as member, m.inherit_option, m.set_option
 from pg_auth_members m
 join pg_roles member on member.oid = m.member
 where member.rolname in ('anon', 'authenticated')
-   or m.roleid::regrole::text in ('anon', 'authenticated')
+order by 1, 2;
+
+-- 2b. Context only: roles that hold the API roles. Every Supabase project has
+--     these (postgres owns them, authenticator switches into them), so they are
+--     expected and are not a reason to stop.
+select member.rolname as member, m.roleid::regrole as held_role, m.inherit_option
+from pg_auth_members m
+join pg_roles member on member.oid = m.member
+where m.roleid::regrole::text in ('anon', 'authenticated')
+  and member.rolname not in ('anon', 'authenticated')
 order by 1, 2;
 
 -- 3. Table privileges that will be revoked from anon/authenticated
