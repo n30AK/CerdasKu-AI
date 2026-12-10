@@ -32,6 +32,7 @@ The web `demo/supabase-config.js` and Android build defaults contain only the pr
 Two additions make the proposed migration reviewable without touching the connected project:
 
 - `tests/pre_deployment_inventory.sql` — read-only. Lists API roles that could bypass RLS, the roles `anon`/`authenticated` could `SET ROLE` into (including `NOINHERIT` memberships; the reverse direction — roles that hold the API roles — is block 2b and is expected to be non-empty), the grants the migration will revoke, and the foreign keys that can block auth-user deletion. Run it before anything else; non-empty blocks 1–2 are stop signs. `tests/preflight.test.cjs` proves it still runs, still reports those conditions, and does not flag the expected reverse membership.
+- `tests/pre_deployment_grants_snapshot.sql` — read-only rollback evidence. Captures table grants with paste-ready `grant …` restore lines, column-level grants (which a table-level `REVOKE` does not remove), every policy with both expressions, and RLS flags. `tests/snapshot.test.cjs` guards it.
 - `DEPLOYMENT_RUNBOOK.md` — ordered pre-flight, offline rehearsal, backup **and restore** check, staging verification, rollback rehearsal, production window and residual risks.
 
 **Audit 2026-12-08 (read-only, see `PROJECT_AUDIT_20261208.md`).** The Supabase connector now resolves to the CerdasKu project only (`fjofliedfngkipqotbhn`); the earlier `PT-Axioma-Nusantara` project is no longer visible. Nothing was written. The audit contradicts one earlier assumption and adds one hard blocker:
