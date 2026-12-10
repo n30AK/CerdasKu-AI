@@ -7,6 +7,7 @@ Ini catatan operator, bukan klaim bahwa aplikasi siap produksi.
 |---|---|---|---|
 | 1 | `limit_student_data_access` | `20261210091859` | 2026-12-10 |
 | 2 | `protect_profile_privilege_columns` | menyusul setelah #1 | 2026-12-10 |
+| 3 | `protect_profile_privilege_columns_invoker_fix` | menyusul setelah #2 | 2026-12-10 |
 
 Migrasi #1 diterapkan lewat migration manager Supabase setelah bukti di
 `PROJECT_AUDIT_20261208.md` §4b. Isinya identik dengan berkas di repositori, termasuk
@@ -40,6 +41,27 @@ ERROR: 42501: client roles cannot change privilege columns on public.profiles
 Jadi meskipun suatu hari ada grant kolom/tabel yang keliru, siswa tetap tidak bisa menaikkan
 dirinya menjadi `guru`/`admin`. Transaksi di-rollback; grant tersebut **tidak** tertinggal.
 
+### Koreksi penting pada percobaan pertama penjaga ini
+
+Versi pertama trigger penjaga dibuat `SECURITY DEFINER` dan memakai `auth.role()`. Dua-duanya
+salah, dan tes offline tidak menangkapnya pada percobaan pertama:
+
+- Di dalam fungsi `SECURITY DEFINER`, `current_user` berubah menjadi **pemilik fungsi**, sehingga
+  penjaga tidak pernah aktif. Diuji di proyek nyata: dengan grant lebar, siswa **masih bisa**
+  mengubah `role` menjadi `admin`.
+- Memfilter memakai `auth.role()` justru memblokir jalur penilaian server sendiri, karena klaim JWT
+  tetap `authenticated` saat `submit_answer()` menulis XP atas nama siswa.
+
+Perbaikan: fungsi dijadikan **`SECURITY INVOKER`** (default) sehingga `current_user` adalah pemanggil
+sebenarnya. Sesudah perbaikan, diuji ulang di proyek nyata:
+
+| Uji | Hasil |
+|---|---|
+| siswa `update profiles set role='admin'` dengan grant lebar | **ditolak 42501** |
+| `submit_answer()` memberi XP dan menjadwalkan ulang | **berhasil**, 10 XP, `next_review` terisi |
+
+Jalannya tes lengkap diulang **6 kali** tanpa kegagalan; kegagalan acak sebelumnya hilang.
+
 ## Yang berubah bagi pengguna
 
 - `anon` kehilangan seluruh akses tabel. Halaman web demo memakai data lokal, jadi tidak terpengaruh.
@@ -67,6 +89,9 @@ dirinya menjadi `guru`/`admin`. Transaksi di-rollback; grant tersebut **tidak** 
 drop trigger if exists trg_protect_profile_privileges on public.profiles;
 drop function if exists public.protect_profile_privilege_columns();
 ```
+
+Versi yang berlaku sekarang adalah `security invoker`; bila pernah membuatnya ulang secara manual,
+pastikan `prosecdef = false` (lihat `pg_proc`). Versi definer **tidak** melindungi apa pun.
 
 Rollback migrasi #1 akan **membuka kembali** akses `anon` dan `TRUNCATE`; lakukan hanya bila
 ada alasan yang lebih kuat daripada risiko yang ditutupnya.

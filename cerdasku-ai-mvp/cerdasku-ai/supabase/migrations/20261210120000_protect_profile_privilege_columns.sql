@@ -4,24 +4,35 @@
 -- so a student cannot promote themselves. That protection lives entirely in a
 -- column grant: one careless `grant update on public.profiles` — a common
 -- shortcut while debugging — would instantly let any student set role='admin'
--- and, through is_staff(), edit all shared content. These triggers make the
+-- and, through is_staff(), edit all shared content. This trigger makes the
 -- privilege columns read-only for client roles no matter what grants exist.
 --
--- Owner/service roles and the Auth signup trigger are unaffected: the guard only
--- rejects a client role (anon/authenticated) that tries to change a protected
--- column. It never rewrites or silently swallows the change.
+-- Which role is "the client" is decided by `current_user`, i.e. the role the
+-- statement actually runs as. Two consequences follow, and getting either wrong
+-- makes the guard silently useless:
+--
+--   1. The function must be SECURITY INVOKER (the default). Inside a SECURITY
+--      DEFINER function `current_user` becomes the *owner*, so a definer guard
+--      would never fire for anybody. This was caught by role_guard.test.cjs and
+--      by the live role update test, not by reading the SQL.
+--   2. `auth.role()` must not be used. It reads the session JWT claim, which
+--      stays 'authenticated' even while submit_answer() or the progression
+--      triggers update this table on the student's behalf; filtering on the
+--      claim blocked the server's own grading path.
+--
+-- With an invoker guard, direct client writes through PostgREST (which runs as
+-- authenticator -> authenticated) are rejected, while legitimate server-side
+-- writes from SECURITY DEFINER routines (which run as the owner) pass.
+--
+-- The guard only rejects; it never rewrites or silently swallows the change.
+-- A misconfigured caller gets a hard 42501 instead of a silent no-op.
 create or replace function public.protect_profile_privilege_columns()
 returns trigger
 language plpgsql
-security definer
 set search_path = public
 as $function$
 begin
-  -- auth.role() is the role claim PostgREST sets from the JWT. When it is empty
-  -- (direct psql migrations, service jobs, the Auth signup trigger) no client is
-  -- acting, so the guard stays out of the way.
-  if coalesce(nullif(auth.role(), ''), '') = 'authenticated'
-     or coalesce(nullif(auth.role(), ''), '') = 'anon' then
+  if current_user in ('authenticated', 'anon') then
     if new.role is distinct from old.role
        or new.xp is distinct from old.xp
        or new.streak is distinct from old.streak
