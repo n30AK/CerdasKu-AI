@@ -1,8 +1,8 @@
-# Impor bank soal dari katalog bawaan
+# Impor bank soal dan materi dari katalog bawaan
 
-Folder ini berisi SQL hasil bangkitan dari `content/exam-bank.json`. Berkasnya **belum diterapkan**
-ke proyek mana pun dan sengaja masih kosong isinya: belum ada satu pun soal yang berstatus
-`verified`.
+Folder ini berisi SQL hasil bangkitan dari `content/exam-bank.json` ke dua tabel: `public.questions`
+dan `public.materials`. Berkasnya **belum diterapkan** ke proyek mana pun dan sengaja masih kosong
+isinya: belum ada satu pun soal atau materi yang berstatus `verified`.
 
 ## Kenapa masih kosong
 
@@ -14,6 +14,22 @@ Dari 627 soal contoh:
 
 Importer menolak keduanya secara sengaja. Mencocokkan "Astronomi" ke "Fisika" atau mengimpor draf
 sebagai soal resmi berarti mengarang klaim yang belum dibuktikan siapa pun.
+
+Dari 153 materi contoh, semuanya juga ditolak karena alasan yang sama: 22 label mapel, sebagian
+besar tidak punya padanan di `public.subjects`, dan **tidak satu pun** `source.review = "verified"`.
+Materi tidak punya pemetaan tebakan sendiri — label yang tidak ada di `SUBJECT_MAP` membuat build
+**gagal**, bukan dilewati diam-diam.
+
+## Bagaimana materi dipetakan
+
+`public.materials` hanya butuh `topic_id`, jadi tidak ada kolom `subject_id` yang bisa salah tempat
+seperti pada soal. Setiap materi mendapat topik **sendiri** dengan kunci `mapel::judul materi`.
+Akibatnya:
+
+- materi dan soal yang kebetulan berjudul sama akan **berbagi satu topik** (tes mengunci perilaku ini);
+- `content` materi = `summary` + daftar `theory`, digabung dengan baris kosong;
+- `reading_time`, `source_url` dan `created_by` sengaja **null** — katalog tidak memuat waktu baca,
+  dan importer tidak mengaku-aku penulisnya.
 
 ## Kenapa `subjects` saja tidak cukup
 
@@ -29,7 +45,7 @@ SQL ke skema asli di PGlite, bukan pembacaan kode.
 ## Alur kerja
 
 ```bash
-# ringkasan saja: berapa yang bisa diimpor dan apa alasannya
+# ringkasan saja: berapa soal DAN materi yang bisa diimpor, beserta alasannya
 node supabase/scripts/build_question_import.cjs
 
 # tulis ulang berkas SQL
@@ -49,7 +65,8 @@ Setelah ada guru yang benar-benar memeriksa soal:
    `psql "$CERDASKU_DB_URL" -f supabase/import/questions_from_catalog.sql`.
 
 Impor bersifat aditif dan idempoten (`ON CONFLICT (id) DO NOTHING`), tidak pernah menghapus, dan
-tidak menyentuh `attempts` atau data siswa.
+tidak menyentuh `attempts` atau data siswa. Menjalankan berkas dua kali tidak menggandakan soal,
+materi, maupun topik — diuji dengan benar-benar mengeksekusi SQL ke skema asli di PGlite.
 
 ## Batas
 
