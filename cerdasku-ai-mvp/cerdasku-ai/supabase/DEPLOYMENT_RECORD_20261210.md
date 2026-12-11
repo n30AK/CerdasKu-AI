@@ -8,6 +8,7 @@ Ini catatan operator, bukan klaim bahwa aplikasi siap produksi.
 | 1 | `limit_student_data_access` | `20261210091859` | 2026-12-10 |
 | 2 | `protect_profile_privilege_columns` | menyusul setelah #1 | 2026-12-10 |
 | 3 | `protect_profile_privilege_columns_invoker_fix` | menyusul setelah #2 | 2026-12-10 |
+| 4 | `account_deletion_foreign_keys` | `20261210140000` | 2026-12-10 |
 
 Migrasi #1 diterapkan lewat migration manager Supabase setelah bukti di
 `PROJECT_AUDIT_20261208.md` §4b. Isinya identik dengan berkas di repositori, termasuk

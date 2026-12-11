@@ -9,7 +9,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { build, stableUuid, SUBJECT_MAP } = require('../scripts/build_question_import.cjs');
+const { build, buildMaterials, renderImport, stableUuid, SUBJECT_MAP } = require('../scripts/build_question_import.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'content/exam-bank.json'), 'utf8'));
@@ -22,10 +22,15 @@ const verified = (id, subject, extra = {}) => ({
 });
 
 test('the real catalogue currently imports nothing, and that is reported honestly', () => {
-  const result = build(catalog);
-  assert.deepEqual(result.errors, []);
-  assert.equal(result.rows.length, 0, 'every bundled question is still an unreviewed draft');
-  assert.ok(result.skipped.get('unreviewed') > 0, 'the skip reason must be visible, not silent');
+  const questions = build(catalog);
+  assert.deepEqual(questions.errors, []);
+  assert.equal(questions.rows.length, 0, 'every bundled question is still an unreviewed draft');
+  assert.ok(questions.skipped.get('unreviewed') > 0, 'the skip reason must be visible, not silent');
+
+  const materials = buildMaterials(catalog);
+  assert.deepEqual(materials.errors, []);
+  assert.equal(materials.rows.length, 0, 'every bundled material is still an unreviewed draft too');
+  assert.ok(materials.skipped.get('unreviewed') > 0);
 });
 
 test('an unmapped subject label fails the build instead of guessing', () => {
@@ -90,6 +95,48 @@ test('every catalogue subject label is classified explicitly', () => {
   assert.deepEqual(missing, [], 'a new catalogue label must be mapped or explicitly null');
 });
 
+const verifiedMaterial = (id, subject, extra = {}) => ({
+  id, collection: 'sma', subject, title: `Materi ${id}`,
+  summary: `Ringkasan ${id}.`, theory: ['Poin satu.', 'Poin dua.'],
+  source: { kind: 'original', name: 'uji', review: 'verified', reviewer: 'x', reviewedAt: '2026-12-10' },
+  ...extra,
+});
+
+test('materials obey the same refusal rules as questions', () => {
+  const mixed = buildMaterials({ materials: [
+    verifiedMaterial('m1', 'Matematika'),
+    verifiedMaterial('m2', 'Astronomi'),      // no honest subject row
+    verifiedMaterial('m3', 'Matematika', { source: { kind: 'original', name: 'x', review: 'draft' } }),
+    verifiedMaterial('m4', 'Matematika', { title: '  ' }),
+    verifiedMaterial('m5', 'Matematika', { summary: '', theory: [] }),
+    // @ts-ignore deliberate: a label nobody mapped
+    verifiedMaterial('m6', 'Astrofisika Terapan'),
+  ] });
+  assert.deepEqual(mixed.rows.map(row => row.title), ['Materi m1']);
+  assert.equal(mixed.skipped.get('Astronomi'), 1);
+  assert.equal(mixed.skipped.get('unreviewed'), 1);
+  assert.equal(mixed.errors.length, 3, JSON.stringify(mixed.errors));
+});
+
+test('material content joins summary and theory so the stored text is readable', () => {
+  const { rows } = buildMaterials({ materials: [verifiedMaterial('m7', 'Fisika')] });
+  assert.equal(rows[0].content, 'Ringkasan m7.\n\nPoin satu.\n\nPoin dua.');
+  assert.equal(rows[0].summary, 'Ringkasan m7.');
+});
+
+test('a material gets its own topic, and a question with the same label shares it', () => {
+  const questions = build({ questions: [verified('q1', 'Biologi', { topic: 'Genetika' })] });
+  const materials = buildMaterials({ materials: [verifiedMaterial('m8', 'Biologi', { title: 'Genetika' })] });
+  const sql = renderImport(questions, materials);
+  const topicInserts = sql.match(/insert into public\.topics/g) || [];
+  assert.equal(topicInserts.length, 1, 'one topic block');
+  assert.equal((sql.match(/Genetika/g) || []).length >= 1, true);
+  // The shared topic appears once as a row, not twice.
+  const topicsBlock = sql.split('insert into public.topics (id, subject_id, name)\nvalues\n')[1].split('\non conflict')[0];
+  const topicRows = topicsBlock.split('\n').filter(line => line.trim().startsWith('('));
+  assert.equal(topicRows.length, 1, JSON.stringify(topicRows));
+});
+
 // Proves the generated SQL is not merely plausible text: apply the real schema,
 // flip three catalogue questions to "verified", rebuild, and run the SQL.
 test('generated SQL actually inserts into the real schema and is idempotent', async t => {
@@ -130,13 +177,38 @@ test('generated SQL actually inserts into the real schema and is idempotent', as
 
   const result = build({ questions: mapped });
   assert.deepEqual(result.errors, []);
+
+  const mappedMaterials = catalog.materials
+    .filter(material => SUBJECT_MAP[material.subject])
+    .slice(0, 2)
+    .map(material => ({
+      ...material,
+      source: { ...material.source, review: 'verified', reviewer: 'uji', reviewedAt: '2026-12-10' },
+    }));
+  assert.equal(mappedMaterials.length, 2, 'the catalogue must contain mappable materials');
+  const materialResult = buildMaterials({ materials: mappedMaterials });
+  assert.deepEqual(materialResult.errors, []);
+  assert.equal(materialResult.rows.length, 2);
+
   assert.equal(result.rows.length, 3);
-  await db.exec(result.sql);
+  const sql = renderImport(result, materialResult);
+  await db.exec(sql);
   const inserted = await db.query('select count(*)::int as n from public.questions');
   assert.ok(inserted.rows[0].n >= 3 + 4, 'the four seed questions stay and three arrive');
+  const materialsIn = await db.query('select count(*)::int as n from public.materials');
+  assert.ok(materialsIn.rows[0].n >= 2, 'materials land in their own table');
+  const joined = await db.query(`select count(*)::int as n from public.materials m
+    join public.topics t on t.id = m.topic_id join public.subjects s on s.id = t.subject_id
+    where s.name is not null`);
+  assert.equal(joined.rows[0].n, materialsIn.rows[0].n, 'every material resolves subject via its topic');
 
   // Idempotent: running it twice must not duplicate or throw.
-  await db.exec(result.sql);
+  await db.exec(sql);
   const again = await db.query('select count(*)::int as n from public.questions');
   assert.equal(again.rows[0].n, inserted.rows[0].n);
+  const materialsAgain = await db.query('select count(*)::int as n from public.materials');
+  assert.equal(materialsAgain.rows[0].n, materialsIn.rows[0].n);
+  const topics = await db.query('select count(*)::int as n from public.topics');
+  const topicsAgain = await (async () => { await db.exec(sql); return db.query('select count(*)::int as n from public.topics'); })();
+  assert.equal(topicsAgain.rows[0].n, topics.rows[0].n, 'topics are not duplicated either');
 });

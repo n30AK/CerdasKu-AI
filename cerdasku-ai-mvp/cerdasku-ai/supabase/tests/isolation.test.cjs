@@ -217,17 +217,27 @@ test('migration removes global staff access and dangerous API-role grants withou
     });
   });
 
-  await t.test('current Auth-user deletion can be blocked by related content or agent logs', async () => {
-    // Reproduce the outstanding deletion-design problem without touching real users.
+  await t.test('Auth-user deletion is no longer blocked by related content or agent logs', async () => {
+    // This used to reproduce an outstanding deletion bug: every one of these
+    // tables referenced profiles with NO ACTION, so the delete raised a foreign
+    // key error. migrations/20261210140000_account_deletion_foreign_keys.sql
+    // fixed that, and this test now pins the fixed behaviour.
     for (const table of ['materials', 'quizzes', 'agent_logs']) {
       const id = randomUUID();
       await db.query('insert into auth.users (id,email) values ($1,$2)', [id, `${table}@example.invalid`]);
       if (table === 'agent_logs') await db.query("insert into public.agent_logs (agent_name,student_id) values ('test',$1)", [id]);
       else await db.query(`insert into public.${table} (title,created_by) values ('synthetic',$1)`, [id]);
-      await assert.rejects(db.query('delete from auth.users where id=$1', [id]), /foreign key constraint/i, table);
-      assert.equal((await db.query('select count(*)::int as n from auth.users where id=$1', [id])).rows[0].n, 1,
-        'failed delete must not report success or partially remove the user');
+      await db.query('delete from auth.users where id=$1', [id]);
+      assert.equal((await db.query('select count(*)::int as n from auth.users where id=$1', [id])).rows[0].n, 0,
+        `${table}: the user must actually be gone`);
     }
+    // Personal logs cascade with the account. Other synthetic students keep their
+    // own rows, so count only what belonged to the deleted user.
+    const leftoverLogs = await db.query(
+      'select count(*)::int as n from public.agent_logs where student_id not in (select id from auth.users)');
+    assert.equal(leftoverLogs.rows[0].n, 0, 'agent logs must not outlive their account');
+    const kept = await db.query('select count(*)::int as n from public.materials where created_by is null');
+    assert.ok(kept.rows[0].n >= 1, 'staff content stays as "author removed"');
   });
 
   await t.test('a later overly broad policy cannot bypass a restrictive owner boundary', async () => {
