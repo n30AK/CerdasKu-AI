@@ -5,6 +5,8 @@
 // only on a genuine password rejection.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const {
   configuration, readServerPolicy, authConfigSetting, classifySignup, trySignup,
   judgeShortPassword, runPasswordCheck, formatResult, syntheticEmail, CheckFailure,
@@ -210,4 +212,26 @@ test('without the control the output says the proof is one-sided', async () => {
   const result = await runPasswordCheck(configuration(baseEnv), fetch);
   assert.equal(result.positiveControl, null);
   assert.match(formatResult(result), /hanya membuktikan sisi negatif/);
+});
+
+// The Windows wrapper is easy to break silently: a wrong relative path there
+// reproduces the exact "Cannot find module" error it exists to prevent.
+test('the PowerShell wrapper resolves this script from its own location', () => {
+  const ps1 = path.join(__dirname, '..', 'scripts', 'check-password-policy.ps1');
+  const text = fs.readFileSync(ps1, 'utf8');
+  // supabase/scripts -> project root is two levels up; the test lives under supabase/tests.
+  assert.match(text, /Join-Path \$PSScriptRoot '\.\.\\\.\.'/,
+    'wrapper must resolve two levels up from supabase/scripts');
+  assert.match(text, /'supabase\\tests\\password_policy_check\.cjs'/,
+    'wrapper must point at supabase/tests/password_policy_check.cjs');
+  const projectRoot = path.resolve(__dirname, '..', '..');
+  assert.ok(fs.existsSync(path.join(projectRoot, 'supabase', 'tests', 'password_policy_check.cjs')),
+    'the file the wrapper points at must exist');
+  for (const name of ['SUPABASE_ACCESS_TOKEN', 'CERDASKU_PASSWORD_CHECK_PUBLISHABLE_KEY',
+    'CERDASKU_PASSWORD_CHECK_CONFIRM', 'CERDASKU_PASSWORD_CHECK_URL',
+    'CERDASKU_PASSWORD_CHECK_MODE', 'CERDASKU_PASSWORD_CHECK_POSITIVE_CONTROL']) {
+    assert.ok(text.includes(`Remove-Item Env:\\${name}`), `wrapper must clear ${name}`);
+  }
+  // The broken advice used `export`, which PowerShell does not have.
+  assert.ok(!/^\s*export /m.test(text), 'wrapper must not use POSIX export syntax');
 });
