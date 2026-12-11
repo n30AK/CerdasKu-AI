@@ -78,6 +78,13 @@ jobs:
       - name: Exercise migrations and RLS on disposable PostgreSQL
         run: npm test
 
+      # The importer's own tests prove the generated SQL is correct; this proves
+      # the committed .sql file was regenerated after the catalogue changed. It is
+      # a separate step because a stale artefact would otherwise pass every test.
+      - name: Generated import SQL matches the catalogue
+        working-directory: cerdasku-ai-mvp/cerdasku-ai
+        run: node supabase/scripts/build_question_import.cjs --check
+
   ai-api:
     runs-on: ubuntu-latest
     defaults:

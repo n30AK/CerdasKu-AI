@@ -9,10 +9,31 @@ Ini catatan operator, bukan klaim bahwa aplikasi siap produksi.
 | 2 | `protect_profile_privilege_columns` | menyusul setelah #1 | 2026-12-10 |
 | 3 | `protect_profile_privilege_columns_invoker_fix` | menyusul setelah #2 | 2026-12-10 |
 | 4 | `account_deletion_foreign_keys` | `20261210140000` | 2026-12-10 |
+| 5 | `anonymize_agent_logs_on_delete` | menyusul setelah #4 | 2026-12-10 |
 
 Migrasi #1 diterapkan lewat migration manager Supabase setelah bukti di
 `PROJECT_AUDIT_20261208.md` §4b. Isinya identik dengan berkas di repositori, termasuk
 `grant select on public.subjects to authenticated` yang membuat Android tetap bisa memuat katalog.
+
+## Penghapusan akun (migrasi #4 dan #5)
+
+Diverifikasi dengan kueri baca-saja ke proyek nyata: 7 foreign key menunjuk `public.profiles`,
+tidak ada lagi `NO ACTION`/`RESTRICT`. Aksi per tabel:
+
+| Tabel | Aksi saat profil dihapus |
+|---|---|
+| `attempts`, `student_badges`, `topic_progress`, `leaderboard_snapshots` | `CASCADE` |
+| `agent_logs` | `SET NULL` + trigger `anonymize_deleted_student_logs` (BEFORE DELETE) mengosongkan `input` |
+| `materials`, `quizzes` | `SET NULL` (konten staf tetap ada, penulis jadi null) |
+
+Probe perilaku dijalankan sebagai satu blok `do$$ … raise exception` sehingga **seluruh transaksi
+di-rollback** dan tidak ada akun uji yang tertinggal (kueri lanjutan: 0 baris sisa). Hasil:
+`kept_transcript=1` (baris log tetap ada dengan `output` dan `tokens_used` utuh),
+`prompt_cleared=true` (`input` kosong), `orphan_links=0` (tidak ada log yang menunjuk akun terhapus).
+
+Trigger sengaja **BEFORE** delete: aksi FK `SET NULL` berjalan pada delete yang sama, sehingga trigger
+AFTER sudah melihat baris tanpa pemilik dan tidak bisa tahu baris mana milik akun yang dihapus.
+Kesalahan ini sempat terjadi dan tertangkap oleh tes, bukan oleh pembacaan kode.
 
 ## Bukti pasca-deploy (dijalankan pada proyek nyata)
 

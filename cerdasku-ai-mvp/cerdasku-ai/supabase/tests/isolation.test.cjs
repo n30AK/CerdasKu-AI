@@ -231,11 +231,17 @@ test('migration removes global staff access and dangerous API-role grants withou
       assert.equal((await db.query('select count(*)::int as n from auth.users where id=$1', [id])).rows[0].n, 0,
         `${table}: the user must actually be gone`);
     }
-    // Personal logs cascade with the account. Other synthetic students keep their
-    // own rows, so count only what belonged to the deleted user.
-    const leftoverLogs = await db.query(
-      'select count(*)::int as n from public.agent_logs where student_id not in (select id from auth.users)');
-    assert.equal(leftoverLogs.rows[0].n, 0, 'agent logs must not outlive their account');
+    // Logs survive as evidence, but nothing may still point at the deleted account:
+    // the foreign key nulls student_id and the BEFORE DELETE trigger clears the
+    // student's own prompt text (migrations/20261210160000).
+    const orphanLogs = await db.query(
+      'select count(*)::int as n from public.agent_logs where student_id is not null and student_id not in (select id from auth.users)');
+    assert.equal(orphanLogs.rows[0].n, 0, 'no agent log may reference a deleted account');
+    // Rows that lost their owner are exactly the anonymised ones: they may keep the
+    // model's answer but not the student's own prompt text.
+    const anonymised = await db.query(
+      'select count(*)::int as n from public.agent_logs where student_id is null and input is not null');
+    assert.equal(anonymised.rows[0].n, 0, 'prompt text of deleted accounts must be cleared');
     const kept = await db.query('select count(*)::int as n from public.materials where created_by is null');
     assert.ok(kept.rows[0].n >= 1, 'staff content stays as "author removed"');
   });
