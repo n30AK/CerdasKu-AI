@@ -215,7 +215,8 @@ test('without the control the output says the proof is one-sided', async () => {
 });
 
 // The Windows wrapper is easy to break silently: a wrong relative path there
-// reproduces the exact "Cannot find module" error it exists to prevent.
+// reproduces the exact "Cannot find module" error it exists to prevent, and an
+// unguarded download would fetch the wrong thing.
 test('the PowerShell wrapper resolves this script from its own location', () => {
   const ps1 = path.join(__dirname, '..', 'scripts', 'check-password-policy.ps1');
   const text = fs.readFileSync(ps1, 'utf8');
@@ -234,4 +235,27 @@ test('the PowerShell wrapper resolves this script from its own location', () => 
   }
   // The broken advice used `export`, which PowerShell does not have.
   assert.ok(!/^\s*export /m.test(text), 'wrapper must not use POSIX export syntax');
+});
+
+test('the no-clone download path is guarded', () => {
+  const text = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'check-password-policy.ps1'), 'utf8');
+  // Downloading is only offered when the repo is absent, and needs an explicit switch.
+  assert.match(text, /\[switch\]\$DownloadOnly/);
+  assert.match(text, /raw\.githubusercontent\.com\/n30AK\/CerdasKu-AI\/main\//,
+    'download URL must be the public raw script');
+  // A downloaded file is only trusted if it looks like this script.
+  assert.match(text, /tidak terlihat seperti skrip uji/);
+  assert.match(text, /Remove-Item -LiteralPath \$scriptPath -Force/);
+  // TLS 1.2 must be requested: Windows PowerShell 5.1 defaults to TLS 1.0 and GitHub rejects it.
+  assert.match(text, /SecurityProtocol.*Tls12/);
+  // It must never print or persist a token.
+  assert.ok(!/Write-Host.*SUPABASE_ACCESS_TOKEN/.test(text), 'the token must never be printed');
+  // The downloaded folder is ignored by git.
+  // Walk up until the repository root (the directory holding .gitignore).
+  let gitRoot = __dirname;
+  while (!fs.existsSync(path.join(gitRoot, '.gitignore')) && path.dirname(gitRoot) !== gitRoot) {
+    gitRoot = path.dirname(gitRoot);
+  }
+  const gitignore = fs.readFileSync(path.join(gitRoot, '.gitignore'), 'utf8');
+  assert.ok(gitignore.includes('.cerdasku-password-check/'), 'download folder must be git-ignored');
 });
