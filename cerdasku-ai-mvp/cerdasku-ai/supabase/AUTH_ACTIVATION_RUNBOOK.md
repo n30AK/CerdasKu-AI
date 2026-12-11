@@ -38,9 +38,11 @@ berarti akun siswa bisa didaftarkan dengan alamat orang lain.
 
 ## Langkah 3 · Sesuaikan kebijakan kata sandi
 
-Saat ini server memakai panjang minimum **6** karakter, sementara klien meminta **8** karakter
-(`demo/auth-callback.js`, dan formulir di aplikasi). Naikkan minimum server ke **8** agar
-kebijakan server tidak lebih longgar daripada yang dijanjikan UI.
+Server sekarang memakai panjang minimum **8** karakter (dibaca ulang lewat Management API pada
+2026-12-10) dan klien juga meminta 8 (`demo/auth-callback.js`, formulir aplikasi). Setelan ini
+**belum** dibuktikan lewat HTTP karena pendaftaran masih ditutup; jalankan langkah di
+`PASSWORD_POLICY_VERIFICATION.md` (setelan + uji 7 lawan 8 karakter) sebelum pilot, dan simpan
+keluarannya sebagai bukti.
 
 Pertimbangkan juga mengaktifkan pemeriksaan kata sandi bocor (Have I Been Pwned) sebelum pilot.
 
