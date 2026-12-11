@@ -1,6 +1,7 @@
 # Catatan deploy · 10 Desember 2026
 
-Dua migrasi **diterapkan** ke proyek CerdasKu `fjofliedfngkipqotbhn` (region `ap-northeast-1`).
+Lima migrasi **diterapkan** ke proyek CerdasKu `fjofliedfngkipqotbhn` (region `ap-northeast-1`) pada
+2026-12-10: tiga untuk isolasi data siswa dan penjaga kolom profil, lalu dua untuk penghapusan akun.
 Ini catatan operator, bukan klaim bahwa aplikasi siap produksi.
 
 | # | Migrasi | Versi tercatat | Waktu (UTC) |
