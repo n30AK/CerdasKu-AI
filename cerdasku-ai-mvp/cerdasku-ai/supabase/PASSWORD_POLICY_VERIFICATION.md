@@ -33,6 +33,42 @@ Dua konsekuensi jujur:
   pendaftaran akan ditolak karena pendaftaran ditutup, bukan karena sandinya lemah. Skrip ini
   sengaja **gagal** dalam kondisi itu (lihat "hasil tidak konklusif"), bukan melaporkan lulus.
 
+## Kalau Anda memakai Windows
+
+`export` tidak ada di PowerShell/CMD, dan menjalankan `node` dari `C:\Users\<nama>` menghasilkan
+`Cannot find module ...\password_policy_check.cjs` karena berkasnya ada di folder repo. Dua cara yang
+benar:
+
+**Cara A — pembungkus yang disediakan (paling sedikit salah):**
+
+```powershell
+# di PowerShell, dari folder yang berisi folder `supabase` (cerdasku-ai-mvp\cerdasku-ai)
+powershell -ExecutionPolicy Bypass -File .\supabase\scripts\check-password-policy.ps1
+
+# untuk uji perilaku di proyek sekali pakai:
+powershell -ExecutionPolicy Bypass -File .\supabase\scripts\check-password-policy.ps1 `
+  -Mode http -Url https://<ref>.supabase.co -PositiveControl
+```
+
+Pembungkus itu mencari `supabase\tests\password_policy_check.cjs` relatif terhadap lokasinya sendiri
+(bukan folder Anda sekarang), meminta token lewat input tersembunyi bila belum ada, dan menghapus
+variabelnya lagi setelah selesai — termasuk saat gagal.
+
+**Cara B — manual di PowerShell.** Dua hal yang mudah salah: harus `cd` ke folder
+`supabase\tests`, dan memakai `$env:` (bukan `export`).
+
+```powershell
+cd CerdasKu-AI\cerdasku-ai-mvp\cerdasku-ai\supabase\tests
+$env:SUPABASE_ACCESS_TOKEN = 'sbp_...'
+$env:CERDASKU_PROJECT_REF  = 'fjofliedfngkipqotbhn'
+$env:CERDASKU_PASSWORD_CHECK_MODE = 'config-only'
+node .\password_policy_check.cjs
+Remove-Item Env:\SUPABASE_ACCESS_TOKEN
+```
+
+Di CMD, padanannya `set CERDASKU_PASSWORD_CHECK_MODE=config-only` lalu `node password_policy_check.cjs`
+di folder yang sama. Jangan menempel token ke berkas `.txt`, `.env` yang ter-commit, atau percakapan.
+
 ## Langkah 1 · Verifikasi setelan (tanpa kata sandi, tanpa menulis apa pun)
 
 Butuh *personal access token* dari Dashboard → **Account → Access Tokens** (`sbp_...`). Token ini
