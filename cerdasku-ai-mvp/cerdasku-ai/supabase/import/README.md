@@ -51,7 +51,8 @@ node supabase/scripts/build_question_import.cjs
 # tulis ulang berkas SQL
 node supabase/scripts/build_question_import.cjs --write
 
-# gagal jika berkas SQL tertinggal dari katalog (dipakai CI)
+# gagal jika berkas SQL tertinggal dari katalog
+# (dijalankan di CI sebagai langkah "Generated import SQL matches the catalogue")
 node supabase/scripts/build_question_import.cjs --check
 ```
 

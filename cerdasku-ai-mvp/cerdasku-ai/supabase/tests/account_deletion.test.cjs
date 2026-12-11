@@ -83,7 +83,8 @@ test('every profile foreign key can survive a deletion', async t => {
   const byTable = Object.fromEntries(kinds.rows.map(row => [
     String(row.tbl).replace(/^public\./, ''), row.confdeltype,
   ]));
-  assert.equal(byTable.agent_logs, 'c', 'own AI logs must not outlive the account');
+  assert.equal(byTable.agent_logs, 'n',
+    'logs survive as unlinked audit evidence, not as personal data');
   assert.equal(byTable.materials, 'n', 'staff content survives with its author removed');
   assert.equal(byTable.quizzes, 'n');
   assert.equal(Object.keys(byTable).length, 7, JSON.stringify(byTable));
@@ -94,7 +95,9 @@ test('deleting a student removes their private rows and keeps shared content', a
   t.after(() => db.close());
 
   // Give the student everything that used to block deletion.
-  await db.query("insert into public.agent_logs (student_id, agent_name) values ($1,'nara')", [student]);
+  await db.query(
+    "insert into public.agent_logs (student_id, agent_name, input, output, tokens_used) values ($1,'nara',$2,$3,12)",
+    [student, 'Saya kelas 9 di SMPN 1, jelaskan pecahan', 'Ada tiga cara membandingkan pecahan...']);
   await db.query("insert into public.materials (title, created_by) values ('Materi siswa', $1)", [student]);
   await db.query("insert into public.quizzes (title, created_by) values ('Kuis siswa', $1)", [student]);
   // And staff content that must survive a teacher deletion.
@@ -104,8 +107,13 @@ test('deleting a student removes their private rows and keeps shared content', a
 
   assert.equal((await db.query('select 1 from public.profiles where id=$1', [student])).rows.length, 0,
     'profile cascades from auth.users');
-  assert.equal((await db.query('select count(*)::int as n from public.agent_logs')).rows[0].n, 0,
-    'agent logs cascade: no transcripts left behind');
+  const logs = await db.query('select student_id, input, output, tokens_used from public.agent_logs');
+  assert.equal(logs.rows.length, 1, 'the transcript stays as evidence for safety review');
+  assert.equal(logs.rows[0].student_id, null, 'the row no longer points at the deleted student');
+  assert.equal(logs.rows[0].input, null, "the student's own words are removed");
+  assert.ok((logs.rows[0].output || '').includes('membandingkan pecahan'),
+    "the model's answer is kept so a harmful reply can still be reviewed");
+  assert.equal(logs.rows[0].tokens_used, 12, 'impersonal cost data is untouched');
   const materials = await db.query('select title, created_by from public.materials order by title');
   assert.equal(materials.rows.length, 2, 'content rows are kept, not deleted');
   const mine = materials.rows.find(row => row.title === 'Materi siswa');
@@ -132,4 +140,26 @@ test('the migration is re-runnable without leaving the old constraint behind', a
       and conrelid in ('public.agent_logs'::regclass,'public.materials'::regclass,'public.quizzes'::regclass)
     order by 1`);
   assert.equal(rows.rows.length, 3, JSON.stringify(rows.rows));
+});
+
+test('anonymising one account leaves other students and staff untouched', async t => {
+  const { db, student, teacher } = await fixture();
+  t.after(() => db.close());
+
+  const other = randomUUID();
+  await db.query('insert into auth.users (id,email) values ($1,$2)', [other, 'other@example.invalid']);
+  const log = "insert into public.agent_logs (student_id, agent_name, input, output) values ($1,'nara',$2,$3)";
+  await db.query(log, [student, 'hapus saya', 'jawaban A']);
+  await db.query(log, [other, 'pertanyaan lain', 'jawaban B']);
+  await db.query(log, [teacher, 'pertanyaan guru', 'jawaban C']);
+
+  await db.query('delete from auth.users where id = $1', [student]);
+
+  const rows = await db.query('select student_id, input, output from public.agent_logs order by output');
+  assert.equal(rows.rows.length, 3, 'no log row is deleted by the anonymisation');
+  const byOutput = Object.fromEntries(rows.rows.map(r => [r.output, r]));
+  assert.equal(byOutput['jawaban A'].input, null, 'the deleted student\'s prompt is gone');
+  assert.equal(byOutput['jawaban B'].input, 'pertanyaan lain', 'another student keeps their record');
+  assert.equal(byOutput['jawaban B'].student_id, other);
+  assert.equal(byOutput['jawaban C'].input, 'pertanyaan guru', 'staff logs are unaffected');
 });
