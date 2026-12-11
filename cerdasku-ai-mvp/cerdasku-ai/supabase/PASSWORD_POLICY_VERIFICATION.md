@@ -35,30 +35,36 @@ Dua konsekuensi jujur:
 
 ## Kalau Anda memakai Windows
 
-`export` tidak ada di PowerShell/CMD, dan menjalankan `node` dari `C:\Users\<nama>` menghasilkan
-`Cannot find module ...\password_policy_check.cjs` karena berkasnya ada di folder repo. Dua cara yang
-benar:
+Error `Cannot find module` dan `The argument '.\supabase\scripts\check-password-policy.ps1' to the -File parameter does not exist` muncul karena PowerShell dijalankan dari `C:\Users\<nama>`, sementara berkasnya ada di dalam repo. Prompt `PS C:\Users\n30ak>` adalah petunjuknya. Pilih satu jalur:
 
-**Cara A — pembungkus yang disediakan (paling sedikit salah):**
+### Jalur A · repo belum ada di komputer ini (tanpa git clone)
+
+Unduh berkas pembungkus ke satu folder, lalu jalankan dari folder itu:
 
 ```powershell
-# di PowerShell, dari folder yang berisi folder `supabase` (cerdasku-ai-mvp\cerdasku-ai)
-powershell -ExecutionPolicy Bypass -File .\supabase\scripts\check-password-policy.ps1
-
-# untuk uji perilaku di proyek sekali pakai:
-powershell -ExecutionPolicy Bypass -File .\supabase\scripts\check-password-policy.ps1 `
-  -Mode http -Url https://<ref>.supabase.co -PositiveControl
+cd $env:USERPROFILE\Desktop
+New-Item -ItemType Directory -Force cerdasku-check | Out-Null
+cd cerdasku-check
+Invoke-WebRequest -UseBasicParsing -OutFile check-password-policy.ps1 `
+  https://raw.githubusercontent.com/n30AK/CerdasKu-AI/main/cerdasku-ai-mvp/cerdasku-ai/supabase/scripts/check-password-policy.ps1
+powershell -ExecutionPolicy Bypass -File .\check-password-policy.ps1
 ```
 
-Pembungkus itu mencari `supabase\tests\password_policy_check.cjs` relatif terhadap lokasinya sendiri
-(bukan folder Anda sekarang), meminta token lewat input tersembunyi bila belum ada, dan menghapus
-variabelnya lagi setelah selesai — termasuk saat gagal.
+Saat dijalankan di luar repo, pembungkus itu **mengunduh sendiri** `password_policy_check.cjs` dari repo ke subfolder `.cerdasku-password-check\`, memeriksa bentuk berkasnya, lalu menjalankannya. Yang diunduh hanya skrip uji publik; tidak ada kredensial yang dikirim atau disimpan, dan subfolder itu di-ignore git. Bila unduhan gagal, alternatifnya `git clone https://github.com/n30AK/CerdasKu-AI.git`.
 
-**Cara B — manual di PowerShell.** Dua hal yang mudah salah: harus `cd` ke folder
-`supabase\tests`, dan memakai `$env:` (bukan `export`).
+### Jalur B · repo sudah ada (paling rapi)
 
 ```powershell
-cd CerdasKu-AI\cerdasku-ai-mvp\cerdasku-ai\supabase\tests
+cd <tempat-repo>\CerdasKu-AI\cerdasku-ai-mvp\cerdasku-ai
+powershell -ExecutionPolicy Bypass -File .\supabase\scripts\check-password-policy.ps1
+```
+
+Perintah `cd` itu bukan formalitas: `-File` menerima path **relatif terhadap folder Anda sekarang**, jadi tanpa `cd` berkasnya memang tidak ada di `C:\Users\n30ak`.
+
+### Jalur C · manual, tanpa pembungkus
+
+```powershell
+cd <tempat-repo>\CerdasKu-AI\cerdasku-ai-mvp\cerdasku-ai\supabase\tests
 $env:SUPABASE_ACCESS_TOKEN = 'sbp_...'
 $env:CERDASKU_PROJECT_REF  = 'fjofliedfngkipqotbhn'
 $env:CERDASKU_PASSWORD_CHECK_MODE = 'config-only'
@@ -66,8 +72,19 @@ node .\password_policy_check.cjs
 Remove-Item Env:\SUPABASE_ACCESS_TOKEN
 ```
 
-Di CMD, padanannya `set CERDASKU_PASSWORD_CHECK_MODE=config-only` lalu `node password_policy_check.cjs`
-di folder yang sama. Jangan menempel token ke berkas `.txt`, `.env` yang ter-commit, atau percakapan.
+`export` tidak ada di PowerShell; gunakan `$env:`. Di CMD: `set CERDASKU_PASSWORD_CHECK_MODE=config-only`.
+
+### Uji perilaku (Langkah 2) di Windows
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\check-password-policy.ps1 `
+  -Mode http -Url https://<ref>.supabase.co -PositiveControl
+```
+
+(Hapus `cd`/path bila Anda memakai Jalur A, dan sesuaikan nama berkasnya.)
+
+Jangan menempel token ke berkas `.txt`, `.env` yang ter-commit, atau percakapan. Pembungkus meminta
+token lewat input tersembunyi dan menghapus variabelnya di blok `finally`, termasuk saat gagal.
 
 ## Langkah 1 · Verifikasi setelan (tanpa kata sandi, tanpa menulis apa pun)
 
